@@ -1749,7 +1749,7 @@
       result: "Elsie rescued",
       date: "Monday 5 October",
       figures: dlFigures(GS_DV_WON, 24),
-      tracks: { progress: 12, rooms: 11, threat: GS_DV_WON.threat, threatMax: 12 },
+      tracks: { progress: 12, threat: GS_DV_WON.threat, threatMax: 12 },
       lines: GS_DV_WON.lines,
       detail: GS_DV_WON.detail,
       endings: GS_DV_ENDINGS,
@@ -2011,7 +2011,7 @@
       live: true,
       result: "In progress",
       figures: dlFigures(GS_DV_LIVE, 22),
-      tracks: { progress: 4, rooms: 12, threat: GS_DV_LIVE.threat, threatMax: 12 },
+      tracks: { progress: 4, threat: GS_DV_LIVE.threat, threatMax: 12 },
       lines: GS_DV_LIVE.lines,
       detail: GS_DV_LIVE.detail,
       reached: null,
@@ -2035,7 +2035,7 @@
     "word-begun": { ...GS_SESSIONS["word-live"], lines: [] },
     "groups-begun": { ...GS_SESSIONS["groups-live"], figures: ["0 of 4 groups", "No mistakes"], lines: [] },
     "escape-begun": { ...GS_SESSIONS["escape-live"], lines: [] },
-    "delve-begun": { ...GS_SESSIONS["delve-live"], figures: ["Threat 0/12", "0 rolls", "HP 22/22"], tracks: { progress: 0, rooms: 12, threat: 0, threatMax: 12 }, lines: [], threat: 0, light: 6, sheet: { used: {}, insp: true } }
+    "delve-begun": { ...GS_SESSIONS["delve-live"], figures: ["Threat 0/12", "0 rolls", "HP 22/22"], tracks: { progress: 0, threat: 0, threatMax: 12 }, lines: [], threat: 0, light: 6, sheet: { used: {}, insp: true } }
   });
   GS_SESSIONS["escape-0928"] = GS_SESSIONS["escape-week"];
   const gsLapsed = (gs) => gs.view !== "pass" && !!gs.sub.hadPass;
@@ -3843,13 +3843,12 @@
     return value;
   };
   const dlEmptyStops = (n) => Array.from({ length: n }, (_, i) => ({ i, num: i + 1, back: false, name: "Room " + (i + 1) }));
-  const DlEmptyMap = ({ rooms }) => /* @__PURE__ */ React$1.createElement("div", { className: "dvG" }, /* @__PURE__ */ React$1.createElement(DlMap, { stops: dlEmptyStops(rooms).map((st) => ({ ...st, name: st.i === 0 ? "First room" : "Not reached", turns: [] })), open: 0, far: (st) => st.i > 0 }));
+  const DlEmptyMap = () => /* @__PURE__ */ React$1.createElement("div", { className: "dvG" }, /* @__PURE__ */ React$1.createElement(DlMap, { stops: dlEmptyStops(1).map((st) => ({ ...st, name: "First room", turns: [] })), open: 0 }));
   const DlCard = ({ s, m, roll, turn }) => {
-    const rooms = m.turns.length ? m.stops.length : s.tracks && s.tracks.rooms || 5;
     const [sel, setSel] = React$1.useState(() => turn && m.turns[turn - 1] ? turn : roll && m.rolls[roll - 1] ? m.rolls[roll - 1].t : m.turns.length && !m.lost ? m.turns.length : null);
     const act = sel;
     if (!m.turns.length && m.stops.length <= 1 && !m.lost) {
-      return /* @__PURE__ */ React$1.createElement("section", { className: "dv2 dv7r is-3", "aria-label": "How the run went" }, /* @__PURE__ */ React$1.createElement(DlResult, { s, m }), /* @__PURE__ */ React$1.createElement(DlEmptyMap, { rooms }));
+      return /* @__PURE__ */ React$1.createElement("section", { className: "dv2 dv7r is-3", "aria-label": "How the run went" }, /* @__PURE__ */ React$1.createElement(DlResult, { s, m }), /* @__PURE__ */ React$1.createElement(DlEmptyMap, null));
     }
     return /* @__PURE__ */ React$1.createElement("section", { className: "dv2 dv7r is-3", "aria-label": "How the run went" }, /* @__PURE__ */ React$1.createElement(DlResult, { s, m }), /* @__PURE__ */ React$1.createElement(DlGlance, { m, act, setSel }));
   };
@@ -4076,7 +4075,8 @@
     const few = shown.length <= DL_MAP_FEW;
     return /* @__PURE__ */ React$1.createElement("div", { ref, className: "dl-now-pic", role: "group", "aria-label": "The way you went" }, /* @__PURE__ */ React$1.createElement("div", { className: "dl-now-stops" + (few ? " is-few" : ""), style: { "--n": shown.length, "--few": DL_NOW_GAP_FEW + "px" }, role: "img", "aria-label": m.stops.length ? "The last " + shown.length + " stops" : "The run has started, no stop yet" }, shown.map((st) => /* @__PURE__ */ React$1.createElement("span", { key: st.i, className: dlNum(st, "") }, st.back && /* @__PURE__ */ React$1.createElement(DlBackArrow, null), st.num, m.lostMark && m.lostMark.stop === st.i && /* @__PURE__ */ React$1.createElement("span", { className: "dl-now-loss", role: "img", "aria-label": dlSay(m.lostMark) }, /* @__PURE__ */ React$1.createElement(DlDie, { r: m.lostMark, size: 30 }))))), keys.length > 0 && /* @__PURE__ */ React$1.createElement(DlNowKeys, { m, keys }));
   };
-  const DlNowEmpty = ({ label, title, rooms, next, onPlay, laterWeek }) => /* @__PURE__ */ React$1.createElement(
+  const DL_EMPTY_ROOMS = 5;
+  const DlNowEmpty = ({ label, title, next, onPlay, laterWeek }) => /* @__PURE__ */ React$1.createElement(
     LbNowCard,
     {
       gid: "delve",
@@ -4087,7 +4087,7 @@
       next,
       ...laterWeek ? { bare: true, pass: "nostop", passText: "Play it with the Pass." } : {}
     },
-    /* @__PURE__ */ React$1.createElement("div", { className: "dl-now-route" }, /* @__PURE__ */ React$1.createElement(DlNowRooms, { rooms }))
+    /* @__PURE__ */ React$1.createElement("div", { className: "dl-now-route" }, /* @__PURE__ */ React$1.createElement(DlNowRooms, { rooms: DL_EMPTY_ROOMS }))
   );
   const DlNow = ({ s: wk, label, sids = ["delve", "delve-live"], next = "Next run: " + DV_NEXT, pass }) => {
     const gs = useGs();
@@ -4118,7 +4118,7 @@
       ["atk", 1, { foe: { roll: 16, faces: [3, 3] } }],
       ["atk", 4, { foe: { roll: 14, faces: [3, 3] } }]
     ], { name: "delve-fallen" });
-    GS_SESSIONS["delve-fallen"] = dvPlay(dvFallen, 24, { ...GS_SESSIONS.delve, loss: true, end: "fallen", result: "Fell in the warren", reached: "Fell in the warren", share: "Fell in the warren", shareLines: null, light: 4, tracks: { progress: 3, rooms: 5, threatMax: 12 }, sheet: { used: {}, insp: false } });
+    GS_SESSIONS["delve-fallen"] = dvPlay(dvFallen, 24, { ...GS_SESSIONS.delve, loss: true, end: "fallen", result: "Fell in the warren", reached: "Fell in the warren", share: "Fell in the warren", shareLines: null, light: 4, tracks: { progress: 3, threatMax: 12 }, sheet: { used: {}, insp: false } });
     GS_SESSIONS["delve-lost-no-roll"] = {
       ...GS_SESSIONS.delve,
       loss: true,
@@ -4129,7 +4129,7 @@
       share: "Fell in the warren",
       shareLines: null,
       figures: ["Threat 0/12", "0 rolls", "HP 0/24"],
-      tracks: { progress: 1, rooms: 5, threat: 0, threatMax: 12 },
+      tracks: { progress: 1, threat: 0, threatMax: 12 },
       threat: 0,
       sheet: { used: {}, insp: true },
       lines: [["Room", "Entered the warren"]],
@@ -4163,7 +4163,7 @@
       reached: "Fell in the medbay",
       share: "Fell in the medbay",
       shareLines: null,
-      tracks: { progress: 3, rooms: 6, threatMax: 12 },
+      tracks: { progress: 3, threatMax: 12 },
       sheet: { used: {}, insp: false }
     }, { figures: dlFigures({ ...dvStory, hp: 0 }, 22) });
     GS_SESSIONS["delve-won-by-use"] = dvPlay(GS_DV_WON_BY_USE, 24, GS_SESSIONS.delve, { shareLines: ["The Goblin Warren", "Bryn the Fighter · ✅ Elsie rescued · " + GS_DV_WON_BY_USE.rolls + " rolls", dlShareRow(GS_DV_WON_BY_USE)] });
@@ -4235,7 +4235,7 @@
       lightName: "the watchman's round",
       light: 0,
       lightMax: 9,
-      tracks: { progress: 20, rooms: 13, threatMax: 12 },
+      tracks: { progress: 20, threatMax: 12 },
       sheet: { used: {}, insp: false }
     };
     const dvHard = dlRecord("Wren the Rogue", 22, dvHardSteps(false), { magic: 1, name: "delve-hard" });
@@ -4276,7 +4276,7 @@
       light: 0,
       lightMax: 0,
       foeMax: {},
-      tracks: { progress: 4, rooms: 6, threatMax: 14 },
+      tracks: { progress: 4, threatMax: 14 },
       sheet: { used: {}, insp: true }
     });
   }
@@ -4285,7 +4285,6 @@
   let DV_ALL;
   let DV_LIVE;
   let DV_DONE;
-  let DV_ROOMS;
   let DV_NEXT;
   const dvEnded = (ps) => ps.filter((p) => p.status.kind !== "live");
   let DV_ACH;
@@ -4307,7 +4306,7 @@
     const fresh = !lbNow(gs, "delve");
     const ach = phAch(gs, "delve", DV_ACH);
     const list = dvRun(gs);
-    return /* @__PURE__ */ React$1.createElement("main", { key: k, className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(LbHead, { id: "delve" }), /* @__PURE__ */ React$1.createElement("div", { className: "lb-lay" }, fresh ? /* @__PURE__ */ React$1.createElement(DlNowEmpty, { title: "Not started", rooms: DV_ROOMS, next: "Next run: " + DV_NEXT, onPlay: () => gs.play("Delve") }) : /* @__PURE__ */ React$1.createElement(DlNow, { s: lbWeekDone(gs) ? DV_DONE : DV_LIVE }), /* @__PURE__ */ React$1.createElement(LbRun, { n: lbStreak(list), unit: "weeks", weeks: lbRunOf(list) }), /* @__PURE__ */ React$1.createElement(LbAch, { items: ach, badges: DV_BADGES, access, ed: GS_GAMES.delve.ed }), /* @__PURE__ */ React$1.createElement(LbRecent, { title: "Your runs", allLabel: "See in History", empty: "Your runs appear here once you have played one." })));
+    return /* @__PURE__ */ React$1.createElement("main", { key: k, className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(LbHead, { id: "delve" }), /* @__PURE__ */ React$1.createElement("div", { className: "lb-lay" }, fresh ? /* @__PURE__ */ React$1.createElement(DlNowEmpty, { title: "Not started", next: "Next run: " + DV_NEXT, onPlay: () => gs.play("Delve") }) : /* @__PURE__ */ React$1.createElement(DlNow, { s: lbWeekDone(gs) ? DV_DONE : DV_LIVE }), /* @__PURE__ */ React$1.createElement(LbRun, { n: lbStreak(list), unit: "weeks", weeks: lbRunOf(list) }), /* @__PURE__ */ React$1.createElement(LbAch, { items: ach, badges: DV_BADGES, access, ed: GS_GAMES.delve.ed }), /* @__PURE__ */ React$1.createElement(LbRecent, { title: "Your runs", allLabel: "See in History", empty: "Your runs appear here once you have played one." })));
   };
   const registerDelveLibrary = () => {
     GS_LIBRARY.delve = DvLibrary;
@@ -4317,9 +4316,8 @@
     DV_END = { won: { kind: "ok", label: GS_RESULT.delve({ end: "won" }) }, ritual: { kind: "bad", label: GS_RESULT.delve({ end: "ritual" }) }, fell: { kind: "bad", label: GS_RESULT.delve({ end: "fell" }) } };
     DV_RUN1 = { id: "dv0", d: new Date(2026, 9, 5), date: "5 October", month: "October", title: "The Goblin Warren", played: true, end: null };
     DV_ALL = [DV_RUN1];
-    DV_LIVE = { ...DV_RUN1, hero: "Wren", heroFull: "Wren the Rogue", rolls: 9, rooms: 4, ritual: 3 };
-    DV_DONE = { ...DV_RUN1, hero: "Bryn", heroFull: "Bryn the Fighter", end: "won", rolls: 17, rooms: 11, ritual: 5, streak: 3, lines: GS_SESSIONS.delve.lines };
-    DV_ROOMS = 12;
+    DV_LIVE = { ...DV_RUN1, hero: "Wren", heroFull: "Wren the Rogue", rolls: 9, ritual: 3 };
+    DV_DONE = { ...DV_RUN1, hero: "Bryn", heroFull: "Bryn the Fighter", end: "won", rolls: 17, ritual: 5, streak: 3, lines: GS_SESSIONS.delve.lines };
     DV_NEXT = "Monday 12 October";
     DV_ACH = [
       { k: "untouched", n: "Untouched", how: "Win a run without losing a hit point.", first: true, by: (p) => p.src.end === "won" && !!p.src.unhurt },
@@ -5343,9 +5341,9 @@
     const done = st === "done";
     const pass = done && gs.view !== "pass";
     if (id === "escape" && st !== "none") return /* @__PURE__ */ React$1.createElement(EsNow, { label: f.label, title: f.title, pass, first: true });
-    if (id === "delve" && done && gs.review.later) return /* @__PURE__ */ React$1.createElement(DlNowEmpty, { title: "Not started", rooms: 5, laterWeek: true });
+    if (id === "delve" && done && gs.review.later) return /* @__PURE__ */ React$1.createElement(DlNowEmpty, { title: "Not started", laterWeek: true });
     if (id === "delve" && st !== "none") return /* @__PURE__ */ React$1.createElement(DlNow, { s: done ? DV_DONE : DV_LIVE, label: f.label, sids: ["delve-first", "delve-first-live"], next: null, pass: pass && "nostop" });
-    if (id === "delve") return /* @__PURE__ */ React$1.createElement(DlNowEmpty, { label: f.label, title: f.title, rooms: 5, onPlay: f.play });
+    if (id === "delve") return /* @__PURE__ */ React$1.createElement(DlNowEmpty, { label: f.label, title: f.title, onPlay: f.play });
     const bar = st === "live" ? f.liveBar : done ? f.doneBar : null;
     const soon = id === "barrow" && gs.view === "pass" ? "Chapter 3: coming soon" : null;
     if (id === "barrow" && gs.view === "pass" && done) return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "barrow", label: GS_PAGES.barrow.week2.label, title: BW_CH2.title, play: () => gs.playReq({ kind: "edition", e: bwEds(gs)[0] }), next: soon, span: true }, /* @__PURE__ */ React$1.createElement("p", null, BW_CH2.line));
@@ -7406,7 +7404,7 @@
       lightMax: void 0,
       sheet: { used: {}, insp: true },
       setting: "The Drowned Chapel under Fenwick Marsh",
-      tracks: { progress: 2, rooms: 5, threat: 0, threatMax: 12 },
+      tracks: { progress: 2, threat: 0, threatMax: 12 },
       endings: null,
       reached: null,
       shareLines: null,
@@ -9976,7 +9974,7 @@
         c.setConnected(true);
         c.go("session", { id: "delve-fight-fallen" });
       } },
-      { group: "Screens", id: "session-delve-begun", label: "7. Session page: Delve begun, nothing rolled yet (12 rooms)", stage: (c) => {
+      { group: "Screens", id: "session-delve-begun", label: "7. Session page: Delve begun, nothing rolled yet (one room)", stage: (c) => {
         c.setView("pass");
         c.setConnected(true);
         c.setReview({ week: "live", begun: true });
@@ -12630,8 +12628,6 @@
   }
   const dlLongRun = (n, live = false) => {
     const rec = longRoute(n, live);
-    const stops = ROUTE.slice(0, n).map((r, i) => live && i === 24 ? ["the watchtower"] : r);
-    const rooms = new Set(stops.map((r) => r[0])).size;
     return {
       ...GS_SESSIONS["delve-hard"],
       hero: "Bryn the Fighter",
@@ -12645,7 +12641,7 @@
       ...n === 25 && !live ? { lostOff: { over: true, name: "Going back" } } : {},
       ...live ? { live: true, loss: false, end: null, lostOff: null, result: "In progress", reached: "In progress", share: "In progress" } : { result: "Too late: the chant was completed", reached: "Too late: the chant was completed", share: "Too late: the chant was completed" },
       figures: dlFigures(rec, 24),
-      tracks: { progress: n, rooms, threat: rec.threat, threatMax: 12 },
+      tracks: { progress: n, threat: rec.threat, threatMax: 12 },
       lines: rec.lines,
       detail: rec.detail
     };
@@ -12700,7 +12696,7 @@
     GS_SESSIONS["delve-five-moments"] = kmSession(five);
     const fd = dlRecord("Bryn the Fighter", 24, [["room", "snaggle's den"], ["atk", 12, { faces: [2], foe: { roll: 20, faces: [2, 3], dark: true } }]], { name: "delve-fight-details" });
     fd.detail[1].light = 1;
-    const fdBase = { ...GS_SESSIONS["delve-live"], hero: "Bryn the Fighter", hpMax: 24, light: 0, lightMax: 6, tracks: { progress: 1, rooms: 1, threatMax: 12 } };
+    const fdBase = { ...GS_SESSIONS["delve-live"], hero: "Bryn the Fighter", hpMax: 24, light: 0, lightMax: 6, tracks: { progress: 1, threatMax: 12 } };
     const play = (r, more = {}) => ({ ...fdBase, threat: r.threat, lines: r.lines, detail: r.detail, figures: dlFigures(r, 24), tracks: { ...fdBase.tracks, threat: r.threat }, ...more });
     GS_SESSIONS["delve-fight-details"] = play(fd);
     GS_SESSIONS["delve-gear-strike"] = play(dlRecord("Bryn the Fighter", 24, [["room", "snaggle's den"], ["use", "Gear", "pepper pouch", { dmg: 4, foe: { roll: 9, faces: [1] } }]], { name: "delve-gear-strike" }));
@@ -12717,7 +12713,7 @@
     ], { name: "delve-fallen-use" });
     GS_SESSIONS["delve-fallen-use"] = play(fu, { live: false, loss: true, end: "fallen", result: "Fell in Snaggle's den" });
     const wrenBase = { ...GS_SESSIONS["delve-live"], hpMax: 22, foeMax: { "the shrine cavern": 44 }, foeName: { "the shrine cavern": "Mortlake, the drowned captain" }, sheet: { used: {}, insp: true } };
-    const wren = (r) => ({ ...wrenBase, lines: r.lines, detail: r.detail, figures: dlFigures(r, 22), tracks: { progress: 2, rooms: 2, threat: r.threat, threatMax: 12 }, threat: r.threat });
+    const wren = (r) => ({ ...wrenBase, lines: r.lines, detail: r.detail, figures: dlFigures(r, 22), tracks: { progress: 2, threat: r.threat, threatMax: 12 }, threat: r.threat });
     GS_SESSIONS["delve-fight-live"] = wren(dlRecord("Wren the Rogue", 22, [
       ["chk", "Dexterity", "Slip the shrine gate", null, 14, 10],
       ["room", "the shrine cavern"],
@@ -12751,7 +12747,7 @@
       reached: "Fell in Snaggle's den",
       share: "Fell in Snaggle's den",
       figures: dlFigures(ff, 24),
-      tracks: { progress: 2, rooms: 2, threat: ff.threat, threatMax: 12 },
+      tracks: { progress: 2, threat: ff.threat, threatMax: 12 },
       threat: ff.threat,
       sheet: { used: {}, insp: false }
     };

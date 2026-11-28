@@ -338,18 +338,17 @@ const useDlWidth = (ref, measure, initial) => { const [value, setValue] = React.
   React.useLayoutEffect(() => { const el = ref.current; if (!el) return undefined;
     const read = () => setValue(measure(el)); read(); const ro = new ResizeObserver(read); ro.observe(el); return () => ro.disconnect(); }, [ref, measure]);
   return value; };
-// ---- Before the first roll: the run's rooms drawn empty. A room is its number over an empty hex where its dice will go. ----
+// ---- Before the first roll: a started run has one room, [1], drawn empty. A room is its number over an empty hex where its dice will go. ----
 const dlEmptyStops = (n) => Array.from({ length: n }, (_, i) => ({ i, num: i + 1, back: false, name: 'Room ' + (i + 1) }));
-// The session page before the first roll: the run's rooms drawn empty on the map, the first reached, and nothing else: no open room and no held roll until there is a roll.
-const DlEmptyMap = ({ rooms }) => (<div className="dvG"><DlMap stops={dlEmptyStops(rooms).map((st) => ({ ...st, name: st.i === 0 ? 'First room' : 'Not reached', turns: [] }))} open={0} far={(st) => st.i > 0} /></div>);
+// The session page before the first roll: one room, [1], reached and empty on the map, laid out as the few-room map is, and nothing else: no open room and no held roll until there is a roll. The run's room count is never shown.
+const DlEmptyMap = () => (<div className="dvG"><DlMap stops={dlEmptyStops(1).map((st) => ({ ...st, name: 'First room', turns: [] }))} open={0} /></div>);
 // a run that ends on the loss cross opens nothing: the cross is not pressable and no roll is held until one is pressed. A press holds a roll and fills the held roll; it opens on the roll the route names (a die pressed on the now card), else the
 // last roll. A hover only rings a die and never fills the held roll: a held roll
 // that follows the pointer changes the box's height, moves the map and the die from under the pointer, and the map flickers.
 const DlCard = ({ s, m, roll, turn }) => {
-  const rooms = m.turns.length ? m.stops.length : (s.tracks && s.tracks.rooms) || 5;
   const [sel, setSel] = React.useState(() => (turn && m.turns[turn - 1] ? turn : roll && m.rolls[roll - 1] ? m.rolls[roll - 1].t : m.turns.length && !m.lost ? m.turns.length : null)); const act = sel;
   if (!m.turns.length && m.stops.length <= 1 && !m.lost) {
-    return (<section className="dv2 dv7r is-3" aria-label="How the run went"><DlResult s={s} m={m} /><DlEmptyMap rooms={rooms} /></section>); }
+    return (<section className="dv2 dv7r is-3" aria-label="How the run went"><DlResult s={s} m={m} /><DlEmptyMap /></section>); }
   return (<section className="dv2 dv7r is-3" aria-label="How the run went"><DlResult s={s} m={m} />
     <DlGlance m={m} act={act} setSel={setSel} /></section>);
 };
@@ -523,12 +522,13 @@ const DlNowPic = ({ m }) => {
     {keys.length > 0 && <DlNowKeys m={m} keys={keys} />}
   </div>);
 };
-// The Now card of a run not started: the week's title (label: a free first run passes its own), the run's rooms empty and none lit, Play, the next run. No line and no tag: the empty rooms say it (user, 2026-11-08, "looks fine").
+// The Now card of a run not started: the week's title (label: a free first run passes its own), five empty rooms whatever the edition's room count, none lit, Play, the next run. No line and no tag: the empty rooms say it (user, 2026-11-08, "looks fine").
 // laterWeek: the free player's card once a later week is current: no Play, and the Pass sentence (passText) in the slot.
-export const DlNowEmpty = ({ label, title, rooms, next, onPlay, laterWeek }) => (
+const DL_EMPTY_ROOMS = 5;
+export const DlNowEmpty = ({ label, title, next, onPlay, laterWeek }) => (
   <LbNowCard gid="delve" className="dl-now" label={label} title={title} play={onPlay} next={next}
     {...(laterWeek ? { bare: true, pass: 'nostop', passText: 'Play it with the Pass.' } : {})}>
-    <div className="dl-now-route"><DlNowRooms rooms={rooms} /></div>
+    <div className="dl-now-route"><DlNowRooms rooms={DL_EMPTY_ROOMS} /></div>
   </LbNowCard>);
 export const DlNow = ({ s: wk, label, sids = ['delve', 'delve-live'], next = 'Next run: ' + DV_NEXT, pass }) => {
   const gs = useGs(); const sid = wk.end ? gsEdPick('delve', gs) || sids[0] : gsLiveSid(sids[1], gs); const s = GS_SESSIONS[sid]; const m = React.useMemo(() => dlBuild(s), [s]);
@@ -561,11 +561,11 @@ const dvFallen = dlRecord('Bryn the Fighter', 24, [
   ['room', 'the warren'], dvTurn,
   ['atk', 6, { foe: { roll: 14, faces: [3, 3] } }], ['atk', 5, { foe: { roll: 15, faces: [3, 2] } }], ['atk', 1, { foe: { roll: 16, faces: [3, 3] } }], ['atk', 4, { foe: { roll: 14, faces: [3, 3] } }],
 ], { name: 'delve-fallen' });
-GS_SESSIONS['delve-fallen'] = dvPlay(dvFallen, 24, { ...GS_SESSIONS.delve, loss: true, end: 'fallen', result: 'Fell in the warren', reached: 'Fell in the warren', share: 'Fell in the warren', shareLines: null, light: 4, tracks: { progress: 3, rooms: 5, threatMax: 12 }, sheet: { used: {}, insp: false } });
+GS_SESSIONS['delve-fallen'] = dvPlay(dvFallen, 24, { ...GS_SESSIONS.delve, loss: true, end: 'fallen', result: 'Fell in the warren', reached: 'Fell in the warren', share: 'Fell in the warren', shareLines: null, light: 4, tracks: { progress: 3, threatMax: 12 }, sheet: { used: {}, insp: false } });
 // A first run lost on its first room's story turn, with no roll or use anywhere: the route is that one room, ending on the loss cross (`lostOff`).
 // SAMPLE: the room and the harm; the record keeps no turn for the story harm.
 GS_SESSIONS['delve-lost-no-roll'] = { ...GS_SESSIONS.delve, loss: true, end: 'fallen', lostOff: { name: 'Collapsing tunnel', harm: 24 }, result: 'Fell in the warren', reached: 'Fell in the warren', share: 'Fell in the warren', shareLines: null,
-  figures: ['Threat 0/12', '0 rolls', 'HP 0/24'], tracks: { progress: 1, rooms: 5, threat: 0, threatMax: 12 }, threat: 0, sheet: { used: {}, insp: true }, lines: [['Room', 'Entered the warren']], detail: {} };
+  figures: ['Threat 0/12', '0 rolls', 'HP 0/24'], tracks: { progress: 1, threat: 0, threatMax: 12 }, threat: 0, sheet: { used: {}, insp: true }, lines: [['Room', 'Entered the warren']], detail: {} };
 GS_SESSIONS['delve-no-roll-live'] = { ...GS_SESSIONS['delve-lost-no-roll'], live: true, loss: false, end: null, lostOff: null, result: 'In progress', figures: ['Threat 0/12', '0 rolls', 'HP 24/24'], lines: [['Room', 'Entered the gate'], ['Room', 'Entered the warren']] };
 GS_SESSIONS['delve-no-roll-lost'] = { ...GS_SESSIONS['delve-lost-no-roll'], lines: [['Room', 'Entered the gate'], ['Room', 'Entered the warren']] };
 // A run of Cold Sleep (edition 2) lost to the medbay's story turn: the crank panel deals 5 damage and the hero has 5 hit points. Its last room, the medbay, ends on the loss cross (`lostOff`).
@@ -576,7 +576,7 @@ const dvStory = dlRecord('Wren the Rogue', 22, [
   ['room', 'the medbay'],
 ], { name: 'delve-story-fall' });
 GS_SESSIONS['delve-story-fall'] = dvPlay(dvStory, 22, { ...GS_SESSIONS.delve, loss: true, end: 'fallen', lostOff: { name: 'Crank panel', harm: 5 }, setting: 'Cold Sleep', hero: 'Wren the Rogue', threatMax: 12, lightName: null, light: 0, lightMax: 0, foeMax: {},
-  result: 'Fell in the medbay', reached: 'Fell in the medbay', share: 'Fell in the medbay', shareLines: null, tracks: { progress: 3, rooms: 6, threatMax: 12 }, sheet: { used: {}, insp: false } }, { figures: dlFigures({ ...dvStory, hp: 0 }, 22) });
+  result: 'Fell in the medbay', reached: 'Fell in the medbay', share: 'Fell in the medbay', shareLines: null, tracks: { progress: 3, threatMax: 12 }, sheet: { used: {}, insp: false } }, { figures: dlFigures({ ...dvStory, hp: 0 }, 22) });
 // The won play whose last turn is a use: the average run's play to the shrine cavern, then the flask, hits, and Bryn's ultimate (one use a run, kept for last) taking Grizzletooth's last health.
 // Its sheet marks the ultimate used. Picked by its states only: it is no Config → This edition option.
 GS_SESSIONS['delve-won-by-use'] = dvPlay(GS_DV_WON_BY_USE, 24, GS_SESSIONS.delve, { shareLines: ['The Goblin Warren', 'Bryn the Fighter · ✅ Elsie rescued · ' + GS_DV_WON_BY_USE.rolls + ' rolls', dlShareRow(GS_DV_WON_BY_USE)] });
@@ -615,7 +615,7 @@ const dvHardSteps = (overrunBack) => [
 const dvHardBase = { ...GS_SESSIONS.delve, loss: true, end: 'overrun', result: 'Too late: the chant was completed', reached: 'Too late: the chant was completed', share: 'Too late: the chant was completed', shareLines: null,
   hero: 'Wren the Rogue', foeMax: { 'the shrine cavern': 44 },
   // The light is The Midas Vault's (content/delve/7.v2.json), borrowed so the sheet carries the longest light name an edition has.
-  lightName: 'the watchman\'s round', light: 0, lightMax: 9, tracks: { progress: 20, rooms: 13, threatMax: 12 }, sheet: { used: {}, insp: false } };
+  lightName: 'the watchman\'s round', light: 0, lightMax: 9, tracks: { progress: 20, threatMax: 12 }, sheet: { used: {}, insp: false } };
 const dvHard = dlRecord('Wren the Rogue', 22, dvHardSteps(false), { magic: 1, name: 'delve-hard' });
 GS_SESSIONS['delve-hard'] = dvPlay(dvHard, 22, { ...dvHardBase, foeMax: { ...dvHardBase.foeMax, "snaggle's den": 27 } });
 // The hard play with a last going-back to the warren (The chant +1) that filled the threat: no roll or use in that room, so the run ends on the loss cross.
@@ -634,6 +634,6 @@ const dvHazard = dlRecord('Hal the Woodcutter', 24, [
   ['chk', 'Strength', null, null, 11, 15], ['chk', 'Strength', null, null, 6, 15], ['chk', 'Strength', null, null, 15, 15], ['chk', 'Strength', null, null, 16, 15],
 ], { threatMax: 14, name: 'delve-hazard' });
 GS_SESSIONS['delve-hazard'] = dvPlay(dvHazard, 24, { ...GS_SESSIONS.delve, noEd: true, date: 'Monday 12 October', live: true, loss: false, end: 'won', result: 'In progress', reached: null, share: null, shareLines: null,
-  setting: 'The Briar Keep', hero: 'Hal the Woodcutter', threatMax: 14, lightName: null, light: 0, lightMax: 0, foeMax: {}, tracks: { progress: 4, rooms: 6, threatMax: 14 }, sheet: { used: {}, insp: true } });
+  setting: 'The Briar Keep', hero: 'Hal the Woodcutter', threatMax: 14, lightName: null, light: 0, lightMax: 0, foeMax: {}, tracks: { progress: 4, threatMax: 14 }, sheet: { used: {}, insp: true } });
 
 }

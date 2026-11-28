@@ -40,10 +40,10 @@ function longRoute(n, live) {
 
 // A long run lost to the ritual, ended: the most going back the editions allow, the hero still standing. The 25-stop run fills the threat on its last going back, so it ends on the loss cross.
 // n is the number of room visits (1 to 25); `live` makes it a run still in progress.
-export const dlLongRun = (n, live = false) => { const rec = longRoute(n, live); const stops = ROUTE.slice(0, n).map((r, i) => live && i === 24 ? ['the watchtower'] : r); const rooms = new Set(stops.map((r) => r[0])).size;
+export const dlLongRun = (n, live = false) => { const rec = longRoute(n, live); const stops = ROUTE.slice(0, n).map((r, i) => live && i === 24 ? ['the watchtower'] : r);
   return { ...GS_SESSIONS['delve-hard'], hero: 'Bryn the Fighter', hpMax: 24, threat: rec.threat, foeMax: { "snaggle's den": 27, 'the great hall': 16 }, foeName: {}, lightName: 'the torch', light: 0, lightMax: 6,
     ...(n === 25 && !live ? { lostOff: { over: true, name: 'Going back' } } : {}), ...(live ? { live: true, loss: false, end: null, lostOff: null, result: 'In progress', reached: 'In progress', share: 'In progress' } : { result: 'Too late: the chant was completed', reached: 'Too late: the chant was completed', share: 'Too late: the chant was completed' }),
-    figures: dlFigures(rec, 24), tracks: { progress: n, rooms, threat: rec.threat, threatMax: 12 }, lines: rec.lines, detail: rec.detail }; };
+    figures: dlFigures(rec, 24), tracks: { progress: n, threat: rec.threat, threatMax: 12 }, lines: rec.lines, detail: rec.detail }; };
 
 // A won run that earns all five key moments: Worst roll (a natural 1), Closest call (10 against 10), Best roll and Biggest hit on one roll (a natural 20 Cleave), and the Winning blow.
 // `five` is the variant whose Biggest hit is another roll than the natural 20 (a Cleave of 9 against the critical's 7): five moments on five rolls.
@@ -86,7 +86,7 @@ export function initGsDelveRuns() {
   // Bryn in Snaggle's den: a critical hit from the foe (two d3 and the dark's 1) and a roll that spent the light.
   const fd = dlRecord('Bryn the Fighter', 24, [['room', "snaggle's den"], ['atk', 12, { faces: [2], foe: { roll: 20, faces: [2, 3], dark: true } }]], { name: 'delve-fight-details' });
   fd.detail[1].light = 1;
-  const fdBase = { ...GS_SESSIONS['delve-live'], hero: 'Bryn the Fighter', hpMax: 24, light: 0, lightMax: 6, tracks: { progress: 1, rooms: 1, threatMax: 12 } };
+  const fdBase = { ...GS_SESSIONS['delve-live'], hero: 'Bryn the Fighter', hpMax: 24, light: 0, lightMax: 6, tracks: { progress: 1, threatMax: 12 } };
   const play = (r, more = {}) => ({ ...fdBase, threat: r.threat, lines: r.lines, detail: r.detail, figures: dlFigures(r, 24), tracks: { ...fdBase.tracks, threat: r.threat }, ...more });
   GS_SESSIONS['delve-fight-details'] = play(fd);
   // Gear: the pepper pouch strikes Snaggle and he answers; the flask of lamp oil restores light.
@@ -102,7 +102,7 @@ export function initGsDelveRuns() {
 
   // Wren in the shrine cavern, mid-fight with the drowned captain: a missed heavy attack, then a hit, so the streak stands at 1.
   const wrenBase = { ...GS_SESSIONS['delve-live'], hpMax: 22, foeMax: { 'the shrine cavern': 44 }, foeName: { 'the shrine cavern': 'Mortlake, the drowned captain' }, sheet: { used: {}, insp: true } };
-  const wren = (r) => ({ ...wrenBase, lines: r.lines, detail: r.detail, figures: dlFigures(r, 22), tracks: { progress: 2, rooms: 2, threat: r.threat, threatMax: 12 }, threat: r.threat });
+  const wren = (r) => ({ ...wrenBase, lines: r.lines, detail: r.detail, figures: dlFigures(r, 22), tracks: { progress: 2, threat: r.threat, threatMax: 12 }, threat: r.threat });
   GS_SESSIONS['delve-fight-live'] = wren(dlRecord('Wren the Rogue', 22, [
     ['chk', 'Dexterity', 'Slip the shrine gate', null, 14, 10], ['room', 'the shrine cavern'],
     ['atk', 6, { heavy: true, foe: { roll: 15, faces: [2] } }], ['atk', 15, { faces: [4], foe: { roll: 5, faces: [1] } }],
@@ -121,5 +121,5 @@ export function initGsDelveRuns() {
     ['atk', 2, { foe: { roll: 15, faces: [3] } }], ['atk', 6, { foe: { roll: 14, faces: [3] } }], ['atk', 12, { faces: [3], foe: { roll: 17, faces: [3] } }],
   ], { name: 'delve-fight-fallen' });
   GS_SESSIONS['delve-fight-fallen'] = { ...GS_SESSIONS['delve-fallen'], hpMax: 24, lines: ff.lines, detail: ff.detail, foeMax: { "snaggle's den": 27 }, result: "Fell in Snaggle's den", reached: "Fell in Snaggle's den", share: "Fell in Snaggle's den", figures: dlFigures(ff, 24),
-    tracks: { progress: 2, rooms: 2, threat: ff.threat, threatMax: 12 }, threat: ff.threat, sheet: { used: {}, insp: false } };
+    tracks: { progress: 2, threat: ff.threat, threatMax: 12 }, threat: ff.threat, sheet: { used: {}, insp: false } };
 }

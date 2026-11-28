@@ -10,8 +10,6 @@ let DV_RUN1;
 export let DV_ALL;
 export let DV_LIVE;
 export let DV_DONE;
-let DV_ROOMS;
-let DV_RITUAL;
 export let DV_NEXT;
 // The game's five achievements (verbatim), each earned by the first play in the record that meets it. Run 1's finished play
 // (Bryn: a longest streak of three, HP 22 of 23) meets Hot Streak, and Know Thy Enemy by the weakness strike on its climax foe. Regular and Ten Runs count finished runs, won or not: a play whose status is not live
@@ -24,11 +22,6 @@ const dvGo = (gs, sid) => gs.go('delve', sid ? { page: 'record', sid } : { page:
 export let DV_FIRST;
 export const dvSid = (s) => (s === DV_FIRST || (s && s.id === DV_FIRST.id) ? 'delve-first' : 'delve-' + s.id);
 
-// The bar: rooms reached of the run's rooms. The recap: the deployed lines.
-export const dvBar = (s) => [s.rooms + ' of ' + DV_ROOMS + ' rooms reached', s.rooms, DV_ROOMS];
-export const dvRecap = (s) => (s.end
-  ? 'You played ' + s.hero + ' and won in ' + s.rolls + ' rolls, with the ritual ' + s.ritual + ' of ' + DV_RITUAL + ' along.'
-  : 'You’re playing ' + s.hero + ', ' + s.rooms + ' of ' + DV_ROOMS + ' rooms in, with the ritual ' + s.ritual + ' of ' + DV_RITUAL + '.');
 // A week's run counts as completed when it was won, as the record holds it (this week's follows Config → This edition); a run lost is played, not completed.
 export const dvRun = (gs) => { const by = {}; phVisible(gs).forEach((p) => { if (p.gid === 'delve' && p.status.kind !== 'live') by[p.ed] = p.status.kind; });
   return DV_ALL.map((s) => ({ ...s, played: !!by[s.id], done: by[s.id] === 'ok', failed: by[s.id] === 'bad' })); };
@@ -42,7 +35,7 @@ const DvLibrary = () => {
     <main key={k} className="gs-wrap gs-main">
       <LbHead id="delve" />
       <div className="lb-lay">
-        {fresh ? <DlNowEmpty title="Not started" rooms={DV_ROOMS} next={'Next run: ' + DV_NEXT} onPlay={() => gs.play('Delve')} /> : <DlNow s={lbWeekDone(gs) ? DV_DONE : DV_LIVE} />}
+        {fresh ? <DlNowEmpty title="Not started" next={'Next run: ' + DV_NEXT} onPlay={() => gs.play('Delve')} /> : <DlNow s={lbWeekDone(gs) ? DV_DONE : DV_LIVE} />}
         <LbRun n={lbStreak(list)} unit="weeks" weeks={lbRunOf(list)} />
         <LbAch items={ach} badges={DV_BADGES} access={access} ed={GS_GAMES.delve.ed} />
         <LbRecent title="Your runs" allLabel="See in History" empty="Your runs appear here once you have played one." />
@@ -68,12 +61,9 @@ DV_END = { won: { kind: 'ok', label: GS_RESULT.delve({ end: 'won' }) }, ritual: 
 DV_RUN1 = { id: 'dv0', d: new Date(2026, 9, 5), date: '5 October', month: 'October', title: 'The Goblin Warren', played: true, end: null };
 // Every run, newest first.
 DV_ALL = [DV_RUN1];
-DV_LIVE = { ...DV_RUN1, hero: 'Wren', heroFull: 'Wren the Rogue', rolls: 9, rooms: 4, ritual: 3 };
+DV_LIVE = { ...DV_RUN1, hero: 'Wren', heroFull: 'Wren the Rogue', rolls: 9, ritual: 3 };
 // streak: the run's longest run of hits or successes (its share card: longest streak 3).
-DV_DONE = { ...DV_RUN1, hero: 'Bryn', heroFull: 'Bryn the Fighter', end: 'won', rolls: 17, rooms: 11, ritual: 5, streak: 3, lines: GS_SESSIONS.delve.lines };
-// the room count, the threat's name and maximum, and the carry limit come from the run's edition (a won run takes 10 rooms or more, threat 12 to 24 deployed), never fixed at 12 and 12.
-DV_ROOMS = 12;
-DV_RITUAL = 12;
+DV_DONE = { ...DV_RUN1, hero: 'Bryn', heroFull: 'Bryn the Fighter', end: 'won', rolls: 17, ritual: 5, streak: 3, lines: GS_SESSIONS.delve.lines };
 DV_NEXT = 'Monday 12 October';
 DV_ACH = [
   { k: 'untouched', n: 'Untouched', how: 'Win a run without losing a hit point.', first: true, by: (p) => p.src.end === 'won' && !!p.src.unhurt },
