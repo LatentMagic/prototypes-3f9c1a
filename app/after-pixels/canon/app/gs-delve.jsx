@@ -340,7 +340,7 @@ const useDlWidth = (ref, measure, initial) => { const [value, setValue] = React.
   return value; };
 // ---- Before the first roll: a started run has one room, [1], drawn empty. A room is its number over an empty hex where its dice will go. ----
 const dlEmptyStops = (n) => Array.from({ length: n }, (_, i) => ({ i, num: i + 1, back: false, name: 'Room ' + (i + 1) }));
-// The session page before the first roll: one room, [1], reached and drawn empty like the Now card's, nothing open, laid out as the few-room map is, and nothing else: no open room and no held roll until there is a roll. The run's room count is never shown.
+// The session page before the first roll: room 1 reached and empty, nothing open.
 const DlEmptyMap = () => (<div className="dvG"><DlMap stops={dlEmptyStops(1).map((st) => ({ ...st, name: 'First room', turns: [] }))} open={-1} /></div>);
 // a run that ends on the loss cross opens nothing: the cross is not pressable and no roll is held until one is pressed. A press holds a roll and fills the held roll; it opens on the roll the route names (a die pressed on the now card), else the
 // last roll. A hover only rings a die and never fills the held roll: a held roll
@@ -495,7 +495,7 @@ const dlNowNames = (kickers) => dlTitle(kickers.map((x) => x === DL_END.overrun 
 const DL_NOW_NUM_MIN = 20;
 const useDlNowWide = (n) => { const ref = React.useRef(null); const measure = React.useCallback((el) => el.clientWidth / n >= DL_NOW_NUM_MIN, [n]); return [ref, useDlWidth(ref, measure, true)]; };
 const DlNowRooms = ({ rooms }) => { const [ref, numbered] = useDlNowWide(rooms);
-  return (<div className="dl-now-rooms" role="img" aria-label={'The run has ' + rooms + ' rooms, none entered yet'}>
+  return (<div className="dl-now-rooms" role="img" aria-label={'No room entered yet'}>
     <div className="dl-now-strip"><div ref={ref} className="dl-now-boxes">{dlEmptyStops(rooms).map((st) => (numbered
       ? <span key={st.i} className={dlNum(st, '')}>{st.num}</span>
       : <i key={st.i} className="dl-now-tick" />))}</div>

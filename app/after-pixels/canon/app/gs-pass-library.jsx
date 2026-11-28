@@ -48,7 +48,7 @@ const CprFirst = ({ id }) => {
   // Delve's first run, once played or started: Delve's own now card (app/gs-delve.jsx), as Escape's above.
   if (id === 'delve' && st !== 'none') return <DlNow s={done ? DV_DONE : DV_LIVE} label={f.label} sids={['delve-first', 'delve-first-live']} next={null} pass={pass && 'nostop'} />;
   // Before the run: the empty route and Play, as the Pass holder's not-started card, in the free label. No Pass button or line.
-  // five empty rooms before play, whatever the edition's own room count; the edition's count shows only once the run begins.
+  // five empty rooms before play, whatever the edition's own room count.
   if (id === 'delve') return <DlNowEmpty label={f.label} title={f.title} onPlay={f.play} />;
   const bar = st === 'live' ? f.liveBar : done ? f.doneBar : null;
   // The Barrow's next chapter is for Pass holders only: a free or Pass-ended player can't play it.

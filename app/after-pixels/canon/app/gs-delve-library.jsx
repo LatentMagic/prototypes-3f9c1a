@@ -61,9 +61,9 @@ DV_END = { won: { kind: 'ok', label: GS_RESULT.delve({ end: 'won' }) }, ritual: 
 DV_RUN1 = { id: 'dv0', d: new Date(2026, 9, 5), date: '5 October', month: 'October', title: 'The Goblin Warren', played: true, end: null };
 // Every run, newest first.
 DV_ALL = [DV_RUN1];
-DV_LIVE = { ...DV_RUN1, hero: 'Wren', heroFull: 'Wren the Rogue', rolls: 9, ritual: 3 };
+DV_LIVE = { ...DV_RUN1, hero: 'Wren', heroFull: 'Wren the Rogue' };
 // streak: the run's longest run of hits or successes (its share card: longest streak 3).
-DV_DONE = { ...DV_RUN1, hero: 'Bryn', heroFull: 'Bryn the Fighter', end: 'won', rolls: 17, ritual: 5, streak: 3, lines: GS_SESSIONS.delve.lines };
+DV_DONE = { ...DV_RUN1, hero: 'Bryn', heroFull: 'Bryn the Fighter', end: 'won', streak: 3, lines: GS_SESSIONS.delve.lines };
 DV_NEXT = 'Monday 12 October';
 DV_ACH = [
   { k: 'untouched', n: 'Untouched', how: 'Win a run without losing a hit point.', first: true, by: (p) => p.src.end === 'won' && !!p.src.unhurt },

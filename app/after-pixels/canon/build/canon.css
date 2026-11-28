@@ -830,14 +830,14 @@ button.mcp-cb-ent{cursor:pointer}
 .dvG-mapw { container: dvg / inline-size; margin: 0 -8px; min-width: 0; }
 .dvG-map { display: grid; grid-template-columns: repeat(var(--cols, 20), 44px); column-gap: var(--gap, 6px); row-gap: 8px; align-items: start; }
 .dvG-map.is-few { justify-content: center; }
-.dvG-stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 48px; padding: var(--dv-stop-top) 0 8px; margin: 0; border: 0; background: none; color: inherit; font: inherit; }
+.dvG-stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 48px; padding: var(--dv-stop-top) 0 var(--dv-stop-bot, 8px); margin: 0; border: 0; background: none; color: inherit; font: inherit; }
 button.dvG-stop { cursor: pointer; }
 button.dvG-stop:focus-visible { outline: 2px solid var(--off-white); outline-offset: 0; }
 /* a stop's whole column is tinted a step lighter than the card while the mouse is over it (mouse only: touch has no hover) and while it is the open room, the tint the route's open stop had before the board; the open stop's box is also off-white. Hover is paint only: it never opens a room or holds a roll. The tint reaches 3px past the 44px column each side (half the map's smallest gap, so two tinted neighbours only touch), which leaves the widest marks (two dots and a die, 42px) at least 4px clear of its edge, where they used to touch it. Pressing scales the column to the press scale, as Escape's cards do. */
 button.dvG-stop { transition: background var(--time-swap) var(--ease), box-shadow var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
 button.dvG-stop:active { transform: scale(var(--press-scale)); }
-.dvG-stop.is-on { --dv-tint: color-mix(in srgb, var(--text) 6%, var(--card)); background: var(--dv-tint); box-shadow: -3px 0 0 var(--dv-tint), 3px 0 0 var(--dv-tint); }
-@media (hover: hover) { button.dvG-stop:hover { --dv-tint: color-mix(in srgb, var(--text) 6%, var(--card)); background: var(--dv-tint); box-shadow: -3px 0 0 var(--dv-tint), 3px 0 0 var(--dv-tint); } }
+.dvG-stop.is-on { --dv-tint: color-mix(in srgb, var(--text) 6%, var(--card)); background: var(--dv-tint); box-shadow: -3px 0 0 var(--dv-tint), 3px 0 0 var(--dv-tint), -3px var(--dv-tint-drop, 0px) 0 var(--dv-tint), 3px var(--dv-tint-drop, 0px) 0 var(--dv-tint), 0 var(--dv-tint-drop, 0px) 0 var(--dv-tint); }
+@media (hover: hover) { button.dvG-stop:hover { --dv-tint: color-mix(in srgb, var(--text) 6%, var(--card)); background: var(--dv-tint); box-shadow: -3px 0 0 var(--dv-tint), 3px 0 0 var(--dv-tint), -3px var(--dv-tint-drop, 0px) 0 var(--dv-tint), 3px var(--dv-tint-drop, 0px) 0 var(--dv-tint), 0 var(--dv-tint-drop, 0px) 0 var(--dv-tint); } }
 @media (prefers-reduced-motion: reduce) { button.dvG-stop { transition: none; } }
 /* the line joining two stops on a row is drawn in halves, each stop drawing the half that reaches from its centre to midway across the gap, so no line is ever drawn inside another stop's column and none can show through a box when a pressed stop scales (a transform makes the stop its own layer, which put the next stop's whole line over it); a half is drawn 1/.97 long so a pressed stop's scaled half still meets its neighbour's, and it sits at the middle of the number box, worked out from the stop's top padding and the box's height (`--dv-stop-top`, `--dv-num`), the two values that place the box. */
 .dvG-stop:not(.is-rs)::before, .dvG-stop:not(.is-re)::after { content: ''; position: absolute; top: calc(var(--dv-stop-top) + var(--dv-num) / 2 - 1px); width: calc((50% + var(--gap, 6px) / 2) / var(--press-scale, 1)); height: 2px; background: var(--control-edge); }
@@ -848,9 +848,9 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
 .dvG-marks { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 44px; max-width: 44px; }
 .dvG-mrow { display: flex; justify-content: center; align-items: center; gap: 4px; }
 /* a mini die's hexagon sits 2px inside its picture on every side, so a stop whose marks hold a die keeps 2px less padding under it: the map's spacing is measured to the hexagon, not its empty margin. */
-.dvG-stop:has(.dvG-marks .mcp-dl-die:not(.is-mini)) { padding-bottom: 6px; }
-/* a stop with no dice has nothing under its number box, so its tint takes the top padding below as well; the extra padding is pulled back out of the grid row so the map's spacing does not change. */
-.dvG-stop:not(:has(.dvG-marks)) { padding-bottom: var(--dv-stop-top); margin-bottom: calc(8px - var(--dv-stop-top)); }
+.dvG-stop:has(.dvG-marks .mcp-dl-die:not(.is-mini)) { --dv-stop-bot: 6px; }
+/* a stop with no dice has nothing under its number box, so its tint reaches below its box by what its top padding has over its bottom padding: the tint is as deep under the number as above it, and the map's layout is unchanged. */
+.dvG-stop:not(:has(.dvG-marks)) { --dv-tint-drop: calc(var(--dv-stop-top) - var(--dv-stop-bot, 8px)); }
 .dvG-marks .mcp-dl-die.is-mini { margin: -1.1px; }
 /* a use among a stop's marks is a grey sparkle 9px across so it takes the slot a mini die takes. */
 .dvG-spark { display: block; width: 9px; height: 9px; margin: 0; fill: var(--control-edge); flex: none; }
