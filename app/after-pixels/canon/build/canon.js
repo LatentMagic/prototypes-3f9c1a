@@ -9903,6 +9903,11 @@
         c.setConnected(true);
         c.go("session", { id: "delve-no-roll-live" });
       } },
+      { group: "Screens", id: "session-delve-one-roll", label: "Delve, one room and one roll", stage: (c) => {
+        c.setView("pass");
+        c.setConnected(true);
+        c.go("session", { id: "delve-one-roll" });
+      } },
       { group: "Screens", id: "session-delve-no-roll-lost", label: "Delve, lost after two stops and no rolls", stage: (c) => {
         c.setView("pass");
         c.setConnected(true);
@@ -12714,6 +12719,7 @@
     GS_SESSIONS["delve-fallen-use"] = play(fu, { live: false, loss: true, end: "fallen", result: "Fell in Snaggle's den" });
     const wrenBase = { ...GS_SESSIONS["delve-live"], hpMax: 22, foeMax: { "the shrine cavern": 44 }, foeName: { "the shrine cavern": "Mortlake, the drowned captain" }, sheet: { used: {}, insp: true } };
     const wren = (r) => ({ ...wrenBase, lines: r.lines, detail: r.detail, figures: dlFigures(r, 22), tracks: { progress: 2, threat: r.threat, threatMax: 12 }, threat: r.threat });
+    GS_SESSIONS["delve-one-roll"] = { ...wren(dlRecord("Wren the Rogue", 22, [["room", "the chime run"], ["chk", "Dexterity", null, null, 13, 18, { harm: 1 }]], { name: "delve-one-roll" })), tracks: { progress: 1, threat: 0, threatMax: 12 } };
     GS_SESSIONS["delve-fight-live"] = wren(dlRecord("Wren the Rogue", 22, [
       ["chk", "Dexterity", "Slip the shrine gate", null, 14, 10],
       ["room", "the shrine cavern"],

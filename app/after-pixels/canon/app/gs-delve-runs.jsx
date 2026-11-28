@@ -103,6 +103,8 @@ export function initGsDelveRuns() {
   // Wren in the shrine cavern, mid-fight with the drowned captain: a missed heavy attack, then a hit, so the streak stands at 1.
   const wrenBase = { ...GS_SESSIONS['delve-live'], hpMax: 22, foeMax: { 'the shrine cavern': 44 }, foeName: { 'the shrine cavern': 'Mortlake, the drowned captain' }, sheet: { used: {}, insp: true } };
   const wren = (r) => ({ ...wrenBase, lines: r.lines, detail: r.detail, figures: dlFigures(r, 22), tracks: { progress: 2, threat: r.threat, threatMax: 12 }, threat: r.threat });
+  // A live run in its first room with one check rolled: room 1 stops being the empty box and becomes a pressable stop that opens the room and its held roll.
+  GS_SESSIONS['delve-one-roll'] = { ...wren(dlRecord('Wren the Rogue', 22, [['room', 'the chime run'], ['chk', 'Dexterity', null, null, 13, 18, { harm: 1 }]], { name: 'delve-one-roll' })), tracks: { progress: 1, threat: 0, threatMax: 12 } };
   GS_SESSIONS['delve-fight-live'] = wren(dlRecord('Wren the Rogue', 22, [
     ['chk', 'Dexterity', 'Slip the shrine gate', null, 14, 10], ['room', 'the shrine cavern'],
     ['atk', 6, { heavy: true, foe: { roll: 15, faces: [2] } }], ['atk', 15, { faces: [4], foe: { roll: 5, faces: [1] } }],
