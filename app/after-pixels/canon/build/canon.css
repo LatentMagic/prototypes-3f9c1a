@@ -849,6 +849,8 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
 .dvG-mrow { display: flex; justify-content: center; align-items: center; gap: 4px; }
 /* a mini die's hexagon sits 2px inside its picture on every side, so a stop whose marks hold a die keeps 2px less padding under it: the map's spacing is measured to the hexagon, not its empty margin. */
 .dvG-stop:has(.dvG-marks .mcp-dl-die:not(.is-mini)) { padding-bottom: 6px; }
+/* a stop with no dice has nothing under its number box, so its tint takes the top padding below as well; the extra padding is pulled back out of the grid row so the map's spacing does not change. */
+.dvG-stop:not(:has(.dvG-marks)) { padding-bottom: var(--dv-stop-top); margin-bottom: calc(8px - var(--dv-stop-top)); }
 .dvG-marks .mcp-dl-die.is-mini { margin: -1.1px; }
 /* a use among a stop's marks is a grey sparkle 9px across so it takes the slot a mini die takes. */
 .dvG-spark { display: block; width: 9px; height: 9px; margin: 0; fill: var(--control-edge); flex: none; }
@@ -1142,6 +1144,9 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
 /* The now card's route: the latest stops in one row, the key moments in one centred row beneath. Nothing in it is pressable. */
 .dl-now-route { min-width: 0; container: dlnow / inline-size; display: grid; align-content: center; }
 .dl-now-pic { --dv-num: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; pointer-events: none; }
+/* A started run with no roll has no key dice, but its Now card is as tall as one that has them: the picture holds the height the stop row and a row of key dice take (the names wrap to two lines on a narrow card). */
+.dl-now-pic.is-empty { min-height: 109.75px; align-content: start; }
+@container dlnow (max-width: 290px) { .dl-now-pic.is-empty { min-height: 123.5px; } }
 /* The not-started card's rooms strip (DlNowRooms): a row of boxes on the route line, the count slot empty. */
 .dl-now-rooms { display: grid; align-content: center; min-height: 92px; min-width: 0; }
 .dl-now-strip { display: flex; align-items: center; gap: 8px; min-width: 0; }

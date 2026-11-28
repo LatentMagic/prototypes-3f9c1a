@@ -340,8 +340,8 @@ const useDlWidth = (ref, measure, initial) => { const [value, setValue] = React.
   return value; };
 // ---- Before the first roll: a started run has one room, [1], drawn empty. A room is its number over an empty hex where its dice will go. ----
 const dlEmptyStops = (n) => Array.from({ length: n }, (_, i) => ({ i, num: i + 1, back: false, name: 'Room ' + (i + 1) }));
-// The session page before the first roll: one room, [1], reached and empty on the map, laid out as the few-room map is, and nothing else: no open room and no held roll until there is a roll. The run's room count is never shown.
-const DlEmptyMap = () => (<div className="dvG"><DlMap stops={dlEmptyStops(1).map((st) => ({ ...st, name: 'First room', turns: [] }))} open={0} /></div>);
+// The session page before the first roll: one room, [1], reached and drawn empty like the Now card's, nothing open, laid out as the few-room map is, and nothing else: no open room and no held roll until there is a roll. The run's room count is never shown.
+const DlEmptyMap = () => (<div className="dvG"><DlMap stops={dlEmptyStops(1).map((st) => ({ ...st, name: 'First room', turns: [] }))} open={-1} /></div>);
 // a run that ends on the loss cross opens nothing: the cross is not pressable and no roll is held until one is pressed. A press holds a roll and fills the held roll; it opens on the roll the route names (a die pressed on the now card), else the
 // last roll. A hover only rings a die and never fills the held roll: a held roll
 // that follows the pointer changes the box's height, moves the map and the die from under the pointer, and the map flickers.
@@ -516,7 +516,7 @@ const DlNowPic = ({ m }) => {
   const shown = m.stops.length ? m.stops.slice(-Math.min(DL_NOW_MAX, fit)) : dlEmptyStops(1);
   const keys = m.turns.filter((r) => m.mom[r.t]).reverse();
   const few = shown.length <= DL_MAP_FEW;
-  return (<div ref={ref} className="dl-now-pic" role="group" aria-label="The way you went">
+  return (<div ref={ref} className={'dl-now-pic' + (m.stops.length ? '' : ' is-empty')} role="group" aria-label="The way you went">
     <div className={'dl-now-stops' + (few ? ' is-few' : '')} style={{ '--n': shown.length, '--few': DL_NOW_GAP_FEW + 'px' }} role="img" aria-label={m.stops.length ? 'The last ' + shown.length + ' stops' : 'The run has started, no stop yet'}>
       {shown.map((st) => <span key={st.i} className={dlNum(st, '')}>{st.back && <DlBackArrow />}{st.num}{m.lostMark && m.lostMark.stop === st.i && <span className="dl-now-loss" role="img" aria-label={dlSay(m.lostMark)}><DlDie r={m.lostMark} size={30} /></span>}</span>)}</div>
     {keys.length > 0 && <DlNowKeys m={m} keys={keys} />}

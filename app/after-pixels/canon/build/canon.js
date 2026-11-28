@@ -3843,7 +3843,7 @@
     return value;
   };
   const dlEmptyStops = (n) => Array.from({ length: n }, (_, i) => ({ i, num: i + 1, back: false, name: "Room " + (i + 1) }));
-  const DlEmptyMap = () => /* @__PURE__ */ React$1.createElement("div", { className: "dvG" }, /* @__PURE__ */ React$1.createElement(DlMap, { stops: dlEmptyStops(1).map((st) => ({ ...st, name: "First room", turns: [] })), open: 0 }));
+  const DlEmptyMap = () => /* @__PURE__ */ React$1.createElement("div", { className: "dvG" }, /* @__PURE__ */ React$1.createElement(DlMap, { stops: dlEmptyStops(1).map((st) => ({ ...st, name: "First room", turns: [] })), open: -1 }));
   const DlCard = ({ s, m, roll, turn }) => {
     const [sel, setSel] = React$1.useState(() => turn && m.turns[turn - 1] ? turn : roll && m.rolls[roll - 1] ? m.rolls[roll - 1].t : m.turns.length && !m.lost ? m.turns.length : null);
     const act = sel;
@@ -4073,7 +4073,7 @@
     const shown = m.stops.length ? m.stops.slice(-Math.min(DL_NOW_MAX, fit)) : dlEmptyStops(1);
     const keys = m.turns.filter((r) => m.mom[r.t]).reverse();
     const few = shown.length <= DL_MAP_FEW;
-    return /* @__PURE__ */ React$1.createElement("div", { ref, className: "dl-now-pic", role: "group", "aria-label": "The way you went" }, /* @__PURE__ */ React$1.createElement("div", { className: "dl-now-stops" + (few ? " is-few" : ""), style: { "--n": shown.length, "--few": DL_NOW_GAP_FEW + "px" }, role: "img", "aria-label": m.stops.length ? "The last " + shown.length + " stops" : "The run has started, no stop yet" }, shown.map((st) => /* @__PURE__ */ React$1.createElement("span", { key: st.i, className: dlNum(st, "") }, st.back && /* @__PURE__ */ React$1.createElement(DlBackArrow, null), st.num, m.lostMark && m.lostMark.stop === st.i && /* @__PURE__ */ React$1.createElement("span", { className: "dl-now-loss", role: "img", "aria-label": dlSay(m.lostMark) }, /* @__PURE__ */ React$1.createElement(DlDie, { r: m.lostMark, size: 30 }))))), keys.length > 0 && /* @__PURE__ */ React$1.createElement(DlNowKeys, { m, keys }));
+    return /* @__PURE__ */ React$1.createElement("div", { ref, className: "dl-now-pic" + (m.stops.length ? "" : " is-empty"), role: "group", "aria-label": "The way you went" }, /* @__PURE__ */ React$1.createElement("div", { className: "dl-now-stops" + (few ? " is-few" : ""), style: { "--n": shown.length, "--few": DL_NOW_GAP_FEW + "px" }, role: "img", "aria-label": m.stops.length ? "The last " + shown.length + " stops" : "The run has started, no stop yet" }, shown.map((st) => /* @__PURE__ */ React$1.createElement("span", { key: st.i, className: dlNum(st, "") }, st.back && /* @__PURE__ */ React$1.createElement(DlBackArrow, null), st.num, m.lostMark && m.lostMark.stop === st.i && /* @__PURE__ */ React$1.createElement("span", { className: "dl-now-loss", role: "img", "aria-label": dlSay(m.lostMark) }, /* @__PURE__ */ React$1.createElement(DlDie, { r: m.lostMark, size: 30 }))))), keys.length > 0 && /* @__PURE__ */ React$1.createElement(DlNowKeys, { m, keys }));
   };
   const DL_EMPTY_ROOMS = 5;
   const DlNowEmpty = ({ label, title, next, onPlay, laterWeek }) => /* @__PURE__ */ React$1.createElement(
