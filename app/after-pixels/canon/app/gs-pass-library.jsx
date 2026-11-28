@@ -44,12 +44,12 @@ const CprFirst = ({ id }) => {
   if (id === 'escape' && st !== 'none') return <EsNow label={f.label} title={f.title} pass={pass} first />;
   // A free player who has finished the first run, once a later week is current (Config → Editions → Delve’s free first run): this week's
   // run as a Pass holder sees it before play, with no Play and "Play it with the Pass" in the Pass line's place. The run's name is not known before play.
-  if (id === 'delve' && done && gs.review.later) return <DlNowEmpty title="Not started" rooms={5} laterWeek />;
+  if (id === 'delve' && done && gs.review.later) return <DlNowEmpty title="Not started" laterWeek />;
   // Delve's first run, once played or started: Delve's own now card (app/gs-delve.jsx), as Escape's above.
   if (id === 'delve' && st !== 'none') return <DlNow s={done ? DV_DONE : DV_LIVE} label={f.label} sids={['delve-first', 'delve-first-live']} next={null} pass={pass && 'nostop'} />;
   // Before the run: the empty route and Play, as the Pass holder's not-started card, in the free label. No Pass button or line.
-  // five empty rooms before play, whatever the edition's own room count; the edition's count shows only once the run begins.
-  if (id === 'delve') return <DlNowEmpty label={f.label} title={f.title} rooms={5} onPlay={f.play} />;
+  // five empty rooms before play, whatever the edition's own room count.
+  if (id === 'delve') return <DlNowEmpty label={f.label} title={f.title} onPlay={f.play} />;
   const bar = st === 'live' ? f.liveBar : done ? f.doneBar : null;
   // The Barrow's next chapter is for Pass holders only: a free or Pass-ended player can't play it.
   const soon = id === 'barrow' && gs.view === 'pass' ? 'Chapter 3: coming soon' : null;
