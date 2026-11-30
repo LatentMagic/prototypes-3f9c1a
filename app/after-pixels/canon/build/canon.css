@@ -5,7 +5,9 @@
 :root{
 /* Surfaces and text (base) */
 --page:#1B1917;--card:#262320;--popup:#322E2A;--line:#37332E;--control-edge:#918B80;
---text:#F0EEE8;--muted:#ABA79E;--off-white:#EDE8DF;--white:#FFF;
+--text:#F0EEE8;--muted:#ABA79E;--off-white:#EDE8DF;
+/* Prototype delta: --white is absent from the deployed CSS, which writes the literal #fff. */
+--white:#FFF;
 --dim:rgba(0,0,0,.55);--shadow-color:rgba(0,0,0,.55);
 /* Status */
 --success:#4CC38A;--success-on:#08140E;
@@ -96,8 +98,8 @@ html,body{margin:0}
 body{background:var(--page);color:var(--text);font:400 var(--size-body)/1.5 var(--font-text);-webkit-text-size-adjust:100%}
 :focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
 ::selection{background:var(--off-white);color:var(--page)}
-a{color:var(--off-white);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:color var(--time-swap) var(--ease),text-decoration-color var(--time-swap) var(--ease),text-underline-offset var(--time-swap) var(--ease)}
-a:hover{color:#fff;text-decoration-color:currentColor;text-underline-offset:6px}
+a{color:var(--off-white);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{color:var(--text)}
 /* Component classes, ported from the hand-off design-system.html. Prefix: mcp- */
 .mcp-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-4);border:1.5px solid transparent;border-radius:var(--radius);font:600 16px/1.2 var(--font-text);text-align:center;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;margin:0;
 transition:transform var(--time-press) var(--ease),background-color var(--time-press) var(--ease),opacity var(--time-press) var(--ease)}
@@ -1620,6 +1622,8 @@ html, body { background: var(--page); color: var(--text); font-family: var(--fon
 .gs-rule { height: 1px; background: var(--line); }
 .gs-foot { padding-top: 16px; border-top: 1px solid var(--line); }
 .gs-inlink { background: none; border: 0; padding: 0; font: inherit; color: var(--off-white); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
+/* Deployed sets the link's rest underline colour and transition per component, not on the global `a` rule; the canon page does the same for its bare links. */
+.gs-root a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 .gs-small a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 /* One underline everywhere (design system, visual foundations: Underlines). Hover, focus and press: full strength, 6px below, text to white; a danger link stays red. */
 .mcp-gtile-open { transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
@@ -1628,7 +1632,7 @@ html, body { background: var(--page); color: var(--text); font-family: var(--fon
 @media (hover: hover) { .gs-root a:hover, .gs-inlink:hover, .gs-ft-mail:hover, .gs-support:hover, .mcp-gtile-open:hover { text-decoration-color: currentColor; text-underline-offset: 6px; color: #fff; } }
 .gs-ft-link:is(:focus-visible, :active) { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; }
 @media (hover: hover) { .gs-ft-link:hover { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; } }
-@media (prefers-reduced-motion: reduce) { a, .gs-ft-link, .gs-ft-mail, .gs-support, .mcp-lnk, .mcp-gtile-open { transition: none; } }
+@media (prefers-reduced-motion: reduce) { a, .gs-root a, .gs-ft-link, .gs-ft-mail, .gs-support, .mcp-lnk, .mcp-gtile-open { transition: none; } }
 .gs-pz-item, .gs-hrow, .lb-tile, .lb-achbtn, .dc-chips > button, .lb-choice > button, .gs-plan { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 /* grids */
