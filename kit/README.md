@@ -50,6 +50,7 @@ Versions:
 - **11** (2026-11-11): the `nodemo` flag: with `?nodemo` in the address `app/config.jsx` publishes no `window.ConfigLauncher`, so no Config pill renders and a screenshot shows the page alone. Circlists canon carries it as a hand edit recorded in its changelog; it reverts at the next export unless that is carried. From the business-ops workspace.
 
 - **12** (2026-11-28): removed the special comment marker standard. From the business-ops workspace.
+- **13** (2026-11-30): the product block names the project's design file (`DESIGN.md`, or `ui.md` for a project not yet moved), and the Impeccable adapter reads it and never writes a `DESIGN.md` of its own. From the business-ops workspace.
 
 A change that starts in a project comes back the other way: the project's handoff names it as a kit change, it is made here, and its Versions line names the project it came from.
 

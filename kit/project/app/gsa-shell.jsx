@@ -32,7 +32,7 @@ function GsaShellHeader({ g }) {
         {signedIn ? (
           <>
             <nav className="gsa-shell-nav" aria-label="Main">
-              {/* Home is the frame's own (ui-design: the persistent frame carries movement between areas). */}
+              {/* Home is the frame's own (ux-principles: the persistent frame carries movement between areas). */}
               <GsaNavLink to="home" route={g.route}>Home</GsaNavLink>
               {/* One tag for both links (G39): how they are reached is each app's pick. */}
               <GsaPick>

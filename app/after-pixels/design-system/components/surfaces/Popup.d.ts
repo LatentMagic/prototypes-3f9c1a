@@ -1,4 +1,4 @@
-/** The overlay that takes focus and dims the page. Two of the three kinds in ui-design.md ("Only a panel changes shape on a phone"):
+/** The overlay that takes focus and dims the page. Two of the three kinds in ux-principles.md ("Only a panel changes shape on a phone"):
  * - kind="dialog" (default): one question or one short edit. Centred 380px window at every width; content never scrolls.
  * - kind="panel": something the user stays in and works with (a picker, a growing list). Bottom sheet below 640px
  *   (full width, slides up, max 85% high, body scrolls); centred 480px window at 640px and above (body scrolls past 640px high).

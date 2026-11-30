@@ -32,7 +32,7 @@ const GSA_STATES_HOME = [
     stage: (c) => gsaStageHomeFresh(c, 'fail') },
   { group: 'Home', id: 'queue-save-fails', label: 'Home: adding or marking done fails', platform: 'web',
     stage: (c) => { c.set({ queue: { save: 'fail' } }); c.store.replace('home'); } },
-  { group: 'Home', id: 'cant-connect', label: 'Home: cannot reach the server (ui-design standard, not a story)', platform: 'web',
+  { group: 'Home', id: 'cant-connect', label: 'Home: cannot reach the server (ux-principles standard, not a story)', platform: 'web',
     stage: (c) => { c.go('cant-connect'); } },
 
   { group: 'Sign in', id: 'sign-in', label: 'Sign-in view', platform: 'web',

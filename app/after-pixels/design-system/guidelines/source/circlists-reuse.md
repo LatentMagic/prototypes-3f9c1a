@@ -2,26 +2,26 @@
 
 Read 2026-10-06 from `main` of both repos (pulled, up to date). Status labels: deployed = monorepo `main`; specced = in a stable spec; prototype = `../prototypes/app/circlists/canon/` only.
 
-**Finding that shapes everything:** `specs/governance/standards/ui-design.md` is short and states principles, not components. It never names a modal, a bottom sheet, a button style, a toast or an icon swap beyond "adaptive by exception". The component choices live in the Circlists product spec (`specs/projects/circlists/ui.md`, specced, Circlists-only) and in code.
+**Finding that shapes everything:** `specs/governance/standards/ux-principles.md` is short and states principles, not components. It never names a modal, a bottom sheet, a button style, a toast or an icon swap beyond "adaptive by exception". The component choices live in the Circlists product spec (`specs/projects/circlists/ui.md`, specced, Circlists-only) and in code.
 
-| # | Decision | Where | Status | In ui-design.md? | Look-neutral? |
+| # | Decision | Where | Status | In ux-principles.md? | Look-neutral? |
 |---|---|---|---|---|---|
-| 1 | Desktop modal or anchored popover becomes a bottom sheet on a phone; hover becomes tap | ui-design.md "Responsive and adaptive design" | specced | Yes: "a desktop modal, or a popover anchored to a control, becomes a bottom sheet on a phone; hover becomes tap" | Yes |
+| 1 | Desktop modal or anchored popover becomes a bottom sheet on a phone; hover becomes tap | ux-principles.md "Responsive and adaptive design" | specced | Yes: "a desktop modal, or a popover anchored to a control, becomes a bottom sheet on a phone; hover becomes tap" | Yes |
 | 2 | Breakpoint for that swap is per surface, not global (640 / 520 / 1024 px) | `specs/projects/circlists/ui.md` line ~137-146; `libs/circlists/frontend/feed/.../add-link-surface.component.css` (40rem) | deployed + specced | No: the standard gives no number | Yes (numbers only) |
 | 3 | Confirmation dialogs stay one centred dialog at every width, never a sheet | Circlists ui.md line ~146 | specced | No | Yes |
-| 4 | Focus returns to the opener on close; sheet/popover rests above the keyboard | ui-design.md "Focus restoration"; Circlists ui.md line ~116 | specced | Focus: yes. Keyboard: no | Yes |
+| 4 | Focus returns to the opener on close; sheet/popover rests above the keyboard | ux-principles.md "Focus restoration"; Circlists ui.md line ~116 | specced | Focus: yes. Keyboard: no | Yes |
 | 5 | Icon changes form on a completed action: Share becomes a check for 1600 ms; Save is outline bookmark then filled | `libs/circlists/frontend/feed/src/lib/ui/card-menu/card-menu.component.html` (`shareState() === 'copied' ? 'lucideCheck' : 'lucideShare'`); prototype `app/card-share.jsx`, `app/primitives.jsx` | deployed (share, in the card menu); prototype (standing share icon, bell outline/filled) | No | Yes |
 | 6 | No toasts or success banners; the changed state is the acknowledgement; failures surface calmly in place | Circlists ui.md lines ~120-122, 365 | specced | Partly: "Visibility of system status... instant result is its own acknowledgement"; "Errors present in place". The no-toast rule itself is not there | Yes |
-| 7 | Inline errors, shown only after first submit, then live; focus moves to first invalid field | ui-design.md "Deferred validation", "Errors present in place", "A refused submit moves focus"; code `focus-first-invalid`, `form-field` | deployed + specced | Yes, all three | Yes |
-| 8 | Text inputs at 16px or larger | ui-design.md "Text-input font floor" | specced | Yes | Yes |
-| 9 | Button label names the action; destructive looks different before the press; confirm only the serious; undo beats confirm | ui-design.md "Affordances", "Reversibility" | specced | Yes | Mostly (destructive signal needs a colour or weight) |
-| 10 | Prefer a plain statement to a disabled control | ui-design.md | specced | Yes | Yes |
-| 11 | Designed empty states; non-flicker loading; spinner vs skeleton is the project's call | ui-design.md "System feedback and time"; code `spinner`, `empty-state` | deployed + specced | Yes | Yes |
+| 7 | Inline errors, shown only after first submit, then live; focus moves to first invalid field | ux-principles.md "Deferred validation", "Errors present in place", "A refused submit moves focus"; code `focus-first-invalid`, `form-field` | deployed + specced | Yes, all three | Yes |
+| 8 | Text inputs at 16px or larger | ux-principles.md "Text-input font floor" | specced | Yes | Yes |
+| 9 | Button label names the action; destructive looks different before the press; confirm only the serious; undo beats confirm | ux-principles.md "Affordances", "Reversibility" | specced | Yes | Mostly (destructive signal needs a colour or weight) |
+| 10 | Prefer a plain statement to a disabled control | ux-principles.md | specced | Yes | Yes |
+| 11 | Designed empty states; non-flicker loading; spinner vs skeleton is the project's call | ux-principles.md "System feedback and time"; code `spinner`, `empty-state` | deployed + specced | Yes | Yes |
 | 12 | Button variants: primary, secondary, ghost, link, destructive, destructive-outline; sizes to `xl`; loading state; `rounded-none` "square" option exists | `libs/circlists/frontend/shared/ui/src/lib/button/button.variants.ts` | deployed | No | Behaviour yes, colours no |
 | 13 | Dialog, popover, dropdown menu, switch, input, form field, card, badge, avatar, top bar, flow shell, step dots, empty state | `libs/circlists/frontend/shared/ui/src/index.ts` | deployed | No | Components yes, theme tokens no |
 | 14 | Sign-in: email and password form, then divider, then Google button | `libs/circlists/frontend/auth/src/lib/ui/sign-in-layout/*.html` | deployed | No | Layout yes |
 | 15 | Newer sign-in/up: two steps. Step 1: Continue with Google, Continue with Apple, Continue with email. Step 2: email form alone | prototype `app/auth.jsx` (comment: "signup-one-screen, ratified 5 Oct") | prototype | No | Layout yes; Apple button is black fill by Apple's rule |
-| 16 | Touch target floor, pointer cursor, no overhanging line, reading order | ui-design.md | specced | Yes | Yes |
+| 16 | Touch target floor, pointer cursor, no overhanging line, reading order | ux-principles.md | specced | Yes | Yes |
 | 17 | Dark theme exists: near-white `--primary` on near-black ground | `apps/circlists-web/src/tailwind-theme.css` `.dark` block | deployed | No | Tokens, theme-tied |
 
 Not found anywhere as shared code: toasts (Circlists has none by rule), accordion/disclosure, tabs, tags/chips as a shared component (`filter-chip` is feed-local), skeleton loader, bottom-sheet component (the Add surface does it with Tailwind `sm:` utilities, not a shared component).
@@ -42,7 +42,7 @@ Deployed: card menu Share item shows a share icon, becomes a check with "Link co
 
 ## (d) What the Game Store leanings would break
 
-Nothing in ui-design.md names corners, ground, button colour or accent count, so none of the four breaks a stated rule. Tensions:
+Nothing in ux-principles.md names corners, ground, button colour or accent count, so none of the four breaks a stated rule. Tensions:
 - Square corners: Circlists has a `rounded-none` button size option; radius is a token. Free.
 - White-on-dark main button on a dark ground: this is exactly Circlists's own `.dark` theme (`--primary` near-white). Free.
 - One small accent: "Destructive actions signal themselves" needs a distinct treatment; with one accent colour, destructive must use weight, a label or a second red. Decide this.

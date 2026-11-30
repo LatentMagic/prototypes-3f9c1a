@@ -2,14 +2,12 @@
 
 Games you play with your AI assistant. Crack today's puzzle, solve a mystery, go on an adventure. You make the moves; the game holds the rules. Players connect their AI assistant to the After Pixels platform (afterpixels.com) using MCP. They can browse games on the platform, where each game's page has a prompt that starts it in their assistant. Or they can ask their assistant to show all the games and pick one there. New games arrive every day: daily puzzles, a weekly interrogation, murder mysteries, escape rooms, dungeon quests, word puzzles.
 
-This design system follows the monorepo's UI standard, `specs/governance/standards/ui-design.md`. That file holds every rule about how a screen behaves; this one holds the tokens, sizes, components and patterns that are After Pixels' own ([how they meet it](guidelines/ui-standard.md)).
-
-The system is one dark surface: warm near-black pages, off-white type and actions, and square corners. Colour is used to make things stand out against it.
+This design system is a working copy. The monorepo's `specs/projects/mcp-games/DESIGN.md` holds After Pixels' look and voice: every value, the art rule and each game's art story. The monorepo's UX standard, `specs/governance/standards/ux-principles.md`, holds every rule about how a screen behaves. This system holds the tokens, components and patterns that build both into the prototype ([how they meet the standard](guidelines/ui-standard.md)). Its values are never restated in its prose; where a token differs from `DESIGN.md`, `DESIGN.md` wins, apart from the prototype deltas marked in `tokens/`.
 
 ## Where things are
 
-- [Copy rules](guidelines/voice.md): points to the monorepo, which holds them
-- [Visual foundations](guidelines/visual-foundations.md): colour, type, spacing, surfaces, motion, states
+- [Copy rules](guidelines/voice.md): points to the monorepo `DESIGN.md`, which holds them
+- [Visual foundations](guidelines/visual-foundations.md): where the values live, and how the components behave
 - [Layout and adaptive patterns](guidelines/layout-and-patterns.md): page layout, overlays, loading, card rows
 - [Page patterns](guidelines/page-patterns.md): the page frame, breakpoints and the named patterns of the product page, the game page in the Library and the session page
 - [Iconography](guidelines/iconography.md)

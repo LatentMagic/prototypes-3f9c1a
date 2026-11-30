@@ -231,7 +231,7 @@ const dlInk = (r, key) => (r.crit ? [2, 1.5] : r.big || key ? [2, 1.7] : [5, 5])
 // the held roll's dice are one drawn size on every roll it holds (a hexagon 25px wide), a key moment's included, so moving between rolls never changes their size: a die whose rim reaches further into its picture (a natural 20, a biggest hit) is drawn smaller to match (the user, 2026-11-25: "BETWEEN CARDS these are changing sizes"); the foe's diamond is drawn the same visual size as the hexagon beside it, not only as tall.
 const DL_HELD_DIE = 32;
 // A die's number is one size per surface, whatever the die. The map's number is decoration (the die marks the moment;
-// the held roll shows the roll at full size), so it may sit below ui-design.md's 11px text floor.
+// the held roll shows the roll at full size), so it may sit below ux-principles.md's 11px text floor.
 const DL_MAP_NUM = 9; const DL_ROOM_NUM = 44 * 15 / 46;
 // A die in a frame the size of its drawn shape: the picture is centred in it and its empty margin overflows, so the frame's edge is the shape's edge.
 const DlInkFrame = ({ w, h, children }) => <span className="dvH-ink" style={{ width: w, height: h }}>{children}</span>;

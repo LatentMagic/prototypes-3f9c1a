@@ -346,7 +346,7 @@ transition:transform var(--time-press) var(--ease),background-color var(--time-p
 .mcp-cover-head-links>.mcp-lnk{display:inline-block;min-height:0;padding:17px 0;margin:-17px 0 calc(-17px + 5.5px);text-box:trim-both cap alphabetic}
 .mcp-cover-name{font:700 15px/1.2 var(--font-heading);letter-spacing:-.01em;text-wrap:balance;color:var(--text)}
 
-/* Overlays (ui-design.md "Only a panel changes shape on a phone").
+/* Overlays (ux-principles.md "Only a panel changes shape on a phone").
    Dialog: centred window at every width. Panel: bottom sheet below the breakpoint (640px), centred window at and above. The width is the area the popup renders in, not the browser window.
    Menu: opens at its control at every width. */
 .mcp-layer{position:fixed;inset:0;z-index:100;pointer-events:none}

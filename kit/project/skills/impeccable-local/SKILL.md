@@ -23,7 +23,7 @@ Then continue with upstream's steps 2 and 3 as written: load the one playbook th
 ## 2. PRODUCT.md and DESIGN.md
 
 - **There is no `PRODUCT.md` here, and none is created.** Upstream reads and writes one for product truth; this project keeps that truth on GitHub, and the product block at the top of `CLAUDE.md` names where. Wherever upstream reads `PRODUCT.md`, read the upstream sources the product block names instead. Wherever it writes one (`init`, a brand commitment, "record a standing preference in PRODUCT.md"), write nothing: say it in the reply, or, if it is a decision no spec holds yet, record it in the task's handoff under `docs/specs/`. Wherever it says "missing PRODUCT.md routes through init", read: the product block and its sources own it, and `init` is not run. If a kind of truth the work needs has no source named, say so in one line and ask the user; that is a question, not a reason to interview them. Upstream's "offering init afterward" is suppressed. The platform upstream expects to read there is web unless the product block says otherwise.
-- **There is no `DESIGN.md`.** Do not write one, and do not document the design into one. Visual truth is `tokens.css` plus the design law and brand values the product block's sources name. Where upstream says "read DESIGN.md", read those. Where it says "replace DESIGN.md", that instruction does not apply: the visual language is already chosen.
+- **Never write a `DESIGN.md` in this project.** The project's design file is the one the product block's design-file source names: the project's `DESIGN.md` in the monorepo, or `ui.md` for a project not yet moved. Read it, and never create a copy here or document the design into one. Visual truth is `tokens.css` plus that file and the design law the product block's sources name. Where upstream says "read DESIGN.md", read those. Where it says "replace DESIGN.md", that instruction does not apply: the visual language is already chosen.
 - **Do not write other Impeccable artifacts:** no `.impeccable/`, no surface briefs, no direction-contract files. Where upstream says to record something there, say it in the reply or put it in the task's folder under `docs/specs/`.
 
 ## 3. Our visual law wins
@@ -51,7 +51,7 @@ Available as read-and-follow playbooks (each is a table row in upstream's `SKILL
 **Unavailable. Decline in one line and offer the nearest playbook:**
 
 - `init` / `teach` — see section 2.
-- `document` — there is no `DESIGN.md`.
+- `document` — it writes a `DESIGN.md`, and this project's is owned upstream.
 - `live`, `generate` — they need the browser overlay. Offer `bolder`, `quieter` or `layout` on the source, or a playground (`skills/build-playground/`).
 - `hooks`, `doctor`, `pin` — they manage state and shortcuts that do not exist.
 - The no-argument command menu and workflow-selection questions (both were built from CLI context, and `reference/routing.md` is not shipped): ask which move the user wants, or pick the one the request implies, as upstream's own routing says for an explicit request.
