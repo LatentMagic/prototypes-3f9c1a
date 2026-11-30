@@ -1,6 +1,6 @@
 # After Pixels design rules
 
-The monorepo's `specs/projects/mcp-games/DESIGN.md` holds the values: colour, type, spacing, shape, movement, the logo and its use. This file keeps only rules that `DESIGN.md` does not state.
+The monorepo's `specs/projects/mcp-games/DESIGN.md` holds the values: colour, type, spacing, shape and movement. The logo (mark, lockup, favicon and app icon) is in the After Pixels brand pack in the wiki, which `DESIGN.md` links. This file keeps only rules that `DESIGN.md` does not state.
 
 ## Buttons
 - Main: off-white fill, dark text.
