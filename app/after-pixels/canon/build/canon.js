@@ -7970,7 +7970,9 @@
   const HB_SENTENCE = "Step into a story, crack a puzzle or talk through a mystery.";
   const HB_U = (text) => ({ from: "user", text });
   const HB_A = (tool, text, blocks, after) => ({ from: "ai", tool, text, blocks, after });
-  const HB_PICTURE = { type: "picture", src: "assets/home-block-delve.svg", alt: "A hero in armour on a ridge at dawn, a burning tower behind" };
+  const HB_ALT = "A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against the rising sun";
+  const HB_PICTURE = { type: "picture", src: "assets/home-block-delve.jpg", alt: HB_ALT };
+  const HB_PICTURE_PHONE = { type: "picture", src: "assets/home-block-delve-phone.jpg", alt: HB_ALT };
   const HB_TRACK = (advance) => ({ type: "track", items: [{ label: "Garrick’s health", value: 23, max: 23, tone: "health" }, { label: "The drums", value: advance, max: 12, tone: "threat" }] });
   const HB_ROWS = [{ letters: "COILS", marks: "hhxhx" }, { letters: "CLOUD", marks: "hnnnh" }];
   const HB_BOARD = { type: "tilegrid", length: 5, count: 6, rows: HB_ROWS };
@@ -8040,7 +8042,7 @@
     const g = HB_GAMES.find((x) => x.id === game);
     const turns = phone ? g.turns : g.turns.map(hbPlain);
     const pic = phone && game === "delve";
-    const shown = pic ? [{ from: "ai", tool: "Delve", blocks: [HB_PICTURE] }, { ...turns[0], tool: void 0 }, ...turns.slice(1)] : turns;
+    const shown = pic ? [{ from: "ai", tool: "Delve", blocks: [HB_PICTURE_PHONE] }, { ...turns[0], tool: void 0 }, ...turns.slice(1)] : turns;
     const items = shown.map((t, i) => chatTurn(t, i, { mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY }));
     const [more, toEnd] = useChatScroll(body, game + size);
     return chatShell({

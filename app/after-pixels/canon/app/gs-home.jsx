@@ -26,8 +26,11 @@ const HB_HEADING = 'Your AI, cast for each game.';
 const HB_SENTENCE = 'Step into a story, crack a puzzle or talk through a mystery.';
 const HB_U = (text) => ({ from: 'user', text });
 const HB_A = (tool, text, blocks, after) => ({ from: 'ai', tool, text, blocks, after });
-// The scene the AI shows in Delve's chat: a picture turn of the chat on a phone, the side panel beside it.
-const HB_PICTURE = { type: 'picture', src: 'assets/home-block-delve.svg', alt: 'A hero in armour on a ridge at dawn, a burning tower behind' };
+// The scene the AI shows in Delve's chat: in the side panel beside it (2:1), and as a picture turn of the chat on a phone, a band 96px tall
+// whose width runs from under 2:1 to over 5:1. Each is the knight master at its own shape, so the phone band keeps the knight and the tower near its centre.
+const HB_ALT = 'A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against the rising sun';
+const HB_PICTURE = { type: 'picture', src: 'assets/home-block-delve.jpg', alt: HB_ALT };
+const HB_PICTURE_PHONE = { type: 'picture', src: 'assets/home-block-delve-phone.jpg', alt: HB_ALT };
 // the threat track's tone is the design system's `threat`; the platform's ChatBlock names that tone `danger`, so the platform record uses `danger`.
 const HB_TRACK = (advance) => ({ type: 'track', items: [{ label: 'Garrick’s health', value: 23, max: 23, tone: 'health' }, { label: 'The drums', value: advance, max: 12, tone: 'threat' }] });
 const HB_ROWS = [{ letters: 'COILS', marks: 'hhxhx' }, { letters: 'CLOUD', marks: 'hnnnh' }];
@@ -88,7 +91,7 @@ const HbChat = ({ game, size, onSend }) => {
   const turns = phone ? g.turns : g.turns.map(hbPlain);
   // Delve opens a phone chat with the picture of the scene, the AI's own, with the call that made it; that call stands for the first turn's.
   const pic = phone && game === 'delve';
-  const shown = pic ? [{ from: 'ai', tool: 'Delve', blocks: [HB_PICTURE] }, { ...turns[0], tool: undefined }, ...turns.slice(1)] : turns;
+  const shown = pic ? [{ from: 'ai', tool: 'Delve', blocks: [HB_PICTURE_PHONE] }, { ...turns[0], tool: undefined }, ...turns.slice(1)] : turns;
   const items = shown.map((t, i) => chatTurn(t, i, { mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY }));
   // the chat is all there when shown (nothing types in) and opens at its top, whichever tab or width. The chat scrolls; the block never changes height.
   // While more of the chat sits below, the design system's down pill shows above the reply bar, as on the hero chat (the user, 2026-11-18).
