@@ -31,8 +31,9 @@ const HB_A = (tool, text, blocks, after) => ({ from: 'ai', tool, text, blocks, a
 const HB_ALT = 'A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against a large yellow sun';
 const HB_PICTURE = { type: 'picture', src: 'assets/home-block-delve.jpg', alt: HB_ALT };
 const HB_PICTURE_PHONE = { type: 'picture', src: 'assets/home-block-delve-phone.jpg', alt: HB_ALT };
+// The drums draw as a bar, as health does, so both rows are one width: twelve steps overrun a phone's chat and run into the count.
 // the threat track's tone is the design system's `threat`; the platform's ChatBlock names that tone `danger`, so the platform record uses `danger`.
-const HB_TRACK = (advance) => ({ type: 'track', items: [{ label: 'Garrick’s health', value: 23, max: 23, tone: 'health' }, { label: 'The drums', value: advance, max: 12, tone: 'threat' }] });
+const HB_TRACK = (advance) => ({ type: 'track', items: [{ label: 'Garrick’s health', value: 23, max: 23, tone: 'health' }, { label: 'The drums', value: advance, max: 12, tone: 'threat', steps: false }] });
 const HB_ROWS = [{ letters: 'COILS', marks: 'hhxhx' }, { letters: 'CLOUD', marks: 'hnnnh' }];
 const HB_BOARD = { type: 'tilegrid', length: 5, count: 6, rows: HB_ROWS };
 // In the chat the board grows with the guesses, as on Guess's product page.

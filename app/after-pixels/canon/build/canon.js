@@ -7973,7 +7973,7 @@
   const HB_ALT = "A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against a large yellow sun";
   const HB_PICTURE = { type: "picture", src: "assets/home-block-delve.jpg", alt: HB_ALT };
   const HB_PICTURE_PHONE = { type: "picture", src: "assets/home-block-delve-phone.jpg", alt: HB_ALT };
-  const HB_TRACK = (advance) => ({ type: "track", items: [{ label: "Garrick’s health", value: 23, max: 23, tone: "health" }, { label: "The drums", value: advance, max: 12, tone: "threat" }] });
+  const HB_TRACK = (advance) => ({ type: "track", items: [{ label: "Garrick’s health", value: 23, max: 23, tone: "health" }, { label: "The drums", value: advance, max: 12, tone: "threat", steps: false }] });
   const HB_ROWS = [{ letters: "COILS", marks: "hhxhx" }, { letters: "CLOUD", marks: "hnnnh" }];
   const HB_BOARD = { type: "tilegrid", length: 5, count: 6, rows: HB_ROWS };
   const HB_PLAYED = (n) => ({ type: "tilegrid", length: 5, count: n, rows: HB_ROWS.slice(0, n) });
