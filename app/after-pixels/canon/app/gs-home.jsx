@@ -26,9 +26,9 @@ const HB_HEADING = 'Your AI, cast for each game.';
 const HB_SENTENCE = 'Step into a story, crack a puzzle or talk through a mystery.';
 const HB_U = (text) => ({ from: 'user', text });
 const HB_A = (tool, text, blocks, after) => ({ from: 'ai', tool, text, blocks, after });
-// The scene the AI shows in Delve's chat: in the side panel beside it (2:1), and as a picture turn of the chat on a phone, a band 96px tall
-// whose width runs from under 2:1 to over 5:1. Each is the knight master at its own shape, so the phone band keeps the knight and the tower near its centre.
-const HB_ALT = 'A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against the rising sun';
+// The scene the AI shows in Delve's chat: in the side panel beside it (2:1), and as a picture turn of the chat on a phone.
+// The phone's picture is a 96px band cropped to its centre (object-fit: cover), so its image keeps the knight and the tower near the middle.
+const HB_ALT = 'A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against a large yellow sun';
 const HB_PICTURE = { type: 'picture', src: 'assets/home-block-delve.jpg', alt: HB_ALT };
 const HB_PICTURE_PHONE = { type: 'picture', src: 'assets/home-block-delve-phone.jpg', alt: HB_ALT };
 // the threat track's tone is the design system's `threat`; the platform's ChatBlock names that tone `danger`, so the platform record uses `danger`.

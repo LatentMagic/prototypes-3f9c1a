@@ -7970,7 +7970,7 @@
   const HB_SENTENCE = "Step into a story, crack a puzzle or talk through a mystery.";
   const HB_U = (text) => ({ from: "user", text });
   const HB_A = (tool, text, blocks, after) => ({ from: "ai", tool, text, blocks, after });
-  const HB_ALT = "A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against the rising sun";
+  const HB_ALT = "A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against a large yellow sun";
   const HB_PICTURE = { type: "picture", src: "assets/home-block-delve.jpg", alt: HB_ALT };
   const HB_PICTURE_PHONE = { type: "picture", src: "assets/home-block-delve-phone.jpg", alt: HB_ALT };
   const HB_TRACK = (advance) => ({ type: "track", items: [{ label: "Garrick’s health", value: 23, max: 23, tone: "health" }, { label: "The drums", value: advance, max: 12, tone: "threat" }] });
