@@ -12529,7 +12529,7 @@
   const GS_READY_LINES = {
     1: "You’re ready to play. Just ask for a game.",
     2: "Your games are ready. Ask for one wherever you play.",
-    3: "Your Pass is live. Ask your AI for any game."
+    3: "Ask your AI for any game."
   };
   const gsReadyLine = () => GS_READY_LINES[new URLSearchParams(window.location.search).get("ready")] || GS_READY_LINES[1];
   const GsPass = () => {
