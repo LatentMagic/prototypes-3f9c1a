@@ -3056,7 +3056,7 @@
     const gs = useGs();
     const plans = gsPlans(gs.review.cur);
     const plan = plans[gs.choice];
-    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-buy-block", "aria-labelledby": "gs-buy-h" }, /* @__PURE__ */ React$1.createElement("h1", { id: "gs-buy-h", className: "mcp-t-sec gs-buy-head" }, "Start your Pass"), /* @__PURE__ */ React$1.createElement("fieldset", { className: "gs-plans" }, /* @__PURE__ */ React$1.createElement("legend", { className: "gs-vh" }, "Plan"), ["yearly", "monthly"].map((k) => /* @__PURE__ */ React$1.createElement("label", { key: k, className: "gs-plan" + (gs.choice === k ? " is-on" : "") }, /* @__PURE__ */ React$1.createElement("input", { type: "radio", name: "gs-plan", value: k, checked: gs.choice === k, onChange: () => gs.setChoice(k) }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-dot", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-name" }, plans[k].name), k === "yearly" && /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "success" }, gsYearMonth(gs.review.cur)), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-price gs-num-text" }, plans[k].per)))), /* @__PURE__ */ React$1.createElement(GsRows, { rows: [[/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Due today ", /* @__PURE__ */ React$1.createElement("span", { className: "gs-row-note" }, "· ", GS.taxShort)), plan.due], ["Renews", gsLong(gsAddMonths(GS_DAY0, plan.months))]] }), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: gs.getPass }, "Get the Pass")));
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-buy-block", "aria-labelledby": "gs-buy-h" }, /* @__PURE__ */ React$1.createElement("h1", { id: "gs-buy-h", className: "mcp-t-sec gs-buy-head" }, "Start your Pass"), /* @__PURE__ */ React$1.createElement("fieldset", { className: "gs-plans" }, /* @__PURE__ */ React$1.createElement("legend", { className: "gs-vh" }, "Plan"), ["yearly", "monthly"].map((k) => /* @__PURE__ */ React$1.createElement("label", { key: k, className: "gs-plan" + (gs.choice === k ? " is-on" : "") }, /* @__PURE__ */ React$1.createElement("input", { type: "radio", name: "gs-plan", value: k, checked: gs.choice === k, onChange: () => gs.setChoice(k) }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-dot", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-name" }, plans[k].name), k === "yearly" && /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "success" }, gsYearMonth(gs.review.cur)), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-price gs-num-text" }, plans[k].per)))), /* @__PURE__ */ React$1.createElement(GsRows, { rows: [[/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Due today ", /* @__PURE__ */ React$1.createElement("span", { className: "gs-row-note" }, "· ", GS.taxShort)), plan.due], ["Renews", gsLong(gsAddMonths(GS_DAY0, plan.months))]] }), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: gs.getPass }, "Get the Pass"), gs.view === "out" ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-buy-note" }, "Already have an account? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signin", { next: "subscribe" }) }, "Sign in")) : /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted gs-buy-note" }, "The Pass goes on ", gs.user.email, ".")));
   };
   const GsProviderFrame = ({ merchant, children }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth" }, /* @__PURE__ */ React$1.createElement("main", { className: "gs-auth-col" }, children, /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-center" }, "This is a simulated provider boundary.")));
   const gsFmt = {
@@ -8987,14 +8987,14 @@
   const GsSteps = ({ items, row }) => /* @__PURE__ */ React$1.createElement("ol", { className: "gs-steps" + (row ? " is-row" : "") }, items.map((it, i) => /* @__PURE__ */ React$1.createElement("li", { key: i, className: "gs-step" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-num" }, i + 1), /* @__PURE__ */ React$1.createElement("div", null, it))));
   const GsWhoCols = ({ ai, server }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-cols2" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm", style: { alignContent: "start" } }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Your AI"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, ai)), /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm", style: { alignContent: "start" } }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "The game engine"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, server)));
   const GS_COMPARE = [
+    { name: "Play earlier editions", free: false },
+    { name: "The full game catalogue", free: false },
+    { name: "New releases", free: false },
     { name: "Free games", free: true },
     { name: "The start of select games", free: true },
     { name: "Streaks and achievements in every game you can play", free: true },
     { name: "Your results and history", free: true },
-    { name: "Sharing a result", free: true },
-    { name: "Play earlier editions", free: false },
-    { name: "The full game catalogue", free: false },
-    { name: "New releases", free: false }
+    { name: "Sharing a result", free: true }
   ];
   const GsCmpMark = ({ on }) => on ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-cmp-cell" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, "Included")) : /* @__PURE__ */ React$1.createElement("span", { className: "gs-cmp-cell gs-muted" }, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, "–"), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, "Not included"));
   const GsCompare = ({ foot }) => /* @__PURE__ */ React$1.createElement("section", { className: "gs-cmp", "aria-labelledby": "gs-cmp-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "gs-cmp-h", className: "mcp-t-sec gs-cmp-h" }, "What you get"), /* @__PURE__ */ React$1.createElement("div", { role: "table", "aria-labelledby": "gs-cmp-h", className: "gs-cmp-t" }, /* @__PURE__ */ React$1.createElement("div", { role: "row", className: "gs-cmp-tr is-head" }, /* @__PURE__ */ React$1.createElement("span", { role: "columnheader" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, "What you get")), /* @__PURE__ */ React$1.createElement("span", { role: "columnheader", className: "gs-cmp-cell mcp-t-card" }, "Free"), /* @__PURE__ */ React$1.createElement("span", { role: "columnheader", className: "gs-cmp-cell gs-cmp-band mcp-t-card" }, "Pass")), GS_COMPARE.map((r) => /* @__PURE__ */ React$1.createElement("div", { role: "row", key: r.name, className: "gs-cmp-tr" }, /* @__PURE__ */ React$1.createElement("span", { role: "rowheader", className: "gs-cmp-label" }, /* @__PURE__ */ React$1.createElement("b", null, r.name), r.sub && /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, r.sub)), /* @__PURE__ */ React$1.createElement("span", { role: "cell" }, /* @__PURE__ */ React$1.createElement(GsCmpMark, { on: r.free })), /* @__PURE__ */ React$1.createElement("span", { role: "cell", className: "gs-cmp-band" }, /* @__PURE__ */ React$1.createElement(GsCmpMark, { on: true })))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-cmp-tr is-foot", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("span", null), /* @__PURE__ */ React$1.createElement("span", null), /* @__PURE__ */ React$1.createElement("span", { className: "gs-cmp-band" }))), foot);
@@ -9107,7 +9107,7 @@
     const out = gs.view === "out";
     const r = gs.route;
     const cur = !out && (r.name === "library" || r.page === "record") ? "library" : r.name === "games" || GS_GAME_ORDER.some((k) => GS_GAMES[k].route === r.name) ? "games" : r.name;
-    const links = out ? [["games", "Discover", () => gs.go("games")], ["how", "How it works", gs.goHow], ["pass", "Pricing", () => gs.go("pass")]] : [["games", "Discover", () => gs.go("games")], ["library", "Library", () => gs.go("library")], ["history", "History", () => gs.go("history")]];
+    const links = out ? [["games", "Discover", () => gs.go("games")], ["how", "How it works", gs.goHow], ["pass", "Plans", () => gs.go("pass")]] : [["games", "Discover", () => gs.go("games")], ["library", "Library", () => gs.go("library")], ["history", "History", () => gs.go("history")]];
     const pick = (fn) => {
       setMenu(false);
       fn();
@@ -10595,6 +10595,11 @@
         c.setConnected(true);
         c.setSub({ hadPass: true });
         c.go("pass");
+      } },
+      { group: "Billing", id: "subscribe-signed-out", label: "Subscribe page, signed out", stage: (c) => {
+        c.setView("out");
+        c.setConnected(true);
+        c.go("subscribe");
       } },
       { group: "Billing", id: "subscribe", label: "Subscribe page", stage: (c) => {
         c.setView("free");
@@ -12521,11 +12526,17 @@
       GS_MORE_SCREENS[d.k] = gpGame(d.k);
     });
   }
+  const GS_READY_LINES = {
+    1: "You’re ready to play. Just ask for a game.",
+    2: "Your games are ready. Ask for one wherever you play.",
+    3: "Your Pass is live. Ask your AI for any game."
+  };
+  const gsReadyLine = () => GS_READY_LINES[new URLSearchParams(window.location.search).get("ready")] || GS_READY_LINES[1];
   const GsPass = () => {
     const gs = useGs();
     const plans = gsPlans(gs.review.cur);
     const holds = gs.view === "pass";
-    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-page" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "After Pixels Pass"), holds && /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-have" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "You have the Pass"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("account") }, "Manage in account"))), /* @__PURE__ */ React$1.createElement(GsCompare, { foot: !holds && /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-foot" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-pass-price gs-num-text" }, plans.yearly.price, /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, " or ", plans.monthly.price)), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-pu-wrap gs-pu-payline" }, GS.tax, ". ", GS.purchase)) })));
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-page" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "After Pixels Pass"), holds && /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-have" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "You have the Pass"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("account") }, "Manage in account")), holds && /* @__PURE__ */ React$1.createElement("p", { className: "gs-pass-next" }, gsReadyLine())), /* @__PURE__ */ React$1.createElement(GsCompare, { foot: !holds && /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pass-foot" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-pass-price gs-num-text" }, plans.yearly.price, /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, " or ", plans.monthly.price)), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-pu-wrap gs-pu-payline" }, GS.tax, ". ", GS.purchase)) })));
   };
   const CPR_PICKS = [["delve", "A NEW RUN EVERY WEEK"], ["word", "A NEW WORD EVERY DAY"]];
   const cprSelection = (gs) => {

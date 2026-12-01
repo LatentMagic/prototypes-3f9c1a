@@ -324,6 +324,7 @@ KIT_STATE_REGISTER = [
   { group: 'Pass card', id: 'pass-card-ending', label: 'Ending', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setSub({ status: 'ending' }); c.go('account'); } },
   { group: 'Pass card', id: 'pass-card-lapsed', label: 'Lapsed', stage: (c) => { c.setView('free'); c.setConnected(true); c.setSub({ hadPass: true }); c.go('account'); } },
   { group: 'Billing', id: 'pass-page-subscribed-before', label: 'Pass page, had the Pass before', stage: (c) => { c.setView('free'); c.setConnected(true); c.setSub({ hadPass: true }); c.go('pass'); } },
+  { group: 'Billing', id: 'subscribe-signed-out', label: 'Subscribe page, signed out', stage: (c) => { c.setView('out'); c.setConnected(true); c.go('subscribe'); } },
   { group: 'Billing', id: 'subscribe', label: 'Subscribe page', stage: (c) => { c.setView('free'); c.setConnected(true); c.setSub({ hadPass: true }); c.go('subscribe'); } },
   { group: 'Billing', id: 'checkout', label: 'Payment provider checkout', stage: (c) => { c.setView('free'); c.setConnected(true); c.go('checkout'); } },
   { group: 'Billing', id: 'update-card', label: 'Update-card page', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setSub({ status: 'failed' }); c.go('update-card'); } },

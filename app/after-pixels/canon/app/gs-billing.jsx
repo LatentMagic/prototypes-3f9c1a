@@ -251,6 +251,10 @@ export const GsSubscribe = () => {
         {/* the tax note shares the Due today row so the summary keeps its rhythm, and fits on one line down to 280 (the user, 2026-11-18). */}
         <GsRows rows={[[<>Due today <span className="gs-row-note">· {GS.taxShort}</span></>, plan.due], ['Renews', gsLong(gsAddMonths(GS_DAY0, plan.months))]]} />
         <DS.Button block onClick={gs.getPass}>Get the Pass</DS.Button>
+        {/* Signed out, sign-in returns here with the plan kept (choice lives above the route); signed in, the account the Pass goes on. */}
+        {gs.view === 'out'
+          ? <p className="gs-small gs-buy-note">Already have an account? <button type="button" className="gs-inlink" onClick={() => gs.go('signin', { next: 'subscribe' })}>Sign in</button></p>
+          : <p className="gs-small gs-muted gs-buy-note">The Pass goes on {gs.user.email}.</p>}
       </section>
     </main>
   );
