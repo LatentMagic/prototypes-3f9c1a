@@ -254,7 +254,7 @@ export const GsSubscribe = () => {
         {/* Signed out, sign-in returns here with the plan kept (choice lives above the route); signed in, the account the Pass goes on. */}
         {gs.view === 'out'
           ? <p className="gs-small gs-buy-note">Already have an account? <button type="button" className="gs-inlink" onClick={() => gs.go('signin', { next: 'subscribe' })}>Sign in</button></p>
-          : <p className="gs-small gs-muted gs-buy-note">The Pass goes on {gs.user.email}.</p>}
+          : <p className="gs-small gs-muted gs-buy-note">Signed in as {gs.user.email}</p>}
       </section>
     </main>
   );
