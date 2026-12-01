@@ -4,7 +4,7 @@
 // the hero, Coming soon and What's new are canon's. GsTile (gs-parts.jsx) is the one tile, for the wall and tile rows.
 
 // The Pass mark is the design system's: GameCard, GamePick and GameTile draw it on the picture when `pass`
-// is set. Set for Pass-only games, for a player without the Pass. The mark is its own control: it opens Pricing (`pass`).
+// is set. Set for Pass-only games, for a player without the Pass. The mark is its own control: it opens Plans (`pass`).
 // The Free and "First … free" tags come off the cards; the Pass is never a tag. A game whose first edition is free carries
 // First free in the Pass mark's corner instead (cprFirstFree), and a game out for now carries Coming soon there (GS_GAMES soon).
 import React from 'react';
@@ -48,7 +48,7 @@ const CprHomeLine = () => {
   const gs = useGs(); const c = cprPassLine();
   return <>{c.p1.replace(/ with your account\. $/, ' free. ').replace(/(he) start of select games/i, '$1 first edition of select games')}{c.p1 ? 'Everything else' : 'Everything'} comes with <button type="button" className="gs-inlink" onClick={() => gs.go('pass')}>the Pass</button>.</>;
 };
-// the Pass card is first in the row, so a phone shows it without scrolling. The whole card opens Pricing; the price is plain text in the chip line.
+// the Pass card is first in the row, so a phone shows it without scrolling. The whole card opens Plans; the price is plain text in the chip line.
 // Salvage's board is too fine to read at mosaic size, so Guess takes its place (owner, 2026-10-21).
 // no square shares its ground colour with the one beside or above it (four to a row).
 const cprMix = (ids) => {
@@ -118,7 +118,7 @@ export const GsHome = () => {
         <div className="gs-home-after">
           <p className="gs-muted gs-pu-wrap">{<CprHomeLine />}</p>
           <div><DS.TextLink onClick={() => gs.go('games')}>All games</DS.TextLink></div>
-          {/* The purchase line lives on the Pass pricing page, under Choose a plan, not here (the user, 2026-11-18). */}
+          {/* The purchase line lives on the Plans page, under Choose a plan, not here (the user, 2026-11-18). */}
         </div>
       </section>
 

@@ -258,7 +258,7 @@ export const GsSignIn = () => {
   if (step === 1) return (
     <GsAuthFrame title="Sign in" subtitle={subtitle} foot={<>
       {consent}
-      <p>New here? <button type="button" className="gs-inlink" onClick={() => gs.go('signup')}>Create an account</button> or <button type="button" className="gs-inlink" onClick={() => gs.go('home')}>learn more</button></p>
+      <p>New here? <button type="button" className="gs-inlink" onClick={() => gs.go('signup', next === 'subscribe' ? { next: 'checkout' } : undefined)}>Create an account</button> or <button type="button" className="gs-inlink" onClick={() => gs.go('home')}>learn more</button></p>
     </>}>
       <GsProviders failed={failed} onProvider={onProvider} onEmail={() => { setFailed(null); toEmail(); }} />
     </GsAuthFrame>

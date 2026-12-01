@@ -1501,7 +1501,7 @@
     today: "Tuesday 6 October",
     link: "https://play.afterpixels.com",
     tax: "Prices include tax",
-    // no full stop where it stands alone (the user, 2026-11-18); Pricing adds one because it runs into the purchase sentence.
+    // no full stop where it stands alone (the user, 2026-11-18); Plans adds one because it runs into the purchase sentence.
     taxShort: "includes tax",
     purchase: "Purchases only ever happen on this site; your AI will never ask you to pay.",
     works: "ChatGPT · Claude · Gemini · Grok · Muse · and more"
@@ -2807,7 +2807,7 @@
     const onProvider = (p) => gsProviderTrip(gs, p, setFailed, () => gs.go("returning", { mode: "signin", provider: p.toLowerCase(), next }));
     const consent = /* @__PURE__ */ React$1.createElement(GsConsent, { lead: "Your use of After Pixels is covered by our" });
     const subtitle = "Pick up where you left off.";
-    if (step === 1) return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Sign in", subtitle, foot: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, consent, /* @__PURE__ */ React$1.createElement("p", null, "New here? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signup") }, "Create an account"), " or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("home") }, "learn more"))) }, /* @__PURE__ */ React$1.createElement(GsProviders, { failed, onProvider, onEmail: () => {
+    if (step === 1) return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Sign in", subtitle, foot: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, consent, /* @__PURE__ */ React$1.createElement("p", null, "New here? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signup", next === "subscribe" ? { next: "checkout" } : void 0) }, "Create an account"), " or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("home") }, "learn more"))) }, /* @__PURE__ */ React$1.createElement(GsProviders, { failed, onProvider, onEmail: () => {
       setFailed(null);
       toEmail();
     } }));
@@ -11048,7 +11048,7 @@
         "Provider sheet cancelled (Config): tapping Google or Apple leaves you on step 1 with nothing shown."
       ],
       "Pass card": [
-        "Every card state is on the Account page. The Pass page shows a Pass holder “You have the Pass” with Manage in account and the table, and no card, whatever the card’s state."
+        "Every card state is on the Account page. The Pass page shows a Pass holder “You have the Pass” with Manage in account and the table, and no card, whatever the card’s state. On the visit just after paying, “Ask your AI for any game.” stands in place of Manage in account."
       ],
       "Billing": [
         "Checkout: the card inputs only format; any input pays. The plan comes from the Pass page (Yearly by default)."

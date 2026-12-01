@@ -2798,7 +2798,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 /* S10: the pitch heading wraps at the column's width, as the paragraph under it does */
 
 .gs-pitch h2 { text-wrap: pretty; }
-/* The Pass: pricing page, comparison, plan picker, Home Pass card, upsell (app/gs-pass-*.jsx, app/gs-billing.jsx).
+/* The Pass: Plans page, comparison, plan picker, Home Pass card, upsell (app/gs-pass-*.jsx, app/gs-billing.jsx).
    Imported by canon.css in the order listed there; later files win ties. */
 
 /* pass page comparison */
@@ -2810,7 +2810,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .gs-cmp-tr.is-head .gs-cmp-band { border-top: 1px solid var(--line); }
 .gs-cmp-tr.is-foot > * { height: 8px; }
 .gs-cmp-cell { display: grid; place-items: center; min-height: 48px; height: 100%; text-align: center; }
-.gs-cmp-label { display: grid; gap: 2px; align-content: center; padding: 12px 16px 12px 0; }
+.gs-cmp-label { text-wrap: balance; display: grid; gap: 2px; align-content: center; padding: 12px 16px 12px 0; }
 .gs-cmp-label .gs-muted { font-size: 14px; line-height: 1.4; }
 .gs-cmp-band { background: var(--card); }
 @container gs (min-width: 640px) { .gs-cmp-tr { grid-template-columns: minmax(0, 1fr) 120px 120px; } }
@@ -2848,7 +2848,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .gs-cardin-row > .mcp-in + .mcp-in { margin-left: -1px; }
 .gs-cardin .mcp-in:focus-visible { position: relative; z-index: 1; }
 
-/* Home: the Pass card, first in Available games. The mosaic of Pass games is its picture, the chevron marks the whole card as the way to Pricing, and the price sits in the chip line as plain text. */
+/* Home: the Pass card, first in Available games. The mosaic of Pass games is its picture, the chevron marks the whole card as the way to Plans, and the price sits in the chip line as plain text. */
 .cpr-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); aspect-ratio: 2 / 1; overflow: hidden; cursor: pointer; }
 .cpr-mosaic .mcp-art { aspect-ratio: 1 / 1; }
 .cpr-mosaic > * { min-width: 0; }
@@ -2867,7 +2867,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .gs-pu-wrap { text-wrap: pretty; }
 /* Home's pay line keeps the body lines' 32px baseline step. */
 .gs-pu-band .gs-stack-sm > .gs-small { margin-top: 4px; }
-/* Pricing: right-aligned beside Choose a plan, left-aligned once the button is full width (the 640px switch of .gs-pass-foot). */
+/* Plans: right-aligned beside Choose a plan, left-aligned once the button is full width (the 640px switch of .gs-pass-foot). */
 @container gs (min-width: 640px) { .gs-pu-payline { text-align: right; } }
 .gs-pu-libbody { display: grid; gap: 24px; min-width: 0; }
 /* Your games: the heading sits 24px above its list, as New for you does (--space-5 is the design system's 24px). On the platform this is Tailwind gap-6, not gap-5. */

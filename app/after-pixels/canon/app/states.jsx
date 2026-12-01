@@ -432,7 +432,7 @@ KIT_STATE_GROUP_NOTES = {
     'Provider sheet cancelled (Config): tapping Google or Apple leaves you on step 1 with nothing shown.',
   ],
   'Pass card': [
-    'Every card state is on the Account page. The Pass page shows a Pass holder “You have the Pass” with Manage in account and the table, and no card, whatever the card’s state.',
+    'Every card state is on the Account page. The Pass page shows a Pass holder “You have the Pass” with Manage in account and the table, and no card, whatever the card’s state. On the visit just after paying, “Ask your AI for any game.” stands in place of Manage in account.',
   ],
   'Billing': [
     'Checkout: the card inputs only format; any input pays. The plan comes from the Pass page (Yearly by default).',
