@@ -21,7 +21,6 @@
 .gs-pass-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
 .gs-pass-head .gs-h1 { margin: 0; }
 .gs-pass-have { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-.gs-pass-next { flex-basis: 100%; margin: 0; color: var(--text-muted); }
 .gs-pass-foot { display: grid; gap: 16px; padding-top: 8px; }
 .gs-pass-price { font: 600 24px/1.2 var(--font-text); }
 .gs-pass-price .gs-muted { font-size: 16px; font-weight: 400; }
