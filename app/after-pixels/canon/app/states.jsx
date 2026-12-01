@@ -229,6 +229,7 @@ KIT_STATE_REGISTER = [
   { group: 'Screens', id: 'history', label: '8. History, with the Pass', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('history'); } },
   { group: 'Screens', id: 'pass-free', aliases: ['pass-page-never-subscribed'], label: '9. Pass, with a free account', stage: (c) => { c.setView('free'); c.setConnected(true); c.go('pass'); } },
   { group: 'Screens', id: 'pass-holder-page', label: '9. Pass, with the Pass', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('pass'); } },
+  { group: 'Screens', id: 'pass-just-paid', label: '9. Pass, just paid', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('pass', { justPaid: true }); } },
   { group: 'Library', id: 'library-casebook', label: 'Casebook in your library, with the Pass', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('casebook', { page: 'record' }); } },
   { group: 'Library', id: 'library-casebook-in-progress', label: 'Casebook in your library, the case in progress', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setReview({ week: 'live' }); c.go('casebook', { page: 'record' }); } },
   { group: 'Library', id: 'library-casebook-hard', label: 'Casebook in your library, the hard play (every turn, every lie)', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setReview({ ed: 'hard' }); c.go('casebook', { page: 'record' }); } },

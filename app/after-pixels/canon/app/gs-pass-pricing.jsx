@@ -8,12 +8,16 @@ import { gsPlans } from './gs-billing.jsx';
 
 export const GsPass = () => {
   const gs = useGs(); const plans = gsPlans(gs.review.cur); const holds = gs.view === 'pass';
+  // The visit checkout returns to says how to play; any later visit offers Manage in account.
+  const { route } = gs; const justPaid = holds && !!route.justPaid;
+  // Leaving clears it, so Back never shows it again.
+  React.useEffect(() => () => { route.justPaid = false; }, [route]);
   return (
     <main className="gs-wrap gs-main">
       <div className="gs-pass-page">
         <div className="gs-pass-head">
           <h1 className="gs-h1">After Pixels Pass</h1>
-          {holds && <div className="gs-pass-have"><span className="gs-marker"><DS.Icon name="check" />You have the Pass</span><DS.TextLink onClick={() => gs.go('account')}>Manage in account</DS.TextLink></div>}
+          {holds && <div className="gs-pass-have"><span className="gs-marker"><DS.Icon name="check" />You have the Pass{justPaid && '. Ask your AI for any game.'}</span>{!justPaid && <DS.TextLink onClick={() => gs.go('account')}>Manage in account</DS.TextLink>}</div>}
         </div>
         <GsCompare foot={!holds && (
           <div className="gs-stack-sm">
