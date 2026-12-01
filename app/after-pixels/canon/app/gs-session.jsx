@@ -70,7 +70,7 @@ const GsShareText = ({ lines }) => {
 };
 
 // The one Share pop-up, opened from the session page and every library game page.
-// A panel by ui-design.md: it is neither one question nor a short list of commands, so it is a bottom sheet on a phone.
+// A panel by ux-principles.md: it is neither one question nor a short list of commands, so it is a bottom sheet on a phone.
 export const GsSharePopup = ({ open, onClose, lines, linkOnly }) => {
   const [copied, setCopied] = React.useState(false);
   React.useEffect(() => { if (!open) setCopied(false); }, [open]);

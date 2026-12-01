@@ -1,6 +1,6 @@
 # Overlays
 
-Three kinds (`ui-design.md` § Responsive and adaptive design). Ask in order; the first that fits is the kind. Only a panel changes shape on a phone.
+Three kinds (`ux-principles.md` § Responsive and adaptive design). Ask in order; the first that fits is the kind. Only a panel changes shape on a phone.
 
 1. **Dialog**: one question or one short edit, with nothing behind it usable until it is answered or dismissed. Centred at every width; its content is fixed and never scrolls. A dialog that outgrows the space above the keyboard becomes a page or a panel.
 2. **Menu**: a short list of commands at its control; choosing one runs it and closes the menu. Opens at its control at every width. A list long enough to scroll is a panel.

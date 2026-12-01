@@ -36,7 +36,7 @@
 //      instead of cutting the card in half.
 //   4. THE ROW KEEPS ITS CHEVRON, matching the in-circle bar's rows — an
 //      affordance that recurs looks identical wherever it appears (governance
-//      standards/ui-design.md). Note this is the deliberate exception to
+//      standards/ux-principles.md). Note this is the deliberate exception to
 //      app/home.jsx's 2026-09-09 ruling for the circle rows BENEATH the panel:
 //      those rows lost their chevron because nothing else on the screen carried
 //      one; these rows have a twin inside every circle, and matching it wins.

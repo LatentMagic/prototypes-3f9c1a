@@ -130,7 +130,7 @@ function GsaHome() {
   const heading = React.useRef(null);
   const addBtn = React.useRef(null);
   const retryBtn = React.useRef(null);
-  // Focus the form's exit or the next thing, once the screen has re-rendered (ui-design: focus restoration).
+  // Focus the form's exit or the next thing, once the screen has re-rendered (ux-principles: focus restoration).
   const focusNext = React.useRef(null);
   const flag = g.queue.load;
 

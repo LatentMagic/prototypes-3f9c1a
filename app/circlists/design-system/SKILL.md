@@ -9,7 +9,7 @@ description: |
 
 # How to use
 
-1. Read `README.md` first, then the `guide/` file for what you're building. `CLAUDE.md` has the order of truth; the monorepo `ui.md` and `ui-design.md` outrank everything here.
+1. Read `README.md` first, then the `guide/` file for what you're building. `CLAUDE.md` has the order of truth; the monorepo `ui.md` and `ux-principles.md` outrank everything here.
 2. Link `tokens.css`. Use the variables; never hard-code hex.
 3. Use the compiled components from `window.LatentPulseDesignSystemV010_019dca`: Button, Field, Icon, Avatar, LogoMark, and the overlays Dialog, Menu, Panel (or `Overlay kind=…`). Pick the overlay kind by its job: only a Panel becomes a sheet on a phone. Every state-changing press sets Button's `loading` until the result.
 4. For anything else, copy markup from the `cards/pattern-*.html` reference cards, or read the prototype's `app/` source.

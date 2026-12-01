@@ -2,19 +2,13 @@
 
 The motion and shape rules apply to any game's art, whichever component draws it.
 
-**The five pieces below are worked examples, not the game library.** Daily Mystery, Daily Word, Daily Groups, Casebook and 36,000 Summers Ago show how to describe a piece and how it moves. They are not a catalogue of the games, and a product should not assume its games use these pieces. Real game art comes from the game's owner, and each new piece follows the describe-then-draw method.
+**The five pieces below are worked examples, not the game library.** Daily Mystery, Daily Word, Daily Groups, Casebook and 36,000 Summers Ago show how to describe a piece and how it moves. They are not a catalogue of the games, and a product should not assume its games use these pieces. Where an example's drawing differs from the deployed art, the deployed art wins. Each new piece follows the describe-then-draw method.
 
-## Story first, then motion
+## The art rule and each game's story
 
-Decided 2026-10-19 by the owner.
+The monorepo's `specs/projects/mcp-games/DESIGN.md` holds the art rule (under *Games*), which picture takes which art (*Which art a picture takes*) and each game's art story and cover palette. This file keeps how art moves and how it is drawn.
 
-Every piece of art tells one small story about its game. Write the story before choosing any move. It has three parts.
-
-1. **The rest stands on its own.** The resting art says what the game is with no help from motion. Many people never hover, touch shows the change only under a finger, and reduced motion never shows it. If the rest only reads as a setup for the hover, redraw it.
-2. **The end pose is the payoff.** It says what happens in the game: the word is solved, the place is found, the culprit is named. Draw it as a still at every frame shape and review rest and end as a pair, before any motion exists.
-3. **The change tells the story too.** The path from rest to end should call up what the player does: a guess filling in, a search closing on its target. A move that only carries the shapes from one pose to the other, with no sense of the game, is the wrong move.
-
-Write the story as one line with the piece: "At rest, X. On hover it becomes Y, by Z." Then pick the move that does Z.
+To choose a move, write the piece's story as one line: "At rest, X. On hover it becomes Y, by Z." Then pick the move that does Z. A move borrowed from another piece's hover, with no sense of the game, is the wrong move.
 
 ## Motion
 
@@ -39,12 +33,6 @@ Before a piece is approved:
 - Does the halfway frame already hint at it?
 - Does every move that must meet something arrive, at every size?
 - Is anything taken from another piece's hover?
-
-Two worked examples of the story:
-- **Daily Mystery.** At rest, a ring beside a cigarette. On hover it becomes a bullseye, by the ring shrinking until its hole closes. That makes it feel like a murder.
-- **Daily Word.** At rest, a green tile, an amber tile and a small grey outline: one guess marked. On hover the outline grows to a full tile and fills, a letter not in the word, so the three tiles read as a whole marked guess.
-
-Both are drawn in full under Shape below.
 
 ## When art moves
 
@@ -99,7 +87,7 @@ A cigarette beside a ring. An orange ring left of centre and an upright cream ci
 - Always: the ring is whole and never touches the cigarette; the tip sits on top of the cigarette.
 - May change: drawn on a centred 4:3 stage, so square and wide frames show the whole piece with more wine around it, never a crop.
 - Extends: from the centre.
-- Hover: the ring shrinks to 45% of its size and becomes a bullseye. The cigarette and its tip round their tops and rise together (capped at 12px), 50ms behind.
+- Hover: the ring tightens to a small ring (45% of its size). The cigarette and its tip round their tops and rise together (capped at 12px), 50ms behind.
 
 ### Daily Word
 Three tiles of a guess, in the game's own marks. Three squares in a row across the middle on forest: green (in place) and amber (in the word) solid, and on the right the block for a letter not in the word, a thin grey outline (control edge), 22 units outside on a 32-unit tile, its stroke 2 units.

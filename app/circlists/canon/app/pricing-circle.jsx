@@ -8,7 +8,7 @@
 const PppShippedDormant = window.DormantSpace;
 
 // each sentence keeps its own line where it fits; none strands its last words past its full stop.
-// A sentence never strands its last words past its full stop (ui-design.md, no
+// A sentence never strands its last words past its full stop (ux-principles.md, no
 // overhanging line): each sentence keeps its own line where it fits.
 const PppS = ({ children }) => <span className="ppp-s">{children}</span>;
 const pppDM = (n) => pppNb(new Date(Date.now() + n * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }));

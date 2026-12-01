@@ -1,5 +1,5 @@
 // ============================================================================
-// Per-person pricing candidate — one overlay, two patterns (ui-design.md,
+// Per-person pricing candidate — one overlay, two patterns (ux-principles.md,
 // adaptive by exception). On a phone it is a bottom sheet; on desktop it is a
 // centred modal. What it says and does is identical; only the pattern changes.
 // The boundary is the app's own sheet posture (main.jsx isSheetPosture).

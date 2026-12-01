@@ -23,10 +23,10 @@ function GsaNotFound() {
   );
 }
 
-// ui-design standard (not a story): a designed can't-connect state that can be tried again.
+// ux-principles standard (not a story): a designed can't-connect state that can be tried again.
 function GsaCantConnect() {
   const [busy, run] = useGsaBusy();
-  // Once Home has loaded in place, focus goes to its heading, not the page root (ui-design: focus restoration).
+  // Once Home has loaded in place, focus goes to its heading, not the page root (ux-principles: focus restoration).
   const retry = () => run(() => {
     window.GsaStore.back();
     let tries = 0;

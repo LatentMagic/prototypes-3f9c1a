@@ -5,7 +5,9 @@
 :root{
 /* Surfaces and text (base) */
 --page:#1B1917;--card:#262320;--popup:#322E2A;--line:#37332E;--control-edge:#918B80;
---text:#F0EEE8;--muted:#ABA79E;--off-white:#EDE8DF;--white:#FFF;
+--text:#F0EEE8;--muted:#ABA79E;--off-white:#EDE8DF;
+/* Prototype delta: --white is absent from the deployed CSS, which writes the literal #fff. */
+--white:#FFF;
 --dim:rgba(0,0,0,.55);--shadow-color:rgba(0,0,0,.55);
 /* Status */
 --success:#4CC38A;--success-on:#08140E;
@@ -96,8 +98,8 @@ html,body{margin:0}
 body{background:var(--page);color:var(--text);font:400 var(--size-body)/1.5 var(--font-text);-webkit-text-size-adjust:100%}
 :focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
 ::selection{background:var(--off-white);color:var(--page)}
-a{color:var(--off-white);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:color var(--time-swap) var(--ease),text-decoration-color var(--time-swap) var(--ease),text-underline-offset var(--time-swap) var(--ease)}
-a:hover{color:#fff;text-decoration-color:currentColor;text-underline-offset:6px}
+a{color:var(--off-white);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:hover{color:var(--text)}
 /* Component classes, ported from the hand-off design-system.html. Prefix: mcp- */
 .mcp-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-4);border:1.5px solid transparent;border-radius:var(--radius);font:600 16px/1.2 var(--font-text);text-align:center;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;margin:0;
 transition:transform var(--time-press) var(--ease),background-color var(--time-press) var(--ease),opacity var(--time-press) var(--ease)}
@@ -130,9 +132,9 @@ transition:transform var(--time-press) var(--ease),background-color var(--time-p
 @media (min-width:640px){.mcp-btn-pair:not(.mcp-pop .mcp-btn-pair){display:inline-grid;grid-template-columns:repeat(2,1fr);justify-self:start}}
 
 .mcp-lnk{display:inline-flex;align-items:center;justify-content:flex-start;min-height:48px;padding:0;background:none;border:0;cursor:pointer;color:var(--off-white);font:600 16px/1.2 var(--font-text);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:opacity var(--time-press) var(--ease),color var(--time-swap) var(--ease),text-decoration-color var(--time-swap) var(--ease),text-underline-offset var(--time-swap) var(--ease)}
-@media (hover:hover){.mcp-lnk:hover{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):hover{color:#fff}}
-/* A held link reads as pressed, not disabled: it takes the hover look (text to white, underline moves away) and never fades. */
-.mcp-lnk:active,.mcp-lnk.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):active,.mcp-lnk:not(.is-danger).is-pressed{color:#fff}
+@media (hover:hover){.mcp-lnk:hover{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):hover{color:var(--text)}}
+/* A held link reads as pressed, not disabled: it takes the hover look (text to the text colour, underline moves away) and never fades. */
+.mcp-lnk:active,.mcp-lnk.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):active,.mcp-lnk:not(.is-danger).is-pressed{color:var(--text)}
 .mcp-lnk.is-danger{color:var(--error)}
 
 .mcp-fld{display:grid;gap:var(--space-2)}
@@ -344,7 +346,7 @@ transition:transform var(--time-press) var(--ease),background-color var(--time-p
 .mcp-cover-head-links>.mcp-lnk{display:inline-block;min-height:0;padding:17px 0;margin:-17px 0 calc(-17px + 5.5px);text-box:trim-both cap alphabetic}
 .mcp-cover-name{font:700 15px/1.2 var(--font-heading);letter-spacing:-.01em;text-wrap:balance;color:var(--text)}
 
-/* Overlays (ui-design.md "Only a panel changes shape on a phone").
+/* Overlays (ux-principles.md "Only a panel changes shape on a phone").
    Dialog: centred window at every width. Panel: bottom sheet below the breakpoint (640px), centred window at and above. The width is the area the popup renders in, not the browser window.
    Menu: opens at its control at every width. */
 .mcp-layer{position:fixed;inset:0;z-index:100;pointer-events:none}
@@ -722,8 +724,8 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-gtile-open:focus-visible{outline:none}
 .mcp-gtile:has(.mcp-gtile-open:focus-visible){outline:2px solid var(--off-white);outline-offset:2px}
 /* The text-link underline, whole (guidelines/visual-foundations.md, Underlines). */
-@media (hover:hover){.mcp-gtile-open:hover{text-decoration-color:currentColor;text-underline-offset:6px;color:#fff}}
-.mcp-gtile-open:active,.mcp-gtile-open.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px;color:#fff}
+@media (hover:hover){.mcp-gtile-open:hover{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}}
+.mcp-gtile-open:active,.mcp-gtile-open.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}
 .mcp-gtile-kind{font:400 14px/1.4 var(--font-text);color:var(--muted)}
 
 /* Pass mark: GameCard, GamePick and GameTile draw it on the picture when pass is set (the same chip carries First free or Coming soon instead: game-mark.jsx), and make it a button when onPass is set. Solid page fill and the control edge, so it reads on any picture, dark ground or bright shape. Without onPass it is not a control and sits under the card's stretched link. With onPass (.is-link) it is a button above that link, with the Secondary button's hover, press and focus, and a 44px hit area. */
@@ -1620,15 +1622,17 @@ html, body { background: var(--page); color: var(--text); font-family: var(--fon
 .gs-rule { height: 1px; background: var(--line); }
 .gs-foot { padding-top: 16px; border-top: 1px solid var(--line); }
 .gs-inlink { background: none; border: 0; padding: 0; font: inherit; color: var(--off-white); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
+/* Deployed sets the link's rest underline colour and transition per component, not on the global `a` rule; the canon page does the same for its bare links. */
+.gs-root a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 .gs-small a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
-/* One underline everywhere (design system, visual foundations: Underlines). Hover, focus and press: full strength, 6px below, text to white; a danger link stays red. */
+/* One underline everywhere (design system, visual foundations: Underlines). Hover, focus and press: full strength, 6px below, text to the text colour; a danger link stays red. */
 .mcp-gtile-open { transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 .gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { text-decoration-color: currentColor; text-underline-offset: 6px; }
-.gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:not(.is-danger):focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { color: #fff; }
-@media (hover: hover) { .gs-root a:hover, .gs-inlink:hover, .gs-ft-mail:hover, .gs-support:hover, .mcp-gtile-open:hover { text-decoration-color: currentColor; text-underline-offset: 6px; color: #fff; } }
+.gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:not(.is-danger):focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { color: var(--text); }
+@media (hover: hover) { .gs-root a:hover, .gs-inlink:hover, .gs-ft-mail:hover, .gs-support:hover, .mcp-gtile-open:hover { text-decoration-color: currentColor; text-underline-offset: 6px; color: var(--text); } }
 .gs-ft-link:is(:focus-visible, :active) { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; }
 @media (hover: hover) { .gs-ft-link:hover { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; } }
-@media (prefers-reduced-motion: reduce) { a, .gs-ft-link, .gs-ft-mail, .gs-support, .mcp-lnk, .mcp-gtile-open { transition: none; } }
+@media (prefers-reduced-motion: reduce) { a, .gs-root a, .gs-ft-link, .gs-ft-mail, .gs-support, .mcp-lnk, .mcp-gtile-open { transition: none; } }
 .gs-pz-item, .gs-hrow, .lb-tile, .lb-achbtn, .dc-chips > button, .lb-choice > button, .gs-plan { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 /* grids */
@@ -2544,7 +2548,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .hb:is(.is-tablet, .is-desktop) .hb-intro p { font-size: 16px; line-height: 1.5; }
 .hb-intro .hb-role { margin-bottom: -8px; }
 .hb-intro .mcp-lnk { display: inline-block; min-height: 0; padding: 17px 0; margin: -17px 0 calc(-17px + 5.5px); text-box: trim-both cap alphabetic; color: inherit; }
-/* the link sits on the off-white chosen tab, so hover, press and focus keep its ink colour; the design system's link turns white for dark ground. */
+/* the link sits on the off-white chosen tab, so hover, press and focus keep its ink colour; the design system's link turns the text colour for dark ground. */
 .hb-intro .mcp-lnk.mcp-lnk.mcp-lnk:is(:hover, :active, .is-pressed, :focus-visible) { color: inherit; }
 .hb-intro .mcp-lnk:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 /* Under 320px the three tab names still fit their cells whole, with a smaller name and less padding. */

@@ -1,4 +1,4 @@
-/** A short list of commands opened from a control (ui-design.md: the "menu" kind). Choosing one runs it and closes the menu.
+/** A short list of commands opened from a control (ux-principles.md: the "menu" kind). Choosing one runs it and closes the menu.
  * Opens at its control at every width: never a sheet, never centred. No dim. Pop-up fill, 1px control-edge border, card shadow,
  * square corners, 48px rows of 16px text. Fades and moves 4px into place over 220ms; closes in 200ms.
  * Arrow keys, Home and End move between items; Escape closes and returns focus to the control; a press outside closes.

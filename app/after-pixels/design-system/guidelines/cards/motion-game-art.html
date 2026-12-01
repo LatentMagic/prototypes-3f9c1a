@@ -4,14 +4,14 @@ body{padding:20px;background:var(--page);margin:0;display:grid;gap:16px}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 a.t{display:grid;gap:10px;color:var(--text);text-decoration:none;align-content:start;cursor:pointer}
 .n{justify-self:start;font:700 17px/1.2 var(--font-heading);letter-spacing:-.01em;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:color var(--time-swap) var(--ease),text-decoration-color var(--time-swap) var(--ease),text-underline-offset var(--time-swap) var(--ease)}
-a.t:is(:focus-visible,:active) .n{text-decoration-color:currentColor;text-underline-offset:6px;color:#fff}
-@media (hover:hover){a.t:hover .n{text-decoration-color:currentColor;text-underline-offset:6px;color:#fff}}
+a.t:is(:focus-visible,:active) .n{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}
+@media (hover:hover){a.t:hover .n{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}}
 a.t:focus-visible{outline:2px solid var(--off-white);outline-offset:4px}
 .w a.t{background:var(--card);border:1px solid var(--line);padding:16px}
 .cap{margin:0;font:400 14px/1.4 var(--font-text);color:var(--muted)}
 ul{margin:0;padding-left:18px;display:grid;gap:4px;font:400 14px/1.4 var(--font-text);color:var(--muted)}
 </style></head><body><p class="cap">Worked examples of the motion rules, not the game library.</p><div class="row" id="m"></div><div class="row" id="r"></div><div class="w" id="w"></div>
-<ul><li>The hover says something about the game: the ring closes to a bullseye; the empty tile fills.</li><li>One timing, in and out: 400ms. Stagger 50ms or less, going in only.</li><li>Travel is capped in pixels. Shapes stay whole; edges stay anchored.</li><li>The whole card is the hover surface. On touch the pose plays while a finger is down.</li></ul>
+<ul><li>The hover says something about the game: the ring tightens to a small ring; the empty tile fills.</li><li>One timing, in and out: 400ms. Stagger 50ms or less, going in only.</li><li>Travel is capped in pixels. Shapes stay whole; edges stay anchored.</li><li>The whole card is the hover surface. On touch the pose plays while a finger is down.</li></ul>
 <script>
 const dg=()=>'<div class="mcp-art-dg">'+[0,1,2,3].map(r=>'<div>'+[0,1,2,3].map(c=>'<b style="--s:'+((r+3-c)*20)+'"></b>').join('')+'</div>').join('')+'</div>';
 const cb=()=>'<i class="mcp-art-cb-bar mcp-art-cb-1"></i><i class="mcp-art-cb-bar mcp-art-cb-2"></i><i class="mcp-art-cb-bar mcp-art-cb-3"></i><i class="mcp-art-cb-sun"></i>';

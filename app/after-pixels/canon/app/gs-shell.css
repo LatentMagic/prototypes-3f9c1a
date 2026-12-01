@@ -34,15 +34,17 @@ html, body { background: var(--page); color: var(--text); font-family: var(--fon
 .gs-rule { height: 1px; background: var(--line); }
 .gs-foot { padding-top: 16px; border-top: 1px solid var(--line); }
 .gs-inlink { background: none; border: 0; padding: 0; font: inherit; color: var(--off-white); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
+/* Deployed sets the link's rest underline colour and transition per component, not on the global `a` rule; the canon page does the same for its bare links. */
+.gs-root a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 .gs-small a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
-/* One underline everywhere (design system, visual foundations: Underlines). Hover, focus and press: full strength, 6px below, text to white; a danger link stays red. */
+/* One underline everywhere (design system, visual foundations: Underlines). Hover, focus and press: full strength, 6px below, text to the text colour; a danger link stays red. */
 .mcp-gtile-open { transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 .gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { text-decoration-color: currentColor; text-underline-offset: 6px; }
-.gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:not(.is-danger):focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { color: #fff; }
-@media (hover: hover) { .gs-root a:hover, .gs-inlink:hover, .gs-ft-mail:hover, .gs-support:hover, .mcp-gtile-open:hover { text-decoration-color: currentColor; text-underline-offset: 6px; color: #fff; } }
+.gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:not(.is-danger):focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { color: var(--text); }
+@media (hover: hover) { .gs-root a:hover, .gs-inlink:hover, .gs-ft-mail:hover, .gs-support:hover, .mcp-gtile-open:hover { text-decoration-color: currentColor; text-underline-offset: 6px; color: var(--text); } }
 .gs-ft-link:is(:focus-visible, :active) { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; }
 @media (hover: hover) { .gs-ft-link:hover { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; } }
-@media (prefers-reduced-motion: reduce) { a, .gs-ft-link, .gs-ft-mail, .gs-support, .mcp-lnk, .mcp-gtile-open { transition: none; } }
+@media (prefers-reduced-motion: reduce) { a, .gs-root a, .gs-ft-link, .gs-ft-mail, .gs-support, .mcp-lnk, .mcp-gtile-open { transition: none; } }
 .gs-pz-item, .gs-hrow, .lb-tile, .lb-achbtn, .dc-chips > button, .lb-choice > button, .gs-plan { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 
 /* grids */

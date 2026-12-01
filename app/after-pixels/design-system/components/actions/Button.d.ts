@@ -15,7 +15,7 @@ export interface ButtonProps{
   /** With doneLabel set, swaps the label to a check + doneLabel over 160ms. */
   done?:boolean;
   doneLabel?:string;
-  /** Prefer a plain statement in the slot over a disabled button (ui-design.md). Never use disabled for the working state. */
+  /** Prefer a plain statement in the slot over a disabled button (ux-principles.md). Never use disabled for the working state. */
   disabled?:boolean;
   /** Full width at every screen width. Rarely needed: under 640px every button is already full width, and at 640px and up it keeps natural width, without a prop. */
   block?:boolean;

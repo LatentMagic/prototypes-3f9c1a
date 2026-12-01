@@ -79,7 +79,7 @@ const CardTitleMenuItem = ({ item, onEdit }) => {
 // the original as its placeholder: the fetched title, or the address in mono on
 // a failed fetch. `onRestore` runs circUntitle; nothing refetches.
 // With no custom title, an empty Save says so under the field rather than
-// greying the button (ui-design.md: prefer a statement to a disabled control;
+// greying the button (ux-principles.md: prefer a statement to a disabled control;
 // deferred validation), and writes nothing. Saving the headline it opened with
 // writes nothing either, so no marker appears for a no-op.
 const CARD_TITLE_FAIL = "Couldn't save that title. Please try again.";

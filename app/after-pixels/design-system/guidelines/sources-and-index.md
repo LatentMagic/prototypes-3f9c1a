@@ -2,8 +2,9 @@
 
 ## Sources
 
-- Local hand-off folder `design-system/` (README.md, rules.md, design-system.html, circlists-reuse.md, ui-design.md, shots/). Copies are in `guidelines/source/` and `guidelines/source-shots/`, kept as the hand-off was. Where a copy differs from the guidelines, the guidelines hold, and copy rules are the monorepo's (`guidelines/voice.md`). Decisions dated 2026-10-06.
-- GitHub: [LatentMagic/monorepo @ main, `specs/governance/standards/`](https://github.com/LatentMagic/monorepo/tree/main/specs/governance/standards), chiefly [`ui-design.md`](https://github.com/LatentMagic/monorepo/blob/main/specs/governance/standards/ui-design.md), the cross-app UI standard. Explore the repo further (`error-handling.md`, `validation.md`, Circlists specs) for more context when designing.
+- Local hand-off folder `design-system/` (README.md, rules.md, design-system.html, circlists-reuse.md, ux-principles.md, shots/). Copies are in `guidelines/source/` and `guidelines/source-shots/`, kept as the hand-off was. Where a copy differs from the guidelines, the guidelines hold, and the look, values and copy rules are the monorepo's `DESIGN.md` (`guidelines/voice.md`). Decisions dated 2026-10-06.
+- GitHub: [LatentMagic/monorepo @ main, `specs/governance/standards/`](https://github.com/LatentMagic/monorepo/tree/main/specs/governance/standards), chiefly [`ux-principles.md`](https://github.com/LatentMagic/monorepo/blob/main/specs/governance/standards/ux-principles.md), the cross-app UX standard. Explore the repo further (`error-handling.md`, `validation.md`, Circlists specs) for more context when designing.
+- [`specs/projects/mcp-games/DESIGN.md`](https://github.com/LatentMagic/monorepo/blob/main/specs/projects/mcp-games/DESIGN.md): the canonical look and voice of After Pixels. Its values, the art rule and each game's art story are never restated here.
 - `guidelines/ui-standard.md` names where this system meets the standard.
 
 **Not decided upstream** (do not invent): how shapes are assembled into a cover, the layout of any screen that `guidelines/page-patterns.md` does not cover, product features. The owner supplied the logo mark (`assets/logo.svg`).

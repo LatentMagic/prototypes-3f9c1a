@@ -6,7 +6,7 @@
 **Read live from GitHub, never copied in** (a kind with no source yet is asked about, not guessed):
 - Behaviour specs and glossary: `<owner/repo>/<path>`
 - Design law: `<owner/repo>/<path>`
-- Brand and visual values beyond `tokens.css`: `<owner/repo>/<path>`
+- Design file, the look, values and voice beyond `tokens.css`: `<owner/repo>/<path>` (the project's `DESIGN.md`, or `ui.md` for a project not yet moved)
 - Copy voice: `<owner/repo>/<path>`
 - Tracker, where ticket ids come from: `<owner/repo or link>`; where a task's context record lives: `<owner/repo>/<path>`
 
@@ -21,7 +21,7 @@ Everything outside the block above is shared: identical in every project built f
 
 This file holds the working rules every product built from this kit shares. It names no product. It is a React + Babel in-browser prototype; `app/README.md` describes the skeleton it is built on.
 
-**The kit** is the pack of rules, aids (Config, States, QA) and skills that every LatentMagic prototype shares. It lives at `LatentMagic/prototypes-3f9c1a`, `kit/project/`. A message headed "Kit update" carries a change made there into this project: it changes the shared rules, not the product. **Kit version: 12.** Each kit update raises it by one.
+**The kit** is the pack of rules, aids (Config, States, QA) and skills that every LatentMagic prototype shares. It lives at `LatentMagic/prototypes-3f9c1a`, `kit/project/`. A message headed "Kit update" carries a change made there into this project: it changes the shared rules, not the product. **Kit version: 13.** Each kit update raises it by one.
 
 ## Always — every session, every task
 - **CRITICAL — read the product block at the top of this file, and the design law it names, at the start of EVERY session, before any other work, whatever the task.** That law binds every decision below. Re-read it before any design decision that sets a convention.

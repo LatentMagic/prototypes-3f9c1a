@@ -293,7 +293,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .hb:is(.is-tablet, .is-desktop) .hb-intro p { font-size: 16px; line-height: 1.5; }
 .hb-intro .hb-role { margin-bottom: -8px; }
 .hb-intro .mcp-lnk { display: inline-block; min-height: 0; padding: 17px 0; margin: -17px 0 calc(-17px + 5.5px); text-box: trim-both cap alphabetic; color: inherit; }
-/* the link sits on the off-white chosen tab, so hover, press and focus keep its ink colour; the design system's link turns white for dark ground. */
+/* the link sits on the off-white chosen tab, so hover, press and focus keep its ink colour; the design system's link turns the text colour for dark ground. */
 .hb-intro .mcp-lnk.mcp-lnk.mcp-lnk:is(:hover, :active, .is-pressed, :focus-visible) { color: inherit; }
 .hb-intro .mcp-lnk:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 /* Under 320px the three tab names still fit their cells whole, with a smaller name and less padding. */

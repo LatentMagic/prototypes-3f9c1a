@@ -30,9 +30,9 @@ transition:transform var(--time-press) var(--ease),background-color var(--time-p
 @media (min-width:640px){.mcp-btn-pair:not(.mcp-pop .mcp-btn-pair){display:inline-grid;grid-template-columns:repeat(2,1fr);justify-self:start}}
 
 .mcp-lnk{display:inline-flex;align-items:center;justify-content:flex-start;min-height:48px;padding:0;background:none;border:0;cursor:pointer;color:var(--off-white);font:600 16px/1.2 var(--font-text);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:opacity var(--time-press) var(--ease),color var(--time-swap) var(--ease),text-decoration-color var(--time-swap) var(--ease),text-underline-offset var(--time-swap) var(--ease)}
-@media (hover:hover){.mcp-lnk:hover{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):hover{color:#fff}}
-/* A held link reads as pressed, not disabled: it takes the hover look (text to white, underline moves away) and never fades. */
-.mcp-lnk:active,.mcp-lnk.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):active,.mcp-lnk:not(.is-danger).is-pressed{color:#fff}
+@media (hover:hover){.mcp-lnk:hover{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):hover{color:var(--text)}}
+/* A held link reads as pressed, not disabled: it takes the hover look (text to the text colour, underline moves away) and never fades. */
+.mcp-lnk:active,.mcp-lnk.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):active,.mcp-lnk:not(.is-danger).is-pressed{color:var(--text)}
 .mcp-lnk.is-danger{color:var(--error)}
 
 .mcp-fld{display:grid;gap:var(--space-2)}
@@ -244,7 +244,7 @@ transition:transform var(--time-press) var(--ease),background-color var(--time-p
 .mcp-cover-head-links>.mcp-lnk{display:inline-block;min-height:0;padding:17px 0;margin:-17px 0 calc(-17px + 5.5px);text-box:trim-both cap alphabetic}
 .mcp-cover-name{font:700 15px/1.2 var(--font-heading);letter-spacing:-.01em;text-wrap:balance;color:var(--text)}
 
-/* Overlays (ui-design.md "Only a panel changes shape on a phone").
+/* Overlays (ux-principles.md "Only a panel changes shape on a phone").
    Dialog: centred window at every width. Panel: bottom sheet below the breakpoint (640px), centred window at and above. The width is the area the popup renders in, not the browser window.
    Menu: opens at its control at every width. */
 .mcp-layer{position:fixed;inset:0;z-index:100;pointer-events:none}
@@ -622,8 +622,8 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-gtile-open:focus-visible{outline:none}
 .mcp-gtile:has(.mcp-gtile-open:focus-visible){outline:2px solid var(--off-white);outline-offset:2px}
 /* The text-link underline, whole (guidelines/visual-foundations.md, Underlines). */
-@media (hover:hover){.mcp-gtile-open:hover{text-decoration-color:currentColor;text-underline-offset:6px;color:#fff}}
-.mcp-gtile-open:active,.mcp-gtile-open.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px;color:#fff}
+@media (hover:hover){.mcp-gtile-open:hover{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}}
+.mcp-gtile-open:active,.mcp-gtile-open.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}
 .mcp-gtile-kind{font:400 14px/1.4 var(--font-text);color:var(--muted)}
 
 /* Pass mark: GameCard, GamePick and GameTile draw it on the picture when pass is set (the same chip carries First free or Coming soon instead: game-mark.jsx), and make it a button when onPass is set. Solid page fill and the control edge, so it reads on any picture, dark ground or bright shape. Without onPass it is not a control and sits under the card's stretched link. With onPass (.is-link) it is a button above that link, with the Secondary button's hover, press and focus, and a 44px hit area. */

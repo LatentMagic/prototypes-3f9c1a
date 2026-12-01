@@ -1,5 +1,5 @@
 /**
- * The three overlay kinds (ui-design.md § Responsive and adaptive design). Ask in order;
+ * The three overlay kinds (ux-principles.md § Responsive and adaptive design). Ask in order;
  * the first that fits is the kind. Only a Panel changes shape on a phone.
  *
  * All three: take focus on open, close on Escape, return focus to the opener on close.
