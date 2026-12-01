@@ -87,15 +87,16 @@ export const GsWhoCols = ({ ai, server }) => (
   </div>
 );
 // The Pass page's comparison. One row per thing; a tick in each column that has it. Rows agree with the free and Pass rules.
+// Rows only the Pass gives come first, then the rows Free also has: what the Pass adds is read first.
 const GS_COMPARE = [
+  { name: 'Play earlier editions', free: false },
+  { name: 'The full game catalogue', free: false },
+  { name: 'New releases', free: false },
   { name: 'Free games', free: true },
   { name: 'The start of select games', free: true },
   { name: 'Streaks and achievements in every game you can play', free: true },
   { name: 'Your results and history', free: true },
   { name: 'Sharing a result', free: true },
-  { name: 'Play earlier editions', free: false },
-  { name: 'The full game catalogue', free: false },
-  { name: 'New releases', free: false },
 ];
 const GsCmpMark = ({ on }) => on
   ? <span className="gs-cmp-cell"><DS.Icon name="check" /><span className="gs-vh">Included</span></span>
@@ -145,7 +146,7 @@ export const GsSoonCard = ({ g }) => {
 // a blurb's last line is never one word (its last two words stay together), so no card ends on a lone word.
 export const gsKeepLast = (s) => { const i = s.lastIndexOf(' '); const j = i > 0 ? s.lastIndexOf(' ', i - 1) : -1; return j < 0 ? s : <>{s.slice(0, j + 1)}<span style={{ whiteSpace: 'nowrap' }}>{s.slice(j + 1)}</span></>; };
 // The one tile part (design system GameTile): Discover's wall and every CardRow kind="tiles" use it, so a tile is built
-// the same way everywhere. `pass` draws the Pass mark, which opens Pricing; `page` opens that page of the game (Library opens 'record').
+// the same way everywhere. `pass` draws the Pass mark, which opens Plans; `page` opens that page of the game (Library opens 'record').
 // In the store (no `page`), a game out for now is Coming soon with no way in, and `first` draws First free; a Library tile carries neither.
 export const GsTile = ({ id, pass, first, page }) => {
   const gs = useGs(); const g = GS_GAMES[id]; const host = useGsArtHost(); const soon = !page && !!g.soon;
@@ -243,7 +244,7 @@ export const GsTopBar = () => {
   const cur = !out && (r.name === 'library' || r.page === 'record') ? 'library'
     : (r.name === 'games' || GS_GAME_ORDER.some((k) => GS_GAMES[k].route === r.name)) ? 'games' : r.name;
   const links = out
-    ? [['games', 'Discover', () => gs.go('games')], ['how', 'How it works', gs.goHow], ['pass', 'Pricing', () => gs.go('pass')]]
+    ? [['games', 'Discover', () => gs.go('games')], ['how', 'How it works', gs.goHow], ['pass', 'Plans', () => gs.go('pass')]]
     : [['games', 'Discover', () => gs.go('games')], ['library', 'Library', () => gs.go('library')], ['history', 'History', () => gs.go('history')]];
   const pick = (fn) => { setMenu(false); fn(); };
   return (

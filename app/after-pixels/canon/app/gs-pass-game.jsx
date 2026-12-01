@@ -1,6 +1,6 @@
 // After Pixels — a product page's play box. Re-publishes GsPlayBox, replacing app/gs-game.jsx's: the label and the line under the
 // button are set for the signed-out and free views, and a Pass holder's box has neither. No play box carries the pay line; it lives
-// on Pricing. No links sit under the button. The heading, steps and Works with stay as canon has them.
+// on Plans. No links sit under the button. The heading, steps and Works with stay as canon has them.
 import React from 'react';
 import { useGs, GS_GAMES, DS, GS } from './gs-data.jsx';
 import { GsSteps } from './gs-parts.jsx';

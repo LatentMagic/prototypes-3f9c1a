@@ -229,6 +229,7 @@ KIT_STATE_REGISTER = [
   { group: 'Screens', id: 'history', label: '8. History, with the Pass', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('history'); } },
   { group: 'Screens', id: 'pass-free', aliases: ['pass-page-never-subscribed'], label: '9. Pass, with a free account', stage: (c) => { c.setView('free'); c.setConnected(true); c.go('pass'); } },
   { group: 'Screens', id: 'pass-holder-page', label: '9. Pass, with the Pass', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('pass'); } },
+  { group: 'Screens', id: 'pass-just-paid', label: '9. Pass, just paid', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('pass', { justPaid: true }); } },
   { group: 'Library', id: 'library-casebook', label: 'Casebook in your library, with the Pass', stage: (c) => { c.setView('pass'); c.setConnected(true); c.go('casebook', { page: 'record' }); } },
   { group: 'Library', id: 'library-casebook-in-progress', label: 'Casebook in your library, the case in progress', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setReview({ week: 'live' }); c.go('casebook', { page: 'record' }); } },
   { group: 'Library', id: 'library-casebook-hard', label: 'Casebook in your library, the hard play (every turn, every lie)', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setReview({ ed: 'hard' }); c.go('casebook', { page: 'record' }); } },
@@ -324,6 +325,7 @@ KIT_STATE_REGISTER = [
   { group: 'Pass card', id: 'pass-card-ending', label: 'Ending', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setSub({ status: 'ending' }); c.go('account'); } },
   { group: 'Pass card', id: 'pass-card-lapsed', label: 'Lapsed', stage: (c) => { c.setView('free'); c.setConnected(true); c.setSub({ hadPass: true }); c.go('account'); } },
   { group: 'Billing', id: 'pass-page-subscribed-before', label: 'Pass page, had the Pass before', stage: (c) => { c.setView('free'); c.setConnected(true); c.setSub({ hadPass: true }); c.go('pass'); } },
+  { group: 'Billing', id: 'subscribe-signed-out', label: 'Subscribe page, signed out', stage: (c) => { c.setView('out'); c.setConnected(true); c.go('subscribe'); } },
   { group: 'Billing', id: 'subscribe', label: 'Subscribe page', stage: (c) => { c.setView('free'); c.setConnected(true); c.setSub({ hadPass: true }); c.go('subscribe'); } },
   { group: 'Billing', id: 'checkout', label: 'Payment provider checkout', stage: (c) => { c.setView('free'); c.setConnected(true); c.go('checkout'); } },
   { group: 'Billing', id: 'update-card', label: 'Update-card page', stage: (c) => { c.setView('pass'); c.setConnected(true); c.setSub({ status: 'failed' }); c.go('update-card'); } },
@@ -430,7 +432,7 @@ KIT_STATE_GROUP_NOTES = {
     'Provider sheet cancelled (Config): tapping Google or Apple leaves you on step 1 with nothing shown.',
   ],
   'Pass card': [
-    'Every card state is on the Account page. The Pass page shows a Pass holder “You have the Pass” with Manage in account and the table, and no card, whatever the card’s state.',
+    'Every card state is on the Account page. The Pass page shows a Pass holder “You have the Pass” with Manage in account and the table, and no card, whatever the card’s state. On the visit just after paying, “Ask your AI for any game.” stands in place of Manage in account.',
   ],
   'Billing': [
     'Checkout: the card inputs only format; any input pays. The plan comes from the Pass page (Yearly by default).',

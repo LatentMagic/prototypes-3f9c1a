@@ -336,7 +336,7 @@ const KitApp = () => {
       const months = gsPlans(review.cur)[choice].months;
       setSubState({ ...GS_SUB_DEFAULT, status: 'active', plan: choice, hadPass: true,
         renew: gsAddMonths(GS_DAY0, months).getTime() });
-      go('pass', null, 'pass');
+      go('pass', { justPaid: true }, 'pass');
     },
     deleteAccount: () => { setSignedIn(false); setSubState(GS_SUB_DEFAULT); setConnected(false); go('signin', null, 'out'); },
   };
