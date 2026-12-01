@@ -1,11 +1,11 @@
-// The three overlay kinds of ui-design.md § Responsive and adaptive design.
+// The three overlay kinds of ux-principles.md § Responsive and adaptive design.
 // Dialog and Menu keep one shape at every width; only Panel changes shape on a phone.
 // Motion and pseudo-states live in components/components.css (.circ-ov-*).
 
 const FOCUSABLE = 'button:not([disabled]),[href],input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
 
 // Focus contract shared by every kind: take focus on open, trap Tab (modal kinds),
-// Escape closes, focus returns to the opener on close (ui-design.md § Focus restoration).
+// Escape closes, focus returns to the opener on close (ux-principles.md § Focus restoration).
 function useOverlayFocus(ref, open, onClose, { initialFocusRef, trap = true, restoreTo } = {}) {
   React.useEffect(() => {
     if (!open) return;

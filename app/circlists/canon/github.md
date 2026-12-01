@@ -51,7 +51,7 @@ and does not need reading for design work.
 
 **Governance** — `specs/governance/`, catalogued in its `INDEX.md`. Two docs
 bear directly on what we do here:
-- `specs/governance/standards/ui-design.md` — **cross-app UI design law**, and
+- `specs/governance/standards/ux-principles.md` — **cross-app UI design law**, and
   binding: domain-aligned placement, responsive-by-default/adaptive-by-exception,
   consistent affordances, prefer-a-statement-to-a-disabled-control, non-flicker
   loading, rationed confirmation, deferred validation, focus restoration, touch
@@ -434,7 +434,7 @@ prototypes tree: 4dea94e0f327 (app/circlists/)
 
 | Surface | Built from |
 | --- | --- |
-| `circlists.html` + `app/*` | monorepo `specs/projects/circlists/ui.md`, `hld.md`; governance `standards/ui-design.md` |
+| `circlists.html` + `app/*` | monorepo `specs/projects/circlists/ui.md`, `hld.md`; governance `standards/ux-principles.md` |
 | `pg-*.html` rigs | a prompt in business-ops `work/apps/circlists/<ticket>/_resources/prompts/` |
 | brand assets (`brand/`) | wiki `wiki/products/circlists/brand/` |
 | product copy | wiki `wiki/products/circlists/circlists-copy-voice.md` |

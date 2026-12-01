@@ -304,7 +304,7 @@ const CandFeedLead = ({ api }) => {
             {/* The act, last in the panel. The hairline is the rows' own rule, so
                 the boundary between the list and the footnote introduces nothing
                 new; the hit area is 44px while the type is 12px (governance
-                standards/ui-design.md, touch floor — padding carries the target,
+                standards/ux-principles.md, touch floor — padding carries the target,
                 not the type size). */}
             <span role="separator" style={{ height: 1, margin: '3px 0', background: 'var(--color-border-2)' }} />
             <span style={{ display: 'flex' }}>

@@ -25,7 +25,7 @@
 // mark on it" (pg-d10-contribute.jsx) — credited, rethought, not lifted.
 // No reveal fires on add: nobody else has reacted to a card just added.
 // ============================================================================
-// Typed into, so 16px floor (governance ui-design.md). The six-row minimum is
+// Typed into, so 16px floor (governance ux-principles.md). The six-row minimum is
 // derived from it rather than from a baked-in number, so the box still opens at
 // six visible rows.
 const CAND_THOUGHT_PX = 16;

@@ -3,7 +3,7 @@
 **The kit** is the pack of rules, aids (Config, States, QA) and skills that every LatentMagic prototype shares. It lives at `LatentMagic/prototypes-3f9c1a`, `kit/project/`. A message headed "Kit update" carries a change made there into this project: it changes the shared rules, not the product. **Kit version: 6.** Each kit update raises it by one.
 
 ## Where truth comes from (highest first)
-1. **Monorepo specs** — `LatentMagic/monorepo`: `specs/projects/circlists/ui.md` (design language, tokens, component vocabulary, patterns), `prd.md`, `hld.md`, `glossary.md`, `requirements/`; plus `specs/governance/standards/ui-design.md` (binding cross-app UI law). These track the deployed app.
+1. **Monorepo specs** — `LatentMagic/monorepo`: `specs/projects/circlists/ui.md` (design language, tokens, component vocabulary, patterns), `prd.md`, `hld.md`, `glossary.md`, `requirements/`; plus `specs/governance/standards/ux-principles.md` (binding cross-app UI law). These track the deployed app.
 2. **The prototype** — Claude Design project `3f1df829-2c1f-4d73-ba41-17bf783de9b7` (`circlists.html`, `tokens.css`, `app/`, `brand/`), published at `LatentMagic/prototypes-3f9c1a` `app/circlists/canon/`. Source for exact build values and component code where the spec is silent.
 3. **This design system** — downstream of both. It mirrors; it does not decide.
 

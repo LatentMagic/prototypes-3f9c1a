@@ -87,7 +87,7 @@ A cigarette beside a ring. An orange ring left of centre and an upright cream ci
 - Always: the ring is whole and never touches the cigarette; the tip sits on top of the cigarette.
 - May change: drawn on a centred 4:3 stage, so square and wide frames show the whole piece with more wine around it, never a crop.
 - Extends: from the centre.
-- Hover: the ring shrinks to 45% of its size and becomes a bullseye. The cigarette and its tip round their tops and rise together (capped at 12px), 50ms behind.
+- Hover: the ring tightens to a small ring (45% of its size). The cigarette and its tip round their tops and rise together (capped at 12px), 50ms behind.
 
 ### Daily Word
 Three tiles of a guess, in the game's own marks. Three squares in a row across the middle on forest: green (in place) and amber (in the word) solid, and on the right the block for a letter not in the word, a thin grey outline (control edge), 22 units outside on a 32-unit tile, its stroke 2 units.
