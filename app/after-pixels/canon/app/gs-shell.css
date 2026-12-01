@@ -37,10 +37,10 @@ html, body { background: var(--page); color: var(--text); font-family: var(--fon
 /* Deployed sets the link's rest underline colour and transition per component, not on the global `a` rule; the canon page does the same for its bare links. */
 .gs-root a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 .gs-small a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
-/* One underline everywhere (design system, visual foundations: Underlines). Hover, focus and press: full strength, 6px below, text to white; a danger link stays red. */
+/* One underline everywhere (design system, visual foundations: Underlines). Hover, focus and press: full strength, 6px below, text to the text colour; a danger link stays red. */
 .mcp-gtile-open { transition: color var(--time-swap) var(--ease), text-decoration-color var(--time-swap) var(--ease), text-underline-offset var(--time-swap) var(--ease); }
 .gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { text-decoration-color: currentColor; text-underline-offset: 6px; }
-.gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:not(.is-danger):focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { color: #fff; }
+.gs-root a:is(:focus-visible, :active), .gs-inlink:is(:focus-visible, :active), .gs-ft-mail:is(:focus-visible, :active), .gs-support:is(:focus-visible, :active), .mcp-lnk:not(.is-danger):focus-visible, .mcp-gtile-open:is(:focus-visible, :active) { color: var(--text); }
 @media (hover: hover) { .gs-root a:hover, .gs-inlink:hover, .gs-ft-mail:hover, .gs-support:hover, .mcp-gtile-open:hover { text-decoration-color: currentColor; text-underline-offset: 6px; color: var(--text); } }
 .gs-ft-link:is(:focus-visible, :active) { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; }
 @media (hover: hover) { .gs-ft-link:hover { color: var(--text); text-decoration-color: currentColor; text-underline-offset: 6px; } }
