@@ -360,7 +360,7 @@ export const DlChatGptListing = () => {
             <h1 style={dlgS.name}>After Pixels</h1>
             <button type="button" style={dlgS.blackPill}>Install plugin</button>
           </div>
-          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Games you play in your AI</p>
+          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Games you play in your AI chat</p>
           <div style={dlgS.chips}>
             {DLG_PROMPTS.map((p) => <DlgChip key={p} text={p} />)}
           </div>
