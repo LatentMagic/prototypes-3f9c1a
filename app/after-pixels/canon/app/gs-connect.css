@@ -26,9 +26,8 @@
   .hw-pick-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .hw-pick-head > .hw-seg { order: 0; display: flex; }
 }
-/* A listed app's Add button is one width on every listed card, so it does not jump as the tile changes; on a phone it fills the card. */
+/* A listed app's Add button is one width on every listed card, so it does not jump as the tile changes; under 640px the design system's button rule makes it fill the card. */
 .hw-add { width: 220px; box-sizing: border-box; text-decoration: none; }
-@container hw-card (max-width: 480px) { .hw-add { width: 100%; } }
 .hw-eyebrow { text-transform: uppercase; margin: 0; }
 .hw-pick-body { display: grid; gap: 16px; align-items: start; }
 /* the card is one column at every width: the title, the switch, the thing to copy, then the steps. A copy box
