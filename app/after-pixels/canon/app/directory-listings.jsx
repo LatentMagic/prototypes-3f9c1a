@@ -4,15 +4,20 @@
 // connector directory, the ChatGPT plugins page, the Grok plugin marketplace, and a Muse
 // slot not yet written. Each is in its marketplace's own look (an exception to the
 // design law for these routes only) and shows only what that page shows a person.
-// Listing text names no price or Pass, names no one assistant, and describes kinds of
-// game rather than listing games, so a game added or retired needs no listing edit.
+// Listing text names no price or Pass and no one assistant, and speaks the platform's own
+// words: its hero, its grouping (daily puzzles, Delve's weekly run) and the phrases a player
+// types. It never counts or lists the games, so a game added needs no listing edit; Accuse
+// and Delve are named as examples, so retiring either one does.
 // Absent ⇒ the routes render nothing and the register group is not there.
 // ============================================================================
 import React from 'react';
 import { useGs } from './gs-data.jsx';
 
 const DL_PHONE = 768;
-const DL_LOGO = 'assets/logo.svg';
+// The listing icon is the brand pack's App Store icon (the mark on the opaque dark tile),
+// copied in unchanged; each page crops it to its own corner shape.
+const DL_ICON = 'assets/app-store-icon-1024.png';
+const dlIconImg = (size, radius) => <img src={DL_ICON} alt="" width={size} height={size} style={{ display: 'block', width: size, height: size, borderRadius: radius }} />;
 
 // Fonts and the few rules that cannot be inline (focus, scrollbars), added once.
 (function dlHead() {
@@ -59,14 +64,14 @@ const dlText = (text, heads) => text.split('\n').map((l, i) => (
 ));
 const DL_HEADS = ['What you can play', 'How it works'];
 // The one description Claude and ChatGPT both carry (ChatGPT 4,000 characters, Claude 2,000).
-const DL_DESC = 'Games you play with your AI assistant. Crack today\'s puzzle, solve a mystery, go on an adventure. You make the moves; the game holds the rules.\n\nYour AI sets the scene and passes on each move you make. The game holds the answers, the dice and your record. Every result comes from it.\n\nYou need an After Pixels account. Sign in when you connect. One account covers every game and every AI you connect. A game you start in one chat carries on in the next.\n\nWhat you can play\n• Daily puzzles. Come back each day for a new one.\n• Mysteries. Read the clues and work out who did it.\n• Dice adventures. Pick a hero, meet the characters your AI plays and let the dice decide what happens.\n\nHow it works\n• Ask your AI what you can play. It lists the games, how often each one has something new and how far you\'ve got.\n• Name a game to start it, or ask for the kind of game you want.\n• Each guess, roll and move goes to the game, which decides what happens. Your AI tells you how it went.\n• Ask for the full rules at any time.\n• When you finish, share your result without giving the answer away.';
+const DL_DESC = 'Your AI does the talking. The game keeps the score.\n\nPlay daily puzzles and a weekly adventure with your AI, in the chat you already use and in your own words. The game holds the rules, the dice and your record, and your AI tells you how each move went.\n\nWhat you can play\n• Daily puzzles. Each one is new every day. They run from a hidden word to Accuse, a murder mystery: work it out from the clues, then make one accusation.\n• Delve. A new run every week, in a new world: fight room by room to the villain at its heart. Your AI tells the story as your Game Master and voices everyone you meet.\n\nHow it works\n• Add After Pixels once, then sign in to your account.\n• In any chat, type "Play After Pixels". Your AI shows you today\'s games. Pick one, or go straight to one by name, such as "Play Delve on After Pixels".\n• Tell your AI your move in your own words. The game plays it out.\n• Ask your AI how a game works at any time.\n• Your game saves as you go. In a new chat, type "Play After Pixels" again to pick up where you left off.\n• The game keeps your record. Share it, or pick another game.';
 const DL_SITE = 'https://www.afterpixels.com';
 const DL_SERVER = 'https://play.afterpixels.com';
 
 // ---- Claude connector directory --------------------------------------------------
 const DLC = { page: '#F9F9F7', head: '#FCFCFB', ink: '#0B0B0B', grey: '#52514E', label: '#898781', line: '#E1E1DF', link: '#184F95', chip: '#EDEDEB', clay: '#D97757',
   sans: '"Instrument Sans", ui-sans-serif, system-ui, sans-serif', serif: '"Source Serif 4", Georgia, serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLC_ONELINER = 'Your AI does the talking. The game keeps the score. Play daily puzzles, mysteries and dice adventures in the chat.';
+const DLC_ONELINER = 'Your AI does the talking. The game keeps the score. In any chat, type "Play After Pixels" for daily puzzles and a new Delve run every week.';
 // The page reads the tool names from the server; these are the platform's eleven.
 const DLC_TOOLS = ['games_abandon', 'games_editions', 'games_hint', 'games_library', 'games_look', 'games_manual', 'games_move', 'games_read', 'games_share', 'games_start', 'games_stop'];
 
@@ -83,7 +88,7 @@ const dlcS = {
   back: { display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 15, color: DLC.ink, textDecoration: 'none', marginTop: 28 },
   titleGrid: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 288px', columnGap: 32, alignItems: 'center', marginTop: 16, paddingBottom: 28, borderBottom: '1px solid ' + DLC.line },
   titleLeft: { display: 'flex', gap: 20, alignItems: 'center', minWidth: 0 },
-  tile: { width: 80, height: 80, flex: 'none', background: '#fff', border: '1px solid ' + DLC.line, borderRadius: 8, display: 'grid', placeItems: 'center' },
+  tile: { width: 80, height: 80, flex: 'none', borderRadius: 8, overflow: 'hidden' },
   nameRow: { display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' },
   name: { margin: 0, fontFamily: DLC.serif, fontWeight: 400, fontSize: 44, lineHeight: 1.1, letterSpacing: '-0.01em' },
   namePhone: { margin: 0, fontFamily: DLC.serif, fontWeight: 400, fontSize: 24, lineHeight: 1.2 },
@@ -172,7 +177,6 @@ export const DlClaudeListing = () => {
     </div>
   );
   const desc = <p style={dlcS.desc}>{dlText(DL_DESC, DL_HEADS)}</p>;
-  const logo = (size) => <img src={DL_LOGO} alt="" width={size} height={size} style={{ display: 'block' }} />;
   return (
     <main className="dl-page" style={dlcS.page} aria-label="Directory listing mock: Claude connector">
       {phone ? (
@@ -198,7 +202,7 @@ export const DlClaudeListing = () => {
         <a href="#" onClick={dlNoGo} style={phone ? { ...dlcS.back, marginTop: 20 } : dlcS.back}>{dlIcon('back', 16, 1.8)}Directory</a>
         {phone ? (
           <div style={{ marginTop: 16, paddingBottom: 28, borderBottom: '1px solid ' + DLC.line }}>
-            <div style={dlcS.tile}>{logo(56)}</div>
+            <div style={dlcS.tile}>{dlIconImg(80, 8)}</div>
             <div style={{ ...dlcS.nameRow, marginTop: 16 }}>
               <h1 style={dlcS.namePhone}>After Pixels</h1>
               <span style={dlcS.tagPhone}>Community</span>
@@ -209,7 +213,7 @@ export const DlClaudeListing = () => {
         ) : (
           <div style={dlcS.titleGrid}>
             <div style={dlcS.titleLeft}>
-              <div style={dlcS.tile}>{logo(56)}</div>
+              <div style={dlcS.tile}>{dlIconImg(80, 8)}</div>
               <div style={{ minWidth: 0 }}>
                 <div style={dlcS.nameRow}>
                   <h1 style={dlcS.name}>After Pixels</h1>
@@ -244,8 +248,10 @@ export const DlClaudeListing = () => {
 // ---- ChatGPT plugins page ----------------------------------------------------------
 const DLG = { ink: '#0D0D0D', grey: '#5D5D5D', line: '#E5E5E5', sel: '#ECECEC', blue: '#1F43B1',
   sans: '-apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Helvetica, Arial, sans-serif' };
-// Example prompts: the user's three of 2026-10-15; a copyable prompt carries no full stop.
-const DLG_PROMPTS = ['What can I play today?', 'Give me today\'s word puzzle', 'I want a mystery to solve'];
+// Example prompts start from the phrases a player types on the platform, "Play After Pixels"
+// and "Play {game name} on After Pixels"; the first adds what it does, since typing it shows
+// today's games. A copyable prompt carries no full stop.
+const DLG_PROMPTS = ['Play After Pixels and show me today\'s games', 'Play Accuse on After Pixels', 'Play Delve on After Pixels'];
 const DLG_INFO = [['Developer', 'Harness Intent Ltd'], ['Category', 'Entertainment'], ['Website', null, DL_SITE], ['Version', '0.1.0'], ['Privacy Policy', null, DL_SITE + '/privacy'], ['Terms of Service', null, DL_SITE + '/terms']];
 
 const dlgS = {
@@ -269,18 +275,18 @@ const dlgS = {
   blackPill: { height: 40, padding: '0 18px', borderRadius: 999, background: DLG.ink, color: '#fff', border: 0, fontSize: 15, fontWeight: 500, cursor: 'pointer', flex: 'none' },
   col: { width: '100%', maxWidth: 776, margin: '0 auto', padding: '36px 18px 96px' },
   colPhone: { padding: '4px 16px 64px' },
-  tile: { width: 56, height: 56, borderRadius: 12, border: '1px solid ' + DLG.line, display: 'grid', placeItems: 'center', background: '#fff' },
+  tile: { width: 56, height: 56, borderRadius: 12, overflow: 'hidden' },
   nameRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginTop: 40 },
   name: { margin: 0, fontSize: 28, fontWeight: 600, lineHeight: '34px', letterSpacing: '-0.01em' },
   sub: { margin: '4px 0 0', fontSize: 15, color: DLG.grey },
   chips: { display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24 },
   chip: { display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 36, padding: '6px 14px 6px 10px', borderRadius: 999, border: '1px solid ' + DLG.line, background: '#fff', fontSize: 14, lineHeight: '20px', cursor: 'pointer', textAlign: 'left', maxWidth: '100%' },
-  chipMark: { width: 18, height: 18, flex: 'none', display: 'block' },
+  chipMark: { flex: 'none', display: 'block' },
   chipName: { color: DLG.blue, fontWeight: 500 },
   desc: { margin: '28px 0 0', whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: '18px', color: DLG.grey, textWrap: 'pretty' },
   h2: { margin: '48px 0 16px', fontSize: 15, fontWeight: 600 },
   app: { display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 },
-  appIcon: { width: 40, height: 40, borderRadius: 999, border: '1px solid ' + DLG.line, display: 'grid', placeItems: 'center', background: '#fff' },
+  appIcon: { width: 40, height: 40, flex: 'none', borderRadius: 999, overflow: 'hidden' },
   table: { borderTop: '1px solid ' + DLG.line, margin: 0 },
   row: { display: 'grid', gridTemplateColumns: '160px minmax(0,1fr)', alignItems: 'center', minHeight: 45, borderBottom: '1px solid ' + DLG.line, fontSize: 14 },
   dt: { color: DLG.grey },
@@ -326,10 +332,11 @@ const DlgSidebar = () => (
     </div>
   </nav>
 );
-// An example prompt as the page shows it: a chip under the header, led by the app's name.
+// An example prompt as the page shows it: a chip under the header, led by the app's name as
+// a tag. The tag picks the app; the prompt text after it is what is sent.
 const DlgChip = ({ text }) => (
   <button type="button" aria-label={'Try: After Pixels ' + text} style={dlgS.chip}>
-    <img src={DL_LOGO} alt="" style={dlgS.chipMark} /><span><span style={dlgS.chipName}>After Pixels</span> {text}</span>
+    <span style={dlgS.chipMark}>{dlIconImg(18, 4)}</span><span><span style={dlgS.chipName}>After Pixels</span> {text}</span>
   </button>
 );
 
@@ -347,18 +354,18 @@ export const DlChatGptListing = () => {
           <button type="button" style={phone ? { ...dlgS.blackPill, height: 32, padding: '0 12px', fontSize: 14 } : dlgS.blackPill}>Log in</button>
         </div>
         <div style={phone ? dlgS.colPhone : dlgS.col}>
-          <div style={dlgS.tile}><img src={DL_LOGO} alt="" width="40" height="40" /></div>
+          <div style={dlgS.tile}>{dlIconImg(56, 12)}</div>
           <div style={phone ? { ...dlgS.nameRow, marginTop: 36 } : dlgS.nameRow}>
             <h1 style={dlgS.name}>After Pixels</h1>
             <button type="button" style={dlgS.blackPill}>Install plugin</button>
           </div>
-          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Daily puzzles and adventures</p>
+          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Daily puzzles, weekly Delve</p>
           <div style={dlgS.chips}>
             {DLG_PROMPTS.map((p) => <DlgChip key={p} text={p} />)}
           </div>
           <p style={dlgS.desc}>{dlText(DL_DESC, DL_HEADS)}</p>
           <h2 style={dlgS.h2}>App</h2>
-          <div style={dlgS.app}><span style={dlgS.appIcon}><img src={DL_LOGO} alt="" width="26" height="26" /></span>After Pixels</div>
+          <div style={dlgS.app}><span style={dlgS.appIcon}>{dlIconImg(40, 999)}</span>After Pixels</div>
           <h2 style={dlgS.h2}>Information</h2>
           <dl style={dlgS.table}>
             {DLG_INFO.map(([k, v, t]) => (
@@ -383,7 +390,7 @@ export const DlChatGptListing = () => {
 // labelled as the submitted text.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_WHAT = 'Play daily puzzles, mysteries and dice adventures in the chat with your AI. Your AI sets the scene and passes on your moves. The game holds the rules, the answers, the dice and your record. Every result comes from it. You need an After Pixels account, and you sign in when you connect. One account covers every game and every AI you connect. A game you start in one chat carries on in the next. Ask your AI what you can play, then name a game or the kind you want. Ask for the full rules at any time, and share your result without giving the answer away.';
+const DLX_WHAT = 'Play daily puzzles and a weekly adventure in the chat with your AI. Your AI does the talking, and the game keeps the score: it holds the rules, the dice and your record. In any chat, type "Play After Pixels" to see today\'s games, or name one, such as "Play Accuse on After Pixels". The daily puzzles are new every day, Accuse\'s murder mystery among them. Delve brings a new run every week, with your AI as Game Master. Tell your AI your move in your own words, and the game plays it out. Your game saves as you go. You need an After Pixels account, and you sign in when you connect.';
 const DLX_TAGLINE = DLX_WHAT.slice(0, DLX_WHAT.indexOf('.') + 1);
 
 const dlxS = {
@@ -395,7 +402,7 @@ const dlxS = {
   colPhone: { padding: '24px 16px 64px' },
   crumb: { display: 'inline-flex', alignItems: 'center', gap: 6, color: DLX.grey, fontSize: 14, textDecoration: 'none' },
   head: { display: 'flex', gap: 20, alignItems: 'flex-start', marginTop: 28 },
-  tile: { width: 72, height: 72, flex: 'none', borderRadius: 16, background: '#1F1F1F', border: '1px solid ' + DLX.line, display: 'grid', placeItems: 'center' },
+  tile: { width: 72, height: 72, flex: 'none', borderRadius: 16, overflow: 'hidden' },
   name: { margin: 0, fontSize: 32, fontWeight: 600, lineHeight: '40px', letterSpacing: '-0.01em' },
   namePhone: { margin: '16px 0 0', fontSize: 26, fontWeight: 600, lineHeight: '32px' },
   what: { margin: '8px 0 0', color: DLX.grey, fontSize: 15, lineHeight: '24px', maxWidth: '68ch', textWrap: 'pretty' },
@@ -432,13 +439,13 @@ export const DlGrokListing = () => {
         <a href="#" onClick={dlNoGo} style={dlxS.crumb}>{dlIcon('back', 14, 1.8)}Plugin Marketplace</a>
         {phone ? (
           <div style={{ marginTop: 24 }}>
-            <div style={dlxS.tile}><img src={DL_LOGO} alt="" width="48" height="48" /></div>
+            <div style={dlxS.tile}>{dlIconImg(72, 16)}</div>
             <h1 style={dlxS.namePhone}>After Pixels</h1>
             <p style={dlxS.what}>{DLX_TAGLINE}</p>
           </div>
         ) : (
           <div style={dlxS.head}>
-            <div style={dlxS.tile}><img src={DL_LOGO} alt="" width="48" height="48" /></div>
+            <div style={dlxS.tile}>{dlIconImg(72, 16)}</div>
             <div style={{ minWidth: 0 }}>
               <h1 style={dlxS.name}>After Pixels</h1>
               <p style={dlxS.what}>{DLX_TAGLINE}</p>
