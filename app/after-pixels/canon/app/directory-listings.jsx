@@ -64,14 +64,15 @@ const dlText = (text, heads) => text.split('\n').map((l, i) => (
 ));
 const DL_HEADS = ['What you can play', 'How it works'];
 // The one description Claude and ChatGPT both carry (ChatGPT 4,000 characters, Claude 2,000).
-const DL_DESC = 'Daily puzzles and weekly adventures, played in your AI. Your AI does the talking. The game keeps the score.\n\nWhat you can play\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, told by your AI: Delve.\n\nHow it works\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels".\n• Tell your AI your move in your own words. The game plays it out.\n• Your game saves as you go, so you can carry on in a new chat.';
+// Each listing names its own host: a store page is specific to where it sits.
+const dlDesc = (host) => `Daily puzzles and weekly adventures, played in ${host}.\n\nYour AI does the talking. The game keeps the score.\n\nWhat you can play\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, told by ${host}: Delve.\n\nHow it works\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels".\n• Tell ${host} your move in your own words. The game plays it out.\n• Your game saves as you go, so you can carry on in a new chat.`;
 const DL_SITE = 'https://www.afterpixels.com';
 const DL_SERVER = 'https://play.afterpixels.com';
 
 // ---- Claude connector directory --------------------------------------------------
 const DLC = { page: '#F9F9F7', head: '#FCFCFB', ink: '#0B0B0B', grey: '#52514E', label: '#898781', line: '#E1E1DF', link: '#184F95', chip: '#EDEDEB', clay: '#D97757',
   sans: '"Instrument Sans", ui-sans-serif, system-ui, sans-serif', serif: '"Source Serif 4", Georgia, serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLC_ONELINER = 'Daily puzzles and weekly adventures, played in your AI. Your AI does the talking. The game keeps the score.';
+const DLC_ONELINER = 'Daily puzzles and weekly adventures, played in Claude.';
 // The page reads the tool names from the server; these are the platform's eleven.
 const DLC_TOOLS = ['games_abandon', 'games_editions', 'games_hint', 'games_library', 'games_look', 'games_manual', 'games_move', 'games_read', 'games_share', 'games_start', 'games_stop'];
 
@@ -176,7 +177,7 @@ export const DlClaudeListing = () => {
       <p style={{ margin: 0 }}>Community connectors have undergone automated reviews but aren&rsquo;t verified by Anthropic. We don&rsquo;t control the tools they make available and can&rsquo;t guarantee they&rsquo;ll work as intended or won&rsquo;t change, so only connect developers you trust. <a href="#" onClick={dlNoGo} style={dlcS.a}>Learn more</a>.</p>
     </div>
   );
-  const desc = <p style={dlcS.desc}>{dlText(DL_DESC, DL_HEADS)}</p>;
+  const desc = <p style={dlcS.desc}>{dlText(dlDesc('Claude'), DL_HEADS)}</p>;
   return (
     <main className="dl-page" style={dlcS.page} aria-label="Directory listing mock: Claude connector">
       {phone ? (
@@ -363,7 +364,7 @@ export const DlChatGptListing = () => {
           <div style={dlgS.chips}>
             {DLG_PROMPTS.map((p) => <DlgChip key={p} text={p} />)}
           </div>
-          <p style={dlgS.desc}>{dlText(DL_DESC, DL_HEADS)}</p>
+          <p style={dlgS.desc}>{dlText(dlDesc('ChatGPT'), DL_HEADS)}</p>
           <h2 style={dlgS.h2}>App</h2>
           <div style={dlgS.app}><span style={dlgS.appIcon}>{dlIconImg(40, 999)}</span>After Pixels</div>
           <h2 style={dlgS.h2}>Information</h2>
@@ -390,7 +391,7 @@ export const DlChatGptListing = () => {
 // labelled as the submitted text.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_WHAT = 'Daily puzzles and weekly adventures, played in your AI. Your AI does the talking. The game keeps the score. Every day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, told by your AI. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels". Tell your AI your move in your own words. The game plays it out. Your game saves as you go, so you can carry on in a new chat.';
+const DLX_WHAT = 'Daily puzzles and weekly adventures, played in Grok.\n\nYour AI does the talking. The game keeps the score.\n\nEvery day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, a dungeon crawl told by Grok. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels". Tell Grok your move in your own words. The game plays it out. Your game saves as you go, so you can carry on in a new chat.';
 const DLX_TAGLINE = DLX_WHAT.slice(0, DLX_WHAT.indexOf('.') + 1);
 
 const dlxS = {
@@ -413,7 +414,7 @@ const dlxS = {
   link: { color: DLX.ink, textDecoration: 'underline' },
   h2: { margin: '40px 0 0', fontSize: 16, fontWeight: 600, lineHeight: '24px' },
   server: { marginTop: 12, padding: '14px 16px', border: '1px solid ' + DLX.line, borderRadius: 12, background: DLX.panel, fontSize: 14 },
-  submitted: { margin: '12px 0 0', color: DLX.grey, fontSize: 14, lineHeight: '22px', maxWidth: '68ch' },
+  submitted: { margin: '12px 0 0', color: DLX.grey, fontSize: 14, lineHeight: '22px', maxWidth: '68ch', whiteSpace: 'pre-wrap' },
   facts: { margin: '40px 0 0', borderTop: '1px solid ' + DLX.line },
   row: { display: 'grid', gridTemplateColumns: '180px minmax(0,1fr)', gap: 16, alignItems: 'baseline', padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
   rowPhone: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 4, padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
