@@ -1,7 +1,7 @@
 // ============================================================================
 // Directory listings (PROTOTYPE REVIEW AID, not product UI). Droppable module.
 // Full-screen mocks of After Pixels' listing in each AI app marketplace: the Claude
-// connector directory, the ChatGPT plugins page, the Grok Bot marketplace, and a Muse
+// connector directory, the ChatGPT plugins page, the Grok plugin marketplace, and a Muse
 // slot not yet written. Each is in its marketplace's own look (an exception to the
 // design law for these routes only) and shows only what that page shows a person.
 // Listing text names no price or Pass, names no one assistant, and describes kinds of
@@ -59,7 +59,7 @@ const dlText = (text, heads) => text.split('\n').map((l, i) => (
 ));
 const DL_HEADS = ['What you can play', 'How it works'];
 // The one description Claude and ChatGPT both carry (ChatGPT 4,000 characters, Claude 2,000).
-const DL_DESC = 'Games you play with your AI assistant. Crack today\'s puzzle, solve a mystery, go on an adventure. You make the moves; the game holds the rules.\n\nYour AI sets the scene, plays the characters and passes on each move you make. The game holds the answers, the dice and your record, and every result comes from it.\n\nYou need an After Pixels account. Sign in when you connect. One account covers every game, in every AI you connect, and a game you start in one chat carries on in the next.\n\nWhat you can play\n• Daily puzzles. Each one is new every day, and there\'s always a word puzzle.\n• Mysteries. Read the clues and work out who did it.\n• Dice adventures. Pick a hero, take your chances and let the dice decide what happens.\n\nHow it works\n• Ask your AI what you can play. It lists the games, how often each one has something new and how far you\'ve got.\n• Name a game to start it, or ask for the kind of game you want.\n• Each guess, roll and move goes to the game, which decides what happens. Your AI tells you how it went.\n• Ask for the full rules at any time.\n• When you finish, share your result without giving the answer away.';
+const DL_DESC = 'Games you play with your AI assistant. Crack today\'s puzzle, solve a mystery, go on an adventure. You make the moves; the game holds the rules.\n\nYour AI sets the scene and passes on each move you make. The game holds the answers, the dice and your record. Every result comes from it.\n\nYou need an After Pixels account. Sign in when you connect. One account covers every game and every AI you connect. A game you start in one chat carries on in the next.\n\nWhat you can play\n• Daily puzzles. Each one is new every day, and there\'s always a word puzzle.\n• Mysteries. Read the clues and work out who did it.\n• Dice adventures. Pick a hero, meet the characters your AI plays and let the dice decide what happens.\n\nHow it works\n• Ask your AI what you can play. It lists the games, how often each one has something new and how far you\'ve got.\n• Name a game to start it, or ask for the kind of game you want.\n• Each guess, roll and move goes to the game, which decides what happens. Your AI tells you how it went.\n• Ask for the full rules at any time.\n• When you finish, share your result without giving the answer away.';
 const DL_SITE = 'https://www.afterpixels.com';
 const DL_SERVER = 'https://play.afterpixels.com';
 
@@ -246,7 +246,7 @@ const DLG = { ink: '#0D0D0D', grey: '#5D5D5D', line: '#E5E5E5', sel: '#ECECEC', 
   sans: '-apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Helvetica, Arial, sans-serif' };
 // Example prompts: the user's three of 2026-10-15; a copyable prompt carries no full stop.
 const DLG_PROMPTS = ['What can I play today?', 'Give me today\'s word puzzle', 'I want a mystery to solve'];
-const DLG_INFO = [['Developer', 'Harness Intent Ltd'], ['Category', 'Entertainment'], ['Website', null, DL_SITE], ['Version', '1.0.0'], ['Privacy Policy', null, DL_SITE + '/privacy'], ['Terms of Service', null, DL_SITE + '/terms']];
+const DLG_INFO = [['Developer', 'Harness Intent Ltd'], ['Category', 'Entertainment'], ['Website', null, DL_SITE], ['Version', '0.1.0'], ['Privacy Policy', null, DL_SITE + '/privacy'], ['Terms of Service', null, DL_SITE + '/terms']];
 
 const dlgS = {
   page: { flex: 1, minHeight: '100%', display: 'flex', background: '#fff', color: DLG.ink, font: '400 15px/1.4 ' + DLG.sans, WebkitFontSmoothing: 'antialiased' },
@@ -352,7 +352,7 @@ export const DlChatGptListing = () => {
             <h1 style={dlgS.name}>After Pixels</h1>
             <button type="button" style={dlgS.blackPill}>Install plugin</button>
           </div>
-          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Daily puzzles and story games</p>
+          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Daily puzzles and adventures</p>
           <div style={dlgS.chips}>
             {DLG_PROMPTS.map((p) => <DlgChip key={p} text={p} />)}
           </div>
@@ -377,11 +377,14 @@ export const DlChatGptListing = () => {
 
 // ---- Grok Bot marketplace ----------------------------------------------------------
 // The form takes one 600-character "What it does" for Grok, Grok Bot and Cursor alike,
-// so it names no host. The page shows it under the name, then the developer, what the
-// plugin includes and its MCP server.
+// so it names no host. The layout follows a live Grok plugin page: breadcrumb, name, a
+// one-line tagline, the Add button with its helper text, the facts rows, then the MCP
+// servers. Where Grok shows the full text is unconfirmed, so the mock also prints it,
+// labelled as the submitted text.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_WHAT = 'Play games in the chat with your AI. Crack a daily word puzzle, solve a mystery or take on a dice adventure. Your AI sets the scene and passes on your moves. The game holds the rules, the answers, the dice and your record, and every result comes from it. You need an After Pixels account, and you sign in when you connect. One account covers every game, and a game you start in one chat carries on in the next. Ask your AI what you can play, then name a game or the kind you want. Ask for the full rules at any time, and share your result without giving the answer away.';
+const DLX_WHAT = 'Play a daily word puzzle, mysteries and dice adventures in the chat with your AI. Your AI sets the scene and passes on your moves. The game holds the rules, the answers, the dice and your record. Every result comes from it. You need an After Pixels account, and you sign in when you connect. One account covers every game and every AI you connect. A game you start in one chat carries on in the next. Ask your AI what you can play, then name a game or the kind you want. Ask for the full rules at any time, and share your result without giving the answer away.';
+const DLX_TAGLINE = DLX_WHAT.slice(0, DLX_WHAT.indexOf('.') + 1);
 
 const dlxS = {
   page: { flex: 1, minHeight: '100%', background: DLX.page, color: DLX.ink, font: '400 15px/1.5 ' + DLX.sans, WebkitFontSmoothing: 'antialiased' },
@@ -399,6 +402,11 @@ const dlxS = {
   act: { display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginTop: 24 },
   add: { height: 40, padding: '0 18px', borderRadius: 999, background: DLX.ink, color: DLX.page, border: 0, fontSize: 15, fontWeight: 500, cursor: 'pointer' },
   copy: { display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 0, padding: 0, color: DLX.grey, fontSize: 14, cursor: 'pointer' },
+  help: { margin: '12px 0 0', color: DLX.grey, fontSize: 13, lineHeight: '20px' },
+  link: { color: DLX.ink, textDecoration: 'underline' },
+  h2: { margin: '40px 0 0', fontSize: 16, fontWeight: 600, lineHeight: '24px' },
+  server: { marginTop: 12, padding: '14px 16px', border: '1px solid ' + DLX.line, borderRadius: 12, background: DLX.panel, fontSize: 14 },
+  submitted: { margin: '12px 0 0', color: DLX.grey, fontSize: 14, lineHeight: '22px', maxWidth: '68ch' },
   facts: { margin: '40px 0 0', borderTop: '1px solid ' + DLX.line },
   row: { display: 'grid', gridTemplateColumns: '180px minmax(0,1fr)', gap: 16, alignItems: 'baseline', padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
   rowPhone: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 4, padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
@@ -411,8 +419,8 @@ export const DlGrokListing = () => {
   const phone = useDlPhone();
   const rows = [
     ['Developer', 'Harness Intent Ltd'],
-    ['What it includes', 'MCP server'],
-    ['MCP server', <span style={dlxS.url}>{DL_SERVER}</span>],
+    ['Category', 'Set by Grok'],
+    ['Includes', '1 MCP server'],
   ];
   return (
     <main className="dl-page" style={dlxS.page} aria-label="Marketplace listing mock: Grok Bot">
@@ -421,19 +429,19 @@ export const DlGrokListing = () => {
         <button type="button" style={dlxS.topBtn}>Try Grok</button>
       </div>
       <div style={phone ? dlxS.colPhone : dlxS.col}>
-        <a href="#" onClick={dlNoGo} style={dlxS.crumb}>{dlIcon('back', 14, 1.8)}Bot Marketplace</a>
+        <a href="#" onClick={dlNoGo} style={dlxS.crumb}>{dlIcon('back', 14, 1.8)}Plugin Marketplace</a>
         {phone ? (
           <div style={{ marginTop: 24 }}>
             <div style={dlxS.tile}><img src={DL_LOGO} alt="" width="48" height="48" /></div>
             <h1 style={dlxS.namePhone}>After Pixels</h1>
-            <p style={dlxS.what}>{DLX_WHAT}</p>
+            <p style={dlxS.what}>{DLX_TAGLINE}</p>
           </div>
         ) : (
           <div style={dlxS.head}>
             <div style={dlxS.tile}><img src={DL_LOGO} alt="" width="48" height="48" /></div>
             <div style={{ minWidth: 0 }}>
               <h1 style={dlxS.name}>After Pixels</h1>
-              <p style={dlxS.what}>{DLX_WHAT}</p>
+              <p style={dlxS.what}>{DLX_TAGLINE}</p>
             </div>
           </div>
         )}
@@ -441,11 +449,16 @@ export const DlGrokListing = () => {
           <button type="button" style={dlxS.add}>Add to Grok Bot</button>
           <button type="button" style={dlxS.copy}>{dlIcon('link', 16)}Copy link</button>
         </div>
+        <p style={dlxS.help}>Opens in Grok Bot on your desktop. Don&rsquo;t have it? <a href="#" onClick={dlNoGo} style={dlxS.link}>Download</a></p>
         <dl style={dlxS.facts}>
           {rows.map(([k, v]) => (
             <div key={k} style={phone ? dlxS.rowPhone : dlxS.row}><dt style={dlxS.dt}>{k}</dt><dd style={dlxS.dd}>{v}</dd></div>
           ))}
         </dl>
+        <h2 style={dlxS.h2}>MCP servers</h2>
+        <div style={dlxS.server}>After Pixels</div>
+        <h2 style={dlxS.h2}>What it does (the text submitted, 600 characters at most)</h2>
+        <p style={dlxS.submitted}>{DLX_WHAT}</p>
       </div>
     </main>
   );
