@@ -8340,7 +8340,7 @@
   const GsGap = () => /* @__PURE__ */ React$1.createElement("span", { className: "gs-gap", title: "Not decided yet" }, "—");
   const gsOr = (v) => v == null ? /* @__PURE__ */ React$1.createElement(GsGap, null) : v;
   const gsFreeSmall = (edition) => edition + ", your streak and your achievements are free with an account.";
-  const GS_STEP_CONNECT = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, "Connect your AI app"), " in about two minutes. ChatGPT, Claude, OpenClaw and others.");
+  const GS_STEP_CONNECT = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, "Connect your AI"), " in about two minutes. ChatGPT, Claude, OpenClaw and others.");
   let GS_PAGES;
   const gsGameTime = (id) => GS_GAMES[id].size ? DS.TIME_CHIPS[GS_GAMES[id].size] : GS_PAGES[id].facts.long;
   let GS_FACT_LABELS;
