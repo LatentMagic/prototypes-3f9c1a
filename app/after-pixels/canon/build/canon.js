@@ -9336,7 +9336,7 @@ How it works
     line: "#262626",
     sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
   };
-  const DLX_TAGLINE = "Daily puzzles and weekly adventures, played in Grok.";
+  const DLX_TAGLINE = `Daily puzzles and weekly adventures, played in Grok. Type "Play After Pixels" to see today's games.`;
   const dlxS = {
     page: { flex: 1, minHeight: "100%", background: DLX.page, color: DLX.ink, font: "400 15px/1.5 " + DLX.sans, WebkitFontSmoothing: "antialiased" },
     top: { display: "flex", alignItems: "center", justifyContent: "space-between", height: 60, padding: "0 24px", borderBottom: "1px solid " + DLX.line },

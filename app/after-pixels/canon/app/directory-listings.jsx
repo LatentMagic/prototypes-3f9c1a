@@ -392,7 +392,7 @@ export const DlChatGptListing = () => {
 // servers.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_TAGLINE = 'Daily puzzles and weekly adventures, played in Grok.';
+const DLX_TAGLINE = 'Daily puzzles and weekly adventures, played in Grok. Type "Play After Pixels" to see today\'s games.';
 
 const dlxS = {
   page: { flex: 1, minHeight: '100%', background: DLX.page, color: DLX.ink, font: '400 15px/1.5 ' + DLX.sans, WebkitFontSmoothing: 'antialiased' },
