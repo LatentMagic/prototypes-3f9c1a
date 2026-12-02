@@ -1,6 +1,6 @@
 # Product in use
 
-Real screenshots of games being played inside a real AI app. These replace fabricated chat mock-ups: a picture of the product in use must show a real app, unedited.
+Real screenshots of games being played inside a real AI chat. These replace fabricated chat mock-ups: a picture of the product in use must show a real app, unedited.
 
 Naming: `<game>-<app>-<yyyy-mm-dd of play>.png`, kebab-case.
 

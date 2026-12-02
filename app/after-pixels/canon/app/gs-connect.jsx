@@ -132,7 +132,7 @@ export const GsPlayDialog = () => {
   return (
     <DS.Popup open={!!gs.playing} onClose={gs.closePlay} title={'Start ' + gsPromptTitle(r)} actions={<GsCopyPrompt text={gsPromptText(r)} />}>
       <div className="gs-stack-md">
-        <p className="hw-need gs-small"><b>Add After Pixels to your app first.</b> <GsHowLink label="How to set up" /></p>
+        <p className="hw-need gs-small"><b>Add After Pixels to your AI chat first.</b> <GsHowLink label="How to set up" /></p>
         <GsPrompt text={gsPromptText(r)} />
         {gs.view === 'out' && <p className="gs-small">You also need a free After Pixels account. <button type="button" className="gs-inlink" onClick={() => { gs.closePlay(); gs.go('signup'); }}>Start free</button></p>}
       </div>
@@ -158,7 +158,7 @@ const gsAppCopy = (a) => a.route === 'settings' ? ['The address to paste', GS.li
   : ['The message to send', 'Add this MCP server: ' + GS.link];
 const gsAppSteps = (a) => [
   ...(a.route === 'settings' ? [
-    a.id === 'other' ? 'In your app, find where you add a connector, plugin or MCP server.' : <>{'Add a ' + a.noun + ' in ' + a.name + '. Look for '}{a.via && <><b>{a.via}</b>, then </>}<b>{a.look}</b>.</>,
+    a.id === 'other' ? 'In your AI chat, find where you add a connector, plugin or MCP server.' : <>{'Add a ' + a.noun + ' in ' + a.name + '. Look for '}{a.via && <><b>{a.via}</b>, then </>}<b>{a.look}</b>.</>,
     a.noName ? 'Paste the address.' : <>Paste the address and name it <b>After Pixels</b>.</>,
     // The step before names it After Pixels, so the name isn't repeated; Gemini's step before has no name, so its step says it (the user, 2026-11-11).
     a.noName ? 'Connect, then sign in to your After Pixels account.' : 'Connect, then sign in to your account.',
@@ -188,7 +188,7 @@ const GsSetup = () => {
     <DS.NotchPicker className="gs-stack-md" label={ask} options={apps} row={{ title: 'Setup', sub: ask }} value={tile} onChange={setTile} closable panelProps={{ className: 'hw-pick', 'aria-live': 'polite' }}>
       <DS.Card className="hw-pick-card">
         <div className="hw-pick-head">
-          <h3 className="mcp-t-card"><span className="hw-soft">Add</span> After Pixels <span className="hw-soft">to</span> {a.id === 'other' ? 'your app' : a.name}</h3>
+          <h3 className="mcp-t-card"><span className="hw-soft">Add</span> After Pixels <span className="hw-soft">to</span> {a.id === 'other' ? 'your AI chat' : a.name}</h3>
           {t.subs && (
             <div className="hw-seg" role="group" aria-label="Which Grok">
               {t.subs.map((id) => <DS.Button key={id} aria-pressed={sub === id} variant={sub === id ? 'main' : 'secondary'} onClick={() => setSub(id)}>{GS_SUB_LABEL[id]}</DS.Button>)}
@@ -298,7 +298,7 @@ const GsBandCovers = () => <span className="hw-band-covers" aria-hidden="true">{
 const GsTop = () => (
   <header className="hw-top2">
     <h1 className="gs-h1">How it works</h1>
-    <p className="gs-lead">Add <b>After Pixels</b> once to ChatGPT, Claude or another AI app. Then, in any chat, type</p>
+    <p className="gs-lead">Add <b>After Pixels</b> once to ChatGPT, Claude or another AI chat. Then, in any chat, type</p>
     <div className="hw-band">
       <span className="hw-band-games"><GsBandCovers /><span className="hw-band-on"><GsCopyBubble>{gsPromptText({ kind: 'games' })}</GsCopyBubble></span></span>
     </div>
@@ -328,7 +328,7 @@ export const GsConnect = () => {
       <section className="hw-sec gs-stack-md" aria-labelledby="hw-who">
         <h2 id="hw-who" className="mcp-t-sec">Who does what</h2>
         <DS.Card className="hw-who">
-          <div className="hw-who-row"><h3 className="mcp-t-card">Your AI</h3><p className="gs-muted">Your AI does the talking, and the game relies on it to pass each move on accurately. If your app lets you choose a model, a mid-range one does that reliably. The lightest may lose track of the game, and the top ones aren’t needed.</p></div>
+          <div className="hw-who-row"><h3 className="mcp-t-card">Your AI</h3><p className="gs-muted">Your AI does the talking, and the game relies on it to pass each move on accurately. If your AI chat lets you choose a model, a mid-range one does that reliably. The lightest may lose track of the game, and the top ones aren’t needed.</p></div>
           <div className="hw-who-row"><h3 className="mcp-t-card">The game engine</h3><p className="gs-muted">The game sets the rules, throws the dice and keeps your record. If your AI ever says otherwise, the game’s record is the one that counts.</p></div>
         </DS.Card>
         <p className="gs-small">Your AI never asks you to pay. Playing uses your own AI plan and counts towards its usage limits. We never charge for that usage.</p>
