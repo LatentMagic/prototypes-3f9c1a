@@ -9383,7 +9383,7 @@ How it works
   const DLM_TAGLINE = "Daily puzzles and weekly adventures, played in Muse.";
   const DLM_BLOCKS = [
     ["plugin", "Play with After Pixels", `A new puzzle every day, from a hidden word to a murder, and a new dungeon crawl every week. Say "Play After Pixels" to see today's games, then tell Muse your move in your own words.`],
-    ["link", "Sign in to play", "Connect, then sign in or make an account. You must be 18 or over to have an account. Some games need the Pass."],
+    ["link", "Sign in to play", "Connect, then sign in or make an account. You must be 18 or over to have an account. It's free to play, and some games need the Pass, a paid plan."],
     ["info", "Keep an eye on things", "Muse may take unexpected actions. Monitor it carefully."]
   ];
   const dlmS = {
