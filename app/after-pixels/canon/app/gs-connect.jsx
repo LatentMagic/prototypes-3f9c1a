@@ -160,7 +160,7 @@ export const GsPlayDialog = () => {
 // Every bubble on this page copies (`copy`).
 // a copying bubble shows no refused line: on a refused copy it simply doesn't say "Copied" (the user, 2026-11-11). Its words stay unselectable, since a tap copies.
 const GsCopyBubble = ({ children, wrap, edge }) => <DS.SpeechBubble wrap={wrap} copy edge={edge} onCopy={(t) => lbCopy([t])}>{children}</DS.SpeechBubble>;
-// Every route's last step: the app may ask before each move, and the player may be able to stop that.
+// Every route's last step, the listed cards' too (the user, 2026-12-02): the app may ask before each move, and the player may be able to stop that.
 const gsPermStep = (a) => 'If ' + (a.id === 'other' ? 'your AI' : a.name) + ' asks before each move, you may be able to change that in its permissions.';
 // The manual card (every app without a listing) copies the address before leaving for the other app. It sits beside the steps,
 // so a step that uses it names it by its label's noun.
@@ -208,7 +208,7 @@ const GsSetup = () => {
         {listing ? (
           <div className="hw-pick-body">
             <div><a className="mcp-btn mcp-btn-main hw-add" href={listing.href} onClick={(e) => e.preventDefault()}>Add to {a.name}</a></div>
-            <GsSteps items={[...listing.steps, <>In any chat, type <b>{gsPromptText({ kind: 'games' })}</b>.</>]} />
+            <GsSteps items={[...listing.steps, <>In any chat, type <b>{gsPromptText({ kind: 'games' })}</b>.</>, gsPermStep(a)]} />
             <p className="gs-small gs-muted">Don’t see it? Not every plan or country offers it yet.</p>
           </div>
         ) : (
