@@ -9384,12 +9384,46 @@ Daily puzzles and weekly adventures, played in Grok.
     ];
     return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: dlxS.page, "aria-label": "Marketplace listing mock: Grok Bot" }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.top }, /* @__PURE__ */ React$1.createElement("span", { style: dlxS.brand }, "Grok"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.topBtn }, "Try Grok")), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlxS.colPhone : dlxS.col }, /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.crumb }, dlIcon("back", 14, 1.8), "Plugin Marketplace"), phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 24 } }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.namePhone }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE)) : /* @__PURE__ */ React$1.createElement("div", { style: dlxS.head }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE))), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.act }, /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.add }, "Add to Grok Bot"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.copy }, dlIcon("link", 16), "Copy link")), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.help }, "Opens in Grok Bot on your desktop. Don’t have it? ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.link }, "Download")), /* @__PURE__ */ React$1.createElement("dl", { style: dlxS.facts }, rows.map(([k, v]) => /* @__PURE__ */ React$1.createElement("div", { key: k, style: phone ? dlxS.rowPhone : dlxS.row }, /* @__PURE__ */ React$1.createElement("dt", { style: dlxS.dt }, k), /* @__PURE__ */ React$1.createElement("dd", { style: dlxS.dd }, v)))), /* @__PURE__ */ React$1.createElement("h2", { style: dlxS.h2 }, "MCP servers"), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.server }, "After Pixels"), /* @__PURE__ */ React$1.createElement("h2", { style: dlxS.h2 }, "What it does"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.submitted }, DLX_WHAT)));
   };
-  const DlMuseListing = () => /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: { flex: 1, minHeight: "100%", display: "grid", placeItems: "center", background: "#F7F7F8", color: "#1C1C1E", font: '400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', padding: 24 }, "aria-label": "Marketplace listing mock: Muse" }, /* @__PURE__ */ React$1.createElement("div", { style: { maxWidth: 440, textAlign: "center" } }, /* @__PURE__ */ React$1.createElement("h1", { style: { margin: 0, fontSize: 22, fontWeight: 600 } }, "Muse listing"), /* @__PURE__ */ React$1.createElement("p", { style: { margin: "8px 0 0", color: "#6B6B70" } }, "Not written yet.")));
+  const DLM = {
+    scrim: "rgba(0,0,0,0.4)",
+    card: "#FFFFFF",
+    ink: "#1C1E21",
+    grey: "#65676B",
+    blue: "#0866FF",
+    sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
+  };
+  const DLM_TAGLINE = "Daily puzzles and weekly adventures, played in Muse.";
+  const DLM_BLOCKS = [
+    ["plugin", "Play with After Pixels", "A new puzzle every day and a new dungeon crawl every week. Tell Muse your move in your own words, and the game plays it out."],
+    ["link", "Sign in to play", "Connect, then sign in to After Pixels or make an account. Some games need the Pass."],
+    ["info", "Keep an eye on things", "Muse may take unexpected actions. Monitor it carefully."]
+  ];
+  const dlmS = {
+    page: { flex: 1, minHeight: "100%", display: "grid", placeItems: "center", background: DLM.scrim, padding: 24, font: "400 15px/1.45 " + DLM.sans, color: DLM.ink, WebkitFontSmoothing: "antialiased" },
+    pagePhone: { padding: 12 },
+    card: { position: "relative", width: "100%", maxWidth: 440, background: DLM.card, borderRadius: 16, padding: "32px 24px 24px", boxShadow: "0 12px 28px rgba(0,0,0,0.2)" },
+    close: { position: "absolute", top: 12, right: 12, width: 32, height: 32, display: "grid", placeItems: "center", borderRadius: 999, border: 0, background: "#F0F2F5", color: DLM.ink, fontSize: 18, lineHeight: 1, cursor: "pointer" },
+    head: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" },
+    name: { margin: "12px 0 0", fontSize: 20, fontWeight: 700, lineHeight: "24px" },
+    tag: { margin: "4px 0 0", color: DLM.grey, fontSize: 15, lineHeight: "20px", textWrap: "pretty" },
+    blocks: { display: "flex", flexDirection: "column", gap: 16, marginTop: 24 },
+    block: { display: "grid", gridTemplateColumns: "24px minmax(0,1fr)", gap: 12, alignItems: "start" },
+    bIcon: { color: DLM.ink, display: "flex", marginTop: 1 },
+    bH: { margin: 0, fontSize: 15, fontWeight: 700, lineHeight: "20px" },
+    bP: { margin: "2px 0 0", color: DLM.grey, fontSize: 14, lineHeight: "19px", textWrap: "pretty" },
+    small: { margin: "20px 0 0", color: DLM.grey, fontSize: 12, lineHeight: "16px", textWrap: "pretty" },
+    a: { color: DLM.blue, textDecoration: "none" },
+    connect: { width: "100%", height: 44, marginTop: 16, border: 0, borderRadius: 8, background: DLM.blue, color: "#fff", fontSize: 15, fontWeight: 600, cursor: "pointer" }
+  };
+  const DlMuseListing = () => {
+    const phone = useDlPhone();
+    return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: phone ? { ...dlmS.page, ...dlmS.pagePhone } : dlmS.page, "aria-label": "Marketplace listing mock: Muse" }, /* @__PURE__ */ React$1.createElement("div", { role: "dialog", "aria-label": "After Pixels", style: dlmS.card }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Close", style: dlmS.close }, "×"), /* @__PURE__ */ React$1.createElement("div", { style: dlmS.head }, dlIconImg(64, 14), /* @__PURE__ */ React$1.createElement("h1", { style: dlmS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlmS.tag }, DLM_TAGLINE)), /* @__PURE__ */ React$1.createElement("div", { style: dlmS.blocks }, DLM_BLOCKS.map(([icon, h, p]) => /* @__PURE__ */ React$1.createElement("div", { key: h, style: dlmS.block }, /* @__PURE__ */ React$1.createElement("span", { style: dlmS.bIcon }, dlIcon(icon, 22, 1.8)), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { style: dlmS.bH }, h), /* @__PURE__ */ React$1.createElement("p", { style: dlmS.bP }, p))))), /* @__PURE__ */ React$1.createElement("p", { style: dlmS.small }, "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlmS.a }, "Learn more")), /* @__PURE__ */ React$1.createElement("p", { style: { ...dlmS.small, marginTop: 8 } }, "Muse will exchange info with After Pixels. To learn more, view their ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlmS.a }, "terms"), " and ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlmS.a }, "privacy policy"), "."), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlmS.connect }, "Connect")));
+  };
   const DL_STATES = [
     { group: "Store listing", id: "directory-listing-claude", label: "Directory listing: Claude connector", stage: (c) => c.go("directory-claude") },
     { group: "Store listing", id: "directory-listing-chatgpt", label: "Directory listing: ChatGPT plugin", stage: (c) => c.go("directory-chatgpt") },
     { group: "Store listing", id: "directory-listing-grok", label: "Directory listing: Grok Bot", stage: (c) => c.go("directory-grok") },
-    { group: "Store listing", id: "directory-listing-muse", label: "Directory listing: Muse (not written yet)", stage: (c) => c.go("directory-muse") }
+    { group: "Store listing", id: "directory-listing-muse", label: "Directory listing: Muse connector", stage: (c) => c.go("directory-muse") }
   ];
   const GpMini = ({ art, sm }) => /* @__PURE__ */ React$1.createElement("span", { className: "pg-mini" + (sm ? " is-sm" : ""), "aria-hidden": "true", dangerouslySetInnerHTML: { __html: (GS_ART[art] || {}).svg } });
   let GP_CFG;

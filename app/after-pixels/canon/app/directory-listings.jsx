@@ -473,15 +473,66 @@ export const DlGrokListing = () => {
 };
 
 // ---- Muse ---------------------------------------------------------------------------
-// A slot only: the Muse listing is not written yet.
-export const DlMuseListing = () => (
-  <main className="dl-page" style={{ flex: 1, minHeight: '100%', display: 'grid', placeItems: 'center', background: '#F7F7F8', color: '#1C1C1E', font: '400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', padding: 24 }} aria-label="Marketplace listing mock: Muse">
-    <div style={{ maxWidth: 440, textAlign: 'center' }}>
-      <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>Muse listing</h1>
-      <p style={{ margin: '8px 0 0', color: '#6B6B70' }}>Not written yet.</p>
-    </div>
-  </main>
-);
+// Muse's connector directory sits in Settings > Connectors; a listing opens as a modal card
+// with no URL of its own. It holds a logo, the name, a one-line tagline, three short blocks
+// (what Muse can do with the connector, how sign-in or approval works, a caution), two
+// lines of small print and a Connect button, read from live listings on 2026-12-02. The
+// submission form sits behind a developer login not yet made, so its fields and limits are
+// unknown. Muse asks a connector to disclose account and plan limits before use, so the
+// second block says an account is needed and some games need the Pass. The caution block
+// and the small print follow the wording every live listing shares.
+const DLM = { scrim: 'rgba(0,0,0,0.4)', card: '#FFFFFF', ink: '#1C1E21', grey: '#65676B', line: '#E4E6EB', blue: '#0866FF',
+  sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' };
+const DLM_TAGLINE = 'Daily puzzles and weekly adventures, played in Muse.';
+const DLM_BLOCKS = [
+  ['plugin', 'Play with After Pixels', 'A new puzzle every day and a new dungeon crawl every week. Tell Muse your move in your own words, and the game plays it out.'],
+  ['link', 'Sign in to play', 'Connect, then sign in to After Pixels or make an account. Some games need the Pass.'],
+  ['info', 'Keep an eye on things', 'Muse may take unexpected actions. Monitor it carefully.'],
+];
+const dlmS = {
+  page: { flex: 1, minHeight: '100%', display: 'grid', placeItems: 'center', background: DLM.scrim, padding: 24, font: '400 15px/1.45 ' + DLM.sans, color: DLM.ink, WebkitFontSmoothing: 'antialiased' },
+  pagePhone: { padding: 12 },
+  card: { position: 'relative', width: '100%', maxWidth: 440, background: DLM.card, borderRadius: 16, padding: '32px 24px 24px', boxShadow: '0 12px 28px rgba(0,0,0,0.2)' },
+  close: { position: 'absolute', top: 12, right: 12, width: 32, height: 32, display: 'grid', placeItems: 'center', borderRadius: 999, border: 0, background: '#F0F2F5', color: DLM.ink, fontSize: 18, lineHeight: 1, cursor: 'pointer' },
+  head: { display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' },
+  name: { margin: '12px 0 0', fontSize: 20, fontWeight: 700, lineHeight: '24px' },
+  tag: { margin: '4px 0 0', color: DLM.grey, fontSize: 15, lineHeight: '20px', textWrap: 'pretty' },
+  blocks: { display: 'flex', flexDirection: 'column', gap: 16, marginTop: 24 },
+  block: { display: 'grid', gridTemplateColumns: '24px minmax(0,1fr)', gap: 12, alignItems: 'start' },
+  bIcon: { color: DLM.ink, display: 'flex', marginTop: 1 },
+  bH: { margin: 0, fontSize: 15, fontWeight: 700, lineHeight: '20px' },
+  bP: { margin: '2px 0 0', color: DLM.grey, fontSize: 14, lineHeight: '19px', textWrap: 'pretty' },
+  small: { margin: '20px 0 0', color: DLM.grey, fontSize: 12, lineHeight: '16px', textWrap: 'pretty' },
+  a: { color: DLM.blue, textDecoration: 'none' },
+  connect: { width: '100%', height: 44, marginTop: 16, border: 0, borderRadius: 8, background: DLM.blue, color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer' },
+};
+
+export const DlMuseListing = () => {
+  const phone = useDlPhone();
+  return (
+    <main className="dl-page" style={phone ? { ...dlmS.page, ...dlmS.pagePhone } : dlmS.page} aria-label="Marketplace listing mock: Muse">
+      <div role="dialog" aria-label="After Pixels" style={dlmS.card}>
+        <button type="button" aria-label="Close" style={dlmS.close}>&times;</button>
+        <div style={dlmS.head}>
+          {dlIconImg(64, 14)}
+          <h1 style={dlmS.name}>After Pixels</h1>
+          <p style={dlmS.tag}>{DLM_TAGLINE}</p>
+        </div>
+        <div style={dlmS.blocks}>
+          {DLM_BLOCKS.map(([icon, h, p]) => (
+            <div key={h} style={dlmS.block}>
+              <span style={dlmS.bIcon}>{dlIcon(icon, 22, 1.8)}</span>
+              <div><h2 style={dlmS.bH}>{h}</h2><p style={dlmS.bP}>{p}</p></div>
+            </div>
+          ))}
+        </div>
+        <p style={dlmS.small}>The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. <a href="#" onClick={dlNoGo} style={dlmS.a}>Learn more</a></p>
+        <p style={{ ...dlmS.small, marginTop: 8 }}>Muse will exchange info with After Pixels. To learn more, view their <a href="#" onClick={dlNoGo} style={dlmS.a}>terms</a> and <a href="#" onClick={dlNoGo} style={dlmS.a}>privacy policy</a>.</p>
+        <button type="button" style={dlmS.connect}>Connect</button>
+      </div>
+    </main>
+  );
+};
 
 // Register entries, spread into KIT_STATE_REGISTER by app/states.jsx (absent ⇒ none).
 // Listed under the group Store listing in States.
@@ -489,6 +540,6 @@ export const DL_STATES = [
   { group: 'Store listing', id: 'directory-listing-claude', label: 'Directory listing: Claude connector', stage: (c) => c.go('directory-claude') },
   { group: 'Store listing', id: 'directory-listing-chatgpt', label: 'Directory listing: ChatGPT plugin', stage: (c) => c.go('directory-chatgpt') },
   { group: 'Store listing', id: 'directory-listing-grok', label: 'Directory listing: Grok Bot', stage: (c) => c.go('directory-grok') },
-  { group: 'Store listing', id: 'directory-listing-muse', label: 'Directory listing: Muse (not written yet)', stage: (c) => c.go('directory-muse') },
+  { group: 'Store listing', id: 'directory-listing-muse', label: 'Directory listing: Muse connector', stage: (c) => c.go('directory-muse') },
 ];
 
