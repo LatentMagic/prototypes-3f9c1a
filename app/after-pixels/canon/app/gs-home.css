@@ -69,6 +69,8 @@
 .gs-works-tile:focus-visible { outline: 2px solid var(--off-white); outline-offset: 2px; }
 .gs-nowrap { white-space: nowrap; }
 @container gs (max-width: 319.98px) { .gs-works-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Beside the chat the hero buttons size to their words, so the tiles stop stretching: about their phone size, lined up on the left, and the buttons stay the biggest thing. */
+@container gs (min-width: 720px) { .gs-works-tiles { grid-template-columns: repeat(4, minmax(0, 96px)); } }
 .gs-br-wide { display: none; }
 .gs-hero-art3 { position: relative; display: grid; padding: 36px 16px; overflow: hidden; }
 .gs-hero-covers { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
