@@ -9174,9 +9174,9 @@
   };
   const dlText = (text, heads) => text.split("\n").map((l, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: i }, i > 0 ? "\n" : null, heads.includes(l) ? /* @__PURE__ */ React$1.createElement("strong", { style: { fontWeight: 600 } }, l) : l));
   const DL_HEADS = ["What you can play", "How it works"];
-  const dlDesc = (host) => `Daily puzzles and weekly adventures, played in ${host}.
+  const dlDesc = (host) => `Your AI does the talking. The game keeps the score.
 
-Your AI does the talking. The game keeps the score.
+Daily puzzles and weekly adventures, played in ${host}.
 
 What you can play
 • A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.
@@ -9336,12 +9336,12 @@ How it works
     line: "#262626",
     sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
   };
-  const DLX_WHAT = `Daily puzzles and weekly adventures, played in Grok.
+  const DLX_WHAT = `Your AI does the talking. The game keeps the score.
 
-Your AI does the talking. The game keeps the score.
+Daily puzzles and weekly adventures, played in Grok.
 
 Every day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, a dungeon crawl told by Grok. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels". Tell Grok your move in your own words. The game plays it out. Your game saves as you go, so you can carry on in a new chat.`;
-  const DLX_TAGLINE = DLX_WHAT.slice(0, DLX_WHAT.indexOf(".") + 1);
+  const DLX_TAGLINE = "Daily puzzles and weekly adventures, played in Grok.";
   const dlxS = {
     page: { flex: 1, minHeight: "100%", background: DLX.page, color: DLX.ink, font: "400 15px/1.5 " + DLX.sans, WebkitFontSmoothing: "antialiased" },
     top: { display: "flex", alignItems: "center", justifyContent: "space-between", height: 60, padding: "0 24px", borderBottom: "1px solid " + DLX.line },

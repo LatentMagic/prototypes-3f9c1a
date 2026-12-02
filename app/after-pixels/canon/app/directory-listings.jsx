@@ -65,7 +65,7 @@ const dlText = (text, heads) => text.split('\n').map((l, i) => (
 const DL_HEADS = ['What you can play', 'How it works'];
 // The one description Claude and ChatGPT both carry (ChatGPT 4,000 characters, Claude 2,000).
 // Each listing names its own host: a store page is specific to where it sits.
-const dlDesc = (host) => `Daily puzzles and weekly adventures, played in ${host}.\n\nYour AI does the talking. The game keeps the score.\n\nWhat you can play\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, told by ${host}: Delve.\n\nHow it works\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels".\n• Tell ${host} your move in your own words. The game plays it out.\n• Your game saves as you go, so you can carry on in a new chat.`;
+const dlDesc = (host) => `Your AI does the talking. The game keeps the score.\n\nDaily puzzles and weekly adventures, played in ${host}.\n\nWhat you can play\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, told by ${host}: Delve.\n\nHow it works\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels".\n• Tell ${host} your move in your own words. The game plays it out.\n• Your game saves as you go, so you can carry on in a new chat.`;
 const DL_SITE = 'https://www.afterpixels.com';
 const DL_SERVER = 'https://play.afterpixels.com';
 
@@ -391,8 +391,8 @@ export const DlChatGptListing = () => {
 // labelled as the submitted text.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_WHAT = 'Daily puzzles and weekly adventures, played in Grok.\n\nYour AI does the talking. The game keeps the score.\n\nEvery day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, a dungeon crawl told by Grok. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels". Tell Grok your move in your own words. The game plays it out. Your game saves as you go, so you can carry on in a new chat.';
-const DLX_TAGLINE = DLX_WHAT.slice(0, DLX_WHAT.indexOf('.') + 1);
+const DLX_WHAT = 'Your AI does the talking. The game keeps the score.\n\nDaily puzzles and weekly adventures, played in Grok.\n\nEvery day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, a dungeon crawl told by Grok. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels". Tell Grok your move in your own words. The game plays it out. Your game saves as you go, so you can carry on in a new chat.';
+const DLX_TAGLINE = 'Daily puzzles and weekly adventures, played in Grok.';
 
 const dlxS = {
   page: { flex: 1, minHeight: '100%', background: DLX.page, color: DLX.ink, font: '400 15px/1.5 ' + DLX.sans, WebkitFontSmoothing: 'antialiased' },
