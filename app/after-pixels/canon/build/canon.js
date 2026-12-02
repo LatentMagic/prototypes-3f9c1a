@@ -9176,17 +9176,17 @@
   const DL_HEADS = ["What you can play", "How it works"];
   const DL_DESC = `Your AI does the talking. The game keeps the score.
 
-Play daily puzzles and a weekly adventure with your AI, in the chat you already use and in your own words. The game holds the rules, the dice and your record, and your AI tells you how each move went.
+Play daily puzzles and a weekly adventure with your AI, in the chat you already use. The game holds the rules, the dice and your record.
 
 What you can play
-• Daily puzzles. Each one is new every day. They run from a hidden word to Accuse, a murder mystery: work it out from the clues, then make one accusation.
+• Daily puzzles. Each is new every day, such as a hidden word to find or Accuse, a murder mystery: work it out from the clues, then make one accusation.
 • Delve. A new run every week, in a new world: fight room by room to the villain at its heart. Your AI tells the story as your Game Master and voices everyone you meet.
 
 How it works
-• Add After Pixels once, then sign in to your account.
+• Add After Pixels once, then sign in or make an account.
 • In any chat, type "Play After Pixels". Your AI shows you today's games. Pick one, or go straight to one by name, such as "Play Delve on After Pixels".
 • Tell your AI your move in your own words. The game plays it out.
-• Ask your AI how a game works at any time.
+• Ask your AI how a game works.
 • Your game saves as you go. In a new chat, type "Play After Pixels" again to pick up where you left off.
 • The game keeps your record. Share it, or pick another game.`;
   const DL_SITE = "https://www.afterpixels.com";
@@ -9338,7 +9338,7 @@ How it works
     line: "#262626",
     sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
   };
-  const DLX_WHAT = `Play daily puzzles and a weekly adventure in the chat with your AI. Your AI does the talking, and the game keeps the score: it holds the rules, the dice and your record. In any chat, type "Play After Pixels" to see today's games, or name one, such as "Play Accuse on After Pixels". The daily puzzles are new every day, Accuse's murder mystery among them. Delve brings a new run every week, with your AI as Game Master. Tell your AI your move in your own words, and the game plays it out. Your game saves as you go. You need an After Pixels account, and you sign in when you connect.`;
+  const DLX_WHAT = `Play daily puzzles and a weekly adventure in the chat with your AI. Your AI does the talking. The game keeps the score, and holds the rules, the dice and your record. In any chat, type "Play After Pixels" to see today's games, or name one, such as "Play Accuse on After Pixels". The daily puzzles are new every day, and one of them is Accuse, a murder mystery. Delve brings a new run every week, with your AI as Game Master. Tell your AI your move in your own words, and the game plays it out. Your game saves as you go. You make an account or sign in when you connect.`;
   const DLX_TAGLINE = DLX_WHAT.slice(0, DLX_WHAT.indexOf(".") + 1);
   const dlxS = {
     page: { flex: 1, minHeight: "100%", background: DLX.page, color: DLX.ink, font: "400 15px/1.5 " + DLX.sans, WebkitFontSmoothing: "antialiased" },
