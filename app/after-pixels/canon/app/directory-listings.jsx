@@ -64,14 +64,14 @@ const dlText = (text, heads) => text.split('\n').map((l, i) => (
 ));
 const DL_HEADS = ['What you can play', 'How it works'];
 // The one description Claude and ChatGPT both carry (ChatGPT 4,000 characters, Claude 2,000).
-const DL_DESC = 'The AI gaming platform. Your AI does the talking. The game keeps the score.\n\nWhat you can play\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, told by your AI: Delve.\n\nHow it works\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels".\n• Tell your AI your move in your own words. The game plays it out.\n• Your game saves as you go, so you can carry on in a new chat.';
+const DL_DESC = 'Your AI does the talking. The game keeps the score.\n\nWhat you can play\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, told by your AI: Delve.\n\nHow it works\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels".\n• Tell your AI your move in your own words. The game plays it out.\n• Your game saves as you go, so you can carry on in a new chat.';
 const DL_SITE = 'https://www.afterpixels.com';
 const DL_SERVER = 'https://play.afterpixels.com';
 
 // ---- Claude connector directory --------------------------------------------------
 const DLC = { page: '#F9F9F7', head: '#FCFCFB', ink: '#0B0B0B', grey: '#52514E', label: '#898781', line: '#E1E1DF', link: '#184F95', chip: '#EDEDEB', clay: '#D97757',
   sans: '"Instrument Sans", ui-sans-serif, system-ui, sans-serif', serif: '"Source Serif 4", Georgia, serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLC_ONELINER = 'Your AI does the talking. The game keeps the score. In any chat, type "Play After Pixels" for daily puzzles and a new Delve run every week.';
+const DLC_ONELINER = 'Your AI does the talking. The game keeps the score. A new puzzle every day and a new dungeon crawl every week.';
 // The page reads the tool names from the server; these are the platform's eleven.
 const DLC_TOOLS = ['games_abandon', 'games_editions', 'games_hint', 'games_library', 'games_look', 'games_manual', 'games_move', 'games_read', 'games_share', 'games_start', 'games_stop'];
 
@@ -359,7 +359,7 @@ export const DlChatGptListing = () => {
             <h1 style={dlgS.name}>After Pixels</h1>
             <button type="button" style={dlgS.blackPill}>Install plugin</button>
           </div>
-          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Daily puzzles, weekly Delve</p>
+          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Daily puzzles, weekly dungeons</p>
           <div style={dlgS.chips}>
             {DLG_PROMPTS.map((p) => <DlgChip key={p} text={p} />)}
           </div>
@@ -390,7 +390,7 @@ export const DlChatGptListing = () => {
 // labelled as the submitted text.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_WHAT = 'Play daily puzzles and a weekly adventure in the chat with your AI. Your AI does the talking. The game keeps the score, and holds the rules, the dice and your record. In any chat, type "Play After Pixels" to see today\'s games, or name one, such as "Play Accuse on After Pixels". The daily puzzles are new every day, and one of them is Accuse, a murder mystery. Delve brings a new run every week, with your AI as Game Master. Tell your AI your move in your own words, and the game plays it out. Your game saves as you go. You make an account or sign in when you connect.';
+const DLX_WHAT = 'Daily puzzles and weekly dungeon crawls, played with your AI. Your AI does the talking. The game keeps the score. Every day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, told by your AI. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels". Tell your AI your move in your own words. The game plays it out. Your game saves as you go, so you can carry on in a new chat.';
 const DLX_TAGLINE = DLX_WHAT.slice(0, DLX_WHAT.indexOf('.') + 1);
 
 const dlxS = {
