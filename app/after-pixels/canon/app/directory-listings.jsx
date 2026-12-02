@@ -384,9 +384,8 @@ export const DlChatGptListing = () => {
 };
 
 // ---- Grok Bot marketplace ----------------------------------------------------------
-// The form takes one plain-text "What it does" of 600 characters at most, and the same
-// text serves every target ticked on it: Grok, Grok Bot and Cursor. It names Grok, so
-// it fits only a Grok-only submission; ticking Cursor needs a text that names no host.
+// The form takes one plain-text "What it does" of 600 characters at most. The text names
+// Grok, as the listing is submitted for Grok and Grok Bot only.
 // The layout follows a live Grok plugin page: breadcrumb, name, a
 // one-line tagline, the Add button with its helper text, the facts rows, then the MCP
 // servers. Where Grok shows the full text is unconfirmed, so the mock also prints it.
