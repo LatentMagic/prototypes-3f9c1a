@@ -9186,7 +9186,7 @@ How it works
 • Add After Pixels once, then sign in or make an account.
 • Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels".
 • Tell ${host} your move in your own words. The game plays it out.
-• Your game saves as you go, so you can carry on in a new chat.`;
+• Your games save as you go, so you can carry on in a new chat.`;
   const DL_SITE = "https://www.afterpixels.com";
   const DL_SERVER = "https://play.afterpixels.com";
   const DLC = {
@@ -9340,7 +9340,7 @@ How it works
 
 Daily puzzles and weekly adventures, played in Grok.
 
-Every day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, a dungeon crawl told by Grok. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels". Tell Grok your move in your own words. The game plays it out. Your game saves as you go, so you can carry on in a new chat.`;
+Every day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, a dungeon crawl told by Grok. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels". Tell Grok your move in your own words. The game plays it out. Your games save as you go, so you can carry on in a new chat.`;
   const DLX_TAGLINE = "Daily puzzles and weekly adventures, played in Grok.";
   const dlxS = {
     page: { flex: 1, minHeight: "100%", background: DLX.page, color: DLX.ink, font: "400 15px/1.5 " + DLX.sans, WebkitFontSmoothing: "antialiased" },
