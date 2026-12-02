@@ -17,7 +17,7 @@ export const GsGap = () => <span className="gs-gap" title="Not decided yet">—<
 export const gsOr = (v) => (v == null ? <GsGap /> : v);
 // The free games' small line under Play: one template, so every free game says it the same way.
 const gsFreeSmall = (edition) => edition + ', your streak and your achievements are free with an account.';
-export const GS_STEP_CONNECT = <><b>Connect your AI</b> in about two minutes. ChatGPT, Claude, OpenClaw and others.</>;
+export const GS_STEP_CONNECT = <><b>Connect your AI app</b> in about two minutes. ChatGPT, Claude, OpenClaw and others.</>;
 
 export let GS_PAGES;
 // How long a play takes: a sized game's size chip, else the game's own text on its page. Read by the product page and the editions panel.
