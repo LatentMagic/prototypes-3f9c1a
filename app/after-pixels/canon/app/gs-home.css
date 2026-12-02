@@ -57,7 +57,7 @@
 .gs-hero3 .gs-hero-sub { max-width: 56ch; text-wrap: pretty; }
 /* The label sits on the block's hairline, which runs on after it to the copy column's edge; only the text keeps its measure. */
 .gs-works { display: grid; gap: 12px; width: 100%; }
-.gs-works-head { display: flex; align-items: center; gap: 12px; }
+.gs-works-head { color: var(--muted); display: flex; align-items: center; gap: 12px; }
 .gs-works-head::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
 .gs-works p { margin: 0; max-width: 44ch; text-wrap: pretty; }
 /* Listed in: four equal tiles fill the copy column, our mark above the app's name, the picker's tile in a shorter form. Where four will not hold a whole name (under 320px of page), two by two. */
