@@ -12,8 +12,8 @@ import { PZ } from './gs-puzzles-library.jsx';
 import { bwEds } from './gs-barrow-library.jsx';
 import { edList } from './gs-history.jsx';
 
-// The app picker on How it works, in the owner's order: ChatGPT first, Other last. Each app sets up one of two ways
-// (route): in its settings, or by asking in a chat. `noun` is the app's own word for where a custom server goes;
+// The app picker on How it works, in the owner's order: ChatGPT first, Other last. An app without a listing sets up in
+// its settings. `noun` is the app's own word for where a custom server goes;
 // `look` is the button to look for. Command-line apps (OpenClaw, Hermes Agent) have no tile of their own: Other covers them.
 // Grok is one tile whose card switches between Grok Bot (listed, first and picked) and the Grok app (manual steps; its marketplace
 // listing is "coming soon"). An AI's agent version sits under its AI this way. The Grok app's steps are untried.
@@ -23,16 +23,14 @@ const GS_APPS = [
   { id: 'chatgpt', name: 'ChatGPT', listed: true },
   { id: 'claude', name: 'Claude', listed: true },
   { id: 'muse', name: 'Muse', listed: true },
-  { id: 'grok', name: 'Grok', route: 'settings', noun: 'custom connector', look: 'Custom', via: 'New Connector', subs: ['grokbot', 'grok'] },
+  { id: 'grok', name: 'Grok', noun: 'custom connector', look: 'Custom', via: 'New Connector', subs: ['grokbot', 'grok'] },
   { id: 'grokbot', name: 'Grok Bot', listed: true, sub: true },
   // Gemini's form has no name field, so it skips "name it After Pixels" (checked by the user, 2026-11-11).
-  { id: 'gemini', name: 'Gemini', route: 'settings', noun: 'custom app', look: 'Custom', via: 'Connected apps', noName: true },
-  { id: 'other', name: 'Other', route: 'settings' },
+  { id: 'gemini', name: 'Gemini', noun: 'custom app', look: 'Custom', via: 'Connected apps', noName: true },
+  { id: 'other', name: 'Other' },
 ];
-// Each listing's button target and its steps, in the listing's own words. The hrefs are placeholders: no listing URL exists yet.
-// Forms: ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_<id>; Claude https://claude.ai/directory/connectors/<slug>;
-// Grok Bot https://grok.com/marketplace/plugins/<developer>/<slug>. Muse has no per-listing URL (its directory is in the app,
-// Settings > Connectors), so its button opens Muse and step 1 says where to look.
+// Each listing's button target and its steps, in the listing's own words. Every href is '#' until the listings exist; Muse's
+// opens Muse, and its first step says where to look.
 const GS_LISTING_CARD = {
   chatgpt: { href: '#', steps: [<>Choose <b>Install plugin</b> on After Pixels in ChatGPT’s Plugins.</>, 'Sign in with your After Pixels account.'] },
   claude: { href: '#', steps: [<>Choose <b>Add</b> on After Pixels in Claude’s Directory.</>, 'Sign in with your After Pixels account.'] },
@@ -185,7 +183,7 @@ const GsSetup = () => {
   // The page opens on the app a link asks for (gs.go('connect', { app })): the homepage's tiles use it. Without one, the first app.
   const asked = gs.route.app && gsApp(gs.route.app) && !gsApp(gs.route.app).sub ? gs.route.app : 'chatgpt';
   const [tile, setTile] = React.useState(asked);
-  const [sub, setSub] = React.useState(gsApp(asked).subs ? gsApp(asked).subs[0] : null);
+  const [sub, setSub] = React.useState('grokbot');
   const t = gsApp(tile || 'chatgpt'); const a = gsApp(t.subs ? sub : t.id);
   const listing = a.listed ? GS_LISTING_CARD[a.id] : null;
   const copyLabel = 'The address to paste';

@@ -7019,11 +7019,11 @@
     { id: "chatgpt", name: "ChatGPT", listed: true },
     { id: "claude", name: "Claude", listed: true },
     { id: "muse", name: "Muse", listed: true },
-    { id: "grok", name: "Grok", route: "settings", noun: "custom connector", look: "Custom", via: "New Connector", subs: ["grokbot", "grok"] },
+    { id: "grok", name: "Grok", noun: "custom connector", look: "Custom", via: "New Connector", subs: ["grokbot", "grok"] },
     { id: "grokbot", name: "Grok Bot", listed: true, sub: true },
     // Gemini's form has no name field, so it skips "name it After Pixels" (checked by the user, 2026-11-11).
-    { id: "gemini", name: "Gemini", route: "settings", noun: "custom app", look: "Custom", via: "Connected apps", noName: true },
-    { id: "other", name: "Other", route: "settings" }
+    { id: "gemini", name: "Gemini", noun: "custom app", look: "Custom", via: "Connected apps", noName: true },
+    { id: "other", name: "Other" }
   ];
   const GS_LISTING_CARD = {
     chatgpt: { href: "#", steps: [/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Choose ", /* @__PURE__ */ React$1.createElement("b", null, "Install plugin"), " on After Pixels in ChatGPT’s Plugins."), "Sign in with your After Pixels account."] },
@@ -7156,7 +7156,7 @@
     const gs = useGs();
     const asked = gs.route.app && gsApp(gs.route.app) && !gsApp(gs.route.app).sub ? gs.route.app : "chatgpt";
     const [tile, setTile] = React$1.useState(asked);
-    const [sub, setSub] = React$1.useState(gsApp(asked).subs ? gsApp(asked).subs[0] : null);
+    const [sub, setSub] = React$1.useState("grokbot");
     const t = gsApp(tile || "chatgpt");
     const a = gsApp(t.subs ? sub : t.id);
     const listing = a.listed ? GS_LISTING_CARD[a.id] : null;
