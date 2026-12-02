@@ -109,7 +109,7 @@ const PgeEdPanel = ({ gid, k, onClose }) => {
         ) : e.played && <p className="gs-muted" style={{ margin: 0 }}>{pgePlayedText(e)}</p>}
         {done ? null : e.held ? <div className="gs-stack-md" style={{ marginTop: e.played ? 0 : -8 }}><GsNeedsPass gid={gid} />{hist}</div> : prompt && (
           <div className="gs-stack-sm">
-            <p className="hw-need gs-small" style={{ margin: 0 }}><b>Connect your AI first.</b> <GsHowLink label="How to connect" /></p>
+            <p className="hw-need gs-small" style={{ margin: 0 }}><b>Connect your AI app first.</b> <GsHowLink label="How to connect" /></p>
             <GsPrompt text={text} />
           </div>
         )}

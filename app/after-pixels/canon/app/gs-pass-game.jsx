@@ -22,7 +22,7 @@ export const GsPlayBox = ({ id }) => {
     <DS.Card className="gs-pu-box" style={{ gap: 16, justifyItems: 'stretch', alignContent: 'start' }}>
       {!paying && <span className="gs-label">{mine ? mine[0] : b.label}</span>}
       <h2 className="mcp-t-card">{b.heading}</h2>
-      <GsSteps items={[<><b>Connect your AI</b> first. <GsHowLink label="How to connect" /></>, ...b.steps.slice(1).map((s, i) => gsOr(i === 0 && firstFree && b.firstStep ? b.firstStep : s))]} />
+      <GsSteps items={[<><b>Connect your AI app</b> first. <GsHowLink label="How to connect" /></>, ...b.steps.slice(1).map((s, i) => gsOr(i === 0 && firstFree && b.firstStep ? b.firstStep : s))]} />
       {passOnly
         ? <DS.Button block onClick={() => gs.go('pass')}>Get the Pass</DS.Button>
         : <DS.Button block onClick={() => gs.playReq({ ...gsPlayReq(gs, g.name), page: true })}>{label}</DS.Button>}
