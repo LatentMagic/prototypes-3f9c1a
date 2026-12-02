@@ -15,19 +15,32 @@ import { edList } from './gs-history.jsx';
 // The app picker on How it works, in the owner's order: ChatGPT first, Other last. Each app sets up one of two ways
 // (route): in its settings, or by asking in a chat. `noun` is the app's own word for where a custom server goes;
 // `look` is the button to look for. Command-line apps (OpenClaw, Hermes Agent) have no tile of their own: Other covers them.
-// Grok is one tile whose card switches between the Grok app and Grok Bot (an AI's agent
-// version sits under its AI this way). The Grok app's steps are untried.
+// Grok is one tile whose card switches between Grok Bot (listed, first and picked) and the Grok app (manual steps; its marketplace
+// listing is "coming soon"). An AI's agent version sits under its AI this way. The Grok app's steps are untried.
+// A listed app (`listed`) has After Pixels in its own directory: its card opens "Available in <app>" with one Add button and the
+// steps in that listing's own words (GS_LISTING_CARD). The apps without a listing keep the manual steps.
 const GS_APPS = [
-  { id: 'chatgpt', name: 'ChatGPT', route: 'settings', noun: 'plugin', look: 'Add custom MCP server' },
-  { id: 'claude', name: 'Claude', route: 'settings', noun: 'custom connector', look: 'Add custom connector' },
+  { id: 'chatgpt', name: 'ChatGPT', listed: true },
+  { id: 'claude', name: 'Claude', listed: true },
+  { id: 'muse', name: 'Muse', listed: true },
+  { id: 'grok', name: 'Grok', route: 'settings', noun: 'custom connector', look: 'Custom', via: 'New Connector', subs: ['grokbot', 'grok'] },
+  { id: 'grokbot', name: 'Grok Bot', listed: true, sub: true },
   // Gemini's form has no name field, so it skips "name it After Pixels" (checked by the user, 2026-11-11).
   { id: 'gemini', name: 'Gemini', route: 'settings', noun: 'custom app', look: 'Custom', via: 'Connected apps', noName: true },
-  { id: 'grok', name: 'Grok', route: 'settings', noun: 'custom connector', look: 'Custom', via: 'New Connector', subs: ['grok', 'grokbot'] },
-  { id: 'grokbot', name: 'Grok Bot', route: 'chat', sub: true },
-  { id: 'muse', name: 'Muse', route: 'chat' },
   { id: 'other', name: 'Other', route: 'settings' },
 ];
+// Each listing's button target and its steps, in the listing's own words. The hrefs are placeholders: no listing URL exists yet.
+// Forms: ChatGPT https://chatgpt.com/plugins/plugin_asdk_app_<id>; Claude https://claude.ai/directory/connectors/<slug>;
+// Grok Bot https://grok.com/marketplace/plugins/<developer>/<slug>. Muse has no per-listing URL (its directory is in the app,
+// Settings > Connectors), so its button opens Muse and step 1 says where to look.
+const GS_LISTING_CARD = {
+  chatgpt: { href: '#', steps: [<>Choose <b>Install plugin</b> on After Pixels in ChatGPT’s Plugins.</>, 'Sign in with your After Pixels account.'] },
+  claude: { href: '#', steps: [<>Choose <b>Add</b> on After Pixels in Claude’s Directory.</>, 'Sign in with your After Pixels account.'] },
+  grokbot: { href: '#', steps: [<>Choose <b>Add to Grok Bot</b> on After Pixels in Grok’s Plugin Marketplace.</>, 'Sign in with your After Pixels account.'] },
+  muse: { href: '#', steps: [<>In Muse, go to <b>Settings › Connectors</b> and choose <b>After Pixels</b>.</>, <>Choose <b>Connect</b>, then sign in with your After Pixels account.</>] },
+};
 const gsApp = (id) => GS_APPS.find((a) => a.id === id);
+export const GS_LISTED_TILES = GS_APPS.filter((x) => !x.sub && (x.listed || x.subs)).map((x) => ({ id: x.id, name: x.name }));
 const GS_SUB_LABEL = { grok: 'Grok app', grokbot: 'Grok Bot' };
 // each app shows a mark of our own, never its real logo: the owners' terms need permission we are not asking for
 // (the user, 2026-11-11). A mark is one cover shape, every app's different and none copying its logo, drawn in the tile's
@@ -40,7 +53,7 @@ const GS_AI_MARK = {
   grok: <rect x="11" y="11" width="18" height="18" />,
   muse: <path d="M10 10 L30 10 A20 20 0 0 1 10 30 Z" />,
 };
-const GsAiLogo = ({ ai, size = 20 }) => (
+export const GsAiLogo = ({ ai, size = 20 }) => (
   <svg className="hw-mark" viewBox="6 6 28 28" width={size} height={size} aria-hidden="true" focusable="false">
     {GS_AI_MARK[ai] ? <g fill="currentColor">{GS_AI_MARK[ai]}</g>
       : <circle cx="20" cy="20" r="10" fill="none" stroke="currentColor" strokeWidth="2.5" />}
@@ -151,21 +164,13 @@ export const GsPlayDialog = () => {
 const GsCopyBubble = ({ children, wrap, edge }) => <DS.SpeechBubble wrap={wrap} copy edge={edge} onCopy={(t) => lbCopy([t])}>{children}</DS.SpeechBubble>;
 // Every route's last step: the app may ask before each move, and the player may be able to stop that.
 const gsPermStep = (a) => 'If ' + (a.id === 'other' ? 'your AI' : a.name) + ' asks before each move, you may be able to change that in its permissions.';
-const GS_SIGN_IN = 'sign in with your After Pixels account.';
-// The thing to copy before leaving for the other app: the address or the message. It sits beside the steps,
+// The manual card (every app without a listing) copies the address before leaving for the other app. It sits beside the steps,
 // so a step that uses it names it by its label's noun.
-const gsAppCopy = (a) => a.route === 'settings' ? ['The address to paste', GS.link]
-  : ['The message to send', 'Add this MCP server: ' + GS.link];
 const gsAppSteps = (a) => [
-  ...(a.route === 'settings' ? [
     a.id === 'other' ? 'In your AI app, find where you add a connector, plugin or MCP server.' : <>{'Add a ' + a.noun + ' in ' + a.name + '. Look for '}{a.via && <><b>{a.via}</b>, then </>}<b>{a.look}</b>.</>,
     a.noName ? 'Paste the address.' : <>Paste the address and name it <b>After Pixels</b>.</>,
     // The step before names it After Pixels, so the name isn't repeated; Gemini's step before has no name, so its step says it (the user, 2026-11-11).
     a.noName ? 'Connect, then sign in to your After Pixels account.' : 'Connect, then sign in to your account.',
-  ] : [
-    'In a chat with ' + a.name + ', send the message.',
-    'Open the link ' + a.name + ' sends, and ' + GS_SIGN_IN,
-  ]),
   gsPermStep(a),
 ];
 
@@ -177,10 +182,13 @@ const gsAppSteps = (a) => [
 // leaves no tile picked; the page opens with the first app picked.
 const GsSetup = () => {
   const gs = useGs();
-  const [tile, setTile] = React.useState('chatgpt');
-  const [sub, setSub] = React.useState('grok');
+  // The page opens on the app a link asks for (gs.go('connect', { app })): the homepage's tiles use it. Without one, the first app.
+  const asked = gs.route.app && gsApp(gs.route.app) && !gsApp(gs.route.app).sub ? gs.route.app : 'chatgpt';
+  const [tile, setTile] = React.useState(asked);
+  const [sub, setSub] = React.useState(gsApp(asked).subs ? gsApp(asked).subs[0] : null);
   const t = gsApp(tile || 'chatgpt'); const a = gsApp(t.subs ? sub : t.id);
-  const [copyLabel, copyText] = gsAppCopy(a);
+  const listing = a.listed ? GS_LISTING_CARD[a.id] : null;
+  const copyLabel = 'The address to paste';
   // no account sentence. The sign-in an AI app opens also offers sign-up, so a player with no account makes one while connecting (the user, 2026-11-11).
   const ask = 'Which app do you use?';
   const apps = GS_APPS.filter((x) => !x.sub).map((x) => ({ id: x.id, label: x.name, icon: <GsAiLogo ai={x.id} size={32} /> }));
@@ -188,18 +196,27 @@ const GsSetup = () => {
     <DS.NotchPicker className="gs-stack-md" label={ask} options={apps} row={{ title: 'Setup', sub: ask }} value={tile} onChange={setTile} closable panelProps={{ className: 'hw-pick', 'aria-live': 'polite' }}>
       <DS.Card className="hw-pick-card">
         <div className="hw-pick-head">
-          <h3 className="mcp-t-card"><span className="hw-soft">Add</span> After Pixels <span className="hw-soft">to</span> {a.id === 'other' ? 'your AI app' : a.name}</h3>
+          {listing ? <h3 className="mcp-t-card">Available in {a.name}</h3>
+            : <h3 className="mcp-t-card"><span className="hw-soft">Add</span> After Pixels <span className="hw-soft">to</span> {a.id === 'other' ? 'your AI app' : a.name}</h3>}
           {t.subs && (
             <div className="hw-seg" role="group" aria-label="Which Grok">
               {t.subs.map((id) => <DS.Button key={id} aria-pressed={sub === id} variant={sub === id ? 'main' : 'secondary'} onClick={() => setSub(id)}>{GS_SUB_LABEL[id]}</DS.Button>)}
             </div>
           )}
         </div>
+        {listing ? (
+          <div className="hw-pick-body">
+            <div><a className="mcp-btn mcp-btn-main hw-add" href={listing.href} onClick={(e) => e.preventDefault()}>Add to {a.name}</a></div>
+            <GsSteps items={[...listing.steps, <>In any chat, type <b>{gsPromptText({ kind: 'games' })}</b>.</>]} />
+            <p className="gs-small gs-muted">Don’t see it? Not every plan or country offers it yet.</p>
+          </div>
+        ) : (
         <div className="hw-pick-body">
-          <div className="gs-stack-sm hw-pick-copy"><p className="gs-label hw-eyebrow">{copyLabel}</p><GsCopyBox text={copyText} label={copyLabel} address={a.route === 'settings'} what={a.route === 'settings' ? 'address' : 'message'} /></div>
+          <div className="gs-stack-sm hw-pick-copy"><p className="gs-label hw-eyebrow">{copyLabel}</p><GsCopyBox text={GS.link} label={copyLabel} address what="address" /></div>
           <GsSteps items={gsAppSteps(a)} />
-          {a.route === 'settings' && <p className="gs-small gs-muted">Don’t see {a.look ? <b>{a.look}</b> : 'this option'}? Not every plan or country offers it yet.</p>}
+          <p className="gs-small gs-muted">Don’t see {a.look ? <b>{a.look}</b> : 'this option'}? Not every plan or country offers it yet.</p>
         </div>
+        )}
       </DS.Card>
     </DS.NotchPicker>
   );
