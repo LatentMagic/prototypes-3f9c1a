@@ -30,12 +30,13 @@ const GS_APPS = [
   { id: 'other', name: 'Other' },
 ];
 // Each listing's button target and its steps, in the listing's own words. Every href is '#' until the listings exist; Muse's
-// opens Muse, and its first step says where to look.
+// opens Muse, and its first step says where to look. A card's "Don't see it?" offers the hand-added steps (the Other card), since adding
+// it by hand can work where the listing isn't offered; Muse's doesn't, as Muse has no way to add one by hand (the user, 2026-12-02).
 const GS_LISTING_CARD = {
   chatgpt: { href: '#', steps: [<>Choose <b>Install plugin</b> on After Pixels in ChatGPT’s Plugins.</>, 'Sign in with your After Pixels account.'] },
   claude: { href: '#', steps: [<>Choose <b>Add</b> on After Pixels in Claude’s Directory.</>, 'Sign in with your After Pixels account.'] },
   grokbot: { href: '#', steps: [<>Choose <b>Add to Grok Bot</b> on After Pixels in Grok’s Plugin Marketplace.</>, 'Sign in with your After Pixels account.'] },
-  muse: { href: '#', steps: [<>In Muse, go to <b>Settings › Connectors</b> and choose <b>After Pixels</b>.</>, <>Choose <b>Connect</b>, then sign in with your After Pixels account.</>] },
+  muse: { href: '#', noHand: true, steps: [<>In Muse, go to <b>Settings › Connectors</b> and choose <b>After Pixels</b>.</>, <>Choose <b>Connect</b>, then sign in with your After Pixels account.</>] },
 };
 const gsApp = (id) => GS_APPS.find((a) => a.id === id);
 export const GS_LISTED_TILES = GS_APPS.filter((x) => !x.sub && (x.listed || x.subs)).map((x) => ({ id: x.id, name: x.name }));
@@ -209,7 +210,8 @@ const GsSetup = () => {
           <div className="hw-pick-body">
             <div><a className="mcp-btn mcp-btn-main hw-add" href={listing.href} onClick={(e) => e.preventDefault()}>Add to {a.name}</a></div>
             <GsSteps items={[...listing.steps, <>In any chat, type <b>{gsPromptText({ kind: 'games' })}</b>.</>, gsPermStep(a)]} />
-            <p className="gs-small gs-muted">Don’t see it? Not every plan or country offers it yet.</p>
+            {listing.noHand ? <p className="gs-small gs-muted">Don’t see it? Not every plan or country offers it yet.</p>
+              : <p className="gs-small gs-muted">Don’t see it? <button className="gs-inlink" onClick={() => setTile('other')}>Try adding it by hand</button>, if your plan allows.</p>}
           </div>
         ) : (
         <div className="hw-pick-body">
