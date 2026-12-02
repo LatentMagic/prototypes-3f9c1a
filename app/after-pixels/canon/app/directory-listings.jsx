@@ -1,13 +1,15 @@
 // ============================================================================
 // Directory listings (PROTOTYPE REVIEW AID, not product UI). Droppable module.
-// Two full-screen mocks: After Pixels on the Claude connector directory and on the
-// ChatGPT plugins page, in each directory's own look (an exception to the design
-// law for these two routes only).
-// Absent ⇒ the two routes render nothing and the register group is not there.
+// Full-screen mocks of After Pixels' listing in each AI app marketplace: the Claude
+// connector directory, the ChatGPT plugins page, the Grok Bot marketplace, and a Muse
+// slot not yet written. Each is in its marketplace's own look (an exception to the
+// design law for these routes only) and shows only what that page shows a person.
+// Listing text names no price or Pass, names no one assistant, and describes kinds of
+// game rather than listing games, so a game added or retired needs no listing edit.
+// Absent ⇒ the routes render nothing and the register group is not there.
 // ============================================================================
 import React from 'react';
 import { useGs } from './gs-data.jsx';
-import { GsChatPic, GS_CHATS } from './gs-chats.jsx';
 
 const DL_PHONE = 768;
 const DL_LOGO = 'assets/logo.svg';
@@ -55,15 +57,18 @@ const useDlPhone = () => { const gs = useGs(); return gs.width < DL_PHONE; };
 const dlText = (text, heads) => text.split('\n').map((l, i) => (
   <React.Fragment key={i}>{i > 0 ? '\n' : null}{heads.includes(l) ? <strong style={{ fontWeight: 600 }}>{l}</strong> : l}</React.Fragment>
 ));
-const DL_HEADS = ['WHAT YOU CAN PLAY', 'HOW IT WORKS'];
-const dlGames = (ai) => 'Games you play with your AI assistant. Crack today\'s puzzle, solve a mystery, go on an adventure. You make the moves; the game holds the rules. ' + ai + ' does the talking: it sets the scene, plays the characters and follows what you say. The game keeps the score. It holds the rules, the dice and your record, so ' + ai + ' can\'t bend the rules or fudge a roll.\n\nYou need an After Pixels account to play. Sign in when you connect. One connection covers every game in the library, and a game you start in one chat carries on in the next.\n\nWHAT YOU CAN PLAY\n• Daily puzzles. A new word puzzle every day.\n• Mysteries. Read the clues, question the people involved and name who did it.\n• Adventures. Explore, take risks and let the dice decide what happens.\n\nHOW IT WORKS\n• Ask ' + ai + ' what you can play. It lists every game in the library today, how often each one has something new, and how far you have got.\n• Name a game to start it, or ask for the kind of game you want.\n• Every guess, roll and move goes to the game, which decides what happens and keeps count. ' + ai + ' describes what happened.\n• When you finish, share your result without giving the answer away.';
+const DL_HEADS = ['What you can play', 'How it works'];
+// The one description Claude and ChatGPT both carry (ChatGPT 4,000 characters, Claude 2,000).
+const DL_DESC = 'Games you play with your AI assistant. Crack today\'s puzzle, solve a mystery, go on an adventure. You make the moves; the game holds the rules.\n\nYour AI sets the scene, plays the characters and passes on each move you make. The game holds the answers, the dice and your record, and every result comes from it.\n\nYou need an After Pixels account. Sign in when you connect. One account covers every game, in every AI you connect, and a game you start in one chat carries on in the next.\n\nWhat you can play\n• Daily puzzles. Each one is new every day, and there\'s always a word puzzle.\n• Mysteries. Read the clues and work out who did it.\n• Dice adventures. Pick a hero, take your chances and let the dice decide what happens.\n\nHow it works\n• Ask your AI what you can play. It lists the games, how often each one has something new and how far you\'ve got.\n• Name a game to start it, or ask for the kind of game you want.\n• Each guess, roll and move goes to the game, which decides what happens. Your AI tells you how it went.\n• Ask for the full rules at any time.\n• When you finish, share your result without giving the answer away.';
+const DL_SITE = 'https://www.afterpixels.com';
+const DL_SERVER = 'https://play.afterpixels.com';
 
 // ---- Claude connector directory --------------------------------------------------
 const DLC = { page: '#F9F9F7', head: '#FCFCFB', ink: '#0B0B0B', grey: '#52514E', label: '#898781', line: '#E1E1DF', link: '#184F95', chip: '#EDEDEB', clay: '#D97757',
   sans: '"Instrument Sans", ui-sans-serif, system-ui, sans-serif', serif: '"Source Serif 4", Georgia, serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
 const DLC_ONELINER = 'Your AI does the talking. The game keeps the score. Play daily puzzles, mysteries and dice adventures in the chat.';
-const DLC_TOOLS = ['games_library', 'games_start', 'games_move', 'games_read', 'games_look', 'games_manual', 'games_hint', 'games_share', 'games_stop', 'games_abandon'];
-const DLC_GALLERY = [['word', 'Guess'], ['casebook', 'Casebook'], ['barrow', 'The Barrow of Hollowmere']];
+// The page reads the tool names from the server; these are the platform's eleven.
+const DLC_TOOLS = ['games_abandon', 'games_editions', 'games_hint', 'games_library', 'games_look', 'games_manual', 'games_move', 'games_read', 'games_share', 'games_start', 'games_stop'];
 
 const dlcS = {
   page: { minHeight: '100%', flex: 1, background: DLC.page, color: DLC.ink, font: '400 16px/1.5 ' + DLC.sans, WebkitFontSmoothing: 'antialiased' },
@@ -91,13 +96,9 @@ const dlcS = {
   a: { color: DLC.link, textDecoration: 'underline', textUnderlineOffset: 3 },
   body: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 288px', columnGap: 32, marginTop: 36 },
   desc: { margin: 0, whiteSpace: 'pre-wrap', fontSize: 16, lineHeight: '26px', textWrap: 'pretty' },
-  gallery: { display: 'flex', gap: 16, overflowX: 'auto', marginTop: 56, paddingBottom: 4, scrollSnapType: 'x mandatory', overscrollBehaviorX: 'contain' },
-  card: { flex: '0 0 calc((100% - 16px) / 2)', minWidth: 0, scrollSnapAlign: 'start', background: '#fff', border: '1px solid ' + DLC.line, borderRadius: 16, padding: 8, boxShadow: '0 1px 2px rgba(0,0,0,0.04)' },
-  arrows: { display: 'flex', gap: 8, marginTop: 16 },
-  arrowBtn: { width: 32, height: 32, display: 'grid', placeItems: 'center', background: 'none', border: 0, borderRadius: 6, cursor: 'pointer' },
   toolsH: { margin: '64px 0 20px', fontSize: 22, fontWeight: 400, lineHeight: '28px' },
-  tools: { display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: 'repeat(5, auto)', gridAutoFlow: 'column', gap: '8px 16px', justifyItems: 'start' },
-  toolsPhone: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gridTemplateRows: 'repeat(5, auto)', gridAutoFlow: 'column', gap: '8px 16px', justifyItems: 'start' },
+  tools: { display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: 'repeat(6, auto)', gridAutoFlow: 'column', gap: '8px 16px', justifyItems: 'start' },
+  toolsPhone: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gridTemplateRows: 'repeat(6, auto)', gridAutoFlow: 'column', gap: '8px 16px', justifyItems: 'start' },
   tool: { background: DLC.chip, borderRadius: 6, padding: '4px 12px', fontSize: 14, lineHeight: '20px', color: DLC.grey, maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   facts: { display: 'flex', flexDirection: 'column', gap: 24 },
   label: { fontSize: 13, lineHeight: '16px', letterSpacing: '0.04em', textTransform: 'uppercase', color: DLC.label, marginBottom: 6 },
@@ -132,47 +133,25 @@ const DlcFacts = ({ phone }) => {
   const made = <DlcFact label="Made by"><DlcOut>Harness Intent Ltd</DlcOut></DlcFact>;
   const cats = <DlcFact label="Categories"><div style={dlcS.chips}><span style={dlcS.chip}>Games</span><span style={dlcS.chip}>Problems &amp; puzzles</span></div></DlcFact>;
   const sign = <DlcFact label="Sign-in"><div style={dlcS.value}>Required</div></DlcFact>;
-  const url = <DlcFact label="Connector URL"><div style={dlcS.url}>https://play.afterpixels.com</div></DlcFact>;
+  // The directory stamps the date when the listing is published.
+  const added = <DlcFact label="Date added"><div style={{ ...dlcS.value, color: DLC.grey }}>Set when published</div></DlcFact>;
+  const url = <DlcFact label="Connector URL"><div style={dlcS.url}>{DL_SERVER}</div></DlcFact>;
   const more = (
     <DlcFact label="More info">
       <div style={dlcS.more}>
-        <DlcOut title="<domain>/how-it-works">Documentation</DlcOut>
+        <DlcOut title={DL_SITE + '/how-it-works'}>Documentation</DlcOut>
         <DlcOut title="support@afterpixels.com">Support</DlcOut>
-        <DlcOut title="<domain>/privacy">Privacy Policy</DlcOut>
+        <DlcOut title={DL_SITE + '/privacy'}>Privacy Policy</DlcOut>
       </div>
     </DlcFact>
   );
   if (phone) return (
     <div style={dlcS.factsPhone}>
       <div style={dlcS.facts}>{made}{cats}{sign}</div>
-      <div style={dlcS.facts}>{url}{more}</div>
+      <div style={dlcS.facts}>{added}{url}{more}</div>
     </div>
   );
-  return <div style={dlcS.facts}>{made}{cats}{sign}{url}{more}</div>;
-};
-
-const DlcGallery = ({ phone }) => {
-  const row = React.useRef(null);
-  const [ends, setEnds] = React.useState([true, false]);
-  const onScroll = () => { const el = row.current; if (el) setEnds([el.scrollLeft < 4, el.scrollLeft + el.clientWidth > el.scrollWidth - 4]); };
-  const step = (d) => { const el = row.current; if (el) el.scrollBy({ left: d * (el.firstChild ? el.firstChild.offsetWidth + 16 : 300), behavior: 'smooth' }); };
-  return (
-    <div>
-      <div ref={row} onScroll={onScroll} className="dl-scroll" style={phone ? { ...dlcS.gallery, marginTop: 40 } : dlcS.gallery}>
-        {DLC_GALLERY.map(([id, name]) => (
-          <div key={id} style={phone ? { ...dlcS.card, flex: '0 0 calc(100% - 24px)' } : dlcS.card}>
-            <GsChatPic turns={GS_CHATS[id][1].turns} width={640} height={262} label={name + ' being played in a chat'} />
-          </div>
-        ))}
-      </div>
-      {(
-        <div style={dlcS.arrows}>
-          <button type="button" aria-label="Previous" disabled={ends[0]} style={{ ...dlcS.arrowBtn, opacity: ends[0] ? 0.3 : 1, cursor: ends[0] ? 'default' : 'pointer' }} onClick={() => step(-1)}>{dlIcon('prev', 18)}</button>
-          <button type="button" aria-label="Next" disabled={ends[1]} style={{ ...dlcS.arrowBtn, opacity: ends[1] ? 0.3 : 1, cursor: ends[1] ? 'default' : 'pointer' }} onClick={() => step(1)}>{dlIcon('next', 18)}</button>
-        </div>
-      )}
-    </div>
-  );
+  return <div style={dlcS.facts}>{made}{cats}{sign}{added}{url}{more}</div>;
 };
 
 const DlcTools = ({ phone }) => (
@@ -192,7 +171,7 @@ export const DlClaudeListing = () => {
       <p style={{ margin: 0 }}>Community connectors have undergone automated reviews but aren&rsquo;t verified by Anthropic. We don&rsquo;t control the tools they make available and can&rsquo;t guarantee they&rsquo;ll work as intended or won&rsquo;t change, so only connect developers you trust. <a href="#" onClick={dlNoGo} style={dlcS.a}>Learn more</a>.</p>
     </div>
   );
-  const desc = <p style={dlcS.desc}>{dlText(dlGames('Claude'), DL_HEADS)}</p>;
+  const desc = <p style={dlcS.desc}>{dlText(DL_DESC, DL_HEADS)}</p>;
   const logo = (size) => <img src={DL_LOGO} alt="" width={size} height={size} style={{ display: 'block' }} />;
   return (
     <main className="dl-page" style={dlcS.page} aria-label="Directory listing mock: Claude connector">
@@ -246,14 +225,13 @@ export const DlClaudeListing = () => {
         {phone ? (
           <div style={{ marginTop: 36 }}>
             {desc}
-            <DlcGallery phone />
             <DlcTools phone />
             <hr style={dlcS.rule} />
             <DlcFacts phone />
           </div>
         ) : (
           <div style={dlcS.body}>
-            <div style={{ minWidth: 0 }}>{desc}<DlcGallery /><DlcTools /></div>
+            <div style={{ minWidth: 0 }}>{desc}<DlcTools /></div>
             <aside><DlcFacts /></aside>
           </div>
         )}
@@ -266,8 +244,9 @@ export const DlClaudeListing = () => {
 // ---- ChatGPT plugins page ----------------------------------------------------------
 const DLG = { ink: '#0D0D0D', grey: '#5D5D5D', line: '#E5E5E5', sel: '#ECECEC', blue: '#1F43B1',
   sans: '-apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Helvetica, Arial, sans-serif' };
-const DLG_PROMPTS = ['What can I play today?', 'Give me today\'s word puzzle.', 'I want a mystery to solve.'];
-const DLG_INFO = [['Developer', 'Harness Intent Ltd'], ['Category', 'Entertainment'], ['Website', null, '<domain>'], ['Version', '1.0.0'], ['Privacy Policy', null, '<domain>/privacy'], ['Terms of Service', null, '<domain>/terms']];
+// Example prompts: the user's three of 2026-10-15; a copyable prompt carries no full stop.
+const DLG_PROMPTS = ['What can I play today?', 'Give me today\'s word puzzle', 'I want a mystery to solve'];
+const DLG_INFO = [['Developer', 'Harness Intent Ltd'], ['Category', 'Entertainment'], ['Website', null, DL_SITE], ['Version', '1.0.0'], ['Privacy Policy', null, DL_SITE + '/privacy'], ['Terms of Service', null, DL_SITE + '/terms']];
 
 const dlgS = {
   page: { flex: 1, minHeight: '100%', display: 'flex', background: '#fff', color: DLG.ink, font: '400 15px/1.4 ' + DLG.sans, WebkitFontSmoothing: 'antialiased' },
@@ -294,13 +273,10 @@ const dlgS = {
   nameRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginTop: 40 },
   name: { margin: 0, fontSize: 28, fontWeight: 600, lineHeight: '34px', letterSpacing: '-0.01em' },
   sub: { margin: '4px 0 0', fontSize: 15, color: DLG.grey },
-  banner: { margin: '24px 8px 0', borderRadius: 20, minHeight: 228, padding: '28px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16,
-    background: 'radial-gradient(ellipse 40% 30% at 32% 22%, rgba(255,255,255,0.55), transparent 70%), radial-gradient(ellipse 30% 30% at 82% 92%, rgba(255,255,255,0.5), transparent 70%), linear-gradient(90deg, #AACCF2 0%, #BCC8F4 50%, #C8C4F6 100%)' },
-  pill: { display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, padding: '8px 8px 8px 8px', borderRadius: 999, background: 'rgba(255,255,255,0.82)', fontSize: 16, lineHeight: '24px', maxWidth: '100%' },
-  pillPhone: { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 8px 8px 8px', borderRadius: 12, background: 'rgba(255,255,255,0.82)', fontSize: 16, lineHeight: '24px', width: '100%', maxWidth: 240 },
-  pillMark: { width: 20, height: 20, verticalAlign: '-4px', marginRight: 4, display: 'inline-block' },
-  pillName: { color: DLG.blue, fontWeight: 500 },
-  go: { width: 28, height: 28, borderRadius: 999, background: '#D9D9DE', display: 'grid', placeItems: 'center', flex: 'none', border: 0, padding: 0, cursor: 'pointer' },
+  chips: { display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24 },
+  chip: { display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 36, padding: '6px 14px 6px 10px', borderRadius: 999, border: '1px solid ' + DLG.line, background: '#fff', fontSize: 14, lineHeight: '20px', cursor: 'pointer', textAlign: 'left', maxWidth: '100%' },
+  chipMark: { width: 18, height: 18, flex: 'none', display: 'block' },
+  chipName: { color: DLG.blue, fontWeight: 500 },
   desc: { margin: '28px 0 0', whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: '18px', color: DLG.grey, textWrap: 'pretty' },
   h2: { margin: '48px 0 16px', fontSize: 15, fontWeight: 600 },
   app: { display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 },
@@ -350,13 +326,11 @@ const DlgSidebar = () => (
     </div>
   </nav>
 );
-const DlgPill = ({ text, phone }) => (
-  <div style={phone ? dlgS.pillPhone : dlgS.pill}>
-    <span style={{ flex: phone ? 1 : 'none', paddingLeft: 4 }}>
-      <img src={DL_LOGO} alt="" style={dlgS.pillMark} /><span style={dlgS.pillName}>After Pixels</span> {text}
-    </span>
-    <button type="button" aria-label={'Send: ' + text} style={dlgS.go}>{dlIcon('arrow', 14, 2)}</button>
-  </div>
+// An example prompt as the page shows it: a chip under the header, led by the app's name.
+const DlgChip = ({ text }) => (
+  <button type="button" aria-label={'Try: After Pixels ' + text} style={dlgS.chip}>
+    <img src={DL_LOGO} alt="" style={dlgS.chipMark} /><span><span style={dlgS.chipName}>After Pixels</span> {text}</span>
+  </button>
 );
 
 export const DlChatGptListing = () => {
@@ -378,11 +352,11 @@ export const DlChatGptListing = () => {
             <h1 style={dlgS.name}>After Pixels</h1>
             <button type="button" style={dlgS.blackPill}>Install plugin</button>
           </div>
-          <p style={dlgS.sub}>Daily puzzles and story games</p>
-          <div style={phone ? { ...dlgS.banner, gap: 16, padding: '32px 16px' } : dlgS.banner}>
-            {DLG_PROMPTS.map((p) => <DlgPill key={p} text={p} phone={phone} />)}
+          <p style={dlgS.sub}>By Harness Intent Ltd &bull; Daily puzzles and story games</p>
+          <div style={dlgS.chips}>
+            {DLG_PROMPTS.map((p) => <DlgChip key={p} text={p} />)}
           </div>
-          <p style={dlgS.desc}>{dlText(dlGames('ChatGPT'), DL_HEADS)}</p>
+          <p style={dlgS.desc}>{dlText(DL_DESC, DL_HEADS)}</p>
           <h2 style={dlgS.h2}>App</h2>
           <div style={dlgS.app}><span style={dlgS.appIcon}><img src={DL_LOGO} alt="" width="26" height="26" /></span>After Pixels</div>
           <h2 style={dlgS.h2}>Information</h2>
@@ -401,10 +375,99 @@ export const DlChatGptListing = () => {
   );
 };
 
+// ---- Grok Bot marketplace ----------------------------------------------------------
+// The form takes one 600-character "What it does" for Grok, Grok Bot and Cursor alike,
+// so it names no host. The page shows it under the name, then the developer, what the
+// plugin includes and its MCP server.
+const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
+  sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
+const DLX_WHAT = 'Play games in the chat with your AI. Crack a daily word puzzle, solve a mystery or take on a dice adventure. Your AI sets the scene and passes on your moves. The game holds the rules, the answers, the dice and your record, and every result comes from it. You need an After Pixels account, and you sign in when you connect. One account covers every game, and a game you start in one chat carries on in the next. Ask your AI what you can play, then name a game or the kind you want. Ask for the full rules at any time, and share your result without giving the answer away.';
+
+const dlxS = {
+  page: { flex: 1, minHeight: '100%', background: DLX.page, color: DLX.ink, font: '400 15px/1.5 ' + DLX.sans, WebkitFontSmoothing: 'antialiased' },
+  top: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 60, padding: '0 24px', borderBottom: '1px solid ' + DLX.line },
+  brand: { fontSize: 20, fontWeight: 600, letterSpacing: '-0.01em' },
+  topBtn: { height: 36, padding: '0 16px', borderRadius: 999, background: DLX.ink, color: DLX.page, border: 0, fontSize: 14, fontWeight: 500, cursor: 'pointer' },
+  col: { maxWidth: 880, margin: '0 auto', padding: '32px 24px 96px' },
+  colPhone: { padding: '24px 16px 64px' },
+  crumb: { display: 'inline-flex', alignItems: 'center', gap: 6, color: DLX.grey, fontSize: 14, textDecoration: 'none' },
+  head: { display: 'flex', gap: 20, alignItems: 'flex-start', marginTop: 28 },
+  tile: { width: 72, height: 72, flex: 'none', borderRadius: 16, background: '#1F1F1F', border: '1px solid ' + DLX.line, display: 'grid', placeItems: 'center' },
+  name: { margin: 0, fontSize: 32, fontWeight: 600, lineHeight: '40px', letterSpacing: '-0.01em' },
+  namePhone: { margin: '16px 0 0', fontSize: 26, fontWeight: 600, lineHeight: '32px' },
+  what: { margin: '8px 0 0', color: DLX.grey, fontSize: 15, lineHeight: '24px', maxWidth: '68ch', textWrap: 'pretty' },
+  act: { display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginTop: 24 },
+  add: { height: 40, padding: '0 18px', borderRadius: 999, background: DLX.ink, color: DLX.page, border: 0, fontSize: 15, fontWeight: 500, cursor: 'pointer' },
+  copy: { display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 0, padding: 0, color: DLX.grey, fontSize: 14, cursor: 'pointer' },
+  facts: { margin: '40px 0 0', borderTop: '1px solid ' + DLX.line },
+  row: { display: 'grid', gridTemplateColumns: '180px minmax(0,1fr)', gap: 16, alignItems: 'baseline', padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
+  rowPhone: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 4, padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
+  dt: { color: DLX.grey },
+  dd: { margin: 0, minWidth: 0 },
+  url: { fontFamily: DLX.mono, fontSize: 13, overflowWrap: 'anywhere' },
+};
+
+export const DlGrokListing = () => {
+  const phone = useDlPhone();
+  const rows = [
+    ['Developer', 'Harness Intent Ltd'],
+    ['What it includes', 'MCP server'],
+    ['MCP server', <span style={dlxS.url}>{DL_SERVER}</span>],
+  ];
+  return (
+    <main className="dl-page" style={dlxS.page} aria-label="Marketplace listing mock: Grok Bot">
+      <div style={dlxS.top}>
+        <span style={dlxS.brand}>Grok</span>
+        <button type="button" style={dlxS.topBtn}>Try Grok</button>
+      </div>
+      <div style={phone ? dlxS.colPhone : dlxS.col}>
+        <a href="#" onClick={dlNoGo} style={dlxS.crumb}>{dlIcon('back', 14, 1.8)}Bot Marketplace</a>
+        {phone ? (
+          <div style={{ marginTop: 24 }}>
+            <div style={dlxS.tile}><img src={DL_LOGO} alt="" width="48" height="48" /></div>
+            <h1 style={dlxS.namePhone}>After Pixels</h1>
+            <p style={dlxS.what}>{DLX_WHAT}</p>
+          </div>
+        ) : (
+          <div style={dlxS.head}>
+            <div style={dlxS.tile}><img src={DL_LOGO} alt="" width="48" height="48" /></div>
+            <div style={{ minWidth: 0 }}>
+              <h1 style={dlxS.name}>After Pixels</h1>
+              <p style={dlxS.what}>{DLX_WHAT}</p>
+            </div>
+          </div>
+        )}
+        <div style={dlxS.act}>
+          <button type="button" style={dlxS.add}>Add to Grok Bot</button>
+          <button type="button" style={dlxS.copy}>{dlIcon('link', 16)}Copy link</button>
+        </div>
+        <dl style={dlxS.facts}>
+          {rows.map(([k, v]) => (
+            <div key={k} style={phone ? dlxS.rowPhone : dlxS.row}><dt style={dlxS.dt}>{k}</dt><dd style={dlxS.dd}>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </main>
+  );
+};
+
+// ---- Muse ---------------------------------------------------------------------------
+// A slot only: the Muse listing is not written yet.
+export const DlMuseListing = () => (
+  <main className="dl-page" style={{ flex: 1, minHeight: '100%', display: 'grid', placeItems: 'center', background: '#F7F7F8', color: '#1C1C1E', font: '400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', padding: 24 }} aria-label="Marketplace listing mock: Muse">
+    <div style={{ maxWidth: 440, textAlign: 'center' }}>
+      <h1 style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>Muse listing</h1>
+      <p style={{ margin: '8px 0 0', color: '#6B6B70' }}>Not written yet.</p>
+    </div>
+  </main>
+);
+
 // Register entries, spread into KIT_STATE_REGISTER by app/states.jsx (absent ⇒ none).
 // Listed under the group Store listing in States.
 export const DL_STATES = [
   { group: 'Store listing', id: 'directory-listing-claude', label: 'Directory listing: Claude connector', stage: (c) => c.go('directory-claude') },
   { group: 'Store listing', id: 'directory-listing-chatgpt', label: 'Directory listing: ChatGPT plugin', stage: (c) => c.go('directory-chatgpt') },
+  { group: 'Store listing', id: 'directory-listing-grok', label: 'Directory listing: Grok Bot', stage: (c) => c.go('directory-grok') },
+  { group: 'Store listing', id: 'directory-listing-muse', label: 'Directory listing: Muse (not written yet)', stage: (c) => c.go('directory-muse') },
 ];
 

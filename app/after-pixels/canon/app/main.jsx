@@ -63,7 +63,7 @@ import { initGsDelveRuns } from './gs-delve-runs.jsx';
 import { useGs, gsScrollTop, GsCtx } from './gs-data.jsx';
 import { GsLegal, GsFullLoader, GsOffline, GsNotFound, GS_LOAD_MS, GsSpin, GsFooter } from './gs-site.jsx';
 import { GsTopBar, GsPlayPopup, GsDemoBar } from './gs-parts.jsx';
-import { DlClaudeListing, DlChatGptListing } from './directory-listings.jsx';
+import { DlClaudeListing, DlChatGptListing, DlGrokListing, DlMuseListing } from './directory-listings.jsx';
 import { GsSession } from './gs-session.jsx';
 import { DP_IDS } from './gs-where-chain-salvage.jsx';
 import { registerCasebook } from './gs-casebook.jsx';
@@ -158,6 +158,8 @@ const GsScreen = ({ name }) => {
     case 'offline': return <GsOffline />;
     case 'directory-claude': return DlClaudeListing ? <DlClaudeListing /> : null;
     case 'directory-chatgpt': return DlChatGptListing ? <DlChatGptListing /> : null;
+    case 'directory-grok': return DlGrokListing ? <DlGrokListing /> : null;
+    case 'directory-muse': return DlMuseListing ? <DlMuseListing /> : null;
     default: return <GsNotFound />;
   }
 };
@@ -454,9 +456,9 @@ GS_USER_DEFAULT = { username: 'MonaLaser', first: 'Mona', last: 'Lasker', locked
 // status: none | active | failed | ending. hadPass: has had the Pass before.
 GS_SUB_DEFAULT = { status: 'none', plan: 'monthly', hadPass: false, pending: null, renew: null };
 // Screens with their own frame (no shared top bar).
-GS_BARE = ['signup', 'signin', 'verify', 'username', 'recover', 'returning', 'checkout', 'update-card', 'loading', 'offline', 'directory-claude', 'directory-chatgpt', ...(GS_MORE_IDS || [])];
+GS_BARE = ['signup', 'signin', 'verify', 'username', 'recover', 'returning', 'checkout', 'update-card', 'loading', 'offline', 'directory-claude', 'directory-chatgpt', 'directory-grok', 'directory-muse', ...(GS_MORE_IDS || [])];
 // The directory listing mocks (app/directory-listings.jsx, droppable): no demo bar or play pop-up over them.
-GS_LISTING = ['directory-claude', 'directory-chatgpt', ...(GS_MORE_IDS || [])];
+GS_LISTING = ['directory-claude', 'directory-chatgpt', 'directory-grok', 'directory-muse', ...(GS_MORE_IDS || [])];
 // Screens that carry the site footer: everything except single-purpose screens (sign-in, sign-up, verify, recover, returning, checkout, update-card, loading, offline).
 // Not-found carries it too (KitApp). The auth screens carry the legal links in their own foot (GsAuthFrame).
 GS_FOOTER = ['home', 'games', 'library', 'delve', 'word', 'groups', 'mystery', ...DP_IDS, 'escape', 'casebook', 'hunter', 'barrow', 'pass', 'subscribe', 'legal', 'connect', 'history', 'session', 'account'];
@@ -469,7 +471,7 @@ GS_GUARDED = ['library', 'history', 'account', 'session'];
 GS_AUTH_ONLY = ['signup', 'signin', 'verify', 'username', 'recover', 'returning'];
 // Every route the app holds. Anything else is not-found, which carries no chrome.
 GS_ROUTES = ['home', 'signup', 'signin', 'verify', 'username', 'recover', 'returning', 'connect', 'games', 'library', 'delve', 'word', 'groups', 'mystery', ...DP_IDS, 'escape', 'casebook', 'hunter', 'barrow',
-  'session', 'history', 'pass', 'subscribe', 'checkout', 'update-card', 'account', 'legal', 'loading', 'offline', 'directory-claude', 'directory-chatgpt', ...(GS_MORE_IDS || [])];
+  'session', 'history', 'pass', 'subscribe', 'checkout', 'update-card', 'account', 'legal', 'loading', 'offline', 'directory-claude', 'directory-chatgpt', 'directory-grok', 'directory-muse', ...(GS_MORE_IDS || [])];
 // A page loads as a page on arrival: the top bar and footer stand, the content waits.
 // Back does not repeat the wait (the page was already loaded). Discover with its own route.load keeps its own states.
 GS_ARRIVES = ['games', 'library', 'history', 'session', 'pass', 'subscribe', 'account', 'delve', 'word', 'groups', 'mystery', ...DP_IDS, 'escape', 'casebook', 'hunter', 'barrow', ...(GS_MORE_IDS || [])];
