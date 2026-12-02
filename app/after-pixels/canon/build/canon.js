@@ -9336,17 +9336,6 @@ How it works
     line: "#262626",
     sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
   };
-  const DLX_WHAT = `Your AI does the talking. The game keeps the score.
-
-Daily puzzles and weekly adventures, played in Grok.
-
-• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.
-• A new dungeon crawl every week, with Grok as Game Master and you as the hero: Delve.
-
-• Add After Pixels once, then sign in or make an account.
-• Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels".
-• Tell Grok your move in your own words. The game plays it out.
-• Games save as you go, so you can carry on in a new chat.`;
   const DLX_TAGLINE = "Daily puzzles and weekly adventures, played in Grok.";
   const dlxS = {
     page: { flex: 1, minHeight: "100%", background: DLX.page, color: DLX.ink, font: "400 15px/1.5 " + DLX.sans, WebkitFontSmoothing: "antialiased" },
@@ -9368,7 +9357,6 @@ Daily puzzles and weekly adventures, played in Grok.
     link: { color: DLX.ink, textDecoration: "underline" },
     h2: { margin: "40px 0 0", fontSize: 16, fontWeight: 600, lineHeight: "24px" },
     server: { marginTop: 12, padding: "14px 16px", border: "1px solid " + DLX.line, borderRadius: 12, background: DLX.panel, fontSize: 14 },
-    submitted: { margin: "12px 0 0", color: DLX.grey, fontSize: 14, lineHeight: "22px", maxWidth: "68ch", whiteSpace: "pre-wrap" },
     facts: { margin: "40px 0 0", borderTop: "1px solid " + DLX.line },
     row: { display: "grid", gridTemplateColumns: "180px minmax(0,1fr)", gap: 16, alignItems: "baseline", padding: "14px 0", borderBottom: "1px solid " + DLX.line, fontSize: 14 },
     rowPhone: { display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 4, padding: "14px 0", borderBottom: "1px solid " + DLX.line, fontSize: 14 },
@@ -9382,7 +9370,7 @@ Daily puzzles and weekly adventures, played in Grok.
       ["Category", "Set by Grok"],
       ["Includes", "1 MCP server"]
     ];
-    return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: dlxS.page, "aria-label": "Marketplace listing mock: Grok Bot" }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.top }, /* @__PURE__ */ React$1.createElement("span", { style: dlxS.brand }, "Grok"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.topBtn }, "Try Grok")), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlxS.colPhone : dlxS.col }, /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.crumb }, dlIcon("back", 14, 1.8), "Plugin Marketplace"), phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 24 } }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.namePhone }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE)) : /* @__PURE__ */ React$1.createElement("div", { style: dlxS.head }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE))), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.act }, /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.add }, "Add to Grok Bot"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.copy }, dlIcon("link", 16), "Copy link")), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.help }, "Opens in Grok Bot on your desktop. Don’t have it? ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.link }, "Download")), /* @__PURE__ */ React$1.createElement("dl", { style: dlxS.facts }, rows.map(([k, v]) => /* @__PURE__ */ React$1.createElement("div", { key: k, style: phone ? dlxS.rowPhone : dlxS.row }, /* @__PURE__ */ React$1.createElement("dt", { style: dlxS.dt }, k), /* @__PURE__ */ React$1.createElement("dd", { style: dlxS.dd }, v)))), /* @__PURE__ */ React$1.createElement("h2", { style: dlxS.h2 }, "MCP servers"), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.server }, "After Pixels"), /* @__PURE__ */ React$1.createElement("h2", { style: dlxS.h2 }, "What it does"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.submitted }, DLX_WHAT)));
+    return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: dlxS.page, "aria-label": "Marketplace listing mock: Grok Bot" }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.top }, /* @__PURE__ */ React$1.createElement("span", { style: dlxS.brand }, "Grok"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.topBtn }, "Try Grok")), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlxS.colPhone : dlxS.col }, /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.crumb }, dlIcon("back", 14, 1.8), "Plugin Marketplace"), phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 24 } }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.namePhone }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE)) : /* @__PURE__ */ React$1.createElement("div", { style: dlxS.head }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE))), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.act }, /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.add }, "Add to Grok Bot"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.copy }, dlIcon("link", 16), "Copy link")), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.help }, "Opens in Grok Bot on your desktop. Don’t have it? ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.link }, "Download")), /* @__PURE__ */ React$1.createElement("dl", { style: dlxS.facts }, rows.map(([k, v]) => /* @__PURE__ */ React$1.createElement("div", { key: k, style: phone ? dlxS.rowPhone : dlxS.row }, /* @__PURE__ */ React$1.createElement("dt", { style: dlxS.dt }, k), /* @__PURE__ */ React$1.createElement("dd", { style: dlxS.dd }, v)))), /* @__PURE__ */ React$1.createElement("h2", { style: dlxS.h2 }, "MCP servers"), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.server }, "After Pixels")));
   };
   const DLM = {
     scrim: "rgba(0,0,0,0.4)",
@@ -9394,8 +9382,8 @@ Daily puzzles and weekly adventures, played in Grok.
   };
   const DLM_TAGLINE = "Daily puzzles and weekly adventures, played in Muse.";
   const DLM_BLOCKS = [
-    ["plugin", "Play with After Pixels", "A new puzzle every day and a new dungeon crawl every week. Tell Muse your move in your own words, and the game plays it out."],
-    ["link", "Sign in to play", "Connect, then sign in to After Pixels or make an account. Some games need the Pass."],
+    ["plugin", "Play with After Pixels", `A new puzzle every day, from a hidden word to a murder, and a new dungeon crawl every week. Say "Play After Pixels" to see today's games, then tell Muse your move in your own words.`],
+    ["link", "Sign in to play", "Connect, then sign in or make an account. You must be 18 or over to have an account. Some games need the Pass."],
     ["info", "Keep an eye on things", "Muse may take unexpected actions. Monitor it carefully."]
   ];
   const dlmS = {

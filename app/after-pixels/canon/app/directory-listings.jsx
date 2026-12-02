@@ -1,13 +1,13 @@
 // ============================================================================
 // Directory listings (PROTOTYPE REVIEW AID, not product UI). Droppable module.
 // Full-screen mocks of After Pixels' listing in each AI app marketplace: the Claude
-// connector directory, the ChatGPT plugins page, the Grok plugin marketplace, and a Muse
-// slot not yet written. Each is in its marketplace's own look (an exception to the
+// connector directory, the ChatGPT plugins page, the Grok plugin marketplace and Muse's
+// connector card. Each is in its marketplace's own look (an exception to the
 // design law for these routes only) and shows only what that page shows a person.
-// Listing text names no price or Pass and no one assistant, and speaks the platform's own
-// words: its hero, its grouping (daily puzzles, Delve's weekly run) and the phrases a player
-// types. It never counts or lists the games, so a game added needs no listing edit; Accuse
-// and Delve are named as examples, so retiring either one does.
+// Each listing names its own host and speaks the platform's own words: its slogan, the
+// daily puzzles and Delve's weekly run, and the phrases a player types. It names no price;
+// only Muse names the Pass, because Muse asks for plan limits before use. The shelf lists
+// the games by name, so a game released or retired needs a listing edit.
 // Absent ⇒ the routes render nothing and the register group is not there.
 // ============================================================================
 import React from 'react';
@@ -384,14 +384,14 @@ export const DlChatGptListing = () => {
 };
 
 // ---- Grok Bot marketplace ----------------------------------------------------------
-// The form takes one plain-text "What it does" of 600 characters at most. The text names
-// Grok, as the listing is submitted for Grok and Grok Bot only.
+// The form's one text field, "What it does, in a line or two", is what the page shows under
+// the name (the form's own preview, 2026-12-02); a live page carries no longer text. It
+// names Grok, as the listing is submitted for Grok and Grok Bot only.
 // The layout follows a live Grok plugin page: breadcrumb, name, a
 // one-line tagline, the Add button with its helper text, the facts rows, then the MCP
-// servers. Where Grok shows the full text is unconfirmed, so the mock also prints it.
+// servers.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_WHAT = 'Your AI does the talking. The game keeps the score.\n\nDaily puzzles and weekly adventures, played in Grok.\n\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, with Grok as Game Master and you as the hero: Delve.\n\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels".\n• Tell Grok your move in your own words. The game plays it out.\n• Games save as you go, so you can carry on in a new chat.';
 const DLX_TAGLINE = 'Daily puzzles and weekly adventures, played in Grok.';
 
 const dlxS = {
@@ -414,7 +414,6 @@ const dlxS = {
   link: { color: DLX.ink, textDecoration: 'underline' },
   h2: { margin: '40px 0 0', fontSize: 16, fontWeight: 600, lineHeight: '24px' },
   server: { marginTop: 12, padding: '14px 16px', border: '1px solid ' + DLX.line, borderRadius: 12, background: DLX.panel, fontSize: 14 },
-  submitted: { margin: '12px 0 0', color: DLX.grey, fontSize: 14, lineHeight: '22px', maxWidth: '68ch', whiteSpace: 'pre-wrap' },
   facts: { margin: '40px 0 0', borderTop: '1px solid ' + DLX.line },
   row: { display: 'grid', gridTemplateColumns: '180px minmax(0,1fr)', gap: 16, alignItems: 'baseline', padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
   rowPhone: { display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: 4, padding: '14px 0', borderBottom: '1px solid ' + DLX.line, fontSize: 14 },
@@ -465,8 +464,6 @@ export const DlGrokListing = () => {
         </dl>
         <h2 style={dlxS.h2}>MCP servers</h2>
         <div style={dlxS.server}>After Pixels</div>
-        <h2 style={dlxS.h2}>What it does</h2>
-        <p style={dlxS.submitted}>{DLX_WHAT}</p>
       </div>
     </main>
   );
@@ -478,15 +475,15 @@ export const DlGrokListing = () => {
 // (what Muse can do with the connector, how sign-in or approval works, a caution), two
 // lines of small print and a Connect button, read from live listings on 2026-12-02. The
 // submission form sits behind a developer login not yet made, so its fields and limits are
-// unknown. Muse asks a connector to disclose account and plan limits before use, so the
-// second block says an account is needed and some games need the Pass. The caution block
+// unknown. Muse asks a connector to disclose account, plan and age limits before use, so
+// the second block says an account is needed, its age and that some games need the Pass. The caution block
 // and the small print follow the wording every live listing shares.
 const DLM = { scrim: 'rgba(0,0,0,0.4)', card: '#FFFFFF', ink: '#1C1E21', grey: '#65676B', line: '#E4E6EB', blue: '#0866FF',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' };
 const DLM_TAGLINE = 'Daily puzzles and weekly adventures, played in Muse.';
 const DLM_BLOCKS = [
-  ['plugin', 'Play with After Pixels', 'A new puzzle every day and a new dungeon crawl every week. Tell Muse your move in your own words, and the game plays it out.'],
-  ['link', 'Sign in to play', 'Connect, then sign in to After Pixels or make an account. Some games need the Pass.'],
+  ['plugin', 'Play with After Pixels', 'A new puzzle every day, from a hidden word to a murder, and a new dungeon crawl every week. Say "Play After Pixels" to see today\'s games, then tell Muse your move in your own words.'],
+  ['link', 'Sign in to play', 'Connect, then sign in or make an account. You must be 18 or over to have an account. Some games need the Pass.'],
   ['info', 'Keep an eye on things', 'Muse may take unexpected actions. Monitor it carefully.'],
 ];
 const dlmS = {
