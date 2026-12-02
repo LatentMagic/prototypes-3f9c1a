@@ -183,6 +183,9 @@ const GsSetup = () => {
   // The page opens on the app a link asks for (gs.go('connect', { app })): the homepage's tiles use it. Without one, the first app.
   const asked = gs.route.app && gsApp(gs.route.app) && !gsApp(gs.route.app).sub ? gs.route.app : 'chatgpt';
   const [tile, setTile] = React.useState(asked);
+  // A double-click on a home tile lands its second click on this picker; picks in the first half-second after arriving are dropped.
+  const born = React.useRef(Date.now());
+  const pick = (v) => { if (Date.now() - born.current > 500) setTile(v); };
   const [sub, setSub] = React.useState('grokbot');
   const t = gsApp(tile || 'chatgpt'); const a = gsApp(t.subs ? sub : t.id);
   const listing = a.listed ? GS_LISTING_CARD[a.id] : null;
@@ -191,7 +194,7 @@ const GsSetup = () => {
   const ask = 'Which app do you use?';
   const apps = GS_APPS.filter((x) => !x.sub).map((x) => ({ id: x.id, label: x.name, icon: <GsAiLogo ai={x.id} size={32} /> }));
   return (
-    <DS.NotchPicker className="gs-stack-md" label={ask} options={apps} row={{ title: 'Setup', sub: ask }} value={tile} onChange={setTile} closable panelProps={{ className: 'hw-pick', 'aria-live': 'polite' }}>
+    <DS.NotchPicker className="gs-stack-md" label={ask} options={apps} row={{ title: 'Setup', sub: ask }} value={tile} onChange={pick} closable panelProps={{ className: 'hw-pick', 'aria-live': 'polite' }}>
       <DS.Card className="hw-pick-card">
         <div className="hw-pick-head">
           {listing ? <h3 className="mcp-t-card">Available in {a.name}</h3>
