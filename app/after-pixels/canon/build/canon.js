@@ -9134,7 +9134,8 @@
   };
   const GsPlayPopup = () => /* @__PURE__ */ React$1.createElement(GsPlayDialog, null);
   const DL_PHONE = 768;
-  const DL_LOGO = "assets/logo.svg";
+  const DL_ICON = "assets/app-store-icon-1024.png";
+  const dlIconImg = (size, radius) => /* @__PURE__ */ React$1.createElement("img", { src: DL_ICON, alt: "", width: size, height: size, style: { display: "block", width: size, height: size, borderRadius: radius } });
   (function dlHead() {
     if (document.getElementById("dl-head")) return;
     const l = document.createElement("link");
@@ -9172,8 +9173,22 @@
     return gs.width < DL_PHONE;
   };
   const dlText = (text, heads) => text.split("\n").map((l, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: i }, i > 0 ? "\n" : null, heads.includes(l) ? /* @__PURE__ */ React$1.createElement("strong", { style: { fontWeight: 600 } }, l) : l));
-  const DL_HEADS = ["WHAT YOU CAN PLAY", "HOW IT WORKS"];
-  const dlGames = (ai) => "Games you play with your AI assistant. Crack today's puzzle, solve a mystery, go on an adventure. You make the moves; the game holds the rules. " + ai + " does the talking: it sets the scene, plays the characters and follows what you say. The game keeps the score. It holds the rules, the dice and your record, so " + ai + " can't bend the rules or fudge a roll.\n\nYou need an After Pixels account to play. Sign in when you connect. One connection covers every game in the library, and a game you start in one chat carries on in the next.\n\nWHAT YOU CAN PLAY\n• Daily puzzles. A new word puzzle every day.\n• Mysteries. Read the clues, question the people involved and name who did it.\n• Adventures. Explore, take risks and let the dice decide what happens.\n\nHOW IT WORKS\n• Ask " + ai + " what you can play. It lists every game in the library today, how often each one has something new, and how far you have got.\n• Name a game to start it, or ask for the kind of game you want.\n• Every guess, roll and move goes to the game, which decides what happens and keeps count. " + ai + " describes what happened.\n• When you finish, share your result without giving the answer away.";
+  const DL_HEADS = ["What you can play", "How it works"];
+  const dlDesc = (host) => `Your AI does the talking. The game keeps the score.
+
+Daily puzzles and weekly adventures, played in ${host}.
+
+What you can play
+• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.
+• A new dungeon crawl every week, with ${host} as Game Master and you as the hero: Delve.
+
+How it works
+• Add After Pixels once, then sign in or make an account.
+• Type "Play After Pixels" to see today's games, or name one: "Play Delve on After Pixels".
+• Tell ${host} your move in your own words. The game plays it out.
+• Games save as you go, so you can carry on in a new chat.`;
+  const DL_SITE = "https://www.afterpixels.com";
+  const DL_SERVER = "https://play.afterpixels.com";
   const DLC = {
     page: "#F9F9F7",
     head: "#FCFCFB",
@@ -9188,9 +9203,8 @@
     serif: '"Source Serif 4", Georgia, serif',
     mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
   };
-  const DLC_ONELINER = "Your AI does the talking. The game keeps the score. Play daily puzzles, mysteries and dice adventures in the chat.";
-  const DLC_TOOLS = ["games_library", "games_start", "games_move", "games_read", "games_look", "games_manual", "games_hint", "games_share", "games_stop", "games_abandon"];
-  const DLC_GALLERY = [["word", "Guess"], ["casebook", "Casebook"], ["barrow", "The Barrow of Hollowmere"]];
+  const DLC_ONELINER = "Daily puzzles and weekly adventures, played in Claude.";
+  const DLC_TOOLS = ["games_abandon", "games_editions", "games_hint", "games_library", "games_look", "games_manual", "games_move", "games_read", "games_share", "games_start", "games_stop"];
   const dlcS = {
     page: { minHeight: "100%", flex: 1, background: DLC.page, color: DLC.ink, font: "400 16px/1.5 " + DLC.sans, WebkitFontSmoothing: "antialiased" },
     head: { background: DLC.head, height: 52, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 24px" },
@@ -9204,7 +9218,7 @@
     back: { display: "inline-flex", alignItems: "center", gap: 8, fontSize: 15, color: DLC.ink, textDecoration: "none", marginTop: 28 },
     titleGrid: { display: "grid", gridTemplateColumns: "minmax(0,1fr) 288px", columnGap: 32, alignItems: "center", marginTop: 16, paddingBottom: 28, borderBottom: "1px solid " + DLC.line },
     titleLeft: { display: "flex", gap: 20, alignItems: "center", minWidth: 0 },
-    tile: { width: 80, height: 80, flex: "none", background: "#fff", border: "1px solid " + DLC.line, borderRadius: 8, display: "grid", placeItems: "center" },
+    tile: { width: 80, height: 80, flex: "none", borderRadius: 8, overflow: "hidden" },
     nameRow: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" },
     name: { margin: 0, fontFamily: DLC.serif, fontWeight: 400, fontSize: 44, lineHeight: 1.1, letterSpacing: "-0.01em" },
     namePhone: { margin: 0, fontFamily: DLC.serif, fontWeight: 400, fontSize: 24, lineHeight: 1.2 },
@@ -9217,13 +9231,9 @@
     a: { color: DLC.link, textDecoration: "underline", textUnderlineOffset: 3 },
     body: { display: "grid", gridTemplateColumns: "minmax(0,1fr) 288px", columnGap: 32, marginTop: 36 },
     desc: { margin: 0, whiteSpace: "pre-wrap", fontSize: 16, lineHeight: "26px", textWrap: "pretty" },
-    gallery: { display: "flex", gap: 16, overflowX: "auto", marginTop: 56, paddingBottom: 4, scrollSnapType: "x mandatory", overscrollBehaviorX: "contain" },
-    card: { flex: "0 0 calc((100% - 16px) / 2)", minWidth: 0, scrollSnapAlign: "start", background: "#fff", border: "1px solid " + DLC.line, borderRadius: 16, padding: 8, boxShadow: "0 1px 2px rgba(0,0,0,0.04)" },
-    arrows: { display: "flex", gap: 8, marginTop: 16 },
-    arrowBtn: { width: 32, height: 32, display: "grid", placeItems: "center", background: "none", border: 0, borderRadius: 6, cursor: "pointer" },
     toolsH: { margin: "64px 0 20px", fontSize: 22, fontWeight: 400, lineHeight: "28px" },
-    tools: { display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "repeat(5, auto)", gridAutoFlow: "column", gap: "8px 16px", justifyItems: "start" },
-    toolsPhone: { display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gridTemplateRows: "repeat(5, auto)", gridAutoFlow: "column", gap: "8px 16px", justifyItems: "start" },
+    tools: { display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "repeat(6, auto)", gridAutoFlow: "column", gap: "8px 16px", justifyItems: "start" },
+    toolsPhone: { display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gridTemplateRows: "repeat(6, auto)", gridAutoFlow: "column", gap: "8px 16px", justifyItems: "start" },
     tool: { background: DLC.chip, borderRadius: 6, padding: "4px 12px", fontSize: 14, lineHeight: "20px", color: DLC.grey, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
     facts: { display: "flex", flexDirection: "column", gap: 24 },
     label: { fontSize: 13, lineHeight: "16px", letterSpacing: "0.04em", textTransform: "uppercase", color: DLC.label, marginBottom: 6 },
@@ -9246,31 +9256,18 @@
     const made = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "Made by" }, /* @__PURE__ */ React$1.createElement(DlcOut, null, "Harness Intent Ltd"));
     const cats = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "Categories" }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.chips }, /* @__PURE__ */ React$1.createElement("span", { style: dlcS.chip }, "Games"), /* @__PURE__ */ React$1.createElement("span", { style: dlcS.chip }, "Problems & puzzles")));
     const sign = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "Sign-in" }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.value }, "Required"));
-    const url = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "Connector URL" }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.url }, "https://play.afterpixels.com"));
-    const more = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "More info" }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.more }, /* @__PURE__ */ React$1.createElement(DlcOut, { title: "<domain>/how-it-works" }, "Documentation"), /* @__PURE__ */ React$1.createElement(DlcOut, { title: "support@afterpixels.com" }, "Support"), /* @__PURE__ */ React$1.createElement(DlcOut, { title: "<domain>/privacy" }, "Privacy Policy")));
-    if (phone) return /* @__PURE__ */ React$1.createElement("div", { style: dlcS.factsPhone }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.facts }, made, cats, sign), /* @__PURE__ */ React$1.createElement("div", { style: dlcS.facts }, url, more));
-    return /* @__PURE__ */ React$1.createElement("div", { style: dlcS.facts }, made, cats, sign, url, more);
-  };
-  const DlcGallery = ({ phone }) => {
-    const row = React$1.useRef(null);
-    const [ends, setEnds] = React$1.useState([true, false]);
-    const onScroll = () => {
-      const el = row.current;
-      if (el) setEnds([el.scrollLeft < 4, el.scrollLeft + el.clientWidth > el.scrollWidth - 4]);
-    };
-    const step = (d) => {
-      const el = row.current;
-      if (el) el.scrollBy({ left: d * (el.firstChild ? el.firstChild.offsetWidth + 16 : 300), behavior: "smooth" });
-    };
-    return /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("div", { ref: row, onScroll, className: "dl-scroll", style: phone ? { ...dlcS.gallery, marginTop: 40 } : dlcS.gallery }, DLC_GALLERY.map(([id, name]) => /* @__PURE__ */ React$1.createElement("div", { key: id, style: phone ? { ...dlcS.card, flex: "0 0 calc(100% - 24px)" } : dlcS.card }, /* @__PURE__ */ React$1.createElement(GsChatPic, { turns: GS_CHATS[id][1].turns, width: 640, height: 262, label: name + " being played in a chat" })))), /* @__PURE__ */ React$1.createElement("div", { style: dlcS.arrows }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Previous", disabled: ends[0], style: { ...dlcS.arrowBtn, opacity: ends[0] ? 0.3 : 1, cursor: ends[0] ? "default" : "pointer" }, onClick: () => step(-1) }, dlIcon("prev", 18)), /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Next", disabled: ends[1], style: { ...dlcS.arrowBtn, opacity: ends[1] ? 0.3 : 1, cursor: ends[1] ? "default" : "pointer" }, onClick: () => step(1) }, dlIcon("next", 18))));
+    const added = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "Date added" }, /* @__PURE__ */ React$1.createElement("div", { style: { ...dlcS.value, color: DLC.grey } }, "Set when published"));
+    const url = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "Connector URL" }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.url }, DL_SERVER));
+    const more = /* @__PURE__ */ React$1.createElement(DlcFact, { label: "More info" }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.more }, /* @__PURE__ */ React$1.createElement(DlcOut, { title: DL_SITE + "/how-it-works" }, "Documentation"), /* @__PURE__ */ React$1.createElement(DlcOut, { title: "support@afterpixels.com" }, "Support"), /* @__PURE__ */ React$1.createElement(DlcOut, { title: DL_SITE + "/privacy" }, "Privacy Policy")));
+    if (phone) return /* @__PURE__ */ React$1.createElement("div", { style: dlcS.factsPhone }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.facts }, made, cats, sign), /* @__PURE__ */ React$1.createElement("div", { style: dlcS.facts }, added, url, more));
+    return /* @__PURE__ */ React$1.createElement("div", { style: dlcS.facts }, made, cats, sign, added, url, more);
   };
   const DlcTools = ({ phone }) => /* @__PURE__ */ React$1.createElement("section", null, /* @__PURE__ */ React$1.createElement("h2", { style: phone ? { ...dlcS.toolsH, marginTop: 48 } : dlcS.toolsH }, "Tools"), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlcS.toolsPhone : dlcS.tools }, DLC_TOOLS.map((t) => /* @__PURE__ */ React$1.createElement("span", { key: t, style: dlcS.tool }, t))));
   const DlClaudeListing = () => {
     const phone = useDlPhone();
     const notice = /* @__PURE__ */ React$1.createElement("div", { style: phone ? { ...dlcS.notice, marginTop: 28, padding: "16px 16px" } : dlcS.notice }, /* @__PURE__ */ React$1.createElement("span", { style: dlcS.noticeIcon }, dlIcon("info", 16)), /* @__PURE__ */ React$1.createElement("p", { style: { margin: 0 } }, "Community connectors have undergone automated reviews but aren’t verified by Anthropic. We don’t control the tools they make available and can’t guarantee they’ll work as intended or won’t change, so only connect developers you trust. ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlcS.a }, "Learn more"), "."));
-    const desc = /* @__PURE__ */ React$1.createElement("p", { style: dlcS.desc }, dlText(dlGames("Claude"), DL_HEADS));
-    const logo = (size) => /* @__PURE__ */ React$1.createElement("img", { src: DL_LOGO, alt: "", width: size, height: size, style: { display: "block" } });
-    return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: dlcS.page, "aria-label": "Directory listing mock: Claude connector" }, phone ? /* @__PURE__ */ React$1.createElement("header", { style: dlcS.headPhone }, /* @__PURE__ */ React$1.createElement("div", { style: { display: "flex", alignItems: "center", gap: 24 } }, /* @__PURE__ */ React$1.createElement("span", { style: dlcS.brand }, /* @__PURE__ */ React$1.createElement(DlClaudeMark, null), "Claude"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.signIn }, "Sign in")), /* @__PURE__ */ React$1.createElement("div", { style: { display: "flex", justifyContent: "flex-end", padding: "8px 22px 8px 0" } }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Copy link", style: dlcS.copy }, dlIcon("link", 20)))) : /* @__PURE__ */ React$1.createElement("header", { style: dlcS.head }, /* @__PURE__ */ React$1.createElement("span", { style: dlcS.brand }, /* @__PURE__ */ React$1.createElement(DlClaudeMark, null), "Claude"), /* @__PURE__ */ React$1.createElement("div", { style: dlcS.headRight }, /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.copy }, dlIcon("link", 18), "Copy link"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.signIn }, "Sign in"))), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlcS.colPhone : dlcS.col }, /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: phone ? { ...dlcS.back, marginTop: 20 } : dlcS.back }, dlIcon("back", 16, 1.8), "Directory"), phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 16, paddingBottom: 28, borderBottom: "1px solid " + DLC.line } }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.tile }, logo(56)), /* @__PURE__ */ React$1.createElement("div", { style: { ...dlcS.nameRow, marginTop: 16 } }, /* @__PURE__ */ React$1.createElement("h1", { style: dlcS.namePhone }, "After Pixels"), /* @__PURE__ */ React$1.createElement("span", { style: dlcS.tagPhone }, "Community")), /* @__PURE__ */ React$1.createElement("p", { style: dlcS.oneLiner }, DLC_ONELINER), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: { ...dlcS.add, marginTop: 16 } }, "Sign in to add")) : /* @__PURE__ */ React$1.createElement("div", { style: dlcS.titleGrid }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.titleLeft }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.tile }, logo(56)), /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.nameRow }, /* @__PURE__ */ React$1.createElement("h1", { style: dlcS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("span", { style: dlcS.tag }, "Community")), /* @__PURE__ */ React$1.createElement("p", { style: dlcS.oneLiner }, DLC_ONELINER))), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.add }, "Sign in to add")), notice, phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 36 } }, desc, /* @__PURE__ */ React$1.createElement(DlcGallery, { phone: true }), /* @__PURE__ */ React$1.createElement(DlcTools, { phone: true }), /* @__PURE__ */ React$1.createElement("hr", { style: dlcS.rule }), /* @__PURE__ */ React$1.createElement(DlcFacts, { phone: true })) : /* @__PURE__ */ React$1.createElement("div", { style: dlcS.body }, /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, desc, /* @__PURE__ */ React$1.createElement(DlcGallery, null), /* @__PURE__ */ React$1.createElement(DlcTools, null)), /* @__PURE__ */ React$1.createElement("aside", null, /* @__PURE__ */ React$1.createElement(DlcFacts, null)))), /* @__PURE__ */ React$1.createElement("p", { style: dlcS.foot }, "Submission to the Directory is governed by the ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlcS.footA }, "Software Directory Terms"), "; use of Connectors is governed by your ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlcS.footA }, "relevant terms"), "."));
+    const desc = /* @__PURE__ */ React$1.createElement("p", { style: dlcS.desc }, dlText(dlDesc("Claude"), DL_HEADS));
+    return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: dlcS.page, "aria-label": "Directory listing mock: Claude connector" }, phone ? /* @__PURE__ */ React$1.createElement("header", { style: dlcS.headPhone }, /* @__PURE__ */ React$1.createElement("div", { style: { display: "flex", alignItems: "center", gap: 24 } }, /* @__PURE__ */ React$1.createElement("span", { style: dlcS.brand }, /* @__PURE__ */ React$1.createElement(DlClaudeMark, null), "Claude"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.signIn }, "Sign in")), /* @__PURE__ */ React$1.createElement("div", { style: { display: "flex", justifyContent: "flex-end", padding: "8px 22px 8px 0" } }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Copy link", style: dlcS.copy }, dlIcon("link", 20)))) : /* @__PURE__ */ React$1.createElement("header", { style: dlcS.head }, /* @__PURE__ */ React$1.createElement("span", { style: dlcS.brand }, /* @__PURE__ */ React$1.createElement(DlClaudeMark, null), "Claude"), /* @__PURE__ */ React$1.createElement("div", { style: dlcS.headRight }, /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.copy }, dlIcon("link", 18), "Copy link"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.signIn }, "Sign in"))), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlcS.colPhone : dlcS.col }, /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: phone ? { ...dlcS.back, marginTop: 20 } : dlcS.back }, dlIcon("back", 16, 1.8), "Directory"), phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 16, paddingBottom: 28, borderBottom: "1px solid " + DLC.line } }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.tile }, dlIconImg(80, 8)), /* @__PURE__ */ React$1.createElement("div", { style: { ...dlcS.nameRow, marginTop: 16 } }, /* @__PURE__ */ React$1.createElement("h1", { style: dlcS.namePhone }, "After Pixels"), /* @__PURE__ */ React$1.createElement("span", { style: dlcS.tagPhone }, "Community")), /* @__PURE__ */ React$1.createElement("p", { style: dlcS.oneLiner }, DLC_ONELINER), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: { ...dlcS.add, marginTop: 16 } }, "Sign in to add")) : /* @__PURE__ */ React$1.createElement("div", { style: dlcS.titleGrid }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.titleLeft }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.tile }, dlIconImg(80, 8)), /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React$1.createElement("div", { style: dlcS.nameRow }, /* @__PURE__ */ React$1.createElement("h1", { style: dlcS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("span", { style: dlcS.tag }, "Community")), /* @__PURE__ */ React$1.createElement("p", { style: dlcS.oneLiner }, DLC_ONELINER))), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlcS.add }, "Sign in to add")), notice, phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 36 } }, desc, /* @__PURE__ */ React$1.createElement(DlcTools, { phone: true }), /* @__PURE__ */ React$1.createElement("hr", { style: dlcS.rule }), /* @__PURE__ */ React$1.createElement(DlcFacts, { phone: true })) : /* @__PURE__ */ React$1.createElement("div", { style: dlcS.body }, /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, desc, /* @__PURE__ */ React$1.createElement(DlcTools, null)), /* @__PURE__ */ React$1.createElement("aside", null, /* @__PURE__ */ React$1.createElement(DlcFacts, null)))), /* @__PURE__ */ React$1.createElement("p", { style: dlcS.foot }, "Submission to the Directory is governed by the ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlcS.footA }, "Software Directory Terms"), "; use of Connectors is governed by your ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlcS.footA }, "relevant terms"), "."));
   };
   const DLG = {
     ink: "#0D0D0D",
@@ -9280,8 +9277,8 @@
     blue: "#1F43B1",
     sans: '-apple-system, BlinkMacSystemFont, Inter, "Segoe UI", Helvetica, Arial, sans-serif'
   };
-  const DLG_PROMPTS = ["What can I play today?", "Give me today's word puzzle.", "I want a mystery to solve."];
-  const DLG_INFO = [["Developer", "Harness Intent Ltd"], ["Category", "Entertainment"], ["Website", null, "<domain>"], ["Version", "1.0.0"], ["Privacy Policy", null, "<domain>/privacy"], ["Terms of Service", null, "<domain>/terms"]];
+  const DLG_PROMPTS = ["Play After Pixels and show me today's games", "Play Accuse on After Pixels", "Play Delve on After Pixels"];
+  const DLG_INFO = [["Developer", "Harness Intent Ltd"], ["Category", "Entertainment"], ["Website", null, DL_SITE], ["Version", "0.1.0"], ["Privacy Policy", null, DL_SITE + "/privacy"], ["Terms of Service", null, DL_SITE + "/terms"]];
   const dlgS = {
     page: { flex: 1, minHeight: "100%", display: "flex", background: "#fff", color: DLG.ink, font: "400 15px/1.4 " + DLG.sans, WebkitFontSmoothing: "antialiased" },
     side: { width: 260, flex: "none", borderRight: "1px solid " + DLG.line, position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", padding: "20px 12px 20px" },
@@ -9303,31 +9300,18 @@
     blackPill: { height: 40, padding: "0 18px", borderRadius: 999, background: DLG.ink, color: "#fff", border: 0, fontSize: 15, fontWeight: 500, cursor: "pointer", flex: "none" },
     col: { width: "100%", maxWidth: 776, margin: "0 auto", padding: "36px 18px 96px" },
     colPhone: { padding: "4px 16px 64px" },
-    tile: { width: 56, height: 56, borderRadius: 12, border: "1px solid " + DLG.line, display: "grid", placeItems: "center", background: "#fff" },
+    tile: { width: 56, height: 56, borderRadius: 12, overflow: "hidden" },
     nameRow: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, marginTop: 40 },
     name: { margin: 0, fontSize: 28, fontWeight: 600, lineHeight: "34px", letterSpacing: "-0.01em" },
     sub: { margin: "4px 0 0", fontSize: 15, color: DLG.grey },
-    banner: {
-      margin: "24px 8px 0",
-      borderRadius: 20,
-      minHeight: 228,
-      padding: "28px 16px",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 16,
-      background: "radial-gradient(ellipse 40% 30% at 32% 22%, rgba(255,255,255,0.55), transparent 70%), radial-gradient(ellipse 30% 30% at 82% 92%, rgba(255,255,255,0.5), transparent 70%), linear-gradient(90deg, #AACCF2 0%, #BCC8F4 50%, #C8C4F6 100%)"
-    },
-    pill: { display: "flex", alignItems: "center", gap: 8, minHeight: 44, padding: "8px 8px 8px 8px", borderRadius: 999, background: "rgba(255,255,255,0.82)", fontSize: 16, lineHeight: "24px", maxWidth: "100%" },
-    pillPhone: { display: "flex", alignItems: "center", gap: 8, padding: "8px 8px 8px 8px", borderRadius: 12, background: "rgba(255,255,255,0.82)", fontSize: 16, lineHeight: "24px", width: "100%", maxWidth: 240 },
-    pillMark: { width: 20, height: 20, verticalAlign: "-4px", marginRight: 4, display: "inline-block" },
-    pillName: { color: DLG.blue, fontWeight: 500 },
-    go: { width: 28, height: 28, borderRadius: 999, background: "#D9D9DE", display: "grid", placeItems: "center", flex: "none", border: 0, padding: 0, cursor: "pointer" },
+    chips: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 24 },
+    chip: { display: "inline-flex", alignItems: "center", gap: 6, minHeight: 36, padding: "6px 14px 6px 10px", borderRadius: 999, border: "1px solid " + DLG.line, background: "#fff", fontSize: 14, lineHeight: "20px", cursor: "pointer", textAlign: "left", maxWidth: "100%" },
+    chipMark: { flex: "none", display: "block" },
+    chipName: { color: DLG.blue, fontWeight: 500 },
     desc: { margin: "28px 0 0", whiteSpace: "pre-wrap", fontSize: 14, lineHeight: "18px", color: DLG.grey, textWrap: "pretty" },
     h2: { margin: "48px 0 16px", fontSize: 15, fontWeight: 600 },
     app: { display: "flex", alignItems: "center", gap: 12, fontSize: 14 },
-    appIcon: { width: 40, height: 40, borderRadius: 999, border: "1px solid " + DLG.line, display: "grid", placeItems: "center", background: "#fff" },
+    appIcon: { width: 40, height: 40, flex: "none", borderRadius: 999, overflow: "hidden" },
     table: { borderTop: "1px solid " + DLG.line, margin: 0 },
     row: { display: "grid", gridTemplateColumns: "160px minmax(0,1fr)", alignItems: "center", minHeight: 45, borderBottom: "1px solid " + DLG.line, fontSize: 14 },
     dt: { color: DLG.grey },
@@ -9339,14 +9323,95 @@
   const DlGptMark = () => /* @__PURE__ */ React$1.createElement("svg", { width: "26", height: "26", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.5", "aria-hidden": "true" }, [0, 60, 120, 180, 240, 300].map((a) => /* @__PURE__ */ React$1.createElement("ellipse", { key: a, cx: "12", cy: "7.2", rx: "3.4", ry: "5", transform: "rotate(" + a + " 12 12)" })));
   const DlgItem = ({ icon, sel, children }) => /* @__PURE__ */ React$1.createElement("button", { type: "button", style: sel ? { ...dlgS.item, ...dlgS.itemSel } : dlgS.item, "aria-current": sel ? "page" : void 0 }, dlIcon(icon, 20, 1.6), children);
   const DlgSidebar = () => /* @__PURE__ */ React$1.createElement("nav", { style: dlgS.side, "aria-label": "ChatGPT sidebar (mock)" }, /* @__PURE__ */ React$1.createElement("div", { style: dlgS.sideTop }, /* @__PURE__ */ React$1.createElement(DlGptMark, null), /* @__PURE__ */ React$1.createElement("div", { style: dlgS.sideIcons }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Search", style: dlgS.iconBtn }, dlIcon("search", 20)), /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Close sidebar", style: dlgS.iconBtn }, dlIcon("panel", 20)))), /* @__PURE__ */ React$1.createElement("div", { style: dlgS.nav }, /* @__PURE__ */ React$1.createElement(DlgItem, { icon: "pen" }, "New chat"), /* @__PURE__ */ React$1.createElement(DlgItem, { icon: "images" }, "Images"), /* @__PURE__ */ React$1.createElement(DlgItem, { icon: "plugin", sel: true }, "Plugins"), /* @__PURE__ */ React$1.createElement(DlgItem, { icon: "scope" }, "Deep research")), /* @__PURE__ */ React$1.createElement("div", { style: dlgS.sideFoot }, /* @__PURE__ */ React$1.createElement(DlgItem, { icon: "plans" }, "See plans and pricing"), /* @__PURE__ */ React$1.createElement(DlgItem, { icon: "gear" }, "Settings"), /* @__PURE__ */ React$1.createElement(DlgItem, { icon: "help" }, "Help"), /* @__PURE__ */ React$1.createElement("div", { style: dlgS.tailor }, /* @__PURE__ */ React$1.createElement("p", { style: dlgS.tailorH }, "Get responses tailored to you"), /* @__PURE__ */ React$1.createElement("p", { style: dlgS.tailorP }, "Log in to get answers based on saved chats, plus create images and upload files."), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlgS.outPill }, "Log in"))));
-  const DlgPill = ({ text, phone }) => /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlgS.pillPhone : dlgS.pill }, /* @__PURE__ */ React$1.createElement("span", { style: { flex: phone ? 1 : "none", paddingLeft: 4 } }, /* @__PURE__ */ React$1.createElement("img", { src: DL_LOGO, alt: "", style: dlgS.pillMark }), /* @__PURE__ */ React$1.createElement("span", { style: dlgS.pillName }, "After Pixels"), " ", text), /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Send: " + text, style: dlgS.go }, dlIcon("arrow", 14, 2)));
+  const DlgChip = ({ text }) => /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Try: After Pixels " + text, style: dlgS.chip }, /* @__PURE__ */ React$1.createElement("span", { style: dlgS.chipMark }, dlIconImg(18, 4)), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("span", { style: dlgS.chipName }, "After Pixels"), " ", text));
   const DlChatGptListing = () => {
     const phone = useDlPhone();
-    return /* @__PURE__ */ React$1.createElement("div", { className: "dl-page", style: dlgS.page }, !phone && /* @__PURE__ */ React$1.createElement(DlgSidebar, null), /* @__PURE__ */ React$1.createElement("main", { style: dlgS.main, "aria-label": "Plugin listing mock: ChatGPT" }, /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlgS.topPhone : dlgS.top }, /* @__PURE__ */ React$1.createElement("div", { style: { display: "flex", alignItems: "center", gap: 16 } }, phone && /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Open sidebar", style: dlgS.iconBtn }, dlIcon("panel", 20)), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlgS.crumb }, dlIcon("prev", 14, 2), "Plugins")), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: phone ? { ...dlgS.blackPill, height: 32, padding: "0 12px", fontSize: 14 } : dlgS.blackPill }, "Log in")), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlgS.colPhone : dlgS.col }, /* @__PURE__ */ React$1.createElement("div", { style: dlgS.tile }, /* @__PURE__ */ React$1.createElement("img", { src: DL_LOGO, alt: "", width: "40", height: "40" })), /* @__PURE__ */ React$1.createElement("div", { style: phone ? { ...dlgS.nameRow, marginTop: 36 } : dlgS.nameRow }, /* @__PURE__ */ React$1.createElement("h1", { style: dlgS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlgS.blackPill }, "Install plugin")), /* @__PURE__ */ React$1.createElement("p", { style: dlgS.sub }, "Daily puzzles and story games"), /* @__PURE__ */ React$1.createElement("div", { style: phone ? { ...dlgS.banner, gap: 16, padding: "32px 16px" } : dlgS.banner }, DLG_PROMPTS.map((p) => /* @__PURE__ */ React$1.createElement(DlgPill, { key: p, text: p, phone }))), /* @__PURE__ */ React$1.createElement("p", { style: dlgS.desc }, dlText(dlGames("ChatGPT"), DL_HEADS)), /* @__PURE__ */ React$1.createElement("h2", { style: dlgS.h2 }, "App"), /* @__PURE__ */ React$1.createElement("div", { style: dlgS.app }, /* @__PURE__ */ React$1.createElement("span", { style: dlgS.appIcon }, /* @__PURE__ */ React$1.createElement("img", { src: DL_LOGO, alt: "", width: "26", height: "26" })), "After Pixels"), /* @__PURE__ */ React$1.createElement("h2", { style: dlgS.h2 }, "Information"), /* @__PURE__ */ React$1.createElement("dl", { style: dlgS.table }, DLG_INFO.map(([k, v, t]) => /* @__PURE__ */ React$1.createElement("div", { key: k, style: phone ? { ...dlgS.row, gridTemplateColumns: "162px minmax(0,1fr)" } : dlgS.row }, /* @__PURE__ */ React$1.createElement("dt", { style: dlgS.dt }, k), /* @__PURE__ */ React$1.createElement("dd", { style: dlgS.dd }, v || /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, title: t, "aria-label": k + " (" + t + ")", style: dlgS.ext }, dlIcon("ext", 18, 1.7)))))), /* @__PURE__ */ React$1.createElement("p", { style: dlgS.notice }, "When connected to After Pixels, ChatGPT may share relevant chats and memories with this app to help provide context for your requests. After Pixels's use of this data is subject to their ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "terms"), " and ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "privacy policy"), ". If you have ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "Memory"), " enabled, data from the app may be used to proactively provide helpful information or suggestions. ChatGPT always respects your training data preferences, including for data from connected apps. Use of apps may come with ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "elevated risk"), ". You can manage your preferences or disconnect from apps anytime in your settings. ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "Learn more")))));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "dl-page", style: dlgS.page }, !phone && /* @__PURE__ */ React$1.createElement(DlgSidebar, null), /* @__PURE__ */ React$1.createElement("main", { style: dlgS.main, "aria-label": "Plugin listing mock: ChatGPT" }, /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlgS.topPhone : dlgS.top }, /* @__PURE__ */ React$1.createElement("div", { style: { display: "flex", alignItems: "center", gap: 16 } }, phone && /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Open sidebar", style: dlgS.iconBtn }, dlIcon("panel", 20)), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlgS.crumb }, dlIcon("prev", 14, 2), "Plugins")), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: phone ? { ...dlgS.blackPill, height: 32, padding: "0 12px", fontSize: 14 } : dlgS.blackPill }, "Log in")), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlgS.colPhone : dlgS.col }, /* @__PURE__ */ React$1.createElement("div", { style: dlgS.tile }, dlIconImg(56, 12)), /* @__PURE__ */ React$1.createElement("div", { style: phone ? { ...dlgS.nameRow, marginTop: 36 } : dlgS.nameRow }, /* @__PURE__ */ React$1.createElement("h1", { style: dlgS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlgS.blackPill }, "Install plugin")), /* @__PURE__ */ React$1.createElement("p", { style: dlgS.sub }, "By Harness Intent Ltd • Games you play in your AI chat"), /* @__PURE__ */ React$1.createElement("div", { style: dlgS.chips }, DLG_PROMPTS.map((p) => /* @__PURE__ */ React$1.createElement(DlgChip, { key: p, text: p }))), /* @__PURE__ */ React$1.createElement("p", { style: dlgS.desc }, dlText(dlDesc("ChatGPT"), DL_HEADS)), /* @__PURE__ */ React$1.createElement("h2", { style: dlgS.h2 }, "App"), /* @__PURE__ */ React$1.createElement("div", { style: dlgS.app }, /* @__PURE__ */ React$1.createElement("span", { style: dlgS.appIcon }, dlIconImg(40, 999)), "After Pixels"), /* @__PURE__ */ React$1.createElement("h2", { style: dlgS.h2 }, "Information"), /* @__PURE__ */ React$1.createElement("dl", { style: dlgS.table }, DLG_INFO.map(([k, v, t]) => /* @__PURE__ */ React$1.createElement("div", { key: k, style: phone ? { ...dlgS.row, gridTemplateColumns: "162px minmax(0,1fr)" } : dlgS.row }, /* @__PURE__ */ React$1.createElement("dt", { style: dlgS.dt }, k), /* @__PURE__ */ React$1.createElement("dd", { style: dlgS.dd }, v || /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, title: t, "aria-label": k + " (" + t + ")", style: dlgS.ext }, dlIcon("ext", 18, 1.7)))))), /* @__PURE__ */ React$1.createElement("p", { style: dlgS.notice }, "When connected to After Pixels, ChatGPT may share relevant chats and memories with this app to help provide context for your requests. After Pixels's use of this data is subject to their ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "terms"), " and ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "privacy policy"), ". If you have ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "Memory"), " enabled, data from the app may be used to proactively provide helpful information or suggestions. ChatGPT always respects your training data preferences, including for data from connected apps. Use of apps may come with ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "elevated risk"), ". You can manage your preferences or disconnect from apps anytime in your settings. ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlgS.u }, "Learn more")))));
+  };
+  const DLX = {
+    page: "#0A0A0A",
+    panel: "#141414",
+    ink: "#F5F5F5",
+    grey: "#A3A3A3",
+    line: "#262626",
+    sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
+  };
+  const DLX_TAGLINE = `Daily puzzles and weekly adventures, played in Grok. Type "Play After Pixels" to see today's games.`;
+  const dlxS = {
+    page: { flex: 1, minHeight: "100%", background: DLX.page, color: DLX.ink, font: "400 15px/1.5 " + DLX.sans, WebkitFontSmoothing: "antialiased" },
+    top: { display: "flex", alignItems: "center", justifyContent: "space-between", height: 60, padding: "0 24px", borderBottom: "1px solid " + DLX.line },
+    brand: { fontSize: 20, fontWeight: 600, letterSpacing: "-0.01em" },
+    topBtn: { height: 36, padding: "0 16px", borderRadius: 999, background: DLX.ink, color: DLX.page, border: 0, fontSize: 14, fontWeight: 500, cursor: "pointer" },
+    col: { maxWidth: 880, margin: "0 auto", padding: "32px 24px 96px" },
+    colPhone: { padding: "24px 16px 64px" },
+    crumb: { display: "inline-flex", alignItems: "center", gap: 6, color: DLX.grey, fontSize: 14, textDecoration: "none" },
+    head: { display: "flex", gap: 20, alignItems: "flex-start", marginTop: 28 },
+    tile: { width: 72, height: 72, flex: "none", borderRadius: 16, overflow: "hidden" },
+    name: { margin: 0, fontSize: 32, fontWeight: 600, lineHeight: "40px", letterSpacing: "-0.01em" },
+    namePhone: { margin: "16px 0 0", fontSize: 26, fontWeight: 600, lineHeight: "32px" },
+    what: { margin: "8px 0 0", color: DLX.grey, fontSize: 15, lineHeight: "24px", maxWidth: "68ch", textWrap: "pretty" },
+    act: { display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginTop: 24 },
+    add: { height: 40, padding: "0 18px", borderRadius: 999, background: DLX.ink, color: DLX.page, border: 0, fontSize: 15, fontWeight: 500, cursor: "pointer" },
+    copy: { display: "inline-flex", alignItems: "center", gap: 6, background: "none", border: 0, padding: 0, color: DLX.grey, fontSize: 14, cursor: "pointer" },
+    help: { margin: "12px 0 0", color: DLX.grey, fontSize: 13, lineHeight: "20px" },
+    link: { color: DLX.ink, textDecoration: "underline" },
+    h2: { margin: "40px 0 0", fontSize: 16, fontWeight: 600, lineHeight: "24px" },
+    server: { marginTop: 12, padding: "14px 16px", border: "1px solid " + DLX.line, borderRadius: 12, background: DLX.panel, fontSize: 14 },
+    facts: { margin: "40px 0 0", borderTop: "1px solid " + DLX.line },
+    row: { display: "grid", gridTemplateColumns: "180px minmax(0,1fr)", gap: 16, alignItems: "baseline", padding: "14px 0", borderBottom: "1px solid " + DLX.line, fontSize: 14 },
+    rowPhone: { display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 4, padding: "14px 0", borderBottom: "1px solid " + DLX.line, fontSize: 14 },
+    dt: { color: DLX.grey },
+    dd: { margin: 0, minWidth: 0 }
+  };
+  const DlGrokListing = () => {
+    const phone = useDlPhone();
+    const rows = [
+      ["Developer", "Harness Intent Ltd"],
+      ["Category", "Set by Grok"],
+      ["Includes", "1 MCP server"]
+    ];
+    return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: dlxS.page, "aria-label": "Marketplace listing mock: Grok Bot" }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.top }, /* @__PURE__ */ React$1.createElement("span", { style: dlxS.brand }, "Grok"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.topBtn }, "Try Grok")), /* @__PURE__ */ React$1.createElement("div", { style: phone ? dlxS.colPhone : dlxS.col }, /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.crumb }, dlIcon("back", 14, 1.8), "Plugin Marketplace"), phone ? /* @__PURE__ */ React$1.createElement("div", { style: { marginTop: 24 } }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.namePhone }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE)) : /* @__PURE__ */ React$1.createElement("div", { style: dlxS.head }, /* @__PURE__ */ React$1.createElement("div", { style: dlxS.tile }, dlIconImg(72, 16)), /* @__PURE__ */ React$1.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ React$1.createElement("h1", { style: dlxS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.what }, DLX_TAGLINE))), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.act }, /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.add }, "Add to Grok Bot"), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlxS.copy }, dlIcon("link", 16), "Copy link")), /* @__PURE__ */ React$1.createElement("p", { style: dlxS.help }, "Opens in Grok Bot on your desktop. Don’t have it? ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlxS.link }, "Download")), /* @__PURE__ */ React$1.createElement("dl", { style: dlxS.facts }, rows.map(([k, v]) => /* @__PURE__ */ React$1.createElement("div", { key: k, style: phone ? dlxS.rowPhone : dlxS.row }, /* @__PURE__ */ React$1.createElement("dt", { style: dlxS.dt }, k), /* @__PURE__ */ React$1.createElement("dd", { style: dlxS.dd }, v)))), /* @__PURE__ */ React$1.createElement("h2", { style: dlxS.h2 }, "MCP servers"), /* @__PURE__ */ React$1.createElement("div", { style: dlxS.server }, "After Pixels")));
+  };
+  const DLM = {
+    scrim: "rgba(0,0,0,0.4)",
+    card: "#FFFFFF",
+    ink: "#1C1E21",
+    grey: "#65676B",
+    blue: "#0866FF",
+    sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
+  };
+  const DLM_TAGLINE = "Daily puzzles and weekly adventures, played in Muse.";
+  const DLM_BLOCKS = [
+    ["plugin", "Play with After Pixels", `A new puzzle every day, from a hidden word to a murder, and a new dungeon crawl every week. Say "Play After Pixels" to see today's games, then tell Muse your move in your own words.`],
+    ["link", "Sign in to play", "Connect, then sign in or make an account. You must be 18 or over to have an account. It's free to play, and some games need the Pass, a paid plan."],
+    ["info", "Keep an eye on things", "Muse may take unexpected actions. Monitor it carefully."]
+  ];
+  const dlmS = {
+    page: { flex: 1, minHeight: "100%", display: "grid", placeItems: "center", background: DLM.scrim, padding: 24, font: "400 15px/1.45 " + DLM.sans, color: DLM.ink, WebkitFontSmoothing: "antialiased" },
+    pagePhone: { padding: 12 },
+    card: { position: "relative", width: "100%", maxWidth: 440, background: DLM.card, borderRadius: 16, padding: "32px 24px 24px", boxShadow: "0 12px 28px rgba(0,0,0,0.2)" },
+    close: { position: "absolute", top: 12, right: 12, width: 32, height: 32, display: "grid", placeItems: "center", borderRadius: 999, border: 0, background: "#F0F2F5", color: DLM.ink, fontSize: 18, lineHeight: 1, cursor: "pointer" },
+    head: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" },
+    name: { margin: "12px 0 0", fontSize: 20, fontWeight: 700, lineHeight: "24px" },
+    tag: { margin: "4px 0 0", color: DLM.grey, fontSize: 15, lineHeight: "20px", textWrap: "pretty" },
+    blocks: { display: "flex", flexDirection: "column", gap: 16, marginTop: 24 },
+    block: { display: "grid", gridTemplateColumns: "24px minmax(0,1fr)", gap: 12, alignItems: "start" },
+    bIcon: { color: DLM.ink, display: "flex", marginTop: 1 },
+    bH: { margin: 0, fontSize: 15, fontWeight: 700, lineHeight: "20px" },
+    bP: { margin: "2px 0 0", color: DLM.grey, fontSize: 14, lineHeight: "19px", textWrap: "pretty" },
+    small: { margin: "20px 0 0", color: DLM.grey, fontSize: 12, lineHeight: "16px", textWrap: "pretty" },
+    a: { color: DLM.blue, textDecoration: "none" },
+    connect: { width: "100%", height: 44, marginTop: 16, border: 0, borderRadius: 8, background: DLM.blue, color: "#fff", fontSize: 15, fontWeight: 600, cursor: "pointer" }
+  };
+  const DlMuseListing = () => {
+    const phone = useDlPhone();
+    return /* @__PURE__ */ React$1.createElement("main", { className: "dl-page", style: phone ? { ...dlmS.page, ...dlmS.pagePhone } : dlmS.page, "aria-label": "Marketplace listing mock: Muse" }, /* @__PURE__ */ React$1.createElement("div", { role: "dialog", "aria-label": "After Pixels", style: dlmS.card }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-label": "Close", style: dlmS.close }, "×"), /* @__PURE__ */ React$1.createElement("div", { style: dlmS.head }, dlIconImg(64, 14), /* @__PURE__ */ React$1.createElement("h1", { style: dlmS.name }, "After Pixels"), /* @__PURE__ */ React$1.createElement("p", { style: dlmS.tag }, DLM_TAGLINE)), /* @__PURE__ */ React$1.createElement("div", { style: dlmS.blocks }, DLM_BLOCKS.map(([icon, h, p]) => /* @__PURE__ */ React$1.createElement("div", { key: h, style: dlmS.block }, /* @__PURE__ */ React$1.createElement("span", { style: dlmS.bIcon }, dlIcon(icon, 22, 1.8)), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { style: dlmS.bH }, h), /* @__PURE__ */ React$1.createElement("p", { style: dlmS.bP }, p))))), /* @__PURE__ */ React$1.createElement("p", { style: dlmS.small }, "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlmS.a }, "Learn more")), /* @__PURE__ */ React$1.createElement("p", { style: { ...dlmS.small, marginTop: 8 } }, "Muse will exchange info with After Pixels. To learn more, view their ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlmS.a }, "terms"), " and ", /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: dlNoGo, style: dlmS.a }, "privacy policy"), "."), /* @__PURE__ */ React$1.createElement("button", { type: "button", style: dlmS.connect }, "Connect")));
   };
   const DL_STATES = [
     { group: "Store listing", id: "directory-listing-claude", label: "Directory listing: Claude connector", stage: (c) => c.go("directory-claude") },
-    { group: "Store listing", id: "directory-listing-chatgpt", label: "Directory listing: ChatGPT plugin", stage: (c) => c.go("directory-chatgpt") }
+    { group: "Store listing", id: "directory-listing-chatgpt", label: "Directory listing: ChatGPT plugin", stage: (c) => c.go("directory-chatgpt") },
+    { group: "Store listing", id: "directory-listing-grok", label: "Directory listing: Grok Bot", stage: (c) => c.go("directory-grok") },
+    { group: "Store listing", id: "directory-listing-muse", label: "Directory listing: Muse connector", stage: (c) => c.go("directory-muse") }
   ];
   const GpMini = ({ art, sm }) => /* @__PURE__ */ React$1.createElement("span", { className: "pg-mini" + (sm ? " is-sm" : ""), "aria-hidden": "true", dangerouslySetInnerHTML: { __html: (GS_ART[art] || {}).svg } });
   let GP_CFG;
@@ -11463,8 +11528,8 @@
   KIT_QA.unshift({
     key: "directory-listings",
     title: "Directory listings",
-    note: "The copy on both pages awaits the owner’s review. Check each page at desktop and phone width (Config, Viewport).",
-    steps: ["directory-listing-claude", "directory-listing-chatgpt"]
+    note: "The copy on every page awaits the owner’s review. Muse is a slot only, not written yet. Check each page at desktop and phone width (Config, Viewport).",
+    steps: ["directory-listing-claude", "directory-listing-chatgpt", "directory-listing-grok", "directory-listing-muse"]
   });
   KIT_QA.unshift({
     key: "pass-ended-every-case",
@@ -13160,6 +13225,10 @@
         return DlClaudeListing ? /* @__PURE__ */ React$1.createElement(DlClaudeListing, null) : null;
       case "directory-chatgpt":
         return DlChatGptListing ? /* @__PURE__ */ React$1.createElement(DlChatGptListing, null) : null;
+      case "directory-grok":
+        return DlGrokListing ? /* @__PURE__ */ React$1.createElement(DlGrokListing, null) : null;
+      case "directory-muse":
+        return DlMuseListing ? /* @__PURE__ */ React$1.createElement(DlMuseListing, null) : null;
       default:
         return /* @__PURE__ */ React$1.createElement(GsNotFound, null);
     }
@@ -13460,8 +13529,8 @@
     GS_REVIEW_DEFAULT = { providerFail: false, device: "known", passFail: false, sheet: "completes", week: "done", begun: false, today: null, pastDay: "none", several: false, escape: "under", ed: null, later: false, cur: GS_CUR_SEED };
     GS_USER_DEFAULT = { username: "MonaLaser", first: "Mona", last: "Lasker", locked: false, since: null, fresh: false, email: "you@example.com" };
     GS_SUB_DEFAULT = { status: "none", plan: "monthly", hadPass: false, pending: null, renew: null };
-    GS_BARE = ["signup", "signin", "verify", "username", "recover", "returning", "checkout", "update-card", "loading", "offline", "directory-claude", "directory-chatgpt", ...GS_MORE_IDS || []];
-    GS_LISTING = ["directory-claude", "directory-chatgpt", ...GS_MORE_IDS || []];
+    GS_BARE = ["signup", "signin", "verify", "username", "recover", "returning", "checkout", "update-card", "loading", "offline", "directory-claude", "directory-chatgpt", "directory-grok", "directory-muse", ...GS_MORE_IDS || []];
+    GS_LISTING = ["directory-claude", "directory-chatgpt", "directory-grok", "directory-muse", ...GS_MORE_IDS || []];
     GS_FOOTER = ["home", "games", "library", "delve", "word", "groups", "mystery", ...DP_IDS, "escape", "casebook", "hunter", "barrow", "pass", "subscribe", "legal", "connect", "history", "session", "account"];
     GS_FOOTER.push(...GS_MORE_IDS || []);
     GS_SIGNED_IN_ONLY = ["library", "history", "account", "update-card", "checkout", "session"];
@@ -13499,6 +13568,8 @@
       "offline",
       "directory-claude",
       "directory-chatgpt",
+      "directory-grok",
+      "directory-muse",
       ...GS_MORE_IDS || []
     ];
     GS_ARRIVES = ["games", "library", "history", "session", "pass", "subscribe", "account", "delve", "word", "groups", "mystery", ...DP_IDS, "escape", "casebook", "hunter", "barrow", ...GS_MORE_IDS || []];

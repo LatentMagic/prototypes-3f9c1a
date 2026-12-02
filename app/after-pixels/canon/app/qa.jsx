@@ -98,8 +98,8 @@ KIT_QA.unshift({ key: 'final-audit-snags', title: 'Final audit snags',
     'sign-up', 'account-email', 'account-username-wait', 'past-day-common-session', 'past-day-word-session', 'past-day-word-late-session',
     'sign-in-return-library', 'session-unknown', 'library', 'home', 'word-signed-out', 'pass-page-never-subscribed', 'pass-page-subscribed-before'] });
 KIT_QA.unshift({ key: 'directory-listings', title: 'Directory listings',
-  note: 'The copy on both pages awaits the owner’s review. Check each page at desktop and phone width (Config, Viewport).',
-  steps: ['directory-listing-claude', 'directory-listing-chatgpt'] });
+  note: 'The copy on every page awaits the owner’s review. Muse is a slot only, not written yet. Check each page at desktop and phone width (Config, Viewport).',
+  steps: ['directory-listing-claude', 'directory-listing-chatgpt', 'directory-listing-grok', 'directory-listing-muse'] });
 KIT_QA.unshift({ key: 'pass-ended-every-case', title: 'Pass ended: every case',
   note: 'Library as a player whose Pass ended. Escape: free first-room card with Play. Casebook: the never-had Needs the Pass card (its one case is after the Pass ended). The Barrow: “You stopped here.”, CHAPTER 2. Delve: free first-run card, done. Daily Groups: “You stopped here.”, no Play. No Library row for Escape, the Barrow or Delve reads “Pass only”.',
   steps: ['pur-pass-ended-every'] });
