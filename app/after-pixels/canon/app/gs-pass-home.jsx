@@ -95,7 +95,7 @@ export const GsHome = () => {
             <DS.Button variant="secondary" onClick={gs.goHow}>See how it works</DS.Button>
           </div>
           <div className="gs-works">
-            <span className="gs-label">Listed in</span>
+            <span className="gs-label gs-works-head">LISTED IN</span>
             <div className="gs-works-tiles">
               {GS_LISTED_TILES.map((t) => (
                 <button key={t.id} type="button" className="gs-works-tile" onClick={() => gs.go('connect', { app: t.id })}>
