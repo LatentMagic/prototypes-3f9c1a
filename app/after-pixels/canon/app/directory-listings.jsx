@@ -384,14 +384,13 @@ export const DlChatGptListing = () => {
 };
 
 // ---- Grok Bot marketplace ----------------------------------------------------------
-// The form takes one 600-character "What it does" for Grok, Grok Bot and Cursor alike,
-// so it names no host. The layout follows a live Grok plugin page: breadcrumb, name, a
+// The form takes one plain-text "What it does" of 600 characters at most.
+// The layout follows a live Grok plugin page: breadcrumb, name, a
 // one-line tagline, the Add button with its helper text, the facts rows, then the MCP
-// servers. Where Grok shows the full text is unconfirmed, so the mock also prints it,
-// labelled as the submitted text.
+// servers. Where Grok shows the full text is unconfirmed, so the mock also prints it.
 const DLX = { page: '#0A0A0A', panel: '#141414', ink: '#F5F5F5', grey: '#A3A3A3', line: '#262626',
   sans: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' };
-const DLX_WHAT = 'Your AI does the talking. The game keeps the score.\n\nDaily puzzles and weekly adventures, played in Grok.\n\nEvery day: Guess, Where, Salvage, Chain, Common and Accuse, from a hidden word to a murder. Every week: Delve, a dungeon crawl with Grok as Game Master and you as the hero. Add After Pixels once, then sign in or make an account. Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels". Tell Grok your move in your own words. The game plays it out. Games save as you go, so you can carry on in a new chat.';
+const DLX_WHAT = 'Your AI does the talking. The game keeps the score.\n\nDaily puzzles and weekly adventures, played in Grok.\n\n• A new puzzle every day, from a hidden word to a murder: Guess, Where, Salvage, Chain, Common and Accuse.\n• A new dungeon crawl every week, with Grok as Game Master and you as the hero: Delve.\n\n• Add After Pixels once, then sign in or make an account.\n• Type "Play After Pixels" to see today\'s games, or name one: "Play Delve on After Pixels".\n• Tell Grok your move in your own words. The game plays it out.\n• Games save as you go, so you can carry on in a new chat.';
 const DLX_TAGLINE = 'Daily puzzles and weekly adventures, played in Grok.';
 
 const dlxS = {
@@ -465,7 +464,7 @@ export const DlGrokListing = () => {
         </dl>
         <h2 style={dlxS.h2}>MCP servers</h2>
         <div style={dlxS.server}>After Pixels</div>
-        <h2 style={dlxS.h2}>What it does (the text submitted, 600 characters at most)</h2>
+        <h2 style={dlxS.h2}>What it does</h2>
         <p style={dlxS.submitted}>{DLX_WHAT}</p>
       </div>
     </main>
