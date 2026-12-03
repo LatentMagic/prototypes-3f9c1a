@@ -2310,9 +2310,22 @@ button.lb-tile:focus-visible { outline-offset: -2px; }
 .gs-h1.gs-h1-home { font-size: clamp(25px, calc(7.6cqi - 3px), 34px); }
 .gs-h1.gs-h1-home > span { display: block; }
 .gs-hero3 .gs-hero-sub { max-width: 56ch; text-wrap: pretty; }
-/* The hairline runs the copy column's full width at every size; only the text keeps its measure. */
-.gs-works { display: grid; gap: 4px; width: 100%; padding-top: 16px; border-top: 1px solid var(--line); }
-.gs-works p { max-width: 44ch; text-wrap: pretty; }
+/* The label sits on the block's hairline, which runs on after it to the copy column's edge; only the text keeps its measure. */
+.gs-works { display: grid; gap: 12px; width: 100%; }
+.gs-works-head { color: var(--muted); display: flex; align-items: center; gap: 12px; }
+.gs-works-head::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.gs-works p { margin: 0; max-width: 44ch; text-wrap: pretty; }
+/* Listed in: four equal tiles fill the copy column, our mark above the app's name, the picker's tile in a shorter form. Where four will not hold a whole name (under 320px of page), two by two. */
+.gs-works-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.gs-works-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-width: 0; min-height: 64px; margin: 0; padding: 8px 2px; background: transparent; border: 1.5px solid var(--control-edge); border-radius: 0; color: var(--text); font: 600 13px/1.2 var(--font-text); text-align: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gs-works-tile > svg { flex: none; display: block; }
+@media (hover: hover) { .gs-works-tile:hover { background: color-mix(in srgb, var(--text) 8%, transparent); } }
+.gs-works-tile:active { transform: scale(.97); }
+.gs-works-tile:focus-visible { outline: 2px solid var(--off-white); outline-offset: 2px; }
+.gs-nowrap { white-space: nowrap; }
+@container gs (max-width: 319.98px) { .gs-works-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Beside the chat the hero buttons size to their words, so the tiles stop stretching: about their phone size, lined up on the left, and the buttons stay the biggest thing. */
+@container gs (min-width: 720px) { .gs-works-tiles { grid-template-columns: repeat(4, minmax(0, 96px)); } }
 .gs-br-wide { display: none; }
 .gs-hero-art3 { position: relative; display: grid; padding: 36px 16px; overflow: hidden; }
 .gs-hero-covers { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
@@ -2689,6 +2702,8 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .hw-pick-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .hw-pick-head > .hw-seg { order: 0; display: flex; }
 }
+/* A listed app's Add button is one width on every listed card, so it does not jump as the tile changes; under 640px the design system's button rule makes it fill the card. */
+.hw-add { width: 220px; box-sizing: border-box; text-decoration: none; }
 .hw-eyebrow { text-transform: uppercase; margin: 0; }
 .hw-pick-body { display: grid; gap: 16px; align-items: start; }
 /* the card is one column at every width: the title, the switch, the thing to copy, then the steps. A copy box

@@ -12,6 +12,7 @@ import { GS_GAMES, useGs, DS, GS_ART, GS, GS_NAME, GS_SOON } from './gs-data.jsx
 import { GsArt, useGsArtHost, gsKeepLast, GsTagList, GsSoonCard } from './gs-parts.jsx';
 import { GS_HERO_CHAT, GS_CHAT_MARK, GS_CHAT_BY } from './gs-chats.jsx';
 import { GS_HOME_GAMES, GsFeature, GsHomeBlock, GsWhatsNew } from './gs-home.jsx';
+import { GsAiLogo, GS_LISTED_TILES } from './gs-connect.jsx';
 import { gsPlans } from './gs-billing.jsx';
 import { cprLocked, cprFirstFree, cprPassLine, CPR_SHOWN, CPR_STAGE } from './gs-pass-store.jsx';
 
@@ -93,7 +94,17 @@ export const GsHome = () => {
             <DS.Button onClick={gs.startFree}>Start free</DS.Button>
             <DS.Button variant="secondary" onClick={gs.goHow}>See how it works</DS.Button>
           </div>
-          <div className="gs-works"><span className="gs-label">WORKS WITH</span><p className="gs-muted">{GS.works}</p></div>
+          <div className="gs-works">
+            <span className="gs-label gs-works-head">LISTED IN</span>
+            <div className="gs-works-tiles">
+              {GS_LISTED_TILES.map((t) => (
+                <button key={t.id} type="button" className="gs-works-tile" onClick={() => gs.go('connect', { app: t.id })}>
+                  <GsAiLogo ai={t.id} size={24} /><span>{t.name}</span>
+                </button>
+              ))}
+            </div>
+            <p className="gs-small gs-muted">Using another AI app? <button type="button" className="gs-inlink gs-nowrap" onClick={() => gs.go('connect', { app: 'other' })}>See how to add it</button></p>
+          </div>
         </div>
         {/* The pattern stands whichever game it shows: one game's art, its schedule caption, a sample chat. */}
         <div className="gs-hero-field mcp-art-host" ref={field}>

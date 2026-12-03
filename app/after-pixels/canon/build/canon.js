@@ -1504,7 +1504,7 @@
     // no full stop where it stands alone (the user, 2026-11-18); Plans adds one because it runs into the purchase sentence.
     taxShort: "includes tax",
     purchase: "Purchases only ever happen on this site; your AI will never ask you to pay.",
-    works: "ChatGPT · Claude · Gemini · Grok · Muse · and more"
+    works: "ChatGPT · Claude · Muse · Grok · Gemini · and more"
   };
   const GS_SVG = (body) => '<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">' + body + "</svg>";
   const GS_ART = {
@@ -2543,560 +2543,6 @@
     };
     GS_HERO_CHAT = GS_CHATS.delve.flatMap((c) => c.turns);
   }
-  const GS_TAKEN = "That username is taken.";
-  const gsUsernameRules = (current) => {
-    const t = (v) => v.trim();
-    return [
-      ["name", (v) => t(v).length >= 3 && t(v).length <= 16, "Use 3 to 16 characters."],
-      ["name", (v) => /^[A-Za-z0-9_]*$/.test(t(v)), "Use letters, numbers and underscores only."],
-      ["name", (v) => /^[A-Za-z]/.test(t(v)), "Start with a letter."],
-      ["name", (v) => t(v) === current || t(v).toLowerCase() !== "taken", GS_TAKEN],
-      // The current name, unchanged, answered as the email card answers its own case.
-      ...current ? [["name", (v) => t(v) !== current, "That’s already your username. Enter a different one."]] : []
-    ];
-  };
-  const gsUsernameNext = (u) => lbDate(gsAddDays(new Date(u.since || GS_DAY0.getTime()), 30));
-  const GS_USERNAME_HINT = "Use 3 to 16 letters, numbers or underscores, starting with a letter. You can change it once every 30 days.";
-  const GsUsernameField = ({ form, aside, autoFocus, label = "Username", placeholder, hint }) => {
-    const b = form.bind("name");
-    return aside ? /* @__PURE__ */ React$1.createElement(GsLabelled, { label, aside }, /* @__PURE__ */ React$1.createElement(DS.TextField, { "aria-label": label, placeholder, hint, autoComplete: "username", autoCapitalize: "none", spellCheck: false, autoFocus, ...b })) : /* @__PURE__ */ React$1.createElement(DS.TextField, { label, placeholder, hint, autoComplete: "username", autoCapitalize: "none", spellCheck: false, autoFocus, ...b });
-  };
-  const GsUsername = () => {
-    const gs = useGs();
-    const { next, provider, preset } = gs.route;
-    const form = useGsForm({ name: preset === "taken" ? "taken" : "" }, gsUsernameRules(null), (f) => gs.accountMade(f.name.trim(), provider || "google", next), { tried: preset === "taken" });
-    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Your username", onBack: () => gs.go("signup", { next }) }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsUsernameField, { form, autoFocus: true, hint: GS_USERNAME_HINT }), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: form.busy }, "Continue")));
-  };
-  const GsUsernameForm = ({ current }) => {
-    const gs = useGs();
-    const form = useGsForm({ name: "" }, gsUsernameRules(current), (f) => {
-      const n = f.name.trim();
-      if (n !== current) gs.setUser({ username: n, locked: true, since: GS_DAY0.getTime() });
-    });
-    return /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsUsernameField, { form, label: "New username", placeholder: "Enter a new username" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-card-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", loading: form.busy }, "Update username")));
-  };
-  const GsUsernameCard = () => {
-    const gs = useGs();
-    const u = gs.user;
-    return /* @__PURE__ */ React$1.createElement(DS.Card, { style: { gap: 16, justifyItems: "stretch", alignContent: "start" } }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Username"), /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("b", null, u.username), " is your username.", u.locked ? "" : " You can change it once every 30 days."), u.locked ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "You can change it again on " + gsUsernameNext(u) + ".") : /* @__PURE__ */ React$1.createElement(GsUsernameForm, { current: u.username }));
-  };
-  const GS_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const GsAuthFrame = ({ title, subtitle, onBack, children, foot }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth-bar" }, onBack ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-iconbtn", "aria-label": "Back", onClick: onBack }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "back" })) : /* @__PURE__ */ React$1.createElement("span", { className: "gs-iconbtn-space" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-iconbtn-space" })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-auth-col" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-auth-h1" }, /* @__PURE__ */ React$1.createElement(GsMark, { size: 28 }), /* @__PURE__ */ React$1.createElement("span", null, title)), subtitle && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, subtitle)), children, /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth-foot" }, foot || /* @__PURE__ */ React$1.createElement(GsConsent, { lead: "Your use of After Pixels is covered by our" }))));
-  const GsConsent = ({ lead }) => {
-    const gs = useGs();
-    const l = (doc, t) => /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: (e) => {
-      e.preventDefault();
-      gs.go("legal", { doc });
-    } }, t);
-    return /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, lead, " ", l("terms", "Terms"), ", ", l("privacy", "Privacy"), " and ", l("refunds", "Refund Policy"), ".");
-  };
-  const GsXLine = ({ children, center }) => /* @__PURE__ */ React$1.createElement("p", { className: "gs-xline" + (center ? " is-center" : ""), role: "alert" }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "x", size: 18, style: { color: "var(--error)" } }), /* @__PURE__ */ React$1.createElement("span", null, children));
-  const GsProviders = ({ onProvider, onEmail, failed }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, onClick: () => onProvider("Google") }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "google" }), "Continue with Google"), /* @__PURE__ */ React$1.createElement(DS.Button, { id: "gs-apple-btn", variant: "secondary", block: true, className: "gs-btn-apple", onClick: () => onProvider("Apple") }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "apple" }), "Continue with Apple"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, className: "gs-btn-email", onClick: onEmail }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "mail" }), "Continue with email"), failed && /* @__PURE__ */ React$1.createElement(GsXLine, { center: true }, "Couldn’t continue with ", failed, ". Try again."));
-  const gsCheck = (rules, f) => {
-    const out = {};
-    rules.forEach(([k, ok, msg]) => {
-      if (!out[k] && !ok(f[k] || "", f)) out[k] = msg;
-    });
-    return out;
-  };
-  const useGsForm = (initial, rules, onValid, opts) => {
-    const [f, setF] = React$1.useState(initial);
-    const [tried, setTried] = React$1.useState(!!(opts && opts.tried));
-    const refs = React$1.useRef({});
-    const [busy, run] = useGsBusy();
-    const errs = tried ? gsCheck(rules, f) : {};
-    const bind = (k) => ({
-      value: f[k],
-      error: errs[k],
-      inputRef: (el) => {
-        refs.current[k] = el;
-      },
-      onChange: (e) => setF((s) => ({ ...s, [k]: e.target.value }))
-    });
-    const submit = (e) => {
-      e && e.preventDefault();
-      if (busy) return;
-      setTried(true);
-      const er = gsCheck(rules, f);
-      const bad = rules.map((r) => r[0]).find((k) => er[k]);
-      if (bad) {
-        setTimeout(() => refs.current[bad] && refs.current[bad].focus(), 0);
-        return;
-      }
-      if (opts && opts.instant) onValid(f);
-      else run(() => onValid(f));
-    };
-    const clear = () => {
-      setF(initial);
-      setTried(false);
-    };
-    const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
-    const focus = (k) => setTimeout(() => refs.current[k] && refs.current[k].focus(), 0);
-    return { f, bind, submit, busy, reset: () => setTried(false), clear, set, focus };
-  };
-  const useGsStep = () => {
-    const [step, setStepState] = React$1.useState(() => window.history.state && window.history.state.gsStep || 1);
-    React$1.useEffect(() => {
-      const onPop = (e) => setStepState(e.state && e.state.gsStep || 1);
-      window.addEventListener("popstate", onPop);
-      return () => window.removeEventListener("popstate", onPop);
-    }, []);
-    const toEmail = () => {
-      try {
-        window.history.pushState({ ...window.history.state || {}, gsStep: 2 }, "");
-      } catch (e) {
-      }
-      setStepState(2);
-    };
-    const back = () => {
-      if (window.history.state && window.history.state.gsStep === 2) window.history.back();
-      else setStepState(1);
-    };
-    return [step, toEmail, back];
-  };
-  const gsProviderTrip = (gs, provider, setFailed, onOk) => {
-    setFailed(null);
-    if (gs.review.providerFail) {
-      setFailed(provider);
-      return;
-    }
-    if (gs.review.sheet === "cancelled") return;
-    onOk();
-  };
-  const gsSignupRules = () => [
-    ["first", (v) => v.trim().length > 0, "Enter your first name."],
-    ["last", (v) => v.trim().length > 0, "Enter your last name."],
-    ["email", (v) => GS_EMAIL_RE.test(v.trim()), "Enter a valid email address."],
-    ...gsUsernameRules(null),
-    ["pw", (v) => v.length >= 8, "Use at least 8 characters."]
-  ];
-  const GsSignUp = () => {
-    const gs = useGs();
-    const next = gs.route.next;
-    const [step, toEmail, back] = useGsStep();
-    const [failed, setFailed] = React$1.useState(null);
-    const d = gs.route.draft || {};
-    const form = useGsForm({ first: d.first || "", last: d.last || "", email: d.email || "", name: d.name || "", pw: "" }, gsSignupRules(), (f) => {
-      gs.setUser({ email: f.email.trim() });
-      gs.keep({ draft: { first: f.first.trim(), last: f.last.trim(), email: f.email.trim(), name: f.name.trim() } });
-      gs.go("verify", { ctx: "signup", email: f.email.trim(), username: f.name.trim(), first: f.first.trim(), last: f.last.trim(), next });
-    });
-    const foot = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsConsent, { lead: "By creating an account you accept our" }), step === 1 && /* @__PURE__ */ React$1.createElement("p", null, "Already have an account? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signin", next === "checkout" ? { next: "subscribe" } : void 0) }, "Sign in"), " or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("home") }, "learn more")));
-    if (step === 1) return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Create your account", subtitle: "One account for every game you play.", foot }, /* @__PURE__ */ React$1.createElement(
-      GsProviders,
-      {
-        failed,
-        onProvider: (p) => gsProviderTrip(gs, p, setFailed, () => gs.go("returning", { mode: "signup", provider: p.toLowerCase(), next })),
-        onEmail: () => {
-          setFailed(null);
-          toEmail();
-        }
-      }
-    ));
-    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Create your account", onBack: () => {
-      form.reset();
-      back();
-    }, foot }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "First name", autoComplete: "given-name", autoFocus: true, ...form.bind("first") }), /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Last name", autoComplete: "family-name", ...form.bind("last") }), /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", type: "email", autoComplete: "email", placeholder: "you@example.com", ...form.bind("email") }), /* @__PURE__ */ React$1.createElement(GsUsernameField, { form, hint: GS_USERNAME_HINT }), /* @__PURE__ */ React$1.createElement(GsLabelled, { label: "Password", aside: "At least 8 characters" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { type: "password", autoComplete: "new-password", "aria-label": "Password", ...form.bind("pw") })), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: form.busy }, "Create account")));
-  };
-  const GsLabelled = ({ label, aside, children }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-label-row" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-field-label", "aria-hidden": "true" }, label), /* @__PURE__ */ React$1.createElement("span", { className: "gs-small" }, aside)), children);
-  const GsCodeField = ({ value, onChange, error, inputRef }) => /* @__PURE__ */ React$1.createElement(
-    DS.TextField,
-    {
-      "aria-label": "6-digit code",
-      inputMode: "numeric",
-      maxLength: 6,
-      placeholder: "000000",
-      autoComplete: "one-time-code",
-      autoFocus: true,
-      className: "gs-code",
-      value,
-      error,
-      inputRef,
-      onChange: (e) => onChange(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))
-    }
-  );
-  const GsVerify = () => {
-    const gs = useGs();
-    const { ctx, provider } = gs.route;
-    const device = ctx !== "signup";
-    const email = gs.route.email || gs.user.email;
-    const preset = gs.route.preset;
-    const [code, setCode] = React$1.useState(preset === "expired" ? "000000" : preset === "wrong" ? "111111" : "");
-    const [err, setErr] = React$1.useState(preset || null);
-    const [resent, setResent] = React$1.useState(false);
-    const ref = React$1.useRef(null);
-    const [busy, run] = useGsBusy();
-    const [sending, runSend] = useGsBusy();
-    React$1.useEffect(() => {
-      if (!resent) return void 0;
-      const t = setTimeout(() => setResent(false), 2600);
-      return () => clearTimeout(t);
-    }, [resent]);
-    const refocus = () => setTimeout(() => ref.current && ref.current.focus(), 0);
-    const submit = (e) => {
-      e.preventDefault();
-      if (busy) return;
-      if (code.length < 6) {
-        setErr("wrong");
-        refocus();
-        return;
-      }
-      run(() => {
-        if (code === "000000") setErr("expired");
-        else if (code === "111111") setErr("wrong");
-        else {
-          setErr(null);
-          if (ctx === "device") gs.signedIn(provider || "email", gs.route.next);
-          else gs.accountMade(gs.route.username, "email", gs.route.next, { first: gs.route.first, last: gs.route.last });
-          return;
-        }
-        refocus();
-      });
-    };
-    const resend = () => runSend(() => {
-      setResent(true);
-      setErr(null);
-      setCode("");
-      refocus();
-    });
-    return /* @__PURE__ */ React$1.createElement(
-      GsAuthFrame,
-      {
-        title: device ? "Verify this device" : "Verify your email",
-        subtitle: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Enter the 6-digit code sent to ", /* @__PURE__ */ React$1.createElement("b", null, email), "."),
-        onBack: () => ctx === "device" ? gs.go("signin", gs.route.next ? { next: gs.route.next } : void 0) : gs.route.prev && gs.route.prev.name === "signup" ? gs.back() : gs.go("signup", { next: gs.route.next })
-      },
-      /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(
-        GsCodeField,
-        {
-          value: code,
-          error: err === "wrong" ? "That code’s not right. Check and re-enter." : null,
-          inputRef: (el) => {
-            ref.current = el;
-          },
-          onChange: (v) => {
-            setCode(v);
-            setErr(null);
-          }
-        }
-      ), err === "expired" && /* @__PURE__ */ React$1.createElement(GsXLine, null, "That code’s expired. Request a fresh one."), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: busy }, "Verify"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center gs-link-slot" }, resent ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-ico-row", role: "status" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "A fresh code is on its way.") : /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: resend, "aria-busy": sending || void 0 }, sending && /* @__PURE__ */ React$1.createElement(GsInkSpin, null), "Resend code")))
-    );
-  };
-  const GsReturning = () => {
-    const gs = useGs();
-    const { mode, next, provider } = gs.route;
-    return /* @__PURE__ */ React$1.createElement(
-      GsFullLoader,
-      {
-        label: "Completing sign-in",
-        ms: 1500,
-        onDone: () => mode === "signup" ? gs.go("username", { next, provider }) : gs.review.device === "new" ? gs.go("verify", { ctx: "device", provider, next }) : gs.signedIn(provider, next)
-      }
-    );
-  };
-  const GS_SIGNIN_RULES = [
-    ["email", (v) => GS_EMAIL_RE.test(v.trim()), "Enter a valid email address."],
-    ["pw", (v) => v.length > 0, "Enter your password."]
-  ];
-  const GsSignIn = () => {
-    const gs = useGs();
-    const [step, toEmail, back] = useGsStep();
-    const [failed, setFailed] = React$1.useState(null);
-    const next = gs.route.next;
-    const form = useGsForm({ email: "", pw: "" }, GS_SIGNIN_RULES, (f) => gs.review.device === "new" ? gs.go("verify", { ctx: "device", email: f.email.trim(), next }) : gs.signedIn("email", next));
-    const onProvider = (p) => gsProviderTrip(gs, p, setFailed, () => gs.go("returning", { mode: "signin", provider: p.toLowerCase(), next }));
-    const consent = /* @__PURE__ */ React$1.createElement(GsConsent, { lead: "Your use of After Pixels is covered by our" });
-    const subtitle = "Pick up where you left off.";
-    if (step === 1) return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Sign in", subtitle, foot: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, consent, /* @__PURE__ */ React$1.createElement("p", null, "New here? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signup", next === "subscribe" ? { next: "checkout" } : void 0) }, "Create an account"), " or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("home") }, "learn more"))) }, /* @__PURE__ */ React$1.createElement(GsProviders, { failed, onProvider, onEmail: () => {
-      setFailed(null);
-      toEmail();
-    } }));
-    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Sign in", onBack: () => {
-      form.reset();
-      back();
-    }, foot: consent }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", type: "email", autoComplete: "email", placeholder: "you@example.com", autoFocus: true, ...form.bind("email") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Password", type: "password", autoComplete: "current-password", placeholder: "••••••••", ...form.bind("pw") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-act gs-act-end" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("recover") }, "Forgot password?"))), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: form.busy }, "Sign in")));
-  };
-  const GS_NEWPW_RULES = [
-    ["pw", (v) => v.length >= 8, "Use at least 8 characters."],
-    ["pw2", (v, f) => v === f.pw, "Passwords don’t match. Re-enter to confirm."]
-  ];
-  const GsRecover = () => {
-    const gs = useGs();
-    const [step, setStep] = React$1.useState(gs.route.step || "email");
-    const [email, setEmail] = React$1.useState(gs.route.email || "");
-    const [code, setCode] = React$1.useState("");
-    const [codeErr, setCodeErr] = React$1.useState(false);
-    const codeRef = React$1.useRef(null);
-    const [codeBusy, runCode] = useGsBusy();
-    const [resent, setResent] = React$1.useState(false);
-    const [sending, runSend] = useGsBusy();
-    React$1.useEffect(() => {
-      if (!resent) return void 0;
-      const t = setTimeout(() => setResent(false), 2600);
-      return () => clearTimeout(t);
-    }, [resent]);
-    const resend = () => runSend(() => {
-      setResent(true);
-      setCodeErr(false);
-      setCode("");
-      setTimeout(() => codeRef.current && codeRef.current.focus(), 0);
-    });
-    const emailForm = useGsForm({ email: "" }, [["email", (v) => GS_EMAIL_RE.test(v.trim()), "Enter a valid email address."]], (f) => {
-      setEmail(f.email.trim());
-      setStep("sent");
-    });
-    const pwForm = useGsForm({ pw: "", pw2: "" }, GS_NEWPW_RULES, () => gs.signedIn("email"));
-    if (step === "email") return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Reset your password", subtitle: "Enter your email and we’ll send a code.", onBack: () => gs.go("signin") }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, className: "gs-stack-md", onSubmit: emailForm.submit }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", type: "email", placeholder: "you@example.com", autoFocus: true, ...emailForm.bind("email") }), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: emailForm.busy }, "Send code")));
-    if (step === "sent") return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Check your email", subtitle: "If an account exists for that email, a code is on its way.", onBack: () => setStep("email") }, /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: () => setStep("code") }, "Enter code"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => setStep("email") }, "Use a different email")));
-    if (step === "code") return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Enter your code", subtitle: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Enter the 6-digit code sent to ", /* @__PURE__ */ React$1.createElement("b", null, email), "."), onBack: () => setStep("sent") }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, className: "gs-stack-md", onSubmit: (e) => {
-      e.preventDefault();
-      if (codeBusy) return;
-      const wrong = () => {
-        setCodeErr(true);
-        setTimeout(() => codeRef.current && codeRef.current.focus(), 0);
-      };
-      if (code.length < 6) {
-        wrong();
-        return;
-      }
-      runCode(() => code === "111111" ? wrong() : setStep("new"));
-    } }, /* @__PURE__ */ React$1.createElement(
-      GsCodeField,
-      {
-        value: code,
-        error: codeErr ? "That code’s not right. Check and re-enter." : null,
-        inputRef: (el) => {
-          codeRef.current = el;
-        },
-        onChange: (v) => {
-          setCode(v);
-          setCodeErr(false);
-        }
-      }
-    ), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: codeBusy }, "Verify"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center gs-link-slot" }, resent ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-ico-row", role: "status" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "A fresh code is on its way.") : /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: resend, "aria-busy": sending || void 0 }, sending && /* @__PURE__ */ React$1.createElement(GsInkSpin, null), "Resend code"))));
-    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Set a new password", subtitle: "Choose a password you haven’t used here before." }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, className: "gs-stack-md", onSubmit: pwForm.submit }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "New password", type: "password", autoComplete: "new-password", placeholder: "At least 8 characters", autoFocus: true, ...pwForm.bind("pw") }), /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Confirm new password", type: "password", autoComplete: "new-password", placeholder: "Re-enter password", ...pwForm.bind("pw2") }), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: pwForm.busy }, "Update password")));
-  };
-  const GS_NB = " ";
-  const GS_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const GS_DAY0 = new Date(2026, 9, 6);
-  const gsAddDays = (d, n) => {
-    const x = new Date(d);
-    x.setDate(x.getDate() + n);
-    return x;
-  };
-  const gsAddMonths = (d, n) => {
-    const x = new Date(d);
-    x.setMonth(x.getMonth() + n);
-    return x;
-  };
-  const gsLong = (d) => [d.getDate(), GS_MONTHS[d.getMonth()], d.getFullYear()].join(GS_NB);
-  const gsShort = (d) => d.getDate() + GS_NB + GS_MONTHS[d.getMonth()].slice(0, 3);
-  const gsNb = (s) => s.replace(/ /g, GS_NB);
-  const GS_CUR = {
-    GBP: { name: "£ UK", sym: "£", month: "3", year: "30", yearMonth: "2.50" },
-    USD: { name: "$ US", sym: "$", month: "4", year: "40", yearMonth: "3.33" },
-    "USD-INTL": { name: "US$ elsewhere", sym: "$", label: "US", month: "4", year: "40", yearMonth: "3.33" }
-  };
-  const gsCurFromUrl = (new URLSearchParams(window.location.search).get("cur") || "GBP").toUpperCase();
-  const GS_CUR_SEED = GS_CUR[gsCurFromUrl] ? gsCurFromUrl : "GBP";
-  const gsMoney = (cur, amount, tail = "") => {
-    const c = GS_CUR[cur];
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, c.label && /* @__PURE__ */ React$1.createElement("span", { className: "gs-cur-label" }, c.label), c.sym + amount + gsNb(tail));
-  };
-  const gsPlan = (cur, name, field, months, tail) => ({
-    name,
-    months,
-    price: gsMoney(cur, GS_CUR[cur][field], " a " + tail),
-    per: gsMoney(cur, GS_CUR[cur][field], " / " + tail),
-    due: gsMoney(cur, GS_CUR[cur][field] + ".00")
-  });
-  const gsPlans = (cur) => ({ monthly: gsPlan(cur, "Monthly", "month", 1, "month"), yearly: gsPlan(cur, "Yearly", "year", 12, "year") });
-  const gsYearMonth = (cur) => gsMoney(cur, GS_CUR[cur].yearMonth, " a month");
-  const gsOther = (plan) => plan === "yearly" ? "monthly" : "yearly";
-  const gsSubDate = (sub) => {
-    if (sub.renew) return new Date(sub.renew);
-    return sub.plan === "yearly" ? new Date(2027, 8, 18) : new Date(2026, 9, 18);
-  };
-  const GS_SUB_HOLDS = ["active", "failed", "ending"];
-  const GsRows = ({ rows }) => /* @__PURE__ */ React$1.createElement("dl", { className: "gs-rows-dl" }, rows.map(([k, v], i) => /* @__PURE__ */ React$1.createElement("div", { key: i, className: "gs-row-kv" }, /* @__PURE__ */ React$1.createElement("dt", { className: "gs-muted" }, k), /* @__PURE__ */ React$1.createElement("dd", { className: "gs-num-text" }, v))));
-  const GsActs = ({ children }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-acts" }, children);
-  const GsPopTitle = ({ children }) => /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, children);
-  const GsKeepLock = ({ lead }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("p", null, lead), /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("b", null, "You keep"), " your results, your history and the achievements you earned."), /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("b", null, "What freezes:"), " your streaks, and progress toward achievements you haven’t earned yet."));
-  const gsPassFails = (gs) => !!(gs.review && gs.review.passFail);
-  const GsPassCard = () => {
-    const gs = useGs();
-    const plans = gsPlans(gs.review.cur);
-    const { sub } = gs;
-    const [sheet, setSheet] = React$1.useState(gs.route.sheet || null);
-    const [busy, run] = useGsBusy();
-    const [failed, setFailed] = React$1.useState(null);
-    const want = React$1.useRef(null);
-    React$1.useEffect(() => {
-      const k = want.current;
-      if (!k) return;
-      want.current = null;
-      const el = document.querySelector('[data-gs-focus="' + k + '"]');
-      if (el) el.focus({ preventScroll: true });
-    });
-    const done = (k, msg) => {
-      want.current = k;
-      gsAnnounce(msg);
-    };
-    const date = gsLong(gsSubDate(sub));
-    const plan = plans[sub.plan];
-    const other = gsOther(sub.plan);
-    const card = { gap: 16, justifyItems: "stretch", alignContent: "start" };
-    const update = /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.go("update-card") }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "card" }), "Update payment card");
-    if (!GS_SUB_HOLDS.includes(sub.status)) return /* @__PURE__ */ React$1.createElement(DS.Card, { style: card }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Pass"), sub.hadPass ? /* @__PURE__ */ React$1.createElement(GsKeepLock, { lead: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Your Pass ended on ", gsLong(gsEndedOn(gs)), ".") }) : /* @__PURE__ */ React$1.createElement("p", null, "You have a free account. Free play needs no card, and your results and history are kept. Everything else comes with the Pass."), /* @__PURE__ */ React$1.createElement("div", { className: "gs-card-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "getpass", variant: "secondary", onClick: () => gs.go("pass") }, sub.hadPass ? "Get the Pass again" : "Get the Pass")));
-    const marker = sub.status === "failed" ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker is-bad" }, "Payment failed") : sub.status === "ending" ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker" }, "Ending") : /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "Active");
-    let rows = [["Plan", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, plan.name, " · ", plan.price)]];
-    let body = null;
-    if (sub.status === "active") {
-      rows.push(["Next renewal", date]);
-      if (sub.pending) rows.push(["From " + date, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, plans[sub.pending].name, " · ", plans[sub.pending].price)]);
-      body = /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pair-even" }, update, sub.pending ? /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "keep", variant: "secondary", loading: busy, onClick: () => {
-        setFailed(null);
-        run(() => {
-          if (gsPassFails(gs)) {
-            setFailed("keep");
-            return;
-          }
-          done("switch", "Your switch is undone. You stay on " + plan.name.toLowerCase() + ".");
-          gs.setSub({ pending: null });
-        });
-      } }, "Keep ", plan.name.toLowerCase()) : /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "switch", variant: "secondary", onClick: () => setSheet("switch") }, "Switch to ", other)), failed === "keep" && sub.pending && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your switch to ", sub.pending, " is still set. Try again."));
-    } else if (sub.status === "failed") {
-      if (sub.pending) rows.push(["From " + date, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, plans[sub.pending].name, " · ", plans[sub.pending].price)]);
-      body = /* @__PURE__ */ React$1.createElement("div", { className: "gs-line-act" }, /* @__PURE__ */ React$1.createElement("p", null, "Update the card within 30 days to keep your Pass."), update);
-    } else {
-      rows.push(["Ends on", date]);
-      body = /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsKeepLock, { lead: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Your Pass ends on that date. You can resume any time before then.") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-pair-even" }, update, /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "resume", variant: "secondary", loading: busy, onClick: () => {
-        setFailed(null);
-        run(() => {
-          if (gsPassFails(gs)) {
-            setFailed("resume");
-            return;
-          }
-          done("cancel", "Your subscription is resumed.");
-          gs.setSub({ status: "active" });
-        });
-      } }, "Resume subscription")), failed === "resume" && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your subscription wasn’t resumed. Try again."));
-    }
-    return /* @__PURE__ */ React$1.createElement(DS.Card, { style: card }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-title-row" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Pass"), marker), /* @__PURE__ */ React$1.createElement(GsRows, { rows }), body, /* @__PURE__ */ React$1.createElement("div", { className: "gs-card-foot gs-small" }, /* @__PURE__ */ React$1.createElement("span", null, "Billed to ", gs.user.email), /* @__PURE__ */ React$1.createElement("span", null, "Card ending 4242")), sub.status !== "ending" && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-rule" }), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { "data-gs-focus": "cancel", danger: true, onClick: () => setSheet("cancel") }, "Cancel subscription"))), /* @__PURE__ */ React$1.createElement(GsSwitchSheet, { open: sheet === "switch", onClose: () => setSheet(null), onDone: done }), /* @__PURE__ */ React$1.createElement(GsCancelSheet, { open: sheet === "cancel", onClose: () => setSheet(null), onDone: done }));
-  };
-  const GsBeforeAfter = ({ now, then }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-ba" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-ba-side" }, now.map((l, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: i === 0 ? "gs-small" : i === 1 ? "gs-strong" : "gs-num-text" }, l))), /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "arrow" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-ba-side is-hi" }, then.map((l, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: i === 0 ? "gs-small" : i === 1 ? "gs-strong" : "gs-num-text" }, l))));
-  const GsSwitchSheet = ({ open, onClose, onDone }) => {
-    const gs = useGs();
-    const plans = gsPlans(gs.review.cur);
-    const { sub } = gs;
-    const to = gsOther(sub.plan);
-    const last = React$1.useRef(null);
-    if (open) last.current = { from: sub.plan, to, date: gsShort(gsSubDate(sub)), long: gsLong(gsSubDate(sub)) };
-    const p = last.current || { from: sub.plan, to, date: "", long: "" };
-    const [busy, run, cancel] = useGsBusy();
-    const [failed, setFailed] = React$1.useState(false);
-    React$1.useEffect(() => {
-      if (open) setFailed(false);
-    }, [open]);
-    const close = () => {
-      cancel();
-      onClose();
-    };
-    const go = () => {
-      setFailed(false);
-      run(() => {
-        if (gsPassFails(gs)) {
-          setFailed(true);
-          return;
-        }
-        onDone && onDone("keep", "You switch to " + p.to + " from " + p.long + ".");
-        gs.setSub({ pending: p.to });
-        onClose();
-      });
-    };
-    return /* @__PURE__ */ React$1.createElement(DS.Popup, { open, onClose: close, posture: "window", label: "Switch to " + p.to + "?" }, /* @__PURE__ */ React$1.createElement(GsPopTitle, null, "Switch to ", p.to, "?"), /* @__PURE__ */ React$1.createElement(GsBeforeAfter, { now: ["Now", plans[p.from].name, plans[p.from].price], then: ["From " + p.date, plans[p.to].name, plans[p.to].price] }), /* @__PURE__ */ React$1.createElement("p", null, "Nothing is paid now."), failed && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your plan wasn’t switched. Try again."), /* @__PURE__ */ React$1.createElement(GsActs, null, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: close }, "Cancel"), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: go, loading: busy }, "Switch to ", p.to)));
-  };
-  const GsCancelSheet = ({ open, onClose, onDone }) => {
-    const gs = useGs();
-    const plans = gsPlans(gs.review.cur);
-    const { sub } = gs;
-    const last = React$1.useRef(null);
-    if (open) last.current = { failed: sub.status === "failed", plan: sub.plan, date: gsShort(gsSubDate(sub)), long: gsLong(gsSubDate(sub)) };
-    const p = last.current || { failed: false, plan: sub.plan, date: "" };
-    const now = ["Now", plans[p.plan].name, plans[p.plan].price];
-    const [busy, run, cancel] = useGsBusy();
-    const [failed, setFailed] = React$1.useState(false);
-    React$1.useEffect(() => {
-      if (open) setFailed(false);
-    }, [open]);
-    const close = () => {
-      cancel();
-      onClose();
-    };
-    const go = () => {
-      setFailed(false);
-      run(() => {
-        if (gsPassFails(gs)) {
-          setFailed(true);
-          return;
-        }
-        if (p.failed) {
-          onDone && onDone("getpass", "Your subscription is cancelled. Your Pass has ended.");
-          gs.setSub({ status: "none", pending: null, hadPass: true, endedOn: GS_DAY0.getTime() });
-        } else {
-          onDone && onDone("resume", "Your subscription is cancelled. Your Pass ends on " + p.long + ".");
-          gs.setSub({ status: "ending", pending: null });
-        }
-        onClose();
-      });
-    };
-    return /* @__PURE__ */ React$1.createElement(DS.Popup, { open, onClose: close, posture: "window", label: "Cancel your subscription?" }, /* @__PURE__ */ React$1.createElement(GsPopTitle, null, "Cancel your subscription?"), /* @__PURE__ */ React$1.createElement(GsBeforeAfter, { now, then: [p.failed ? "Today" : "From " + p.date, "Ends", "Nothing charged"] }), /* @__PURE__ */ React$1.createElement(GsKeepLock, { lead: p.failed ? "Your Pass ends today." : "You keep the Pass until it ends." }), failed && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your subscription wasn’t cancelled. Try again."), /* @__PURE__ */ React$1.createElement(GsActs, null, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: close }, "Keep subscription"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "danger", onClick: go, loading: busy }, "Cancel subscription")));
-  };
-  const GsSubscribe = () => {
-    const gs = useGs();
-    const plans = gsPlans(gs.review.cur);
-    const plan = plans[gs.choice];
-    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-buy-block", "aria-labelledby": "gs-buy-h" }, /* @__PURE__ */ React$1.createElement("h1", { id: "gs-buy-h", className: "mcp-t-sec gs-buy-head" }, "Start your Pass"), /* @__PURE__ */ React$1.createElement("fieldset", { className: "gs-plans" }, /* @__PURE__ */ React$1.createElement("legend", { className: "gs-vh" }, "Plan"), ["yearly", "monthly"].map((k) => /* @__PURE__ */ React$1.createElement("label", { key: k, className: "gs-plan" + (gs.choice === k ? " is-on" : "") }, /* @__PURE__ */ React$1.createElement("input", { type: "radio", name: "gs-plan", value: k, checked: gs.choice === k, onChange: () => gs.setChoice(k) }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-dot", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-name" }, plans[k].name), k === "yearly" && /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "success" }, gsYearMonth(gs.review.cur)), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-price gs-num-text" }, plans[k].per)))), /* @__PURE__ */ React$1.createElement(GsRows, { rows: [[/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Due today ", /* @__PURE__ */ React$1.createElement("span", { className: "gs-row-note" }, "· ", GS.taxShort)), plan.due], ["Renews", gsLong(gsAddMonths(GS_DAY0, plan.months))]] }), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: gs.getPass }, "Get the Pass"), gs.view === "out" ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-buy-note" }, "Already have an account? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signin", { next: "subscribe" }) }, "Sign in")) : /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted gs-buy-note" }, "Signed in as ", gs.user.email)));
-  };
-  const GsProviderFrame = ({ merchant, children }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth" }, /* @__PURE__ */ React$1.createElement("main", { className: "gs-auth-col" }, children, /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-center" }, "This is a simulated provider boundary.")));
-  const gsFmt = {
-    card: (v) => v.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim(),
-    exp: (v) => {
-      const d = v.replace(/\D/g, "").slice(0, 4);
-      return d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : d;
-    },
-    cvc: (v) => v.replace(/\D/g, "").slice(0, 4)
-  };
-  const GsCardInputs = () => {
-    const [f, setF] = React$1.useState({ card: "", exp: "", cvc: "" });
-    const bind = (k) => ({ value: f[k], onChange: (e) => setF((s) => ({ ...s, [k]: gsFmt[k](e.target.value) })) });
-    return /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm", role: "group", "aria-labelledby": "gs-card-info" }, /* @__PURE__ */ React$1.createElement("span", { id: "gs-card-info", className: "gs-field-label" }, "Card information"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-cardin" }, /* @__PURE__ */ React$1.createElement("input", { className: "mcp-in gs-num-text", inputMode: "numeric", placeholder: "1234 1234 1234 1234", autoComplete: "cc-number", "aria-label": "Card number", ...bind("card") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-cardin-row" }, /* @__PURE__ */ React$1.createElement("input", { className: "mcp-in gs-num-text", inputMode: "numeric", placeholder: "MM / YY", autoComplete: "cc-exp", "aria-label": "Expiry, MM / YY", ...bind("exp") }), /* @__PURE__ */ React$1.createElement("input", { className: "mcp-in gs-num-text", inputMode: "numeric", placeholder: "CVC", autoComplete: "cc-csc", "aria-label": "CVC", ...bind("cvc") }))));
-  };
-  const GsCheckout = () => {
-    const gs = useGs();
-    const plans = gsPlans(gs.review.cur);
-    const plan = plans[gs.choice];
-    const [paying, setPaying] = React$1.useState(false);
-    const pay = (e) => {
-      e.preventDefault();
-      if (paying) return;
-      setPaying(true);
-      setTimeout(() => gs.paid(), 1400);
-    };
-    return /* @__PURE__ */ React$1.createElement(GsProviderFrame, { merchant: "After Pixels" }, /* @__PURE__ */ React$1.createElement(DS.Card, { style: { gap: 24, justifyItems: "stretch", padding: 24 } }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-small" }, "After Pixels · ", plan.name, " plan"), /* @__PURE__ */ React$1.createElement("span", { className: "gs-ico-row" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-figure gs-num-text" }, plan.due), /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, "due today")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "Then ", plan.price, " from ", gsLong(gsAddMonths(GS_DAY0, plan.months)), ".")), /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: pay, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", value: gs.user.email, readOnly: true }), /* @__PURE__ */ React$1.createElement(GsCardInputs, null), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: paying, loadingLabel: "Processing…" }, "Pay and subscribe")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: gs.afterCheckout }, "Cancel and return"))));
-  };
-  const GsUpdateCard = () => {
-    const gs = useGs();
-    const [busy, run] = useGsBusy();
-    const save = (e) => {
-      e.preventDefault();
-      run(() => {
-        if (gs.sub.status === "failed") gs.setSub({ status: "active" });
-        gs.go("account");
-      });
-    };
-    return /* @__PURE__ */ React$1.createElement(GsProviderFrame, { merchant: "After Pixels · Billing" }, /* @__PURE__ */ React$1.createElement(DS.Card, { style: { gap: 24, justifyItems: "stretch", padding: 24 } }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("h1", { className: "mcp-t-sec" }, "Update your card"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, gs.user.email)), /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: save, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsCardInputs, null), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: busy }, "Save card")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("account") }, "Cancel and return"))));
-  };
   const cbMake = (id, week, month, title, played, verdict, total, rec) => {
     const turns = rec.filter((r) => r.c !== "A");
     const lies = turns.filter((r) => r.c === "B").length;
@@ -3198,6 +2644,176 @@
   function initGsCasebook() {
     CB_FIRST = CB_DONE;
     CB_KINDS = [["Show evidence", "Evidence shown"], ["Search", "Searches"], ["Question", "Questions"]];
+  }
+  let BW_CH1;
+  let BW_CH2;
+  let BW_T1;
+  let BW_T2;
+  let BW_REC1;
+  const bwEds = (gs) => {
+    const out = gs.view === "out";
+    const plays = out || !phVisible ? [] : phVisible(gs).filter((p) => p.gid === "barrow");
+    const st = (key) => {
+      const p = plays.find((x) => x.ed === key);
+      return out ? null : p ? p.status : { kind: "none", label: "Not played" };
+    };
+    const open = (key) => {
+      const p = plays.find((x) => x.ed === key);
+      return p ? () => p.open(gs) : null;
+    };
+    return [
+      { key: "bw2", gid: "barrow", n: 2, title: BW_T2, date: "", nodate: true, month: "October", free: false, now: true, status: st("bw2"), open: open("bw2") },
+      { key: "bw1", gid: "barrow", n: 1, title: BW_T1, date: "", nodate: true, month: "October", free: true, now: false, status: st("bw1"), open: open("bw1") }
+    ];
+  };
+  const registerBarrowLibrary = () => {
+    GS_EDITIONS.barrow = bwEds;
+  };
+  let CPR_BW_JOURNAL;
+  let BW_ACH;
+  let BW_BADGES;
+  function initGsBarrowLibrary() {
+    BW_CH1 = { title: GS_PAGES.barrow.week.title, line: GS_PAGES.barrow.week.line };
+    BW_CH2 = { title: GS_PAGES.barrow.week2.title, line: GS_PAGES.barrow.week2.line };
+    BW_T1 = "The Barrow of Hollowmere";
+    BW_T2 = "The Barrow of Hollowmere — Chapter 2: The Abbey on the Mere";
+    BW_REC1 = { earns: ["seal", "deep"] };
+    CPR_BW_JOURNAL = [
+      [1, "Wren the Rogue took up Elder Maud’s quest: Recover the Bell of Hollowmere from the barrow and bring it home to the village."],
+      [1, "Reached St. Ebba’s churchyard."],
+      [1, "Took the Storm lantern."],
+      [1, "Forced a way through the lodge door."],
+      [1, "Reached The sexton’s lodge."],
+      [1, "Took the Iron key."],
+      [1, "Rested and recovered. Session 1 ended."],
+      [2, "Reached Whisperwood."],
+      [2, "Defeated Grey wolf in Whisperwood."],
+      [2, "Defeated Grey wolf in Whisperwood."],
+      [2, "Reached The barrow mound."],
+      [2, "Opened the barrow door with the Iron key."],
+      [2, "Rested and recovered. Session 2 ended."],
+      [3, "Reached The barrow hall."],
+      [3, "Defeated Barrow skeleton in The barrow hall."],
+      [3, "Defeated Barrow skeleton in The barrow hall."],
+      [3, "Reached The wight’s crypt."],
+      [3, "Defeated The barrow wight in The wight’s crypt."],
+      [3, "Wren reached level 2."],
+      [3, "Took the Bell of Hollowmere."],
+      [3, "Rang the Bell of Hollowmere in the chapel tower again. The mist drew back from the marsh. Quest complete."]
+    ];
+    GS_SESSIONS["gs-pu-barrow-ch1"] = {
+      kind: "chapter",
+      gid: "barrow",
+      edKey: "bw1",
+      game: GS_GAMES.barrow.name,
+      art: "barrow",
+      result: "Quest complete",
+      figures: ["3 sessions", "Level 2"],
+      lines: CPR_BW_JOURNAL.map(([n, t]) => ["Session " + n, t]),
+      share: "Quest complete",
+      shareLines: ["Adventure: The Barrow of Hollowmere", "Wren the Rogue, level 2 · ✅ Bell returned · 3 sessions"],
+      credit: true
+    };
+    BW_ACH = [
+      { k: "seal", n: "Into the Barrow", how: "Open the barrow door.", first: true, by: (p) => p.src.earns.includes("seal") },
+      { k: "deep", n: "The Wight’s Crypt", how: "Reach the wight’s crypt.", first: true, by: (p) => p.src.earns.includes("deep") },
+      { k: "unhurt", n: "Out Without a Scratch", how: "Finish Chapter 1 with full HP.", first: true, by: (p) => p.src.earns.includes("unhurt") }
+    ];
+    BW_BADGES = lbAutoBadges(BW_ACH);
+  }
+  const gsKind = (c) => c.charAt(0) + c.slice(1).toLowerCase();
+  const gsKinds = () => GS_GAME_ORDER.map((k) => GS_GAMES[k].category).filter((c, i, a) => a.indexOf(c) === i);
+  const gsFind = (q, k) => {
+    const s = gsNorm(q);
+    return !s || gsNorm(GS_GAMES[k].name).includes(s);
+  };
+  let GS_LIB_READY;
+  function initGsDiscover() {
+    GS_LIB_READY = { barrow: "Chapter 1 is ready", word: "Today’s word is ready", groups: "Today’s groups are ready", mystery: "Today’s case is ready", where: "Today’s country is ready", chain: "Today’s chain is ready", salvage: "Today’s sea is ready", common: "Today’s threads are ready", escape: "This week’s room is ready", hunter: "Today’s hunt is ready" };
+  }
+  const CPR_DEFAULTS = { bwDone: false, newEds: "seed", lapsed: "seed", freeNew: true };
+  let cprStore;
+  const useCpr = () => {
+    const [, bump] = React$1.useState(0);
+    React$1.useEffect(() => {
+      const f = () => bump((n) => n + 1);
+      cprStore.subs.add(f);
+      return () => cprStore.subs.delete(f);
+    }, []);
+    return cprStore.v;
+  };
+  let CPR_STAGE;
+  let CPR_SHOWN;
+  const cprLocked = (gs, k) => CPR_STAGE[k] === "pass" && gs.view !== "pass";
+  const cprFirstFree = (gs, k) => CPR_STAGE[k] === "first" && gs.view !== "pass";
+  let CPR_LAPSED;
+  const cprLapsedOf = (id) => (CPR_LAPSED[cprStore.get().lapsed] || CPR_LAPSED.seed)[id] || { used: true, pass: true };
+  const cprFirstState = (gs, id) => {
+    if (gs.view === "pass") return id === "barrow" && cprStore.get().bwDone && !!phFirstPlay(gs, id) ? "done" : "pass";
+    if (!phFirstPlay(gs, id)) return "none";
+    if (gsLapsed(gs)) return cprLapsedOf(id).used ? id === "delve" && !lbWeekDone(gs) ? "live" : "done" : "none";
+    if (gsFresh(gs)) return "none";
+    if (id === "barrow") return cprStore.get().bwDone ? "done" : "none";
+    if (id === "escape" && phSeedNew(gs, "escape")) return "none";
+    if (!lbWeekDone(gs)) return "live";
+    return "done";
+  };
+  const cprPlayed = (gs, k) => {
+    if (GS_GAMES[k].added) return false;
+    if (cprStore.get().newEds === "most" && !gsFresh(gs)) return k === "word";
+    if (gsFresh(gs)) return false;
+    if (k === "barrow") {
+      const s = cprFirstState(gs, "barrow");
+      return s === "live" || s === "done";
+    }
+    if (k === "hunter") return gs.view === "pass" || gsLapsed(gs);
+    return true;
+  };
+  let CPR_NUM;
+  const cprPassLine = () => {
+    const st = Object.values(CPR_STAGE);
+    const n = st.filter((k) => k === "daily").length;
+    const first = st.includes("first");
+    const parts = [];
+    if (n) parts.push((CPR_NUM[n] || String(n)) + " daily puzzle" + (n > 1 ? "s" : ""));
+    if (first) parts.push(parts.length ? "the start of select games" : "The start of select games");
+    const p1 = parts.length ? parts.join(" and ") + (parts.length > 1 || n > 1 ? " come" : " comes") + " with your account. " : "";
+    return { p1, lead: (parts.length ? "Everything else" : "Everything") + " comes with " };
+  };
+  const cprBoxCopy = (id) => {
+    const k = CPR_STAGE[id];
+    const u = GS_GAMES[id].ed[0];
+    const U = u.toUpperCase();
+    if (k === "daily" && id === "groups") return null;
+    if (k === "daily") {
+      const no = { word: 34, mystery: 64 }[id];
+      return ["TODAY’S " + U + " · #" + no, "Free with an account. A new " + u + " every day."];
+    }
+    if (k === "first") return [id === "barrow" ? "CHAPTER 1" : "THE FIRST " + U, "The first " + u + " is free with an account. Every " + u + " after it needs the Pass."];
+    if (k === "pass") return ["WITH THE PASS", (GS_NAME[id] || GS_GAMES[id].name) + " comes with the Pass."];
+    return null;
+  };
+  let GsPassStage;
+  function initGsPassStore() {
+    cprStore = {
+      v: { ...CPR_DEFAULTS },
+      subs: /* @__PURE__ */ new Set(),
+      get() {
+        return this.v;
+      },
+      set(p) {
+        this.v = { ...this.v, ...p };
+        this.subs.forEach((f) => f());
+      }
+    };
+    CPR_STAGE = Object.fromEntries(GS_GAME_ORDER.map((k) => [k, GS_GAMES[k].access]));
+    CPR_SHOWN = GS_GAME_ORDER.filter((k) => !!CPR_STAGE[k]);
+    CPR_LAPSED = {
+      seed: { escape: { used: true, pass: false }, delve: { used: true, pass: true }, barrow: { used: true, pass: true } },
+      every: { escape: { used: false, pass: true }, barrow: { used: true, pass: true }, delve: { used: true, pass: false } }
+    };
+    CPR_NUM = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+    GsPassStage = cprStore;
   }
   const ESX_ROOM = {
     text: "A dim study at the top of a narrow house: a workbench under a cold lamp, a glass cabinet of pocket watches, a tall case clock, a portrait of a girl, and a fireplace with carved panelling. Grey light seeps through a small round window. The door behind you is shut fast.",
@@ -3426,6 +3042,351 @@
         /* @__PURE__ */ React$1.createElement("b", { className: "esx-num" }, n, of && /* @__PURE__ */ React$1.createElement("i", null, of))
       );
     })), /* @__PURE__ */ React$1.createElement(EsxLatest, { lt })), /* @__PURE__ */ React$1.createElement(EsxFold, { open: !!grp }, grp && /* @__PURE__ */ React$1.createElement(EsxChips, { grp, sel, pick: (id) => setSel(sel === id ? null : id) })), /* @__PURE__ */ React$1.createElement(EsxReader, { it }));
+  };
+  const ES_SIDS = { under: "escape-week", par: "escape-par", over: "escape-over", hard: "escape-hard" };
+  const esFinished = (gs) => gsEdPick("escape", gs) || ES_SIDS[gs.review.escape] || "escape-week";
+  const esSid = (gs) => gs.review.week === "live" ? gsLiveSid("escape-live", gs) : esFinished(gs);
+  const esPlural = (n, a, b) => n + " " + (n === 1 ? a : b);
+  const esBuild = (s) => {
+    const t = s.esTimes || null;
+    const live = !!s.live || !t;
+    const parts = s.esParts || {};
+    const byKey = {};
+    const locks = [];
+    let moves = 0;
+    let wrong = 0;
+    const lockFor = (name) => {
+      const k = String(name).toLowerCase().replace(/^the\s+/, "").trim();
+      if (!byKey[k]) byKey[k] = { key: k, name: "The " + k, short: k.charAt(0).toUpperCase() + k.slice(1), tries: 0, hints: 0, rows: [] };
+      return byKey[k];
+    };
+    (s.lines || []).forEach(([label, what = "", res = ""]) => {
+      const mv = /^Move (\d+)$/.exec(label);
+      if (label === "Hint") {
+        const lk2 = lockFor(what);
+        lk2.hints = Math.min(3, lk2.hints + 1);
+        lk2.rows.push({ k: "hint", rung: lk2.hints });
+        return;
+      }
+      if (!mv) return;
+      moves += 1;
+      const n = Number(mv[1]);
+      let m;
+      let lk;
+      let kind;
+      let slots;
+      if (m = /^Tried (\S+) on (.+)$/.exec(what)) {
+        lk = lockFor(m[2]);
+        kind = "typed";
+        slots = m[1].length;
+      } else if (m = /^Set (the .+?): /.exec(what)) {
+        lk = lockFor(m[1]);
+        kind = "mech";
+        slots = GS_ES_PARTS[lockFor(m[1]).key] || 2;
+      }
+      if (!lk) return;
+      const ok = !(res === "Wrong" || /^\d+ of \d+ .* into place\.$/.test(res));
+      lk.tries += 1;
+      if (!ok) wrong += 1;
+      const lit = ok ? slots : kind === "mech" && parts[n] ? parts[n][0] : 0;
+      lk.rows.push({ k: "try", n, kind, slots, lit, ok });
+      if (ok) {
+        lk.exit = res === "Out";
+        lk.index = locks.push(lk);
+        lk.closed = GS_ES1_CLOSED[lk.key] || null;
+      }
+    });
+    const at = live ? GS_SESSIONS["escape-week"].esTimes.opened : t.opened;
+    locks.forEach((lk, i) => {
+      lk.minute = at[i];
+    });
+    const par = GS_ES1_PAR;
+    const min = live ? null : t.min;
+    return {
+      live,
+      min,
+      par,
+      over: !live && min > par,
+      locks,
+      moves,
+      wrong,
+      hints: locks.reduce((a, l) => a + l.hints, 0),
+      end: live ? locks.length ? locks[locks.length - 1].minute : 0 : min
+    };
+  };
+  const esFacts = (l) => [l.tries <= 1 ? "First try" : l.tries + " tries", l.hints ? esPlural(l.hints, "hint", "hints") : null, l.exit && l.closed ? l.closed + " closed" : null].filter(Boolean).join(" · ");
+  const esFigs = (m) => m.live ? [esPlural(m.locks.length, "lock", "locks") + " open", esPlural(m.moves, "move", "moves") + " so far"] : [esPlural(m.moves, "move", "moves"), m.hints ? esPlural(m.hints, "hint", "hints") : "No hints", m.wrong ? esPlural(m.wrong, "wrong try", "wrong tries") : "No wrong tries"];
+  const esSpare = (m) => m.over ? m.min - m.par + " min over par" : m.min === m.par ? "On par" : m.par - m.min + " min under par";
+  const esWord = (r) => r.ok ? "Open" : r.kind === "mech" ? r.lit + " of " + r.slots : "Wrong";
+  const EsDoor = ({ w = 12, h = 20 }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-door", "aria-hidden": "true", style: { width: w, height: h } }, /* @__PURE__ */ React$1.createElement("i", null));
+  const EsOpen = ({ w, h }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-od", style: { width: w, height: h }, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", null, /* @__PURE__ */ React$1.createElement("b", null)));
+  const EsNum = ({ n, size = 24 }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-num", style: { "--n": size + "px" }, "aria-hidden": "true" }, n);
+  const EsMark = ({ r, size }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-mk" + (r.ok ? " is-on" : ""), style: { "--t": size + "px" }, "aria-hidden": "true" }, r.kind === "mech" && !r.ok ? Array.from({ length: r.slots }, (_, j) => /* @__PURE__ */ React$1.createElement("i", { key: j, className: j < r.lit ? "is-on" : "" })) : null);
+  const useEsWidth = (ref) => {
+    const [w, setW] = React$1.useState(0);
+    React$1.useLayoutEffect(() => {
+      const el = ref.current;
+      if (!el) return void 0;
+      const f = () => setW(Math.floor(el.getBoundingClientRect().width));
+      f();
+      const ro = new ResizeObserver(f);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }, []);
+    return w;
+  };
+  const esCanvas = document.createElement("canvas");
+  const esMeasure = (text, font) => {
+    const c = esCanvas.getContext("2d");
+    c.font = font;
+    return Math.ceil(c.measureText(text).width);
+  };
+  const ES_FONT = '"Hanken Grotesk", system-ui, sans-serif';
+  const esRows = (items) => {
+    const ends = [];
+    return items.map((it) => {
+      let r = 0;
+      while (ends[r] != null && ends[r] + 12 > it.l) r += 1;
+      ends[r] = it.l + it.w;
+      return r;
+    });
+  };
+  const EsLine = ({ m, sel, onSel, card }) => {
+    const ref = React$1.useRef(null);
+    const W = useEsWidth(ref);
+    const [hov, setHov] = React$1.useState(null);
+    const hp = (k) => ({ onMouseEnter: () => setHov(k), onMouseLeave: () => setHov((h) => h === k ? null : h), onFocus: () => setHov(k), onBlur: () => setHov((h) => h === k ? null : h) });
+    const [BAR, OH, DW, NUM, ROW] = card ? [20, 6, 12, 20, 24] : [28, 8, 14, 24, 32];
+    const TOP = 20;
+    const R = 10;
+    const inner = W - R;
+    const parText = "Par " + m.par + " min";
+    const parW = esMeasure(parText, "400 13px " + ES_FONT);
+    const outText = "Out " + m.min + " min";
+    const outW = esMeasure(outText, "600 14px " + ES_FONT) + 8;
+    const end = m.end;
+    const fit = (t, w) => t * inner / Math.max(1, W - w / 2 - 2);
+    const span = Math.max(Math.max(end || 0, m.par) + (m.live ? 3 : 0), fit(m.par, parW), m.live ? 0 : fit(m.min, outW));
+    const x = (t) => Math.round(t / span * inner);
+    const barT = TOP + 6 + OH;
+    const barB = barT + BAR;
+    const parX = x(m.par);
+    const endX = x(end);
+    const onPar = !m.live && m.min === m.par;
+    const GAP = 32;
+    const dx = m.locks.map((lk) => x(lk.minute));
+    const nd = dx.length;
+    if (nd > 1 && dx.some((c, i) => i && c - dx[i - 1] < GAP)) {
+      const t0 = m.locks[0].minute;
+      const tl = m.locks[nd - 1].minute;
+      const k = (dx[nd - 1] - dx[0] - GAP * (nd - 1)) / Math.max(1, tl - t0);
+      if (k >= 0) {
+        const x0 = dx[0];
+        m.locks.forEach((lk, i) => {
+          dx[i] = Math.round(x0 + GAP * i + (lk.minute - t0) * k);
+        });
+      } else {
+        for (let i = 1; i < nd; i += 1) dx[i] = Math.max(dx[i], dx[i - 1] + GAP);
+      }
+    }
+    const labs = m.locks.map((lk, i) => {
+      const out = lk.exit && !m.live;
+      const w = out ? outW : NUM;
+      return { lk, xx: dx[i], w, l: Math.max(0, Math.min(dx[i] - w / 2, W - w)), out };
+    });
+    const ls = labs.slice().sort((a, b) => a.l - b.l);
+    esRows(ls).forEach((r, i) => {
+      ls[i].r = r;
+    });
+    const nRows = labs.length ? Math.max(...labs.map((b) => b.r)) + 1 : 1;
+    const labT = barB + OH + 8;
+    const H = labT + nRows * ROW;
+    const label = m.live ? "In progress. " + esPlural(m.locks.length, "lock", "locks") + " open." : "Out at minute " + m.min + ", par " + m.par + ".";
+    return /* @__PURE__ */ React$1.createElement("div", { className: "es-line" + (card ? " is-card" : ""), ref, style: { height: H }, "aria-label": label, role: "group" }, W > 0 && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "es-ptxt", style: { left: Math.round(parX - parW / 2), top: 0 } }, parText), /* @__PURE__ */ React$1.createElement("span", { className: "es-ptk", style: { left: parX - 1, top: TOP, height: onPar ? Math.max(2, barT - OH - TOP - 10) : barT - TOP - 2 } }), !onPar && /* @__PURE__ */ React$1.createElement("span", { className: "es-ptk", style: { left: parX - 1, top: barB + 2, height: OH + 2 } }), /* @__PURE__ */ React$1.createElement("span", { className: "es-track", style: { top: barT, height: BAR, width: inner } }), /* @__PURE__ */ React$1.createElement("span", { className: "es-fill", style: { top: barT, height: BAR, width: m.over ? parX : endX } }), m.over && /* @__PURE__ */ React$1.createElement("span", { className: "es-fill is-over", style: { top: barT, height: BAR, left: parX, width: endX - parX } }), m.live && /* @__PURE__ */ React$1.createElement("span", { className: "es-edge", style: { top: barT - 4, height: BAR + 8, left: endX - 1 } }), m.locks.map((lk, i) => {
+      const out = lk.exit && !m.live;
+      return /* @__PURE__ */ React$1.createElement(
+        "button",
+        {
+          key: lk.key,
+          type: "button",
+          className: "es-dr" + (sel === lk.key ? " is-sel" : "") + (hov === lk.key ? " is-hov" : ""),
+          ...hp(lk.key),
+          style: { left: dx[i] - GAP / 2, width: GAP, top: barT - OH, height: BAR + OH * 2 },
+          "aria-pressed": card ? void 0 : sel === lk.key,
+          "aria-label": lk.name + (m.live ? "" : ", minute " + lk.minute),
+          onClick: () => onSel(lk.key)
+        },
+        out ? /* @__PURE__ */ React$1.createElement(EsOpen, { w: DW, h: BAR + OH * 2 }) : /* @__PURE__ */ React$1.createElement(EsDoor, { w: DW, h: BAR + OH * 2 })
+      );
+    }), labs.map((b) => {
+      const top = labT + b.r * ROW;
+      return /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: b.lk.key }, b.r > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "es-lead", style: { left: b.xx, top: barB + OH, height: top - barB - OH } }), /* @__PURE__ */ React$1.createElement(
+        "button",
+        {
+          type: "button",
+          className: "es-lab" + (b.out ? " is-out" : "") + (sel === b.lk.key ? " is-sel" : "") + (hov === b.lk.key ? " is-hov" : ""),
+          ...hp(b.lk.key),
+          style: { left: b.l, top, width: b.w, height: NUM },
+          "aria-hidden": "true",
+          tabIndex: -1,
+          onClick: () => onSel(b.lk.key)
+        },
+        b.out ? outText : /* @__PURE__ */ React$1.createElement(EsNum, { n: b.lk.index, size: NUM })
+      ));
+    })));
+  };
+  const EsResult = ({ m }) => /* @__PURE__ */ React$1.createElement("div", { className: "es-res" }, m.live ? /* @__PURE__ */ React$1.createElement(EsDoor, { w: 40, h: 68 }) : /* @__PURE__ */ React$1.createElement(EsOpen, { w: 40, h: 68 }), /* @__PURE__ */ React$1.createElement("div", { className: "es-rest" }, /* @__PURE__ */ React$1.createElement("div", { className: "dv7r-band" }, /* @__PURE__ */ React$1.createElement("h2", { className: "dv7r-word is-" + (m.live ? "live" : "ok") }, m.live ? "Still inside" : "Escaped"), !m.live && /* @__PURE__ */ React$1.createElement("p", { className: "dv7r-line" + (m.over ? " is-over" : "") }, esSpare(m))), /* @__PURE__ */ React$1.createElement("p", { className: "es-cap" }, esFigs(m).join(" · "))));
+  const esNowResult = (m) => m.live ? { kind: "live", label: "In progress" } : { kind: "ok", label: "Escaped" };
+  const EsLanes = ({ m, sel, onSel }) => /* @__PURE__ */ React$1.createElement("div", { className: "es-lanes" }, m.locks.map((l) => /* @__PURE__ */ React$1.createElement("button", { key: l.key, type: "button", className: "es-lane" + (sel === l.key ? " is-sel" : ""), "aria-pressed": sel === l.key, onClick: () => onSel(l.key) }, /* @__PURE__ */ React$1.createElement("span", { className: "es-lnh" }, /* @__PURE__ */ React$1.createElement("span", { className: "es-lname" }, /* @__PURE__ */ React$1.createElement(EsNum, { n: l.index, size: 24 }), /* @__PURE__ */ React$1.createElement("b", null, l.short)), /* @__PURE__ */ React$1.createElement("span", { className: "es-cap" }, esFacts(l))), /* @__PURE__ */ React$1.createElement("span", { className: "es-steps" }, l.rows.map((r, i) => r.k === "hint" ? /* @__PURE__ */ React$1.createElement("span", { key: "h" + i, className: "es-step is-hint" }, /* @__PURE__ */ React$1.createElement("i", { className: "es-hm" }), /* @__PURE__ */ React$1.createElement("small", null, "Hint " + r.rung)) : /* @__PURE__ */ React$1.createElement("span", { key: r.n, className: "es-step" }, /* @__PURE__ */ React$1.createElement(EsMark, { r, size: 24 }), /* @__PURE__ */ React$1.createElement("small", null, !r.ok && r.kind === "typed" ? " " : esWord(r)))), /* @__PURE__ */ React$1.createElement("span", { className: "es-step is-door" }, l.exit && !m.live ? /* @__PURE__ */ React$1.createElement(EsOpen, { w: 12, h: 24 }) : /* @__PURE__ */ React$1.createElement(EsDoor, { w: 12, h: 24 }), /* @__PURE__ */ React$1.createElement("small", null, l.exit && !m.live ? "Out" : " "))))));
+  const EsBody = ({ s, sid }) => {
+    const gs = useGs();
+    const m = React$1.useMemo(() => esBuild(s), [s]);
+    const def = (m.locks.find((l) => l.exit) || m.locks[m.locks.length - 1] || {}).key;
+    const [sel, setSel] = React$1.useState(() => m.locks.some((l) => l.key === gs.route.lock) ? gs.route.lock : def);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(EsSheet, { sid }), /* @__PURE__ */ React$1.createElement("section", { className: "es-card", "aria-label": "How you got out" }, /* @__PURE__ */ React$1.createElement(EsResult, { m }), /* @__PURE__ */ React$1.createElement(EsLine, { m, sel, onSel: setSel }), m.locks.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "es-detail", "aria-label": "The locks" }, /* @__PURE__ */ React$1.createElement(EsLanes, { m, sel, onSel: setSel }))), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+  };
+  const EsSessBody = (props) => /* @__PURE__ */ React$1.createElement(EsBody, { key: props.sid, ...props });
+  const EsNow = ({ label, title, next, pass, first }) => {
+    const gs = useGs();
+    const sid = first ? gs.review.week === "live" ? gsLiveSid("escape-live", gs) : ES_SIDS[gs.review.escape] || "escape-week" : esSid(gs);
+    const s = GS_SESSIONS[sid];
+    const m = React$1.useMemo(() => esBuild(s), [s]);
+    const open = (lock) => gs.go("session", lock ? { id: sid, lock } : { id: sid });
+    return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "escape", className: "es-now", label, title, result: esNowResult(m), open: () => open(), next, pass }, /* @__PURE__ */ React$1.createElement(EsLine, { m, onSel: open, card: true }));
+  };
+  const registerEscape = () => {
+    GS_SESSION_BODY.escape = EsSessBody;
+  };
+  const wdScore = (word, answer) => {
+    const w = word.split("");
+    const a = answer.split("");
+    const marks = w.map(() => "miss");
+    const left = {};
+    a.forEach((ch, i) => {
+      if (w[i] === ch) marks[i] = "hit";
+      else left[ch] = (left[ch] || 0) + 1;
+    });
+    w.forEach((ch, i) => {
+      if (marks[i] !== "hit" && left[ch]) {
+        marks[i] = "near";
+        left[ch] -= 1;
+      }
+    });
+    return marks;
+  };
+  const wdRead = (s) => {
+    const events = [];
+    let n = 0;
+    (s.lines || []).forEach((l) => {
+      if (/^Guess/.test(l[0])) {
+        n += 1;
+        events.push({ kind: "guess", n, word: l[1], marks: wdScore(l[1], s.answer || l[1]) });
+      } else if (l[0] === "Hint") {
+        const m = /Letter (\d) is ([A-Z])/.exec(l[1]);
+        if (m) events.push({ kind: "hint", pos: Number(m[1]) - 1, letter: m[2], text: l[1], after: n });
+      }
+    });
+    return { events };
+  };
+  const WD_SAY = { hit: "in place", near: "in the word", miss: "not in the word" };
+  const WdRow = ({ g }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-row", role: "img", "aria-label": "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ") }, g.word.split("").map((ch, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t is-" + g.marks[i], "aria-hidden": "true" }, ch)));
+  const WdHint = ({ h }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-hrow", role: "img", "aria-label": "Hint, after guess " + h.after + ": " + h.text, style: { "--p": h.pos } }, h.pos > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "wd-dots is-l", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("span", { className: "wd-t is-hint", "aria-hidden": "true" }, h.letter), /* @__PURE__ */ React$1.createElement("span", { className: "wd-dots", "aria-hidden": "true" }));
+  const WdBoard = ({ s, guessesOnly }) => {
+    const p = React$1.useMemo(() => wdRead(s), [s]);
+    const rows = p.events.filter((e) => !guessesOnly || e.kind === "guess").map((e, i) => [e.kind === "guess" ? e.n : null, e.kind === "guess" ? /* @__PURE__ */ React$1.createElement(WdRow, { g: e }) : /* @__PURE__ */ React$1.createElement(WdHint, { h: e }), i]);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-board" }, rows.map(([num, el, key]) => /* @__PURE__ */ React$1.createElement("div", { key, className: "wd-nrow" }, /* @__PURE__ */ React$1.createElement("span", { className: "wd-n", "aria-hidden": "true" }, num), el, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }))));
+  };
+  const wdResult = (s) => s.live ? { tone: "live", word: "In progress" } : s.loss ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
+  const wdPlay = (s) => {
+    const ev = wdRead(s).events;
+    const guesses = ev.filter((e) => e.kind === "guess");
+    return { n: guesses.length, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss };
+  };
+  const WD_RING_R = 52;
+  const WD_RING_C = 2 * Math.PI * WD_RING_R;
+  const WD_RING_SEG = WD_RING_C / 6;
+  const WD_RING_GAP = 7;
+  const WdRing = ({ s, p }) => {
+    const seg = (i) => i <= p.n ? p.won && i === p.n ? "win" : s.loss ? "lost" : "used" : "spare";
+    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-ring", role: "img", "aria-label": p.n + (p.n === 1 ? " guess" : " guesses") + " of six" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ React$1.createElement(
+      "circle",
+      {
+        key: i,
+        className: "is-" + seg(i),
+        cx: "64",
+        cy: "64",
+        r: WD_RING_R,
+        strokeDasharray: WD_RING_SEG - WD_RING_GAP + " " + (WD_RING_C - WD_RING_SEG + WD_RING_GAP),
+        transform: "rotate(" + (-90 + (i - 1) * 60 + WD_RING_GAP / WD_RING_C * 180) + " 64 64)"
+      }
+    ))), /* @__PURE__ */ React$1.createElement("span", { className: "wd-ring-n", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("b", null, p.n)));
+  };
+  const WdPlaces = ({ s, p }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-places" + (p.hint ? "" : " is-none"), role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React$1.createElement("div", { className: "wd-places-row", "aria-hidden": "true" }, [0, 1, 2, 3, 4].map((j) => p.hint && p.hint.pos === j ? /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-place is-hint" }, p.hint.letter) : /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-place" }))), p.hint && /* @__PURE__ */ React$1.createElement("span", { className: "wd-place wd-place-one is-hint", "aria-hidden": "true" }, p.hint.letter), !p.hint && /* @__PURE__ */ React$1.createElement("span", { className: "wd-places-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
+  const WdAnswer = ({ s }) => s.loss && s.answer ? /* @__PURE__ */ React$1.createElement("div", { className: "wd-ans", role: "img", "aria-label": "The word was " + s.answer }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap", "aria-hidden": "true" }, "The word"), /* @__PURE__ */ React$1.createElement("div", { className: "wd-ans-row", "aria-hidden": "true" }, s.answer.split("").map((ch, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t wd-ans-t" }, ch)))) : null;
+  const WdSessBody = ({ s }) => {
+    const p = wdPlay(s);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
+      GsSessCard,
+      {
+        className: "wd-card",
+        r: wdResult(s),
+        board: /* @__PURE__ */ React$1.createElement(WdBoard, { s, guessesOnly: true }),
+        rows: [["Guesses", /* @__PURE__ */ React$1.createElement(WdRing, { s, p })], ["Hint", /* @__PURE__ */ React$1.createElement(WdPlaces, { s, p })]],
+        last: /* @__PURE__ */ React$1.createElement(WdAnswer, { s })
+      }
+    ), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+  };
+  const registerWord = () => {
+    GS_SESSION_BODY.word = WdSessBody;
+  };
+  const wdSay = (g) => "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ");
+  const WD_NR_R = 52;
+  const WD_NR_C = 2 * Math.PI * WD_NR_R;
+  const WD_NR_SEG = WD_NR_C / 6;
+  const WD_NR_GAP = 7;
+  const WdNowRing = ({ s, p }) => {
+    const seg = (i) => i <= p.n ? p.won && i === p.n ? "win" : s.loss ? "lost" : "used" : "spare";
+    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-nring", role: "img", "aria-label": p.n + (p.n === 1 ? " guess" : " guesses") + " of six" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ React$1.createElement(
+      "circle",
+      {
+        key: i,
+        className: "is-" + seg(i),
+        cx: "64",
+        cy: "64",
+        r: WD_NR_R,
+        strokeDasharray: WD_NR_SEG - WD_NR_GAP + " " + (WD_NR_C - WD_NR_SEG + WD_NR_GAP),
+        transform: "rotate(" + (-90 + (i - 1) * 60 + WD_NR_GAP / WD_NR_C * 180) + " 64 64)"
+      }
+    ))), /* @__PURE__ */ React$1.createElement("span", { className: "wd-nring-n", "aria-hidden": "true" }, p.n));
+  };
+  const WdNowHint = ({ s, p }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-nhint", role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-box" + (p.hint ? " is-hint" : ""), "aria-hidden": "true" }, p.hint ? p.hint.letter : ""), p.hint ? /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-cap", "aria-hidden": "true" }, "Hint") : /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
+  const WdNowTiles = ({ s, p }) => s.loss && s.answer ? /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": "The word was " + s.answer }, s.answer.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t wd-nans-t", "aria-hidden": "true" }, ch))) : /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": wdSay(p.last) }, p.last.word.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t is-" + p.last.marks[j], "aria-hidden": "true" }, ch)));
+  const WD_NONE = { n: 0, hint: null, won: false, last: { word: "     ", marks: ["empty", "empty", "empty", "empty", "empty"] } };
+  const WdNow = ({ c, done, none }) => {
+    const gs = useGs();
+    const sid = none || done ? c.today : c.liveSid;
+    const s0 = GS_SESSIONS[sid];
+    const s = none ? { ...s0, live: true, loss: false } : s0;
+    const p = React$1.useMemo(() => {
+      if (none) return WD_NONE;
+      const ev = wdRead(s).events;
+      const g = ev.filter((e) => e.kind === "guess");
+      return { n: g.length, last: g[g.length - 1] || WD_NONE.last, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss };
+    }, [s, none]);
+    const r = wdResult(s);
+    return /* @__PURE__ */ React$1.createElement(
+      LbNowCard,
+      {
+        gid: "word",
+        className: "wd-now",
+        title: "#" + s.number,
+        result: none ? null : { kind: r.tone, label: r.word },
+        play: none ? () => gs.playReq({ kind: "edition", e: edList(gs, "word")[0] }) : null,
+        open: () => gs.go("session", { id: sid }),
+        next: c.next
+      },
+      /* @__PURE__ */ React$1.createElement("div", { className: "wd-now-pic" }, /* @__PURE__ */ React$1.createElement(WdNowTiles, { s, p }), /* @__PURE__ */ React$1.createElement("div", { className: "wd-now-facts" }, /* @__PURE__ */ React$1.createElement(WdNowRing, { s, p }), /* @__PURE__ */ React$1.createElement(WdNowHint, { s, p })))
+    );
   };
   const DL_OBSTACLES = { "the chime run": "The bone chimes" };
   const DL_HAZARDS = /* @__PURE__ */ new Set(["the thorn stair"]);
@@ -4280,487 +4241,6 @@
       sheet: { used: {}, insp: true }
     });
   }
-  let DV_END;
-  let DV_RUN1;
-  let DV_ALL;
-  let DV_LIVE;
-  let DV_DONE;
-  let DV_NEXT;
-  const dvEnded = (ps) => ps.filter((p) => p.status.kind !== "live");
-  let DV_ACH;
-  let DV_BADGES;
-  const dvStatus = (s) => !s.played ? { kind: "none", label: "Not played" } : !s.end ? { kind: "live", label: "In progress" } : DV_END[s.end];
-  let DV_FIRST;
-  const dvSid = (s) => s === DV_FIRST || s && s.id === DV_FIRST.id ? "delve-first" : "delve-" + s.id;
-  const dvRun = (gs) => {
-    const by = {};
-    phVisible(gs).forEach((p) => {
-      if (p.gid === "delve" && p.status.kind !== "live") by[p.ed] = p.status.kind;
-    });
-    return DV_ALL.map((s) => ({ ...s, played: !!by[s.id], done: by[s.id] === "ok", failed: by[s.id] === "bad" }));
-  };
-  const DvLibrary = () => {
-    const gs = useGs();
-    const access = lbAccess(gs, "delve");
-    const k = gs.view + (gs.sub.hadPass ? "u" : "") + (lbWeekDone(gs) ? "d" : "");
-    const fresh = !lbNow(gs, "delve");
-    const ach = phAch(gs, "delve", DV_ACH);
-    const list = dvRun(gs);
-    return /* @__PURE__ */ React$1.createElement("main", { key: k, className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(LbHead, { id: "delve" }), /* @__PURE__ */ React$1.createElement("div", { className: "lb-lay" }, fresh ? /* @__PURE__ */ React$1.createElement(DlNowEmpty, { title: "Not started", next: "Next run: " + DV_NEXT, onPlay: () => gs.play("Delve") }) : /* @__PURE__ */ React$1.createElement(DlNow, { s: lbWeekDone(gs) ? DV_DONE : DV_LIVE }), /* @__PURE__ */ React$1.createElement(LbRun, { n: lbStreak(list), unit: "weeks", weeks: lbRunOf(list) }), /* @__PURE__ */ React$1.createElement(LbAch, { items: ach, badges: DV_BADGES, access, ed: GS_GAMES.delve.ed }), /* @__PURE__ */ React$1.createElement(LbRecent, { title: "Your runs", allLabel: "See in History", empty: "Your runs appear here once you have played one." })));
-  };
-  const registerDelveLibrary = () => {
-    GS_LIBRARY.delve = DvLibrary;
-    GS_EDITIONS.delve = (gs) => edRuns(gs, "delve", { all: DV_ALL, done: DV_DONE, doneStatus: (g) => gsSessStatus(GS_SESSIONS[gsEdPick("delve", g) || "delve"]), status: dvStatus, openCur: (g) => g.go("session", { id: "delve" }), open: (g, x) => g.go("session", { id: dvSid(x) }) });
-  };
-  function initGsDelveLibrary() {
-    DV_END = { won: { kind: "ok", label: GS_RESULT.delve({ end: "won" }) }, ritual: { kind: "bad", label: GS_RESULT.delve({ end: "ritual" }) }, fell: { kind: "bad", label: GS_RESULT.delve({ end: "fell" }) } };
-    DV_RUN1 = { id: "dv0", d: new Date(2026, 9, 5), date: "5 October", month: "October", title: "The Goblin Warren", played: true, end: null };
-    DV_ALL = [DV_RUN1];
-    DV_LIVE = { ...DV_RUN1, hero: "Wren", heroFull: "Wren the Rogue" };
-    DV_DONE = { ...DV_RUN1, hero: "Bryn", heroFull: "Bryn the Fighter", end: "won", streak: 3, lines: GS_SESSIONS.delve.lines };
-    DV_NEXT = "Monday 12 October";
-    DV_ACH = [
-      { k: "untouched", n: "Untouched", how: "Win a run without losing a hit point.", first: true, by: (p) => p.src.end === "won" && !!p.src.unhurt },
-      { k: "streak", n: "Hot Streak", how: "Land three hits or successes in a row.", first: true, by: (p) => (p.src.streak || 0) >= 3 },
-      { k: "enemy", n: "Know Thy Enemy", how: "Bring down a foe by what it fears.", first: true, by: (p) => p.src.end === "won" && (p.src.lines || []).some((l) => l[0] === "Weakness") },
-      { k: "regular", n: "Regular", how: "Complete four weeks in a row.", of: 4, count: dvEnded },
-      { k: "ten", n: "Ten Runs", how: "Complete ten runs.", of: 10, count: dvEnded }
-    ];
-    DV_BADGES = lbAutoBadges(DV_ACH);
-    DV_FIRST = DV_RUN1;
-    GS_SESSIONS["delve-first"] = GS_SESSIONS.delve;
-  }
-  let BW_CH1;
-  let BW_CH2;
-  let BW_T1;
-  let BW_T2;
-  let BW_REC1;
-  const bwEds = (gs) => {
-    const out = gs.view === "out";
-    const plays = out || !phVisible ? [] : phVisible(gs).filter((p) => p.gid === "barrow");
-    const st = (key) => {
-      const p = plays.find((x) => x.ed === key);
-      return out ? null : p ? p.status : { kind: "none", label: "Not played" };
-    };
-    const open = (key) => {
-      const p = plays.find((x) => x.ed === key);
-      return p ? () => p.open(gs) : null;
-    };
-    return [
-      { key: "bw2", gid: "barrow", n: 2, title: BW_T2, date: "", nodate: true, month: "October", free: false, now: true, status: st("bw2"), open: open("bw2") },
-      { key: "bw1", gid: "barrow", n: 1, title: BW_T1, date: "", nodate: true, month: "October", free: true, now: false, status: st("bw1"), open: open("bw1") }
-    ];
-  };
-  const registerBarrowLibrary = () => {
-    GS_EDITIONS.barrow = bwEds;
-  };
-  let CPR_BW_JOURNAL;
-  let BW_ACH;
-  let BW_BADGES;
-  function initGsBarrowLibrary() {
-    BW_CH1 = { title: GS_PAGES.barrow.week.title, line: GS_PAGES.barrow.week.line };
-    BW_CH2 = { title: GS_PAGES.barrow.week2.title, line: GS_PAGES.barrow.week2.line };
-    BW_T1 = "The Barrow of Hollowmere";
-    BW_T2 = "The Barrow of Hollowmere — Chapter 2: The Abbey on the Mere";
-    BW_REC1 = { earns: ["seal", "deep"] };
-    CPR_BW_JOURNAL = [
-      [1, "Wren the Rogue took up Elder Maud’s quest: Recover the Bell of Hollowmere from the barrow and bring it home to the village."],
-      [1, "Reached St. Ebba’s churchyard."],
-      [1, "Took the Storm lantern."],
-      [1, "Forced a way through the lodge door."],
-      [1, "Reached The sexton’s lodge."],
-      [1, "Took the Iron key."],
-      [1, "Rested and recovered. Session 1 ended."],
-      [2, "Reached Whisperwood."],
-      [2, "Defeated Grey wolf in Whisperwood."],
-      [2, "Defeated Grey wolf in Whisperwood."],
-      [2, "Reached The barrow mound."],
-      [2, "Opened the barrow door with the Iron key."],
-      [2, "Rested and recovered. Session 2 ended."],
-      [3, "Reached The barrow hall."],
-      [3, "Defeated Barrow skeleton in The barrow hall."],
-      [3, "Defeated Barrow skeleton in The barrow hall."],
-      [3, "Reached The wight’s crypt."],
-      [3, "Defeated The barrow wight in The wight’s crypt."],
-      [3, "Wren reached level 2."],
-      [3, "Took the Bell of Hollowmere."],
-      [3, "Rang the Bell of Hollowmere in the chapel tower again. The mist drew back from the marsh. Quest complete."]
-    ];
-    GS_SESSIONS["gs-pu-barrow-ch1"] = {
-      kind: "chapter",
-      gid: "barrow",
-      edKey: "bw1",
-      game: GS_GAMES.barrow.name,
-      art: "barrow",
-      result: "Quest complete",
-      figures: ["3 sessions", "Level 2"],
-      lines: CPR_BW_JOURNAL.map(([n, t]) => ["Session " + n, t]),
-      share: "Quest complete",
-      shareLines: ["Adventure: The Barrow of Hollowmere", "Wren the Rogue, level 2 · ✅ Bell returned · 3 sessions"],
-      credit: true
-    };
-    BW_ACH = [
-      { k: "seal", n: "Into the Barrow", how: "Open the barrow door.", first: true, by: (p) => p.src.earns.includes("seal") },
-      { k: "deep", n: "The Wight’s Crypt", how: "Reach the wight’s crypt.", first: true, by: (p) => p.src.earns.includes("deep") },
-      { k: "unhurt", n: "Out Without a Scratch", how: "Finish Chapter 1 with full HP.", first: true, by: (p) => p.src.earns.includes("unhurt") }
-    ];
-    BW_BADGES = lbAutoBadges(BW_ACH);
-  }
-  const gsKind = (c) => c.charAt(0) + c.slice(1).toLowerCase();
-  const gsKinds = () => GS_GAME_ORDER.map((k) => GS_GAMES[k].category).filter((c, i, a) => a.indexOf(c) === i);
-  const gsFind = (q, k) => {
-    const s = gsNorm(q);
-    return !s || gsNorm(GS_GAMES[k].name).includes(s);
-  };
-  let GS_LIB_READY;
-  function initGsDiscover() {
-    GS_LIB_READY = { barrow: "Chapter 1 is ready", word: "Today’s word is ready", groups: "Today’s groups are ready", mystery: "Today’s case is ready", where: "Today’s country is ready", chain: "Today’s chain is ready", salvage: "Today’s sea is ready", common: "Today’s threads are ready", escape: "This week’s room is ready", hunter: "Today’s hunt is ready" };
-  }
-  const ES_SIDS = { under: "escape-week", par: "escape-par", over: "escape-over", hard: "escape-hard" };
-  const esFinished = (gs) => gsEdPick("escape", gs) || ES_SIDS[gs.review.escape] || "escape-week";
-  const esSid = (gs) => gs.review.week === "live" ? gsLiveSid("escape-live", gs) : esFinished(gs);
-  const esPlural = (n, a, b) => n + " " + (n === 1 ? a : b);
-  const esBuild = (s) => {
-    const t = s.esTimes || null;
-    const live = !!s.live || !t;
-    const parts = s.esParts || {};
-    const byKey = {};
-    const locks = [];
-    let moves = 0;
-    let wrong = 0;
-    const lockFor = (name) => {
-      const k = String(name).toLowerCase().replace(/^the\s+/, "").trim();
-      if (!byKey[k]) byKey[k] = { key: k, name: "The " + k, short: k.charAt(0).toUpperCase() + k.slice(1), tries: 0, hints: 0, rows: [] };
-      return byKey[k];
-    };
-    (s.lines || []).forEach(([label, what = "", res = ""]) => {
-      const mv = /^Move (\d+)$/.exec(label);
-      if (label === "Hint") {
-        const lk2 = lockFor(what);
-        lk2.hints = Math.min(3, lk2.hints + 1);
-        lk2.rows.push({ k: "hint", rung: lk2.hints });
-        return;
-      }
-      if (!mv) return;
-      moves += 1;
-      const n = Number(mv[1]);
-      let m;
-      let lk;
-      let kind;
-      let slots;
-      if (m = /^Tried (\S+) on (.+)$/.exec(what)) {
-        lk = lockFor(m[2]);
-        kind = "typed";
-        slots = m[1].length;
-      } else if (m = /^Set (the .+?): /.exec(what)) {
-        lk = lockFor(m[1]);
-        kind = "mech";
-        slots = GS_ES_PARTS[lockFor(m[1]).key] || 2;
-      }
-      if (!lk) return;
-      const ok = !(res === "Wrong" || /^\d+ of \d+ .* into place\.$/.test(res));
-      lk.tries += 1;
-      if (!ok) wrong += 1;
-      const lit = ok ? slots : kind === "mech" && parts[n] ? parts[n][0] : 0;
-      lk.rows.push({ k: "try", n, kind, slots, lit, ok });
-      if (ok) {
-        lk.exit = res === "Out";
-        lk.index = locks.push(lk);
-        lk.closed = GS_ES1_CLOSED[lk.key] || null;
-      }
-    });
-    const at = live ? GS_SESSIONS["escape-week"].esTimes.opened : t.opened;
-    locks.forEach((lk, i) => {
-      lk.minute = at[i];
-    });
-    const par = GS_ES1_PAR;
-    const min = live ? null : t.min;
-    return {
-      live,
-      min,
-      par,
-      over: !live && min > par,
-      locks,
-      moves,
-      wrong,
-      hints: locks.reduce((a, l) => a + l.hints, 0),
-      end: live ? locks.length ? locks[locks.length - 1].minute : 0 : min
-    };
-  };
-  const esFacts = (l) => [l.tries <= 1 ? "First try" : l.tries + " tries", l.hints ? esPlural(l.hints, "hint", "hints") : null, l.exit && l.closed ? l.closed + " closed" : null].filter(Boolean).join(" · ");
-  const esFigs = (m) => m.live ? [esPlural(m.locks.length, "lock", "locks") + " open", esPlural(m.moves, "move", "moves") + " so far"] : [esPlural(m.moves, "move", "moves"), m.hints ? esPlural(m.hints, "hint", "hints") : "No hints", m.wrong ? esPlural(m.wrong, "wrong try", "wrong tries") : "No wrong tries"];
-  const esSpare = (m) => m.over ? m.min - m.par + " min over par" : m.min === m.par ? "On par" : m.par - m.min + " min under par";
-  const esWord = (r) => r.ok ? "Open" : r.kind === "mech" ? r.lit + " of " + r.slots : "Wrong";
-  const EsDoor = ({ w = 12, h = 20 }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-door", "aria-hidden": "true", style: { width: w, height: h } }, /* @__PURE__ */ React$1.createElement("i", null));
-  const EsOpen = ({ w, h }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-od", style: { width: w, height: h }, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", null, /* @__PURE__ */ React$1.createElement("b", null)));
-  const EsNum = ({ n, size = 24 }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-num", style: { "--n": size + "px" }, "aria-hidden": "true" }, n);
-  const EsMark = ({ r, size }) => /* @__PURE__ */ React$1.createElement("span", { className: "es-mk" + (r.ok ? " is-on" : ""), style: { "--t": size + "px" }, "aria-hidden": "true" }, r.kind === "mech" && !r.ok ? Array.from({ length: r.slots }, (_, j) => /* @__PURE__ */ React$1.createElement("i", { key: j, className: j < r.lit ? "is-on" : "" })) : null);
-  const useEsWidth = (ref) => {
-    const [w, setW] = React$1.useState(0);
-    React$1.useLayoutEffect(() => {
-      const el = ref.current;
-      if (!el) return void 0;
-      const f = () => setW(Math.floor(el.getBoundingClientRect().width));
-      f();
-      const ro = new ResizeObserver(f);
-      ro.observe(el);
-      return () => ro.disconnect();
-    }, []);
-    return w;
-  };
-  const esCanvas = document.createElement("canvas");
-  const esMeasure = (text, font) => {
-    const c = esCanvas.getContext("2d");
-    c.font = font;
-    return Math.ceil(c.measureText(text).width);
-  };
-  const ES_FONT = '"Hanken Grotesk", system-ui, sans-serif';
-  const esRows = (items) => {
-    const ends = [];
-    return items.map((it) => {
-      let r = 0;
-      while (ends[r] != null && ends[r] + 12 > it.l) r += 1;
-      ends[r] = it.l + it.w;
-      return r;
-    });
-  };
-  const EsLine = ({ m, sel, onSel, card }) => {
-    const ref = React$1.useRef(null);
-    const W = useEsWidth(ref);
-    const [hov, setHov] = React$1.useState(null);
-    const hp = (k) => ({ onMouseEnter: () => setHov(k), onMouseLeave: () => setHov((h) => h === k ? null : h), onFocus: () => setHov(k), onBlur: () => setHov((h) => h === k ? null : h) });
-    const [BAR, OH, DW, NUM, ROW] = card ? [20, 6, 12, 20, 24] : [28, 8, 14, 24, 32];
-    const TOP = 20;
-    const R = 10;
-    const inner = W - R;
-    const parText = "Par " + m.par + " min";
-    const parW = esMeasure(parText, "400 13px " + ES_FONT);
-    const outText = "Out " + m.min + " min";
-    const outW = esMeasure(outText, "600 14px " + ES_FONT) + 8;
-    const end = m.end;
-    const fit = (t, w) => t * inner / Math.max(1, W - w / 2 - 2);
-    const span = Math.max(Math.max(end || 0, m.par) + (m.live ? 3 : 0), fit(m.par, parW), m.live ? 0 : fit(m.min, outW));
-    const x = (t) => Math.round(t / span * inner);
-    const barT = TOP + 6 + OH;
-    const barB = barT + BAR;
-    const parX = x(m.par);
-    const endX = x(end);
-    const onPar = !m.live && m.min === m.par;
-    const GAP = 32;
-    const dx = m.locks.map((lk) => x(lk.minute));
-    const nd = dx.length;
-    if (nd > 1 && dx.some((c, i) => i && c - dx[i - 1] < GAP)) {
-      const t0 = m.locks[0].minute;
-      const tl = m.locks[nd - 1].minute;
-      const k = (dx[nd - 1] - dx[0] - GAP * (nd - 1)) / Math.max(1, tl - t0);
-      if (k >= 0) {
-        const x0 = dx[0];
-        m.locks.forEach((lk, i) => {
-          dx[i] = Math.round(x0 + GAP * i + (lk.minute - t0) * k);
-        });
-      } else {
-        for (let i = 1; i < nd; i += 1) dx[i] = Math.max(dx[i], dx[i - 1] + GAP);
-      }
-    }
-    const labs = m.locks.map((lk, i) => {
-      const out = lk.exit && !m.live;
-      const w = out ? outW : NUM;
-      return { lk, xx: dx[i], w, l: Math.max(0, Math.min(dx[i] - w / 2, W - w)), out };
-    });
-    const ls = labs.slice().sort((a, b) => a.l - b.l);
-    esRows(ls).forEach((r, i) => {
-      ls[i].r = r;
-    });
-    const nRows = labs.length ? Math.max(...labs.map((b) => b.r)) + 1 : 1;
-    const labT = barB + OH + 8;
-    const H = labT + nRows * ROW;
-    const label = m.live ? "In progress. " + esPlural(m.locks.length, "lock", "locks") + " open." : "Out at minute " + m.min + ", par " + m.par + ".";
-    return /* @__PURE__ */ React$1.createElement("div", { className: "es-line" + (card ? " is-card" : ""), ref, style: { height: H }, "aria-label": label, role: "group" }, W > 0 && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "es-ptxt", style: { left: Math.round(parX - parW / 2), top: 0 } }, parText), /* @__PURE__ */ React$1.createElement("span", { className: "es-ptk", style: { left: parX - 1, top: TOP, height: onPar ? Math.max(2, barT - OH - TOP - 10) : barT - TOP - 2 } }), !onPar && /* @__PURE__ */ React$1.createElement("span", { className: "es-ptk", style: { left: parX - 1, top: barB + 2, height: OH + 2 } }), /* @__PURE__ */ React$1.createElement("span", { className: "es-track", style: { top: barT, height: BAR, width: inner } }), /* @__PURE__ */ React$1.createElement("span", { className: "es-fill", style: { top: barT, height: BAR, width: m.over ? parX : endX } }), m.over && /* @__PURE__ */ React$1.createElement("span", { className: "es-fill is-over", style: { top: barT, height: BAR, left: parX, width: endX - parX } }), m.live && /* @__PURE__ */ React$1.createElement("span", { className: "es-edge", style: { top: barT - 4, height: BAR + 8, left: endX - 1 } }), m.locks.map((lk, i) => {
-      const out = lk.exit && !m.live;
-      return /* @__PURE__ */ React$1.createElement(
-        "button",
-        {
-          key: lk.key,
-          type: "button",
-          className: "es-dr" + (sel === lk.key ? " is-sel" : "") + (hov === lk.key ? " is-hov" : ""),
-          ...hp(lk.key),
-          style: { left: dx[i] - GAP / 2, width: GAP, top: barT - OH, height: BAR + OH * 2 },
-          "aria-pressed": card ? void 0 : sel === lk.key,
-          "aria-label": lk.name + (m.live ? "" : ", minute " + lk.minute),
-          onClick: () => onSel(lk.key)
-        },
-        out ? /* @__PURE__ */ React$1.createElement(EsOpen, { w: DW, h: BAR + OH * 2 }) : /* @__PURE__ */ React$1.createElement(EsDoor, { w: DW, h: BAR + OH * 2 })
-      );
-    }), labs.map((b) => {
-      const top = labT + b.r * ROW;
-      return /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: b.lk.key }, b.r > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "es-lead", style: { left: b.xx, top: barB + OH, height: top - barB - OH } }), /* @__PURE__ */ React$1.createElement(
-        "button",
-        {
-          type: "button",
-          className: "es-lab" + (b.out ? " is-out" : "") + (sel === b.lk.key ? " is-sel" : "") + (hov === b.lk.key ? " is-hov" : ""),
-          ...hp(b.lk.key),
-          style: { left: b.l, top, width: b.w, height: NUM },
-          "aria-hidden": "true",
-          tabIndex: -1,
-          onClick: () => onSel(b.lk.key)
-        },
-        b.out ? outText : /* @__PURE__ */ React$1.createElement(EsNum, { n: b.lk.index, size: NUM })
-      ));
-    })));
-  };
-  const EsResult = ({ m }) => /* @__PURE__ */ React$1.createElement("div", { className: "es-res" }, m.live ? /* @__PURE__ */ React$1.createElement(EsDoor, { w: 40, h: 68 }) : /* @__PURE__ */ React$1.createElement(EsOpen, { w: 40, h: 68 }), /* @__PURE__ */ React$1.createElement("div", { className: "es-rest" }, /* @__PURE__ */ React$1.createElement("div", { className: "dv7r-band" }, /* @__PURE__ */ React$1.createElement("h2", { className: "dv7r-word is-" + (m.live ? "live" : "ok") }, m.live ? "Still inside" : "Escaped"), !m.live && /* @__PURE__ */ React$1.createElement("p", { className: "dv7r-line" + (m.over ? " is-over" : "") }, esSpare(m))), /* @__PURE__ */ React$1.createElement("p", { className: "es-cap" }, esFigs(m).join(" · "))));
-  const esNowResult = (m) => m.live ? { kind: "live", label: "In progress" } : { kind: "ok", label: "Escaped" };
-  const EsLanes = ({ m, sel, onSel }) => /* @__PURE__ */ React$1.createElement("div", { className: "es-lanes" }, m.locks.map((l) => /* @__PURE__ */ React$1.createElement("button", { key: l.key, type: "button", className: "es-lane" + (sel === l.key ? " is-sel" : ""), "aria-pressed": sel === l.key, onClick: () => onSel(l.key) }, /* @__PURE__ */ React$1.createElement("span", { className: "es-lnh" }, /* @__PURE__ */ React$1.createElement("span", { className: "es-lname" }, /* @__PURE__ */ React$1.createElement(EsNum, { n: l.index, size: 24 }), /* @__PURE__ */ React$1.createElement("b", null, l.short)), /* @__PURE__ */ React$1.createElement("span", { className: "es-cap" }, esFacts(l))), /* @__PURE__ */ React$1.createElement("span", { className: "es-steps" }, l.rows.map((r, i) => r.k === "hint" ? /* @__PURE__ */ React$1.createElement("span", { key: "h" + i, className: "es-step is-hint" }, /* @__PURE__ */ React$1.createElement("i", { className: "es-hm" }), /* @__PURE__ */ React$1.createElement("small", null, "Hint " + r.rung)) : /* @__PURE__ */ React$1.createElement("span", { key: r.n, className: "es-step" }, /* @__PURE__ */ React$1.createElement(EsMark, { r, size: 24 }), /* @__PURE__ */ React$1.createElement("small", null, !r.ok && r.kind === "typed" ? " " : esWord(r)))), /* @__PURE__ */ React$1.createElement("span", { className: "es-step is-door" }, l.exit && !m.live ? /* @__PURE__ */ React$1.createElement(EsOpen, { w: 12, h: 24 }) : /* @__PURE__ */ React$1.createElement(EsDoor, { w: 12, h: 24 }), /* @__PURE__ */ React$1.createElement("small", null, l.exit && !m.live ? "Out" : " "))))));
-  const EsBody = ({ s, sid }) => {
-    const gs = useGs();
-    const m = React$1.useMemo(() => esBuild(s), [s]);
-    const def = (m.locks.find((l) => l.exit) || m.locks[m.locks.length - 1] || {}).key;
-    const [sel, setSel] = React$1.useState(() => m.locks.some((l) => l.key === gs.route.lock) ? gs.route.lock : def);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(EsSheet, { sid }), /* @__PURE__ */ React$1.createElement("section", { className: "es-card", "aria-label": "How you got out" }, /* @__PURE__ */ React$1.createElement(EsResult, { m }), /* @__PURE__ */ React$1.createElement(EsLine, { m, sel, onSel: setSel }), m.locks.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "es-detail", "aria-label": "The locks" }, /* @__PURE__ */ React$1.createElement(EsLanes, { m, sel, onSel: setSel }))), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
-  };
-  const EsSessBody = (props) => /* @__PURE__ */ React$1.createElement(EsBody, { key: props.sid, ...props });
-  const EsNow = ({ label, title, next, pass, first }) => {
-    const gs = useGs();
-    const sid = first ? gs.review.week === "live" ? gsLiveSid("escape-live", gs) : ES_SIDS[gs.review.escape] || "escape-week" : esSid(gs);
-    const s = GS_SESSIONS[sid];
-    const m = React$1.useMemo(() => esBuild(s), [s]);
-    const open = (lock) => gs.go("session", lock ? { id: sid, lock } : { id: sid });
-    return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "escape", className: "es-now", label, title, result: esNowResult(m), open: () => open(), next, pass }, /* @__PURE__ */ React$1.createElement(EsLine, { m, onSel: open, card: true }));
-  };
-  const registerEscape = () => {
-    GS_SESSION_BODY.escape = EsSessBody;
-  };
-  const wdScore = (word, answer) => {
-    const w = word.split("");
-    const a = answer.split("");
-    const marks = w.map(() => "miss");
-    const left = {};
-    a.forEach((ch, i) => {
-      if (w[i] === ch) marks[i] = "hit";
-      else left[ch] = (left[ch] || 0) + 1;
-    });
-    w.forEach((ch, i) => {
-      if (marks[i] !== "hit" && left[ch]) {
-        marks[i] = "near";
-        left[ch] -= 1;
-      }
-    });
-    return marks;
-  };
-  const wdRead = (s) => {
-    const events = [];
-    let n = 0;
-    (s.lines || []).forEach((l) => {
-      if (/^Guess/.test(l[0])) {
-        n += 1;
-        events.push({ kind: "guess", n, word: l[1], marks: wdScore(l[1], s.answer || l[1]) });
-      } else if (l[0] === "Hint") {
-        const m = /Letter (\d) is ([A-Z])/.exec(l[1]);
-        if (m) events.push({ kind: "hint", pos: Number(m[1]) - 1, letter: m[2], text: l[1], after: n });
-      }
-    });
-    return { events };
-  };
-  const WD_SAY = { hit: "in place", near: "in the word", miss: "not in the word" };
-  const WdRow = ({ g }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-row", role: "img", "aria-label": "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ") }, g.word.split("").map((ch, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t is-" + g.marks[i], "aria-hidden": "true" }, ch)));
-  const WdHint = ({ h }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-hrow", role: "img", "aria-label": "Hint, after guess " + h.after + ": " + h.text, style: { "--p": h.pos } }, h.pos > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "wd-dots is-l", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("span", { className: "wd-t is-hint", "aria-hidden": "true" }, h.letter), /* @__PURE__ */ React$1.createElement("span", { className: "wd-dots", "aria-hidden": "true" }));
-  const WdBoard = ({ s, guessesOnly }) => {
-    const p = React$1.useMemo(() => wdRead(s), [s]);
-    const rows = p.events.filter((e) => !guessesOnly || e.kind === "guess").map((e, i) => [e.kind === "guess" ? e.n : null, e.kind === "guess" ? /* @__PURE__ */ React$1.createElement(WdRow, { g: e }) : /* @__PURE__ */ React$1.createElement(WdHint, { h: e }), i]);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-board" }, rows.map(([num, el, key]) => /* @__PURE__ */ React$1.createElement("div", { key, className: "wd-nrow" }, /* @__PURE__ */ React$1.createElement("span", { className: "wd-n", "aria-hidden": "true" }, num), el, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }))));
-  };
-  const wdResult = (s) => s.live ? { tone: "live", word: "In progress" } : s.loss ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
-  const wdPlay = (s) => {
-    const ev = wdRead(s).events;
-    const guesses = ev.filter((e) => e.kind === "guess");
-    return { n: guesses.length, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss };
-  };
-  const WD_RING_R = 52;
-  const WD_RING_C = 2 * Math.PI * WD_RING_R;
-  const WD_RING_SEG = WD_RING_C / 6;
-  const WD_RING_GAP = 7;
-  const WdRing = ({ s, p }) => {
-    const seg = (i) => i <= p.n ? p.won && i === p.n ? "win" : s.loss ? "lost" : "used" : "spare";
-    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-ring", role: "img", "aria-label": p.n + (p.n === 1 ? " guess" : " guesses") + " of six" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ React$1.createElement(
-      "circle",
-      {
-        key: i,
-        className: "is-" + seg(i),
-        cx: "64",
-        cy: "64",
-        r: WD_RING_R,
-        strokeDasharray: WD_RING_SEG - WD_RING_GAP + " " + (WD_RING_C - WD_RING_SEG + WD_RING_GAP),
-        transform: "rotate(" + (-90 + (i - 1) * 60 + WD_RING_GAP / WD_RING_C * 180) + " 64 64)"
-      }
-    ))), /* @__PURE__ */ React$1.createElement("span", { className: "wd-ring-n", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("b", null, p.n)));
-  };
-  const WdPlaces = ({ s, p }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-places" + (p.hint ? "" : " is-none"), role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React$1.createElement("div", { className: "wd-places-row", "aria-hidden": "true" }, [0, 1, 2, 3, 4].map((j) => p.hint && p.hint.pos === j ? /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-place is-hint" }, p.hint.letter) : /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-place" }))), p.hint && /* @__PURE__ */ React$1.createElement("span", { className: "wd-place wd-place-one is-hint", "aria-hidden": "true" }, p.hint.letter), !p.hint && /* @__PURE__ */ React$1.createElement("span", { className: "wd-places-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
-  const WdAnswer = ({ s }) => s.loss && s.answer ? /* @__PURE__ */ React$1.createElement("div", { className: "wd-ans", role: "img", "aria-label": "The word was " + s.answer }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap", "aria-hidden": "true" }, "The word"), /* @__PURE__ */ React$1.createElement("div", { className: "wd-ans-row", "aria-hidden": "true" }, s.answer.split("").map((ch, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t wd-ans-t" }, ch)))) : null;
-  const WdSessBody = ({ s }) => {
-    const p = wdPlay(s);
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      GsSessCard,
-      {
-        className: "wd-card",
-        r: wdResult(s),
-        board: /* @__PURE__ */ React$1.createElement(WdBoard, { s, guessesOnly: true }),
-        rows: [["Guesses", /* @__PURE__ */ React$1.createElement(WdRing, { s, p })], ["Hint", /* @__PURE__ */ React$1.createElement(WdPlaces, { s, p })]],
-        last: /* @__PURE__ */ React$1.createElement(WdAnswer, { s })
-      }
-    ), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
-  };
-  const registerWord = () => {
-    GS_SESSION_BODY.word = WdSessBody;
-  };
-  const wdSay = (g) => "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ");
-  const WD_NR_R = 52;
-  const WD_NR_C = 2 * Math.PI * WD_NR_R;
-  const WD_NR_SEG = WD_NR_C / 6;
-  const WD_NR_GAP = 7;
-  const WdNowRing = ({ s, p }) => {
-    const seg = (i) => i <= p.n ? p.won && i === p.n ? "win" : s.loss ? "lost" : "used" : "spare";
-    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-nring", role: "img", "aria-label": p.n + (p.n === 1 ? " guess" : " guesses") + " of six" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ React$1.createElement(
-      "circle",
-      {
-        key: i,
-        className: "is-" + seg(i),
-        cx: "64",
-        cy: "64",
-        r: WD_NR_R,
-        strokeDasharray: WD_NR_SEG - WD_NR_GAP + " " + (WD_NR_C - WD_NR_SEG + WD_NR_GAP),
-        transform: "rotate(" + (-90 + (i - 1) * 60 + WD_NR_GAP / WD_NR_C * 180) + " 64 64)"
-      }
-    ))), /* @__PURE__ */ React$1.createElement("span", { className: "wd-nring-n", "aria-hidden": "true" }, p.n));
-  };
-  const WdNowHint = ({ s, p }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-nhint", role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-box" + (p.hint ? " is-hint" : ""), "aria-hidden": "true" }, p.hint ? p.hint.letter : ""), p.hint ? /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-cap", "aria-hidden": "true" }, "Hint") : /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
-  const WdNowTiles = ({ s, p }) => s.loss && s.answer ? /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": "The word was " + s.answer }, s.answer.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t wd-nans-t", "aria-hidden": "true" }, ch))) : /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": wdSay(p.last) }, p.last.word.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t is-" + p.last.marks[j], "aria-hidden": "true" }, ch)));
-  const WD_NONE = { n: 0, hint: null, won: false, last: { word: "     ", marks: ["empty", "empty", "empty", "empty", "empty"] } };
-  const WdNow = ({ c, done, none }) => {
-    const gs = useGs();
-    const sid = none || done ? c.today : c.liveSid;
-    const s0 = GS_SESSIONS[sid];
-    const s = none ? { ...s0, live: true, loss: false } : s0;
-    const p = React$1.useMemo(() => {
-      if (none) return WD_NONE;
-      const ev = wdRead(s).events;
-      const g = ev.filter((e) => e.kind === "guess");
-      return { n: g.length, last: g[g.length - 1] || WD_NONE.last, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss };
-    }, [s, none]);
-    const r = wdResult(s);
-    return /* @__PURE__ */ React$1.createElement(
-      LbNowCard,
-      {
-        gid: "word",
-        className: "wd-now",
-        title: "#" + s.number,
-        result: none ? null : { kind: r.tone, label: r.word },
-        play: none ? () => gs.playReq({ kind: "edition", e: edList(gs, "word")[0] }) : null,
-        open: () => gs.go("session", { id: sid }),
-        next: c.next
-      },
-      /* @__PURE__ */ React$1.createElement("div", { className: "wd-now-pic" }, /* @__PURE__ */ React$1.createElement(WdNowTiles, { s, p }), /* @__PURE__ */ React$1.createElement("div", { className: "wd-now-facts" }, /* @__PURE__ */ React$1.createElement(WdNowRing, { s, p }), /* @__PURE__ */ React$1.createElement(WdNowHint, { s, p })))
-    );
-  };
   const cnRead = (P, live) => {
     const end = P.w.length - 1;
     const w = P.w.map((word, i) => ({ i, word, state: i === 0 || i === end ? "end" : "hidden", shown: i === 0 || i === end ? word.length : 1 }));
@@ -7485,90 +6965,838 @@
       GS_SESSIONS["escape-first-live"] = { ...GS_SESSIONS["escape-live"], date: es.date, lines: es.lines.slice(0, 4), __dated: true };
     })();
   }
-  const CPR_DEFAULTS = { bwDone: false, newEds: "seed", lapsed: "seed", freeNew: true };
-  let cprStore;
-  const useCpr = () => {
-    const [, bump] = React$1.useState(0);
-    React$1.useEffect(() => {
-      const f = () => bump((n) => n + 1);
-      cprStore.subs.add(f);
-      return () => cprStore.subs.delete(f);
-    }, []);
-    return cprStore.v;
+  let DV_END;
+  let DV_RUN1;
+  let DV_ALL;
+  let DV_LIVE;
+  let DV_DONE;
+  let DV_NEXT;
+  const dvEnded = (ps) => ps.filter((p) => p.status.kind !== "live");
+  let DV_ACH;
+  let DV_BADGES;
+  const dvStatus = (s) => !s.played ? { kind: "none", label: "Not played" } : !s.end ? { kind: "live", label: "In progress" } : DV_END[s.end];
+  let DV_FIRST;
+  const dvSid = (s) => s === DV_FIRST || s && s.id === DV_FIRST.id ? "delve-first" : "delve-" + s.id;
+  const dvRun = (gs) => {
+    const by = {};
+    phVisible(gs).forEach((p) => {
+      if (p.gid === "delve" && p.status.kind !== "live") by[p.ed] = p.status.kind;
+    });
+    return DV_ALL.map((s) => ({ ...s, played: !!by[s.id], done: by[s.id] === "ok", failed: by[s.id] === "bad" }));
   };
-  let CPR_STAGE;
-  let CPR_SHOWN;
-  const cprLocked = (gs, k) => CPR_STAGE[k] === "pass" && gs.view !== "pass";
-  const cprFirstFree = (gs, k) => CPR_STAGE[k] === "first" && gs.view !== "pass";
-  let CPR_LAPSED;
-  const cprLapsedOf = (id) => (CPR_LAPSED[cprStore.get().lapsed] || CPR_LAPSED.seed)[id] || { used: true, pass: true };
-  const cprFirstState = (gs, id) => {
-    if (gs.view === "pass") return id === "barrow" && cprStore.get().bwDone && !!phFirstPlay(gs, id) ? "done" : "pass";
-    if (!phFirstPlay(gs, id)) return "none";
-    if (gsLapsed(gs)) return cprLapsedOf(id).used ? id === "delve" && !lbWeekDone(gs) ? "live" : "done" : "none";
-    if (gsFresh(gs)) return "none";
-    if (id === "barrow") return cprStore.get().bwDone ? "done" : "none";
-    if (id === "escape" && phSeedNew(gs, "escape")) return "none";
-    if (!lbWeekDone(gs)) return "live";
-    return "done";
+  const DvLibrary = () => {
+    const gs = useGs();
+    const access = lbAccess(gs, "delve");
+    const k = gs.view + (gs.sub.hadPass ? "u" : "") + (lbWeekDone(gs) ? "d" : "");
+    const fresh = !lbNow(gs, "delve");
+    const ach = phAch(gs, "delve", DV_ACH);
+    const list = dvRun(gs);
+    return /* @__PURE__ */ React$1.createElement("main", { key: k, className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(LbHead, { id: "delve" }), /* @__PURE__ */ React$1.createElement("div", { className: "lb-lay" }, fresh ? /* @__PURE__ */ React$1.createElement(DlNowEmpty, { title: "Not started", next: "Next run: " + DV_NEXT, onPlay: () => gs.play("Delve") }) : /* @__PURE__ */ React$1.createElement(DlNow, { s: lbWeekDone(gs) ? DV_DONE : DV_LIVE }), /* @__PURE__ */ React$1.createElement(LbRun, { n: lbStreak(list), unit: "weeks", weeks: lbRunOf(list) }), /* @__PURE__ */ React$1.createElement(LbAch, { items: ach, badges: DV_BADGES, access, ed: GS_GAMES.delve.ed }), /* @__PURE__ */ React$1.createElement(LbRecent, { title: "Your runs", allLabel: "See in History", empty: "Your runs appear here once you have played one." })));
   };
-  const cprPlayed = (gs, k) => {
-    if (GS_GAMES[k].added) return false;
-    if (cprStore.get().newEds === "most" && !gsFresh(gs)) return k === "word";
-    if (gsFresh(gs)) return false;
-    if (k === "barrow") {
-      const s = cprFirstState(gs, "barrow");
-      return s === "live" || s === "done";
-    }
-    if (k === "hunter") return gs.view === "pass" || gsLapsed(gs);
-    return true;
+  const registerDelveLibrary = () => {
+    GS_LIBRARY.delve = DvLibrary;
+    GS_EDITIONS.delve = (gs) => edRuns(gs, "delve", { all: DV_ALL, done: DV_DONE, doneStatus: (g) => gsSessStatus(GS_SESSIONS[gsEdPick("delve", g) || "delve"]), status: dvStatus, openCur: (g) => g.go("session", { id: "delve" }), open: (g, x) => g.go("session", { id: dvSid(x) }) });
   };
-  let CPR_NUM;
-  const cprPassLine = () => {
-    const st = Object.values(CPR_STAGE);
-    const n = st.filter((k) => k === "daily").length;
-    const first = st.includes("first");
-    const parts = [];
-    if (n) parts.push((CPR_NUM[n] || String(n)) + " daily puzzle" + (n > 1 ? "s" : ""));
-    if (first) parts.push(parts.length ? "the start of select games" : "The start of select games");
-    const p1 = parts.length ? parts.join(" and ") + (parts.length > 1 || n > 1 ? " come" : " comes") + " with your account. " : "";
-    return { p1, lead: (parts.length ? "Everything else" : "Everything") + " comes with " };
-  };
-  const cprBoxCopy = (id) => {
-    const k = CPR_STAGE[id];
-    const u = GS_GAMES[id].ed[0];
-    const U = u.toUpperCase();
-    if (k === "daily" && id === "groups") return null;
-    if (k === "daily") {
-      const no = { word: 34, mystery: 64 }[id];
-      return ["TODAY’S " + U + " · #" + no, "Free with an account. A new " + u + " every day."];
-    }
-    if (k === "first") return [id === "barrow" ? "CHAPTER 1" : "THE FIRST " + U, "The first " + u + " is free with an account. Every " + u + " after it needs the Pass."];
-    if (k === "pass") return ["WITH THE PASS", (GS_NAME[id] || GS_GAMES[id].name) + " comes with the Pass."];
-    return null;
-  };
-  let GsPassStage;
-  function initGsPassStore() {
-    cprStore = {
-      v: { ...CPR_DEFAULTS },
-      subs: /* @__PURE__ */ new Set(),
-      get() {
-        return this.v;
-      },
-      set(p) {
-        this.v = { ...this.v, ...p };
-        this.subs.forEach((f) => f());
-      }
-    };
-    CPR_STAGE = Object.fromEntries(GS_GAME_ORDER.map((k) => [k, GS_GAMES[k].access]));
-    CPR_SHOWN = GS_GAME_ORDER.filter((k) => !!CPR_STAGE[k]);
-    CPR_LAPSED = {
-      seed: { escape: { used: true, pass: false }, delve: { used: true, pass: true }, barrow: { used: true, pass: true } },
-      every: { escape: { used: false, pass: true }, barrow: { used: true, pass: true }, delve: { used: true, pass: false } }
-    };
-    CPR_NUM = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-    GsPassStage = cprStore;
+  function initGsDelveLibrary() {
+    DV_END = { won: { kind: "ok", label: GS_RESULT.delve({ end: "won" }) }, ritual: { kind: "bad", label: GS_RESULT.delve({ end: "ritual" }) }, fell: { kind: "bad", label: GS_RESULT.delve({ end: "fell" }) } };
+    DV_RUN1 = { id: "dv0", d: new Date(2026, 9, 5), date: "5 October", month: "October", title: "The Goblin Warren", played: true, end: null };
+    DV_ALL = [DV_RUN1];
+    DV_LIVE = { ...DV_RUN1, hero: "Wren", heroFull: "Wren the Rogue" };
+    DV_DONE = { ...DV_RUN1, hero: "Bryn", heroFull: "Bryn the Fighter", end: "won", streak: 3, lines: GS_SESSIONS.delve.lines };
+    DV_NEXT = "Monday 12 October";
+    DV_ACH = [
+      { k: "untouched", n: "Untouched", how: "Win a run without losing a hit point.", first: true, by: (p) => p.src.end === "won" && !!p.src.unhurt },
+      { k: "streak", n: "Hot Streak", how: "Land three hits or successes in a row.", first: true, by: (p) => (p.src.streak || 0) >= 3 },
+      { k: "enemy", n: "Know Thy Enemy", how: "Bring down a foe by what it fears.", first: true, by: (p) => p.src.end === "won" && (p.src.lines || []).some((l) => l[0] === "Weakness") },
+      { k: "regular", n: "Regular", how: "Complete four weeks in a row.", of: 4, count: dvEnded },
+      { k: "ten", n: "Ten Runs", how: "Complete ten runs.", of: 10, count: dvEnded }
+    ];
+    DV_BADGES = lbAutoBadges(DV_ACH);
+    DV_FIRST = DV_RUN1;
+    GS_SESSIONS["delve-first"] = GS_SESSIONS.delve;
   }
+  const GS_APPS = [
+    { id: "chatgpt", name: "ChatGPT", listed: true },
+    { id: "claude", name: "Claude", listed: true },
+    { id: "muse", name: "Muse", listed: true },
+    { id: "grok", name: "Grok", noun: "custom connector", look: "Custom", via: "New Connector", subs: ["grokbot", "grok"] },
+    { id: "grokbot", name: "Grok Bot", listed: true, sub: true },
+    // Gemini's form has no name field, so it skips "name it After Pixels" (checked by the user, 2026-11-11).
+    { id: "gemini", name: "Gemini", noun: "custom app", look: "Custom", via: "Connected apps", noName: true },
+    { id: "other", name: "Other" }
+  ];
+  const GS_LISTING_CARD = {
+    chatgpt: { href: "#", steps: [/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Choose ", /* @__PURE__ */ React$1.createElement("b", null, "Install plugin"), " on After Pixels in ChatGPT’s Plugins."), "Sign in with your After Pixels account."] },
+    claude: { href: "#", steps: [/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Choose ", /* @__PURE__ */ React$1.createElement("b", null, "Add"), " on After Pixels in Claude’s Directory."), "Sign in with your After Pixels account."] },
+    grokbot: { href: "#", steps: [/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Choose ", /* @__PURE__ */ React$1.createElement("b", null, "Add to Grok Bot"), " on After Pixels in Grok’s Plugin Marketplace."), "Sign in with your After Pixels account."] },
+    muse: { href: "#", noHand: true, steps: [/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "In Muse, go to ", /* @__PURE__ */ React$1.createElement("b", null, "Settings › Connectors"), " and choose ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), "."), /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Choose ", /* @__PURE__ */ React$1.createElement("b", null, "Connect"), ", then sign in with your After Pixels account.")] }
+  };
+  const gsApp = (id) => GS_APPS.find((a) => a.id === id);
+  const GS_LISTED_TILES = GS_APPS.filter((x) => !x.sub && (x.listed || x.subs)).map((x) => ({ id: x.id, name: x.name }));
+  const GS_SUB_LABEL = { grok: "Grok app", grokbot: "Grok Bot" };
+  const GS_AI_MARK = {
+    chatgpt: /* @__PURE__ */ React$1.createElement("circle", { cx: "20", cy: "20", r: "10" }),
+    claude: /* @__PURE__ */ React$1.createElement("path", { d: "M20 8 L32 20 L20 32 L8 20 Z" }),
+    gemini: /* @__PURE__ */ React$1.createElement("path", { d: "M8 28 A12 12 0 0 1 32 28 Z" }),
+    grok: /* @__PURE__ */ React$1.createElement("rect", { x: "11", y: "11", width: "18", height: "18" }),
+    muse: /* @__PURE__ */ React$1.createElement("path", { d: "M10 10 L30 10 A20 20 0 0 1 10 30 Z" })
+  };
+  const GsAiLogo = ({ ai, size = 20 }) => /* @__PURE__ */ React$1.createElement("svg", { className: "hw-mark", viewBox: "6 6 28 28", width: size, height: size, "aria-hidden": "true", focusable: "false" }, GS_AI_MARK[ai] ? /* @__PURE__ */ React$1.createElement("g", { fill: "currentColor" }, GS_AI_MARK[ai]) : /* @__PURE__ */ React$1.createElement("circle", { cx: "20", cy: "20", r: "10", fill: "none", stroke: "currentColor", strokeWidth: "2.5" }));
+  const gsEdPromptName = (e) => e.title ? GS_GAMES[e.gid].name + ", “" + e.title + "”" : GS_GAMES[e.gid].name + " #" + e.n + (e.title ? ", “" + e.title + "”" : "");
+  const gsPromptText = (r) => r.kind === "games" ? "Play After Pixels" : "Play " + (r.kind === "edition" ? gsEdPromptName(r.e) : GS_GAMES[r.gid].name) + " on After Pixels";
+  const gsPromptTitle = (r) => r.kind === "edition" ? gsEdPromptName(r.e) : GS_GAMES[r.gid].name;
+  const gsSessEd = (gs, sid) => {
+    const s = GS_SESSIONS[sid];
+    const gid = s && s.gid;
+    if (gid === "barrow" && bwEds) {
+      const l = bwEds(gs);
+      return l.find((e) => e.key === (s.edKey || "bw1")) || l[l.length - 1];
+    }
+    if (!gid || s.noEd) return null;
+    const list = edList(gs, gid);
+    if (s.edKey) return list.find((e) => e.key === s.edKey) || list[0];
+    if (PZ && PZ[gid]) {
+      const x = PZ[gid].all.find((y) => y.sid === sid);
+      if (x) return list.find((e) => e.key === x.id) || list[0];
+    }
+    if (gid === "delve" && DV_ALL) {
+      const x = DV_ALL.find((y) => dvSid(y) === sid);
+      if (x) return list.find((e) => e.key === x.id) || list[0];
+    }
+    if (s.number != null) {
+      const m = list.find((e) => e.n === s.number);
+      if (m) return m;
+    }
+    return list[0];
+  };
+  const gsPlayReq = (gs, name) => {
+    const gid = GS_GAME_ORDER.find((k) => GS_GAMES[k].name === name) || "delve";
+    const e = gs.route.name === "session" ? gsSessEd(gs, gs.route.id) : null;
+    return e ? { kind: "edition", e } : { kind: "game", gid };
+  };
+  const GsPrompt = ({ text }) => /* @__PURE__ */ React$1.createElement("div", { className: "lb-share-text hw-prompt" }, text);
+  const GsCopyPrompt = ({ text, label, block }) => {
+    const [done, setDone] = React$1.useState(false);
+    React$1.useEffect(() => {
+      if (!done) return void 0;
+      const t = setTimeout(() => setDone(false), 2400);
+      return () => clearTimeout(t);
+    }, [done]);
+    return /* @__PURE__ */ React$1.createElement(DS.Button, { block, done, doneLabel: "Copied", onClick: () => {
+      Promise.resolve(lbCopy([text])).then((ok) => ok && setDone(true));
+    } }, label || "Copy prompt");
+  };
+  const GsHowLink = ({ label }) => {
+    const gs = useGs();
+    return /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.playing ? gs.howFromPlay() : gs.go("connect") }, label || "How it works");
+  };
+  const gsSelectAll = (el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  };
+  const gsRefusedLine = (what) => "Copy didn’t work. Select the " + what + " and copy it yourself.";
+  const GsCopyBox = ({ text, label, address, what }) => {
+    const [done, setDone] = React$1.useState(false);
+    const [refused, setRefused] = React$1.useState(false);
+    React$1.useEffect(() => setRefused(false), [text]);
+    const [more, setMore] = React$1.useState(false);
+    const box = React$1.useRef(null);
+    React$1.useLayoutEffect(() => {
+      const el = box.current;
+      if (!el) return void 0;
+      const read = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
+      read();
+      el.addEventListener("scroll", read, { passive: true });
+      const ro = window.ResizeObserver ? new ResizeObserver(read) : null;
+      if (ro) ro.observe(el);
+      return () => {
+        el.removeEventListener("scroll", read);
+        if (ro) ro.disconnect();
+      };
+    }, [text]);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "gs-copy" + (address ? " is-address" : "") }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-copy-field" + (more ? " has-more" : "") }, /* @__PURE__ */ React$1.createElement("div", { ref: box, className: "mcp-in gs-num-text gs-copy-addr", role: "textbox", "aria-readonly": "true", tabIndex: 0, "aria-label": label, onFocus: (e) => gsSelectAll(e.currentTarget), onClick: (e) => gsSelectAll(e.currentTarget) }, text)), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", done, doneLabel: "Copied", onClick: () => {
+      Promise.resolve(lbCopy([text])).then((ok) => {
+        setRefused(!ok);
+        setDone(!!ok);
+        if (ok) setTimeout(() => setDone(false), 2400);
+        else if (box.current) gsSelectAll(box.current);
+      });
+    } }, "Copy"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-copy-refused", role: "status" }, refused ? gsRefusedLine(what) : ""));
+  };
+  const gsReqEd = (gs, r) => r.page ? null : r.e || (r.kind === "game" && gs.view !== "out" ? edList(gs, r.gid)[0] : null);
+  const gsReqDone = (gs, r) => {
+    const e = gsReqEd(gs, r);
+    return !!e && !gsStartsOver(e.gid) && !!e.status && e.status.kind !== "none" && e.status.kind !== "live";
+  };
+  const GsPlayDialog = () => {
+    const gs = useGs();
+    const last = React$1.useRef(null);
+    if (gs.playing) last.current = gs.playing;
+    const r = last.current;
+    if (!r) return null;
+    if (r.kind !== "games" && gsReqDone(gs, r)) return /* @__PURE__ */ React$1.createElement(DS.Popup, { open: !!gs.playing, onClose: gs.closePlay, title: gsPromptTitle(r) }, /* @__PURE__ */ React$1.createElement("p", null, GS_ONCE_LINE));
+    return /* @__PURE__ */ React$1.createElement(DS.Popup, { open: !!gs.playing, onClose: gs.closePlay, title: "Start " + gsPromptTitle(r), actions: /* @__PURE__ */ React$1.createElement(GsCopyPrompt, { text: gsPromptText(r) }) }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement("p", { className: "hw-need gs-small" }, /* @__PURE__ */ React$1.createElement("b", null, "Add After Pixels to your AI app first."), " ", /* @__PURE__ */ React$1.createElement(GsHowLink, { label: "How to set up" })), /* @__PURE__ */ React$1.createElement(GsPrompt, { text: gsPromptText(r) }), gs.view === "out" && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "You also need a free After Pixels account. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => {
+      gs.closePlay();
+      gs.go("signup");
+    } }, "Start free"))));
+  };
+  const GsCopyBubble = ({ children, wrap, edge }) => /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { wrap, copy: true, edge, onCopy: (t) => lbCopy([t]) }, children);
+  const gsPermStep = (a) => "If " + (a.id === "other" ? "your AI" : a.name) + " asks before each move, you may be able to change that in its permissions.";
+  const gsAppSteps = (a) => [
+    a.id === "other" ? "In your AI app, find where you add a connector, plugin or MCP server." : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Add a " + a.noun + " in " + a.name + ". Look for ", a.via && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, a.via), ", then "), /* @__PURE__ */ React$1.createElement("b", null, a.look), "."),
+    a.noName ? "Paste the address." : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Paste the address and name it ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), "."),
+    // The step before names it After Pixels, so the name isn't repeated; Gemini's step before has no name, so its step says it (the user, 2026-11-11).
+    a.noName ? "Connect, then sign in to your After Pixels account." : "Connect, then sign in to your account.",
+    gsPermStep(a)
+  ];
+  const GsSetup = () => {
+    const gs = useGs();
+    const asked = gs.route.app && gsApp(gs.route.app) && !gsApp(gs.route.app).sub ? gs.route.app : "chatgpt";
+    const [tile, setTile] = React$1.useState(asked);
+    const born = React$1.useRef(Date.now());
+    const pick = (v) => {
+      if (Date.now() - born.current > 500) setTile(v);
+    };
+    const [sub, setSub] = React$1.useState("grokbot");
+    const t = gsApp(tile || "chatgpt");
+    const a = gsApp(t.subs ? sub : t.id);
+    const listing = a.listed ? GS_LISTING_CARD[a.id] : null;
+    const copyLabel = "The address to paste";
+    const ask = "Which app do you use?";
+    const apps = GS_APPS.filter((x) => !x.sub).map((x) => ({ id: x.id, label: x.name, icon: /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: x.id, size: 32 }) }));
+    return /* @__PURE__ */ React$1.createElement(DS.NotchPicker, { className: "gs-stack-md", label: ask, options: apps, row: { title: "Setup", sub: ask }, value: tile, onChange: pick, closable: true, panelProps: { className: "hw-pick", "aria-live": "polite" } }, /* @__PURE__ */ React$1.createElement(DS.Card, { className: "hw-pick-card" }, /* @__PURE__ */ React$1.createElement("div", { className: "hw-pick-head" }, listing ? /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Available in ", a.name) : /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, /* @__PURE__ */ React$1.createElement("span", { className: "hw-soft" }, "Add"), " After Pixels ", /* @__PURE__ */ React$1.createElement("span", { className: "hw-soft" }, "to"), " ", a.id === "other" ? "your AI app" : a.name), t.subs && /* @__PURE__ */ React$1.createElement("div", { className: "hw-seg", role: "group", "aria-label": "Which Grok" }, t.subs.map((id) => /* @__PURE__ */ React$1.createElement(DS.Button, { key: id, "aria-pressed": sub === id, variant: sub === id ? "main" : "secondary", onClick: () => setSub(id) }, GS_SUB_LABEL[id])))), listing ? /* @__PURE__ */ React$1.createElement("div", { className: "hw-pick-body" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("a", { className: "mcp-btn mcp-btn-main hw-add", href: listing.href, onClick: (e) => e.preventDefault() }, "Add to ", a.name)), /* @__PURE__ */ React$1.createElement(GsSteps, { items: [...listing.steps, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "In any chat, type ", /* @__PURE__ */ React$1.createElement("b", null, gsPromptText({ kind: "games" })), "."), gsPermStep(a)] }), listing.noHand ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted" }, "Don’t see it? Not every plan or country offers it yet.") : /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted" }, "Don’t see it? ", /* @__PURE__ */ React$1.createElement("button", { className: "gs-inlink", onClick: () => setTile("other") }, "Try adding it by hand"), ", if your plan allows.")) : /* @__PURE__ */ React$1.createElement("div", { className: "hw-pick-body" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm hw-pick-copy" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label hw-eyebrow" }, copyLabel), /* @__PURE__ */ React$1.createElement(GsCopyBox, { text: GS.link, label: copyLabel, address: true, what: "address" })), /* @__PURE__ */ React$1.createElement(GsSteps, { items: gsAppSteps(a) }), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted" }, "Don’t see ", a.look ? /* @__PURE__ */ React$1.createElement("b", null, a.look) : "this option", "? Not every plan or country offers it yet."))));
+  };
+  const GS_START_GAMES = ["word", "mystery", "delve", "salvage"];
+  const GS_START_DELVE = {
+    title: "Delve #40: The Orc Caves under Raven Hill",
+    first: "Orcs from the caves under Raven Hill have burned the watchtower above Brackenford. At dawn they march on the village.",
+    rest: "",
+    heroes: [{ name: "Garrick", line: "Knight" }, { name: "Tamsin", line: "Ranger" }, { name: "Selwyn", line: "Wizard" }],
+    more: [
+      { from: "user", text: "Garrick" },
+      { from: "ai", text: "You are Garrick, a knight, strong and tough and slow to fall." },
+      { from: "user", text: "I cross slowly and test every plank" },
+      { from: "ai", text: "The fourth plank snaps under your boot. You swing down hard against the rock and haul yourself back. Deep in the hill, the drums beat faster.", after: [{ type: "roll", label: "Dexterity", roll: 6, mod: 1, target: 12, result: "miss", outcome: "Failure · 4 damage" }, { type: "track", items: [{ label: "Garrick’s health", value: 19, max: 23, tone: "health" }] }] },
+      { from: "user", text: "I haul myself along the ropes" },
+      { from: "ai", text: "You grip the ropes and haul yourself across, hand over hand, to the far side.", after: [{ type: "roll", label: "Strength", roll: 15, mod: 3, target: 12, result: "hit", outcome: "Success" }] }
+    ]
+  };
+  const gsStartTag = (g) => {
+    const t = g.tags[0];
+    return t === "FREE" ? /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "free" }, "Free") : /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "open", go: false }, t === "FIRST" ? "First " + g.ed[0] + " free" : "Pass");
+  };
+  const gsTyped = (say) => /* @__PURE__ */ React$1.createElement(GsCopyBubble, { wrap: true, edge: true }, say);
+  const GsStartChat = ({ title, say, turns, caption, plain }) => /* @__PURE__ */ React$1.createElement("figure", { className: "mcp-chatfig hw-chatfig" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, title), /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { start: "top", turns: [{ from: "user", text: plain ? say : gsTyped(say) }, ...turns], label: title + " " + say }), /* @__PURE__ */ React$1.createElement("figcaption", null, caption));
+  const GsStart = () => {
+    const gs = useGs();
+    const d = GS_START_DELVE;
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(DS.CardRow, { kind: "chat", title: "Start", className: "hw-start" }, /* @__PURE__ */ React$1.createElement(
+      GsStartChat,
+      {
+        title: "In any chat, type",
+        say: gsPromptText({ kind: "games" }),
+        caption: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Your AI shows you the games, and you pick one to play. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("games") }, "See the games")),
+        turns: [{ from: "ai", text: "Here are today’s games. Pick one, or type a game’s name.", after: [{ type: "menu", label: "Today’s games", items: GS_START_GAMES.map((gid) => {
+          const g = GS_GAMES[gid];
+          return { name: g.name, line: g.blurb, art: GS_ART[g.art].svg, meta: gsStartTag(g) };
+        }) }] }]
+      }
+    ), /* @__PURE__ */ React$1.createElement(
+      GsStartChat,
+      {
+        title: "To go straight to one, type",
+        say: gsPromptText({ kind: "game", gid: "delve" }),
+        caption: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Name a game, or a past edition, and your AI starts it. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go(GS_GAMES.delve.route) }, "Go to Delve")),
+        turns: [{ from: "ai", text: ["**" + d.title + "**", d.first + d.rest], after: [{ type: "entities", items: d.heroes, className: "hw-heroes" }] }, ...d.more]
+      }
+    ), /* @__PURE__ */ React$1.createElement(
+      GsStartChat,
+      {
+        plain: true,
+        title: "For a reminder or a hint, type",
+        say: "Remind me how accusing works in Accuse",
+        caption: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Ask your AI how a game works, or for a hint when you’re stuck. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go(GS_GAMES.mystery.route) }, "Go to Accuse")),
+        turns: [
+          { from: "ai", text: "Every clue is already given, so you work it out from those. You get one accusation: who, with what and where. I’ll ask you to confirm it before it counts." },
+          { from: "user", text: "I’m stuck" },
+          { from: "ai", text: "I can ask the game for a hint, which shows on your shared result. Or we can talk it through, and you do the working out. Which would you like?" },
+          { from: "user", text: "A hint, please" },
+          { from: "ai", blocks: [{ type: "clues", groups: [{ kind: "Hint", facts: [{ text: "Madame Zara was not in the costume tent.", new: true }] }] }], text: "You have 1 hint left." }
+        ]
+      }
+    )), /* @__PURE__ */ React$1.createElement("p", { className: "hw-chg" }, /* @__PURE__ */ React$1.createElement(GsAgainGlyph, null), /* @__PURE__ */ React$1.createElement("span", null, "Change games whenever you like. In a new chat, type ", /* @__PURE__ */ React$1.createElement("b", null, "Play After Pixels"), " again to pick up an unfinished game where you left off.")));
+  };
+  const GsAgainGlyph = () => /* @__PURE__ */ React$1.createElement("svg", { className: "mcp-ico hw-chg-ic", viewBox: "0 0 24 24", width: "20", height: "20", "aria-hidden": "true", focusable: "false", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "square", strokeLinejoin: "miter" }, /* @__PURE__ */ React$1.createElement("path", { d: "M19 12a7 7 0 1 1-2.1-5" }), /* @__PURE__ */ React$1.createElement("path", { d: "M17.5 3v4.2h-4.2" }));
+  const GS_HW_PLAY = [
+    ["Pick a game", "Choose from your AI’s list, or ask by name."],
+    ["Play in the chat", "Tell your AI your move. The game plays it out."],
+    ["Stop any time", "Your game saves as you go. Come back later and carry on."],
+    ["Finish & share", "The game keeps your record. Share it, or pick another game."]
+  ];
+  const GS_TOP_ART = ["word", "escape", "delve", "casebook", "where", "barrow", "derelict", "hunter", "murder"];
+  const GsBandCovers = () => /* @__PURE__ */ React$1.createElement("span", { className: "hw-band-covers", "aria-hidden": "true" }, [...GS_TOP_ART, ...GS_TOP_ART].map((a, i) => GS_ART[a] ? /* @__PURE__ */ React$1.createElement("span", { key: i, className: "hw-band-cover", dangerouslySetInnerHTML: { __html: GS_ART[a].svg } }) : null));
+  const GsTop = () => /* @__PURE__ */ React$1.createElement("header", { className: "hw-top2" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "How it works"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-lead" }, "Add ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), " once to ChatGPT, Claude or another AI app. Then, in any chat, type"), /* @__PURE__ */ React$1.createElement("div", { className: "hw-band" }, /* @__PURE__ */ React$1.createElement("span", { className: "hw-band-games" }, /* @__PURE__ */ React$1.createElement(GsBandCovers, null), /* @__PURE__ */ React$1.createElement("span", { className: "hw-band-on" }, /* @__PURE__ */ React$1.createElement(GsCopyBubble, null, gsPromptText({ kind: "games" }))))), /* @__PURE__ */ React$1.createElement("p", { className: "hw-t-after" }, "Pick a game, and your AI plays it with you."));
+  const GsConnect = () => {
+    const gs = useGs();
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(GsTop, null), /* @__PURE__ */ React$1.createElement("section", { id: "hw-setup", className: "hw-sec" }, /* @__PURE__ */ React$1.createElement(GsSetup, null)), /* @__PURE__ */ React$1.createElement("section", { id: "hw-start", className: "hw-sec gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsStart, null)), /* @__PURE__ */ React$1.createElement("section", { id: "hw-playing", className: "hw-sec gs-stack-md" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", tabIndex: -1 }, "Playing"), /* @__PURE__ */ React$1.createElement(DS.StepCards, null, GS_HW_PLAY.map(([title, line], i) => /* @__PURE__ */ React$1.createElement(DS.StepCard, { key: title, art: /* @__PURE__ */ React$1.createElement("img", { src: "assets/how-it-works/step-" + (i + 1) + ".svg", alt: "" }), title, line }))), /* @__PURE__ */ React$1.createElement("p", { className: "hw-more" }, "Fresh games daily and weekly, and every past edition is there to play. Some games are free, and others give you their first edition free. Everything else comes with ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("pass") }, "the Pass"), ".")), /* @__PURE__ */ React$1.createElement("section", { className: "hw-sec gs-stack-md", "aria-labelledby": "hw-who" }, /* @__PURE__ */ React$1.createElement("h2", { id: "hw-who", className: "mcp-t-sec" }, "Who does what"), /* @__PURE__ */ React$1.createElement(DS.Card, { className: "hw-who" }, /* @__PURE__ */ React$1.createElement("div", { className: "hw-who-row" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Your AI"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "Your AI does the talking, and the game relies on it to pass each move on accurately. If your AI app lets you choose a model, a mid-range one does that reliably. The lightest may lose track of the game, and the top ones aren’t needed.")), /* @__PURE__ */ React$1.createElement("div", { className: "hw-who-row" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "The game engine"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "The game sets the rules, throws the dice and keeps your record. If your AI ever says otherwise, the game’s record is the one that counts."))), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "Your AI never asks you to pay. Playing uses your own AI plan and counts towards its usage limits. We never charge for that usage.")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-band" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-grid2" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Disconnecting"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "To disconnect, remove ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), " where you added it. Your results and history stay in your account.")), /* @__PURE__ */ React$1.createElement("section", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Help"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "Stuck? Write to ", /* @__PURE__ */ React$1.createElement("a", { href: "mailto:" + GS_SUPPORT }, GS_SUPPORT), " and tell us which app you use.")))));
+  };
+  const GS_TAKEN = "That username is taken.";
+  const gsUsernameRules = (current) => {
+    const t = (v) => v.trim();
+    return [
+      ["name", (v) => t(v).length >= 3 && t(v).length <= 16, "Use 3 to 16 characters."],
+      ["name", (v) => /^[A-Za-z0-9_]*$/.test(t(v)), "Use letters, numbers and underscores only."],
+      ["name", (v) => /^[A-Za-z]/.test(t(v)), "Start with a letter."],
+      ["name", (v) => t(v) === current || t(v).toLowerCase() !== "taken", GS_TAKEN],
+      // The current name, unchanged, answered as the email card answers its own case.
+      ...current ? [["name", (v) => t(v) !== current, "That’s already your username. Enter a different one."]] : []
+    ];
+  };
+  const gsUsernameNext = (u) => lbDate(gsAddDays(new Date(u.since || GS_DAY0.getTime()), 30));
+  const GS_USERNAME_HINT = "Use 3 to 16 letters, numbers or underscores, starting with a letter. You can change it once every 30 days.";
+  const GsUsernameField = ({ form, aside, autoFocus, label = "Username", placeholder, hint }) => {
+    const b = form.bind("name");
+    return aside ? /* @__PURE__ */ React$1.createElement(GsLabelled, { label, aside }, /* @__PURE__ */ React$1.createElement(DS.TextField, { "aria-label": label, placeholder, hint, autoComplete: "username", autoCapitalize: "none", spellCheck: false, autoFocus, ...b })) : /* @__PURE__ */ React$1.createElement(DS.TextField, { label, placeholder, hint, autoComplete: "username", autoCapitalize: "none", spellCheck: false, autoFocus, ...b });
+  };
+  const GsUsername = () => {
+    const gs = useGs();
+    const { next, provider, preset } = gs.route;
+    const form = useGsForm({ name: preset === "taken" ? "taken" : "" }, gsUsernameRules(null), (f) => gs.accountMade(f.name.trim(), provider || "google", next), { tried: preset === "taken" });
+    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Your username", onBack: () => gs.go("signup", { next }) }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsUsernameField, { form, autoFocus: true, hint: GS_USERNAME_HINT }), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: form.busy }, "Continue")));
+  };
+  const GsUsernameForm = ({ current }) => {
+    const gs = useGs();
+    const form = useGsForm({ name: "" }, gsUsernameRules(current), (f) => {
+      const n = f.name.trim();
+      if (n !== current) gs.setUser({ username: n, locked: true, since: GS_DAY0.getTime() });
+    });
+    return /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsUsernameField, { form, label: "New username", placeholder: "Enter a new username" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-card-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", loading: form.busy }, "Update username")));
+  };
+  const GsUsernameCard = () => {
+    const gs = useGs();
+    const u = gs.user;
+    return /* @__PURE__ */ React$1.createElement(DS.Card, { style: { gap: 16, justifyItems: "stretch", alignContent: "start" } }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Username"), /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("b", null, u.username), " is your username.", u.locked ? "" : " You can change it once every 30 days."), u.locked ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "You can change it again on " + gsUsernameNext(u) + ".") : /* @__PURE__ */ React$1.createElement(GsUsernameForm, { current: u.username }));
+  };
+  const GS_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const GsAuthFrame = ({ title, subtitle, onBack, children, foot }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth-bar" }, onBack ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-iconbtn", "aria-label": "Back", onClick: onBack }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "back" })) : /* @__PURE__ */ React$1.createElement("span", { className: "gs-iconbtn-space" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-iconbtn-space" })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-auth-col" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-auth-h1" }, /* @__PURE__ */ React$1.createElement(GsMark, { size: 28 }), /* @__PURE__ */ React$1.createElement("span", null, title)), subtitle && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, subtitle)), children, /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth-foot" }, foot || /* @__PURE__ */ React$1.createElement(GsConsent, { lead: "Your use of After Pixels is covered by our" }))));
+  const GsConsent = ({ lead }) => {
+    const gs = useGs();
+    const l = (doc, t) => /* @__PURE__ */ React$1.createElement("a", { href: "#", onClick: (e) => {
+      e.preventDefault();
+      gs.go("legal", { doc });
+    } }, t);
+    return /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, lead, " ", l("terms", "Terms"), ", ", l("privacy", "Privacy"), " and ", l("refunds", "Refund Policy"), ".");
+  };
+  const GsXLine = ({ children, center }) => /* @__PURE__ */ React$1.createElement("p", { className: "gs-xline" + (center ? " is-center" : ""), role: "alert" }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "x", size: 18, style: { color: "var(--error)" } }), /* @__PURE__ */ React$1.createElement("span", null, children));
+  const GsProviders = ({ onProvider, onEmail, failed }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, onClick: () => onProvider("Google") }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "google" }), "Continue with Google"), /* @__PURE__ */ React$1.createElement(DS.Button, { id: "gs-apple-btn", variant: "secondary", block: true, className: "gs-btn-apple", onClick: () => onProvider("Apple") }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "apple" }), "Continue with Apple"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, className: "gs-btn-email", onClick: onEmail }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "mail" }), "Continue with email"), failed && /* @__PURE__ */ React$1.createElement(GsXLine, { center: true }, "Couldn’t continue with ", failed, ". Try again."));
+  const gsCheck = (rules, f) => {
+    const out = {};
+    rules.forEach(([k, ok, msg]) => {
+      if (!out[k] && !ok(f[k] || "", f)) out[k] = msg;
+    });
+    return out;
+  };
+  const useGsForm = (initial, rules, onValid, opts) => {
+    const [f, setF] = React$1.useState(initial);
+    const [tried, setTried] = React$1.useState(!!(opts && opts.tried));
+    const refs = React$1.useRef({});
+    const [busy, run] = useGsBusy();
+    const errs = tried ? gsCheck(rules, f) : {};
+    const bind = (k) => ({
+      value: f[k],
+      error: errs[k],
+      inputRef: (el) => {
+        refs.current[k] = el;
+      },
+      onChange: (e) => setF((s) => ({ ...s, [k]: e.target.value }))
+    });
+    const submit = (e) => {
+      e && e.preventDefault();
+      if (busy) return;
+      setTried(true);
+      const er = gsCheck(rules, f);
+      const bad = rules.map((r) => r[0]).find((k) => er[k]);
+      if (bad) {
+        setTimeout(() => refs.current[bad] && refs.current[bad].focus(), 0);
+        return;
+      }
+      if (opts && opts.instant) onValid(f);
+      else run(() => onValid(f));
+    };
+    const clear = () => {
+      setF(initial);
+      setTried(false);
+    };
+    const set = (k, v) => setF((s) => ({ ...s, [k]: v }));
+    const focus = (k) => setTimeout(() => refs.current[k] && refs.current[k].focus(), 0);
+    return { f, bind, submit, busy, reset: () => setTried(false), clear, set, focus };
+  };
+  const useGsStep = () => {
+    const [step, setStepState] = React$1.useState(() => window.history.state && window.history.state.gsStep || 1);
+    React$1.useEffect(() => {
+      const onPop = (e) => setStepState(e.state && e.state.gsStep || 1);
+      window.addEventListener("popstate", onPop);
+      return () => window.removeEventListener("popstate", onPop);
+    }, []);
+    const toEmail = () => {
+      try {
+        window.history.pushState({ ...window.history.state || {}, gsStep: 2 }, "");
+      } catch (e) {
+      }
+      setStepState(2);
+    };
+    const back = () => {
+      if (window.history.state && window.history.state.gsStep === 2) window.history.back();
+      else setStepState(1);
+    };
+    return [step, toEmail, back];
+  };
+  const gsProviderTrip = (gs, provider, setFailed, onOk) => {
+    setFailed(null);
+    if (gs.review.providerFail) {
+      setFailed(provider);
+      return;
+    }
+    if (gs.review.sheet === "cancelled") return;
+    onOk();
+  };
+  const gsSignupRules = () => [
+    ["first", (v) => v.trim().length > 0, "Enter your first name."],
+    ["last", (v) => v.trim().length > 0, "Enter your last name."],
+    ["email", (v) => GS_EMAIL_RE.test(v.trim()), "Enter a valid email address."],
+    ...gsUsernameRules(null),
+    ["pw", (v) => v.length >= 8, "Use at least 8 characters."]
+  ];
+  const GsSignUp = () => {
+    const gs = useGs();
+    const next = gs.route.next;
+    const [step, toEmail, back] = useGsStep();
+    const [failed, setFailed] = React$1.useState(null);
+    const d = gs.route.draft || {};
+    const form = useGsForm({ first: d.first || "", last: d.last || "", email: d.email || "", name: d.name || "", pw: "" }, gsSignupRules(), (f) => {
+      gs.setUser({ email: f.email.trim() });
+      gs.keep({ draft: { first: f.first.trim(), last: f.last.trim(), email: f.email.trim(), name: f.name.trim() } });
+      gs.go("verify", { ctx: "signup", email: f.email.trim(), username: f.name.trim(), first: f.first.trim(), last: f.last.trim(), next });
+    });
+    const foot = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsConsent, { lead: "By creating an account you accept our" }), step === 1 && /* @__PURE__ */ React$1.createElement("p", null, "Already have an account? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signin", next === "checkout" ? { next: "subscribe" } : void 0) }, "Sign in"), " or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("home") }, "learn more")));
+    if (step === 1) return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Create your account", subtitle: "One account for every game you play.", foot }, /* @__PURE__ */ React$1.createElement(
+      GsProviders,
+      {
+        failed,
+        onProvider: (p) => gsProviderTrip(gs, p, setFailed, () => gs.go("returning", { mode: "signup", provider: p.toLowerCase(), next })),
+        onEmail: () => {
+          setFailed(null);
+          toEmail();
+        }
+      }
+    ));
+    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Create your account", onBack: () => {
+      form.reset();
+      back();
+    }, foot }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "First name", autoComplete: "given-name", autoFocus: true, ...form.bind("first") }), /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Last name", autoComplete: "family-name", ...form.bind("last") }), /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", type: "email", autoComplete: "email", placeholder: "you@example.com", ...form.bind("email") }), /* @__PURE__ */ React$1.createElement(GsUsernameField, { form, hint: GS_USERNAME_HINT }), /* @__PURE__ */ React$1.createElement(GsLabelled, { label: "Password", aside: "At least 8 characters" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { type: "password", autoComplete: "new-password", "aria-label": "Password", ...form.bind("pw") })), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: form.busy }, "Create account")));
+  };
+  const GsLabelled = ({ label, aside, children }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-label-row" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-field-label", "aria-hidden": "true" }, label), /* @__PURE__ */ React$1.createElement("span", { className: "gs-small" }, aside)), children);
+  const GsCodeField = ({ value, onChange, error, inputRef }) => /* @__PURE__ */ React$1.createElement(
+    DS.TextField,
+    {
+      "aria-label": "6-digit code",
+      inputMode: "numeric",
+      maxLength: 6,
+      placeholder: "000000",
+      autoComplete: "one-time-code",
+      autoFocus: true,
+      className: "gs-code",
+      value,
+      error,
+      inputRef,
+      onChange: (e) => onChange(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))
+    }
+  );
+  const GsVerify = () => {
+    const gs = useGs();
+    const { ctx, provider } = gs.route;
+    const device = ctx !== "signup";
+    const email = gs.route.email || gs.user.email;
+    const preset = gs.route.preset;
+    const [code, setCode] = React$1.useState(preset === "expired" ? "000000" : preset === "wrong" ? "111111" : "");
+    const [err, setErr] = React$1.useState(preset || null);
+    const [resent, setResent] = React$1.useState(false);
+    const ref = React$1.useRef(null);
+    const [busy, run] = useGsBusy();
+    const [sending, runSend] = useGsBusy();
+    React$1.useEffect(() => {
+      if (!resent) return void 0;
+      const t = setTimeout(() => setResent(false), 2600);
+      return () => clearTimeout(t);
+    }, [resent]);
+    const refocus = () => setTimeout(() => ref.current && ref.current.focus(), 0);
+    const submit = (e) => {
+      e.preventDefault();
+      if (busy) return;
+      if (code.length < 6) {
+        setErr("wrong");
+        refocus();
+        return;
+      }
+      run(() => {
+        if (code === "000000") setErr("expired");
+        else if (code === "111111") setErr("wrong");
+        else {
+          setErr(null);
+          if (ctx === "device") gs.signedIn(provider || "email", gs.route.next);
+          else gs.accountMade(gs.route.username, "email", gs.route.next, { first: gs.route.first, last: gs.route.last });
+          return;
+        }
+        refocus();
+      });
+    };
+    const resend = () => runSend(() => {
+      setResent(true);
+      setErr(null);
+      setCode("");
+      refocus();
+    });
+    return /* @__PURE__ */ React$1.createElement(
+      GsAuthFrame,
+      {
+        title: device ? "Verify this device" : "Verify your email",
+        subtitle: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Enter the 6-digit code sent to ", /* @__PURE__ */ React$1.createElement("b", null, email), "."),
+        onBack: () => ctx === "device" ? gs.go("signin", gs.route.next ? { next: gs.route.next } : void 0) : gs.route.prev && gs.route.prev.name === "signup" ? gs.back() : gs.go("signup", { next: gs.route.next })
+      },
+      /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(
+        GsCodeField,
+        {
+          value: code,
+          error: err === "wrong" ? "That code’s not right. Check and re-enter." : null,
+          inputRef: (el) => {
+            ref.current = el;
+          },
+          onChange: (v) => {
+            setCode(v);
+            setErr(null);
+          }
+        }
+      ), err === "expired" && /* @__PURE__ */ React$1.createElement(GsXLine, null, "That code’s expired. Request a fresh one."), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: busy }, "Verify"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center gs-link-slot" }, resent ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-ico-row", role: "status" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "A fresh code is on its way.") : /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: resend, "aria-busy": sending || void 0 }, sending && /* @__PURE__ */ React$1.createElement(GsInkSpin, null), "Resend code")))
+    );
+  };
+  const GsReturning = () => {
+    const gs = useGs();
+    const { mode, next, provider } = gs.route;
+    return /* @__PURE__ */ React$1.createElement(
+      GsFullLoader,
+      {
+        label: "Completing sign-in",
+        ms: 1500,
+        onDone: () => mode === "signup" ? gs.go("username", { next, provider }) : gs.review.device === "new" ? gs.go("verify", { ctx: "device", provider, next }) : gs.signedIn(provider, next)
+      }
+    );
+  };
+  const GS_SIGNIN_RULES = [
+    ["email", (v) => GS_EMAIL_RE.test(v.trim()), "Enter a valid email address."],
+    ["pw", (v) => v.length > 0, "Enter your password."]
+  ];
+  const GsSignIn = () => {
+    const gs = useGs();
+    const [step, toEmail, back] = useGsStep();
+    const [failed, setFailed] = React$1.useState(null);
+    const next = gs.route.next;
+    const form = useGsForm({ email: "", pw: "" }, GS_SIGNIN_RULES, (f) => gs.review.device === "new" ? gs.go("verify", { ctx: "device", email: f.email.trim(), next }) : gs.signedIn("email", next));
+    const onProvider = (p) => gsProviderTrip(gs, p, setFailed, () => gs.go("returning", { mode: "signin", provider: p.toLowerCase(), next }));
+    const consent = /* @__PURE__ */ React$1.createElement(GsConsent, { lead: "Your use of After Pixels is covered by our" });
+    const subtitle = "Pick up where you left off.";
+    if (step === 1) return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Sign in", subtitle, foot: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, consent, /* @__PURE__ */ React$1.createElement("p", null, "New here? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signup", next === "subscribe" ? { next: "checkout" } : void 0) }, "Create an account"), " or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("home") }, "learn more"))) }, /* @__PURE__ */ React$1.createElement(GsProviders, { failed, onProvider, onEmail: () => {
+      setFailed(null);
+      toEmail();
+    } }));
+    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Sign in", onBack: () => {
+      form.reset();
+      back();
+    }, foot: consent }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: form.submit, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", type: "email", autoComplete: "email", placeholder: "you@example.com", autoFocus: true, ...form.bind("email") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Password", type: "password", autoComplete: "current-password", placeholder: "••••••••", ...form.bind("pw") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-act gs-act-end" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("recover") }, "Forgot password?"))), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: form.busy }, "Sign in")));
+  };
+  const GS_NEWPW_RULES = [
+    ["pw", (v) => v.length >= 8, "Use at least 8 characters."],
+    ["pw2", (v, f) => v === f.pw, "Passwords don’t match. Re-enter to confirm."]
+  ];
+  const GsRecover = () => {
+    const gs = useGs();
+    const [step, setStep] = React$1.useState(gs.route.step || "email");
+    const [email, setEmail] = React$1.useState(gs.route.email || "");
+    const [code, setCode] = React$1.useState("");
+    const [codeErr, setCodeErr] = React$1.useState(false);
+    const codeRef = React$1.useRef(null);
+    const [codeBusy, runCode] = useGsBusy();
+    const [resent, setResent] = React$1.useState(false);
+    const [sending, runSend] = useGsBusy();
+    React$1.useEffect(() => {
+      if (!resent) return void 0;
+      const t = setTimeout(() => setResent(false), 2600);
+      return () => clearTimeout(t);
+    }, [resent]);
+    const resend = () => runSend(() => {
+      setResent(true);
+      setCodeErr(false);
+      setCode("");
+      setTimeout(() => codeRef.current && codeRef.current.focus(), 0);
+    });
+    const emailForm = useGsForm({ email: "" }, [["email", (v) => GS_EMAIL_RE.test(v.trim()), "Enter a valid email address."]], (f) => {
+      setEmail(f.email.trim());
+      setStep("sent");
+    });
+    const pwForm = useGsForm({ pw: "", pw2: "" }, GS_NEWPW_RULES, () => gs.signedIn("email"));
+    if (step === "email") return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Reset your password", subtitle: "Enter your email and we’ll send a code.", onBack: () => gs.go("signin") }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, className: "gs-stack-md", onSubmit: emailForm.submit }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", type: "email", placeholder: "you@example.com", autoFocus: true, ...emailForm.bind("email") }), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: emailForm.busy }, "Send code")));
+    if (step === "sent") return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Check your email", subtitle: "If an account exists for that email, a code is on its way.", onBack: () => setStep("email") }, /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: () => setStep("code") }, "Enter code"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => setStep("email") }, "Use a different email")));
+    if (step === "code") return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Enter your code", subtitle: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Enter the 6-digit code sent to ", /* @__PURE__ */ React$1.createElement("b", null, email), "."), onBack: () => setStep("sent") }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, className: "gs-stack-md", onSubmit: (e) => {
+      e.preventDefault();
+      if (codeBusy) return;
+      const wrong = () => {
+        setCodeErr(true);
+        setTimeout(() => codeRef.current && codeRef.current.focus(), 0);
+      };
+      if (code.length < 6) {
+        wrong();
+        return;
+      }
+      runCode(() => code === "111111" ? wrong() : setStep("new"));
+    } }, /* @__PURE__ */ React$1.createElement(
+      GsCodeField,
+      {
+        value: code,
+        error: codeErr ? "That code’s not right. Check and re-enter." : null,
+        inputRef: (el) => {
+          codeRef.current = el;
+        },
+        onChange: (v) => {
+          setCode(v);
+          setCodeErr(false);
+        }
+      }
+    ), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: codeBusy }, "Verify"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center gs-link-slot" }, resent ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-ico-row", role: "status" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "A fresh code is on its way.") : /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: resend, "aria-busy": sending || void 0 }, sending && /* @__PURE__ */ React$1.createElement(GsInkSpin, null), "Resend code"))));
+    return /* @__PURE__ */ React$1.createElement(GsAuthFrame, { title: "Set a new password", subtitle: "Choose a password you haven’t used here before." }, /* @__PURE__ */ React$1.createElement("form", { noValidate: true, className: "gs-stack-md", onSubmit: pwForm.submit }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "New password", type: "password", autoComplete: "new-password", placeholder: "At least 8 characters", autoFocus: true, ...pwForm.bind("pw") }), /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Confirm new password", type: "password", autoComplete: "new-password", placeholder: "Re-enter password", ...pwForm.bind("pw2") }), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: pwForm.busy }, "Update password")));
+  };
+  const GS_NB = " ";
+  const GS_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const GS_DAY0 = new Date(2026, 9, 6);
+  const gsAddDays = (d, n) => {
+    const x = new Date(d);
+    x.setDate(x.getDate() + n);
+    return x;
+  };
+  const gsAddMonths = (d, n) => {
+    const x = new Date(d);
+    x.setMonth(x.getMonth() + n);
+    return x;
+  };
+  const gsLong = (d) => [d.getDate(), GS_MONTHS[d.getMonth()], d.getFullYear()].join(GS_NB);
+  const gsShort = (d) => d.getDate() + GS_NB + GS_MONTHS[d.getMonth()].slice(0, 3);
+  const gsNb = (s) => s.replace(/ /g, GS_NB);
+  const GS_CUR = {
+    GBP: { name: "£ UK", sym: "£", month: "3", year: "30", yearMonth: "2.50" },
+    USD: { name: "$ US", sym: "$", month: "4", year: "40", yearMonth: "3.33" },
+    "USD-INTL": { name: "US$ elsewhere", sym: "$", label: "US", month: "4", year: "40", yearMonth: "3.33" }
+  };
+  const gsCurFromUrl = (new URLSearchParams(window.location.search).get("cur") || "GBP").toUpperCase();
+  const GS_CUR_SEED = GS_CUR[gsCurFromUrl] ? gsCurFromUrl : "GBP";
+  const gsMoney = (cur, amount, tail = "") => {
+    const c = GS_CUR[cur];
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, c.label && /* @__PURE__ */ React$1.createElement("span", { className: "gs-cur-label" }, c.label), c.sym + amount + gsNb(tail));
+  };
+  const gsPlan = (cur, name, field, months, tail) => ({
+    name,
+    months,
+    price: gsMoney(cur, GS_CUR[cur][field], " a " + tail),
+    per: gsMoney(cur, GS_CUR[cur][field], " / " + tail),
+    due: gsMoney(cur, GS_CUR[cur][field] + ".00")
+  });
+  const gsPlans = (cur) => ({ monthly: gsPlan(cur, "Monthly", "month", 1, "month"), yearly: gsPlan(cur, "Yearly", "year", 12, "year") });
+  const gsYearMonth = (cur) => gsMoney(cur, GS_CUR[cur].yearMonth, " a month");
+  const gsOther = (plan) => plan === "yearly" ? "monthly" : "yearly";
+  const gsSubDate = (sub) => {
+    if (sub.renew) return new Date(sub.renew);
+    return sub.plan === "yearly" ? new Date(2027, 8, 18) : new Date(2026, 9, 18);
+  };
+  const GS_SUB_HOLDS = ["active", "failed", "ending"];
+  const GsRows = ({ rows }) => /* @__PURE__ */ React$1.createElement("dl", { className: "gs-rows-dl" }, rows.map(([k, v], i) => /* @__PURE__ */ React$1.createElement("div", { key: i, className: "gs-row-kv" }, /* @__PURE__ */ React$1.createElement("dt", { className: "gs-muted" }, k), /* @__PURE__ */ React$1.createElement("dd", { className: "gs-num-text" }, v))));
+  const GsActs = ({ children }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-acts" }, children);
+  const GsPopTitle = ({ children }) => /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, children);
+  const GsKeepLock = ({ lead }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("p", null, lead), /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("b", null, "You keep"), " your results, your history and the achievements you earned."), /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("b", null, "What freezes:"), " your streaks, and progress toward achievements you haven’t earned yet."));
+  const gsPassFails = (gs) => !!(gs.review && gs.review.passFail);
+  const GsPassCard = () => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    const { sub } = gs;
+    const [sheet, setSheet] = React$1.useState(gs.route.sheet || null);
+    const [busy, run] = useGsBusy();
+    const [failed, setFailed] = React$1.useState(null);
+    const want = React$1.useRef(null);
+    React$1.useEffect(() => {
+      const k = want.current;
+      if (!k) return;
+      want.current = null;
+      const el = document.querySelector('[data-gs-focus="' + k + '"]');
+      if (el) el.focus({ preventScroll: true });
+    });
+    const done = (k, msg) => {
+      want.current = k;
+      gsAnnounce(msg);
+    };
+    const date = gsLong(gsSubDate(sub));
+    const plan = plans[sub.plan];
+    const other = gsOther(sub.plan);
+    const card = { gap: 16, justifyItems: "stretch", alignContent: "start" };
+    const update = /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.go("update-card") }, /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "card" }), "Update payment card");
+    if (!GS_SUB_HOLDS.includes(sub.status)) return /* @__PURE__ */ React$1.createElement(DS.Card, { style: card }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Pass"), sub.hadPass ? /* @__PURE__ */ React$1.createElement(GsKeepLock, { lead: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Your Pass ended on ", gsLong(gsEndedOn(gs)), ".") }) : /* @__PURE__ */ React$1.createElement("p", null, "You have a free account. Free play needs no card, and your results and history are kept. Everything else comes with the Pass."), /* @__PURE__ */ React$1.createElement("div", { className: "gs-card-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "getpass", variant: "secondary", onClick: () => gs.go("pass") }, sub.hadPass ? "Get the Pass again" : "Get the Pass")));
+    const marker = sub.status === "failed" ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker is-bad" }, "Payment failed") : sub.status === "ending" ? /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker" }, "Ending") : /* @__PURE__ */ React$1.createElement("span", { className: "gs-marker" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check" }), "Active");
+    let rows = [["Plan", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, plan.name, " · ", plan.price)]];
+    let body = null;
+    if (sub.status === "active") {
+      rows.push(["Next renewal", date]);
+      if (sub.pending) rows.push(["From " + date, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, plans[sub.pending].name, " · ", plans[sub.pending].price)]);
+      body = /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-pair-even" }, update, sub.pending ? /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "keep", variant: "secondary", loading: busy, onClick: () => {
+        setFailed(null);
+        run(() => {
+          if (gsPassFails(gs)) {
+            setFailed("keep");
+            return;
+          }
+          done("switch", "Your switch is undone. You stay on " + plan.name.toLowerCase() + ".");
+          gs.setSub({ pending: null });
+        });
+      } }, "Keep ", plan.name.toLowerCase()) : /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "switch", variant: "secondary", onClick: () => setSheet("switch") }, "Switch to ", other)), failed === "keep" && sub.pending && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your switch to ", sub.pending, " is still set. Try again."));
+    } else if (sub.status === "failed") {
+      if (sub.pending) rows.push(["From " + date, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, plans[sub.pending].name, " · ", plans[sub.pending].price)]);
+      body = /* @__PURE__ */ React$1.createElement("div", { className: "gs-line-act" }, /* @__PURE__ */ React$1.createElement("p", null, "Update the card within 30 days to keep your Pass."), update);
+    } else {
+      rows.push(["Ends on", date]);
+      body = /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsKeepLock, { lead: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Your Pass ends on that date. You can resume any time before then.") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-pair-even" }, update, /* @__PURE__ */ React$1.createElement(DS.Button, { "data-gs-focus": "resume", variant: "secondary", loading: busy, onClick: () => {
+        setFailed(null);
+        run(() => {
+          if (gsPassFails(gs)) {
+            setFailed("resume");
+            return;
+          }
+          done("cancel", "Your subscription is resumed.");
+          gs.setSub({ status: "active" });
+        });
+      } }, "Resume subscription")), failed === "resume" && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your subscription wasn’t resumed. Try again."));
+    }
+    return /* @__PURE__ */ React$1.createElement(DS.Card, { style: card }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-title-row" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Pass"), marker), /* @__PURE__ */ React$1.createElement(GsRows, { rows }), body, /* @__PURE__ */ React$1.createElement("div", { className: "gs-card-foot gs-small" }, /* @__PURE__ */ React$1.createElement("span", null, "Billed to ", gs.user.email), /* @__PURE__ */ React$1.createElement("span", null, "Card ending 4242")), sub.status !== "ending" && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-rule" }), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { "data-gs-focus": "cancel", danger: true, onClick: () => setSheet("cancel") }, "Cancel subscription"))), /* @__PURE__ */ React$1.createElement(GsSwitchSheet, { open: sheet === "switch", onClose: () => setSheet(null), onDone: done }), /* @__PURE__ */ React$1.createElement(GsCancelSheet, { open: sheet === "cancel", onClose: () => setSheet(null), onDone: done }));
+  };
+  const GsBeforeAfter = ({ now, then }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-ba" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-ba-side" }, now.map((l, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: i === 0 ? "gs-small" : i === 1 ? "gs-strong" : "gs-num-text" }, l))), /* @__PURE__ */ React$1.createElement(GsGlyph, { name: "arrow" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-ba-side is-hi" }, then.map((l, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: i === 0 ? "gs-small" : i === 1 ? "gs-strong" : "gs-num-text" }, l))));
+  const GsSwitchSheet = ({ open, onClose, onDone }) => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    const { sub } = gs;
+    const to = gsOther(sub.plan);
+    const last = React$1.useRef(null);
+    if (open) last.current = { from: sub.plan, to, date: gsShort(gsSubDate(sub)), long: gsLong(gsSubDate(sub)) };
+    const p = last.current || { from: sub.plan, to, date: "", long: "" };
+    const [busy, run, cancel] = useGsBusy();
+    const [failed, setFailed] = React$1.useState(false);
+    React$1.useEffect(() => {
+      if (open) setFailed(false);
+    }, [open]);
+    const close = () => {
+      cancel();
+      onClose();
+    };
+    const go = () => {
+      setFailed(false);
+      run(() => {
+        if (gsPassFails(gs)) {
+          setFailed(true);
+          return;
+        }
+        onDone && onDone("keep", "You switch to " + p.to + " from " + p.long + ".");
+        gs.setSub({ pending: p.to });
+        onClose();
+      });
+    };
+    return /* @__PURE__ */ React$1.createElement(DS.Popup, { open, onClose: close, posture: "window", label: "Switch to " + p.to + "?" }, /* @__PURE__ */ React$1.createElement(GsPopTitle, null, "Switch to ", p.to, "?"), /* @__PURE__ */ React$1.createElement(GsBeforeAfter, { now: ["Now", plans[p.from].name, plans[p.from].price], then: ["From " + p.date, plans[p.to].name, plans[p.to].price] }), /* @__PURE__ */ React$1.createElement("p", null, "Nothing is paid now."), failed && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your plan wasn’t switched. Try again."), /* @__PURE__ */ React$1.createElement(GsActs, null, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: close }, "Cancel"), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: go, loading: busy }, "Switch to ", p.to)));
+  };
+  const GsCancelSheet = ({ open, onClose, onDone }) => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    const { sub } = gs;
+    const last = React$1.useRef(null);
+    if (open) last.current = { failed: sub.status === "failed", plan: sub.plan, date: gsShort(gsSubDate(sub)), long: gsLong(gsSubDate(sub)) };
+    const p = last.current || { failed: false, plan: sub.plan, date: "" };
+    const now = ["Now", plans[p.plan].name, plans[p.plan].price];
+    const [busy, run, cancel] = useGsBusy();
+    const [failed, setFailed] = React$1.useState(false);
+    React$1.useEffect(() => {
+      if (open) setFailed(false);
+    }, [open]);
+    const close = () => {
+      cancel();
+      onClose();
+    };
+    const go = () => {
+      setFailed(false);
+      run(() => {
+        if (gsPassFails(gs)) {
+          setFailed(true);
+          return;
+        }
+        if (p.failed) {
+          onDone && onDone("getpass", "Your subscription is cancelled. Your Pass has ended.");
+          gs.setSub({ status: "none", pending: null, hadPass: true, endedOn: GS_DAY0.getTime() });
+        } else {
+          onDone && onDone("resume", "Your subscription is cancelled. Your Pass ends on " + p.long + ".");
+          gs.setSub({ status: "ending", pending: null });
+        }
+        onClose();
+      });
+    };
+    return /* @__PURE__ */ React$1.createElement(DS.Popup, { open, onClose: close, posture: "window", label: "Cancel your subscription?" }, /* @__PURE__ */ React$1.createElement(GsPopTitle, null, "Cancel your subscription?"), /* @__PURE__ */ React$1.createElement(GsBeforeAfter, { now, then: [p.failed ? "Today" : "From " + p.date, "Ends", "Nothing charged"] }), /* @__PURE__ */ React$1.createElement(GsKeepLock, { lead: p.failed ? "Your Pass ends today." : "You keep the Pass until it ends." }), failed && /* @__PURE__ */ React$1.createElement(GsXLine, null, "Your subscription wasn’t cancelled. Try again."), /* @__PURE__ */ React$1.createElement(GsActs, null, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: close }, "Keep subscription"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "danger", onClick: go, loading: busy }, "Cancel subscription")));
+  };
+  const GsSubscribe = () => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    const plan = plans[gs.choice];
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-buy-block", "aria-labelledby": "gs-buy-h" }, /* @__PURE__ */ React$1.createElement("h1", { id: "gs-buy-h", className: "mcp-t-sec gs-buy-head" }, "Start your Pass"), /* @__PURE__ */ React$1.createElement("fieldset", { className: "gs-plans" }, /* @__PURE__ */ React$1.createElement("legend", { className: "gs-vh" }, "Plan"), ["yearly", "monthly"].map((k) => /* @__PURE__ */ React$1.createElement("label", { key: k, className: "gs-plan" + (gs.choice === k ? " is-on" : "") }, /* @__PURE__ */ React$1.createElement("input", { type: "radio", name: "gs-plan", value: k, checked: gs.choice === k, onChange: () => gs.setChoice(k) }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-dot", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-name" }, plans[k].name), k === "yearly" && /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "success" }, gsYearMonth(gs.review.cur)), /* @__PURE__ */ React$1.createElement("span", { className: "gs-plan-price gs-num-text" }, plans[k].per)))), /* @__PURE__ */ React$1.createElement(GsRows, { rows: [[/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Due today ", /* @__PURE__ */ React$1.createElement("span", { className: "gs-row-note" }, "· ", GS.taxShort)), plan.due], ["Renews", gsLong(gsAddMonths(GS_DAY0, plan.months))]] }), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: gs.getPass }, "Get the Pass"), gs.view === "out" ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-buy-note" }, "Already have an account? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signin", { next: "subscribe" }) }, "Sign in")) : /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted gs-buy-note" }, "Signed in as ", gs.user.email)));
+  };
+  const GsProviderFrame = ({ merchant, children }) => /* @__PURE__ */ React$1.createElement("div", { className: "gs-auth" }, /* @__PURE__ */ React$1.createElement("main", { className: "gs-auth-col" }, children, /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-center" }, "This is a simulated provider boundary.")));
+  const gsFmt = {
+    card: (v) => v.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim(),
+    exp: (v) => {
+      const d = v.replace(/\D/g, "").slice(0, 4);
+      return d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : d;
+    },
+    cvc: (v) => v.replace(/\D/g, "").slice(0, 4)
+  };
+  const GsCardInputs = () => {
+    const [f, setF] = React$1.useState({ card: "", exp: "", cvc: "" });
+    const bind = (k) => ({ value: f[k], onChange: (e) => setF((s) => ({ ...s, [k]: gsFmt[k](e.target.value) })) });
+    return /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm", role: "group", "aria-labelledby": "gs-card-info" }, /* @__PURE__ */ React$1.createElement("span", { id: "gs-card-info", className: "gs-field-label" }, "Card information"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-cardin" }, /* @__PURE__ */ React$1.createElement("input", { className: "mcp-in gs-num-text", inputMode: "numeric", placeholder: "1234 1234 1234 1234", autoComplete: "cc-number", "aria-label": "Card number", ...bind("card") }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-cardin-row" }, /* @__PURE__ */ React$1.createElement("input", { className: "mcp-in gs-num-text", inputMode: "numeric", placeholder: "MM / YY", autoComplete: "cc-exp", "aria-label": "Expiry, MM / YY", ...bind("exp") }), /* @__PURE__ */ React$1.createElement("input", { className: "mcp-in gs-num-text", inputMode: "numeric", placeholder: "CVC", autoComplete: "cc-csc", "aria-label": "CVC", ...bind("cvc") }))));
+  };
+  const GsCheckout = () => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    const plan = plans[gs.choice];
+    const [paying, setPaying] = React$1.useState(false);
+    const pay = (e) => {
+      e.preventDefault();
+      if (paying) return;
+      setPaying(true);
+      setTimeout(() => gs.paid(), 1400);
+    };
+    return /* @__PURE__ */ React$1.createElement(GsProviderFrame, { merchant: "After Pixels" }, /* @__PURE__ */ React$1.createElement(DS.Card, { style: { gap: 24, justifyItems: "stretch", padding: 24 } }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-small" }, "After Pixels · ", plan.name, " plan"), /* @__PURE__ */ React$1.createElement("span", { className: "gs-ico-row" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-figure gs-num-text" }, plan.due), /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, "due today")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "Then ", plan.price, " from ", gsLong(gsAddMonths(GS_DAY0, plan.months)), ".")), /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: pay, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Email", value: gs.user.email, readOnly: true }), /* @__PURE__ */ React$1.createElement(GsCardInputs, null), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: paying, loadingLabel: "Processing…" }, "Pay and subscribe")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: gs.afterCheckout }, "Cancel and return"))));
+  };
+  const GsUpdateCard = () => {
+    const gs = useGs();
+    const [busy, run] = useGsBusy();
+    const save = (e) => {
+      e.preventDefault();
+      run(() => {
+        if (gs.sub.status === "failed") gs.setSub({ status: "active" });
+        gs.go("account");
+      });
+    };
+    return /* @__PURE__ */ React$1.createElement(GsProviderFrame, { merchant: "After Pixels · Billing" }, /* @__PURE__ */ React$1.createElement(DS.Card, { style: { gap: 24, justifyItems: "stretch", padding: 24 } }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("h1", { className: "mcp-t-sec" }, "Update your card"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, gs.user.email)), /* @__PURE__ */ React$1.createElement("form", { noValidate: true, onSubmit: save, className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsCardInputs, null), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit", block: true, loading: busy }, "Save card")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-center" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("account") }, "Cancel and return"))));
+  };
   const cprTags = (k) => GS_GAMES[k].tags.filter((t) => t !== "FREE" && t !== "FIRST" && t !== "PASS");
   const CprArt = ({ host, id, shape }) => /* @__PURE__ */ React$1.createElement("div", { ref: host }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[id].art, shape }));
   const cprTitle = (gs, g) => g.soon ? g.name : /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-titlebtn mcp-art-link", onClick: () => gs.go(g.route) }, g.name);
@@ -7670,7 +7898,7 @@
         ends.forEach((t) => f.removeEventListener(t, off));
       };
     }, []);
-    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main gs-home" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-hero3" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-copy" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "THE AI GAMING PLATFORM"), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1 gs-h1-home" }, /* @__PURE__ */ React$1.createElement("span", null, "Your AI does the talking."), " ", /* @__PURE__ */ React$1.createElement("span", null, "The game keeps the score.")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-hero-sub" }, "Play daily puzzles and adventures. The game holds the rules, the dice and your record."), /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-act" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Start free"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: gs.goHow }, "See how it works")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-works" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label" }, "WORKS WITH"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, GS.works))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-field mcp-art-host", ref: field }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-delve-art", "aria-hidden": "true", onClick: () => gs.go(GS_GAMES.delve.route) }, /* @__PURE__ */ React$1.createElement(GsArt, { art: "delve", shape: "banner" })), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-hero-name", onClick: () => gs.go(GS_GAMES.delve.route) }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label" }, "A NEW RUN EVERY WEEK"), /* @__PURE__ */ React$1.createElement("span", { className: "gs-hero-name-t" }, GS_GAMES.delve.name, " ", /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20, style: { transform: "rotate(-90deg)" } }))), /* @__PURE__ */ React$1.createElement(DS.ChatPlayback, { turns: GS_HERO_CHAT, loop: true, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, height: 340, width: 480, label: "A Delve run being played in a chat" }))), /* @__PURE__ */ React$1.createElement("section", { className: "gs-band" }, /* @__PURE__ */ React$1.createElement(DS.CardRow, { title: "Available games", className: "gs-row4" }, [/* @__PURE__ */ React$1.createElement(CprPassCard, { key: "pass" }), ...GS_HOME_GAMES.map((k) => /* @__PURE__ */ React$1.createElement(GsFeature, { key: k, id: k }))]), /* @__PURE__ */ React$1.createElement("div", { className: "gs-home-after" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted gs-pu-wrap" }, /* @__PURE__ */ React$1.createElement(CprHomeLine, null)), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("games") }, "All games")))), /* @__PURE__ */ React$1.createElement(GsHomeBlock, null), /* @__PURE__ */ React$1.createElement(GsWhatsNew, null));
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main gs-home" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-hero3" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-copy" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "THE AI GAMING PLATFORM"), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1 gs-h1-home" }, /* @__PURE__ */ React$1.createElement("span", null, "Your AI does the talking."), " ", /* @__PURE__ */ React$1.createElement("span", null, "The game keeps the score.")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-hero-sub" }, "Play daily puzzles and adventures. The game holds the rules, the dice and your record."), /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-act" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Start free"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: gs.goHow }, "See how it works")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-works" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label gs-works-head" }, "LISTED IN"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-works-tiles" }, GS_LISTED_TILES.map((t) => /* @__PURE__ */ React$1.createElement("button", { key: t.id, type: "button", className: "gs-works-tile", onClick: () => gs.go("connect", { app: t.id }) }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: t.id, size: 24 }), /* @__PURE__ */ React$1.createElement("span", null, t.name)))), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted" }, "Using another AI app? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink gs-nowrap", onClick: () => gs.go("connect", { app: "other" }) }, "See how to add it")))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-field mcp-art-host", ref: field }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-hero-delve-art", "aria-hidden": "true", onClick: () => gs.go(GS_GAMES.delve.route) }, /* @__PURE__ */ React$1.createElement(GsArt, { art: "delve", shape: "banner" })), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-hero-name", onClick: () => gs.go(GS_GAMES.delve.route) }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label" }, "A NEW RUN EVERY WEEK"), /* @__PURE__ */ React$1.createElement("span", { className: "gs-hero-name-t" }, GS_GAMES.delve.name, " ", /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20, style: { transform: "rotate(-90deg)" } }))), /* @__PURE__ */ React$1.createElement(DS.ChatPlayback, { turns: GS_HERO_CHAT, loop: true, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, height: 340, width: 480, label: "A Delve run being played in a chat" }))), /* @__PURE__ */ React$1.createElement("section", { className: "gs-band" }, /* @__PURE__ */ React$1.createElement(DS.CardRow, { title: "Available games", className: "gs-row4" }, [/* @__PURE__ */ React$1.createElement(CprPassCard, { key: "pass" }), ...GS_HOME_GAMES.map((k) => /* @__PURE__ */ React$1.createElement(GsFeature, { key: k, id: k }))]), /* @__PURE__ */ React$1.createElement("div", { className: "gs-home-after" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted gs-pu-wrap" }, /* @__PURE__ */ React$1.createElement(CprHomeLine, null)), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("games") }, "All games")))), /* @__PURE__ */ React$1.createElement(GsHomeBlock, null), /* @__PURE__ */ React$1.createElement(GsWhatsNew, null));
   };
   function initGsPassHome() {
     CPR_MOSAIC = cprMix(CPR_SHOWN.filter((k) => CPR_STAGE[k] === "pass").map((k) => k === "salvage" ? "word" : k).slice(0, 8));
@@ -8102,228 +8330,6 @@
     const row = (e, i) => /* @__PURE__ */ React$1.createElement("li", { key: e.v, className: "wn-e" + (i === 0 ? " is-latest" : "") }, /* @__PURE__ */ React$1.createElement("div", { className: "wn-body" }, /* @__PURE__ */ React$1.createElement("h3", { className: "wn-t" }, e.t), /* @__PURE__ */ React$1.createElement("p", { className: "wn-d" }, e.x)), /* @__PURE__ */ React$1.createElement("div", { className: "wn-meta" }, /* @__PURE__ */ React$1.createElement("time", null, e.d)));
     const now = GS_WHATSNEW.slice(0, 3), earlier = GS_WHATSNEW.slice(3);
     return /* @__PURE__ */ React$1.createElement("section", { className: "gs-band", "aria-labelledby": "gs-wn-h" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", id: "gs-wn-h" }, "What’s new"), /* @__PURE__ */ React$1.createElement("div", { className: "wn-panel" }, /* @__PURE__ */ React$1.createElement("ul", { className: "wn-list has-fold" }, now.map(row), /* @__PURE__ */ React$1.createElement("li", { className: "wn-e wn-foldrow" }, /* @__PURE__ */ React$1.createElement("details", null, /* @__PURE__ */ React$1.createElement("summary", { className: "wn-sum" }, /* @__PURE__ */ React$1.createElement("span", { className: "wn-caret" }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 16, style: { transform: "rotate(-90deg)" } })), "earlier updates"), /* @__PURE__ */ React$1.createElement("div", { className: "wn-wrap", tabIndex: 0, role: "region", "aria-label": "Earlier updates" }, /* @__PURE__ */ React$1.createElement("ul", { className: "wn-nest" }, earlier.map((e) => row(e, -1)))))))));
-  };
-  const GS_APPS = [
-    { id: "chatgpt", name: "ChatGPT", route: "settings", noun: "plugin", look: "Add custom MCP server" },
-    { id: "claude", name: "Claude", route: "settings", noun: "custom connector", look: "Add custom connector" },
-    // Gemini's form has no name field, so it skips "name it After Pixels" (checked by the user, 2026-11-11).
-    { id: "gemini", name: "Gemini", route: "settings", noun: "custom app", look: "Custom", via: "Connected apps", noName: true },
-    { id: "grok", name: "Grok", route: "settings", noun: "custom connector", look: "Custom", via: "New Connector", subs: ["grok", "grokbot"] },
-    { id: "grokbot", name: "Grok Bot", route: "chat", sub: true },
-    { id: "muse", name: "Muse", route: "chat" },
-    { id: "other", name: "Other", route: "settings" }
-  ];
-  const gsApp = (id) => GS_APPS.find((a) => a.id === id);
-  const GS_SUB_LABEL = { grok: "Grok app", grokbot: "Grok Bot" };
-  const GS_AI_MARK = {
-    chatgpt: /* @__PURE__ */ React$1.createElement("circle", { cx: "20", cy: "20", r: "10" }),
-    claude: /* @__PURE__ */ React$1.createElement("path", { d: "M20 8 L32 20 L20 32 L8 20 Z" }),
-    gemini: /* @__PURE__ */ React$1.createElement("path", { d: "M8 28 A12 12 0 0 1 32 28 Z" }),
-    grok: /* @__PURE__ */ React$1.createElement("rect", { x: "11", y: "11", width: "18", height: "18" }),
-    muse: /* @__PURE__ */ React$1.createElement("path", { d: "M10 10 L30 10 A20 20 0 0 1 10 30 Z" })
-  };
-  const GsAiLogo = ({ ai, size = 20 }) => /* @__PURE__ */ React$1.createElement("svg", { className: "hw-mark", viewBox: "6 6 28 28", width: size, height: size, "aria-hidden": "true", focusable: "false" }, GS_AI_MARK[ai] ? /* @__PURE__ */ React$1.createElement("g", { fill: "currentColor" }, GS_AI_MARK[ai]) : /* @__PURE__ */ React$1.createElement("circle", { cx: "20", cy: "20", r: "10", fill: "none", stroke: "currentColor", strokeWidth: "2.5" }));
-  const gsEdPromptName = (e) => e.title ? GS_GAMES[e.gid].name + ", “" + e.title + "”" : GS_GAMES[e.gid].name + " #" + e.n + (e.title ? ", “" + e.title + "”" : "");
-  const gsPromptText = (r) => r.kind === "games" ? "Play After Pixels" : "Play " + (r.kind === "edition" ? gsEdPromptName(r.e) : GS_GAMES[r.gid].name) + " on After Pixels";
-  const gsPromptTitle = (r) => r.kind === "edition" ? gsEdPromptName(r.e) : GS_GAMES[r.gid].name;
-  const gsSessEd = (gs, sid) => {
-    const s = GS_SESSIONS[sid];
-    const gid = s && s.gid;
-    if (gid === "barrow" && bwEds) {
-      const l = bwEds(gs);
-      return l.find((e) => e.key === (s.edKey || "bw1")) || l[l.length - 1];
-    }
-    if (!gid || s.noEd) return null;
-    const list = edList(gs, gid);
-    if (s.edKey) return list.find((e) => e.key === s.edKey) || list[0];
-    if (PZ && PZ[gid]) {
-      const x = PZ[gid].all.find((y) => y.sid === sid);
-      if (x) return list.find((e) => e.key === x.id) || list[0];
-    }
-    if (gid === "delve" && DV_ALL) {
-      const x = DV_ALL.find((y) => dvSid(y) === sid);
-      if (x) return list.find((e) => e.key === x.id) || list[0];
-    }
-    if (s.number != null) {
-      const m = list.find((e) => e.n === s.number);
-      if (m) return m;
-    }
-    return list[0];
-  };
-  const gsPlayReq = (gs, name) => {
-    const gid = GS_GAME_ORDER.find((k) => GS_GAMES[k].name === name) || "delve";
-    const e = gs.route.name === "session" ? gsSessEd(gs, gs.route.id) : null;
-    return e ? { kind: "edition", e } : { kind: "game", gid };
-  };
-  const GsPrompt = ({ text }) => /* @__PURE__ */ React$1.createElement("div", { className: "lb-share-text hw-prompt" }, text);
-  const GsCopyPrompt = ({ text, label, block }) => {
-    const [done, setDone] = React$1.useState(false);
-    React$1.useEffect(() => {
-      if (!done) return void 0;
-      const t = setTimeout(() => setDone(false), 2400);
-      return () => clearTimeout(t);
-    }, [done]);
-    return /* @__PURE__ */ React$1.createElement(DS.Button, { block, done, doneLabel: "Copied", onClick: () => {
-      Promise.resolve(lbCopy([text])).then((ok) => ok && setDone(true));
-    } }, label || "Copy prompt");
-  };
-  const GsHowLink = ({ label }) => {
-    const gs = useGs();
-    return /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.playing ? gs.howFromPlay() : gs.go("connect") }, label || "How it works");
-  };
-  const gsSelectAll = (el) => {
-    const r = document.createRange();
-    r.selectNodeContents(el);
-    const s = window.getSelection();
-    s.removeAllRanges();
-    s.addRange(r);
-  };
-  const gsRefusedLine = (what) => "Copy didn’t work. Select the " + what + " and copy it yourself.";
-  const GsCopyBox = ({ text, label, address, what }) => {
-    const [done, setDone] = React$1.useState(false);
-    const [refused, setRefused] = React$1.useState(false);
-    React$1.useEffect(() => setRefused(false), [text]);
-    const [more, setMore] = React$1.useState(false);
-    const box = React$1.useRef(null);
-    React$1.useLayoutEffect(() => {
-      const el = box.current;
-      if (!el) return void 0;
-      const read = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
-      read();
-      el.addEventListener("scroll", read, { passive: true });
-      const ro = window.ResizeObserver ? new ResizeObserver(read) : null;
-      if (ro) ro.observe(el);
-      return () => {
-        el.removeEventListener("scroll", read);
-        if (ro) ro.disconnect();
-      };
-    }, [text]);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "gs-copy" + (address ? " is-address" : "") }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-copy-field" + (more ? " has-more" : "") }, /* @__PURE__ */ React$1.createElement("div", { ref: box, className: "mcp-in gs-num-text gs-copy-addr", role: "textbox", "aria-readonly": "true", tabIndex: 0, "aria-label": label, onFocus: (e) => gsSelectAll(e.currentTarget), onClick: (e) => gsSelectAll(e.currentTarget) }, text)), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", done, doneLabel: "Copied", onClick: () => {
-      Promise.resolve(lbCopy([text])).then((ok) => {
-        setRefused(!ok);
-        setDone(!!ok);
-        if (ok) setTimeout(() => setDone(false), 2400);
-        else if (box.current) gsSelectAll(box.current);
-      });
-    } }, "Copy"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-copy-refused", role: "status" }, refused ? gsRefusedLine(what) : ""));
-  };
-  const gsReqEd = (gs, r) => r.page ? null : r.e || (r.kind === "game" && gs.view !== "out" ? edList(gs, r.gid)[0] : null);
-  const gsReqDone = (gs, r) => {
-    const e = gsReqEd(gs, r);
-    return !!e && !gsStartsOver(e.gid) && !!e.status && e.status.kind !== "none" && e.status.kind !== "live";
-  };
-  const GsPlayDialog = () => {
-    const gs = useGs();
-    const last = React$1.useRef(null);
-    if (gs.playing) last.current = gs.playing;
-    const r = last.current;
-    if (!r) return null;
-    if (r.kind !== "games" && gsReqDone(gs, r)) return /* @__PURE__ */ React$1.createElement(DS.Popup, { open: !!gs.playing, onClose: gs.closePlay, title: gsPromptTitle(r) }, /* @__PURE__ */ React$1.createElement("p", null, GS_ONCE_LINE));
-    return /* @__PURE__ */ React$1.createElement(DS.Popup, { open: !!gs.playing, onClose: gs.closePlay, title: "Start " + gsPromptTitle(r), actions: /* @__PURE__ */ React$1.createElement(GsCopyPrompt, { text: gsPromptText(r) }) }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-md" }, /* @__PURE__ */ React$1.createElement("p", { className: "hw-need gs-small" }, /* @__PURE__ */ React$1.createElement("b", null, "Add After Pixels to your AI app first."), " ", /* @__PURE__ */ React$1.createElement(GsHowLink, { label: "How to set up" })), /* @__PURE__ */ React$1.createElement(GsPrompt, { text: gsPromptText(r) }), gs.view === "out" && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "You also need a free After Pixels account. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => {
-      gs.closePlay();
-      gs.go("signup");
-    } }, "Start free"))));
-  };
-  const GsCopyBubble = ({ children, wrap, edge }) => /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { wrap, copy: true, edge, onCopy: (t) => lbCopy([t]) }, children);
-  const gsPermStep = (a) => "If " + (a.id === "other" ? "your AI" : a.name) + " asks before each move, you may be able to change that in its permissions.";
-  const GS_SIGN_IN = "sign in with your After Pixels account.";
-  const gsAppCopy = (a) => a.route === "settings" ? ["The address to paste", GS.link] : ["The message to send", "Add this MCP server: " + GS.link];
-  const gsAppSteps = (a) => [
-    ...a.route === "settings" ? [
-      a.id === "other" ? "In your AI app, find where you add a connector, plugin or MCP server." : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Add a " + a.noun + " in " + a.name + ". Look for ", a.via && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, a.via), ", then "), /* @__PURE__ */ React$1.createElement("b", null, a.look), "."),
-      a.noName ? "Paste the address." : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Paste the address and name it ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), "."),
-      // The step before names it After Pixels, so the name isn't repeated; Gemini's step before has no name, so its step says it (the user, 2026-11-11).
-      a.noName ? "Connect, then sign in to your After Pixels account." : "Connect, then sign in to your account."
-    ] : [
-      "In a chat with " + a.name + ", send the message.",
-      "Open the link " + a.name + " sends, and " + GS_SIGN_IN
-    ],
-    gsPermStep(a)
-  ];
-  const GsSetup = () => {
-    useGs();
-    const [tile, setTile] = React$1.useState("chatgpt");
-    const [sub, setSub] = React$1.useState("grok");
-    const t = gsApp(tile || "chatgpt");
-    const a = gsApp(t.subs ? sub : t.id);
-    const [copyLabel, copyText] = gsAppCopy(a);
-    const ask = "Which app do you use?";
-    const apps = GS_APPS.filter((x) => !x.sub).map((x) => ({ id: x.id, label: x.name, icon: /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: x.id, size: 32 }) }));
-    return /* @__PURE__ */ React$1.createElement(DS.NotchPicker, { className: "gs-stack-md", label: ask, options: apps, row: { title: "Setup", sub: ask }, value: tile, onChange: setTile, closable: true, panelProps: { className: "hw-pick", "aria-live": "polite" } }, /* @__PURE__ */ React$1.createElement(DS.Card, { className: "hw-pick-card" }, /* @__PURE__ */ React$1.createElement("div", { className: "hw-pick-head" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, /* @__PURE__ */ React$1.createElement("span", { className: "hw-soft" }, "Add"), " After Pixels ", /* @__PURE__ */ React$1.createElement("span", { className: "hw-soft" }, "to"), " ", a.id === "other" ? "your AI app" : a.name), t.subs && /* @__PURE__ */ React$1.createElement("div", { className: "hw-seg", role: "group", "aria-label": "Which Grok" }, t.subs.map((id) => /* @__PURE__ */ React$1.createElement(DS.Button, { key: id, "aria-pressed": sub === id, variant: sub === id ? "main" : "secondary", onClick: () => setSub(id) }, GS_SUB_LABEL[id])))), /* @__PURE__ */ React$1.createElement("div", { className: "hw-pick-body" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm hw-pick-copy" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label hw-eyebrow" }, copyLabel), /* @__PURE__ */ React$1.createElement(GsCopyBox, { text: copyText, label: copyLabel, address: a.route === "settings", what: a.route === "settings" ? "address" : "message" })), /* @__PURE__ */ React$1.createElement(GsSteps, { items: gsAppSteps(a) }), a.route === "settings" && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted" }, "Don’t see ", a.look ? /* @__PURE__ */ React$1.createElement("b", null, a.look) : "this option", "? Not every plan or country offers it yet."))));
-  };
-  const GS_START_GAMES = ["word", "mystery", "delve", "salvage"];
-  const GS_START_DELVE = {
-    title: "Delve #40: The Orc Caves under Raven Hill",
-    first: "Orcs from the caves under Raven Hill have burned the watchtower above Brackenford. At dawn they march on the village.",
-    rest: "",
-    heroes: [{ name: "Garrick", line: "Knight" }, { name: "Tamsin", line: "Ranger" }, { name: "Selwyn", line: "Wizard" }],
-    more: [
-      { from: "user", text: "Garrick" },
-      { from: "ai", text: "You are Garrick, a knight, strong and tough and slow to fall." },
-      { from: "user", text: "I cross slowly and test every plank" },
-      { from: "ai", text: "The fourth plank snaps under your boot. You swing down hard against the rock and haul yourself back. Deep in the hill, the drums beat faster.", after: [{ type: "roll", label: "Dexterity", roll: 6, mod: 1, target: 12, result: "miss", outcome: "Failure · 4 damage" }, { type: "track", items: [{ label: "Garrick’s health", value: 19, max: 23, tone: "health" }] }] },
-      { from: "user", text: "I haul myself along the ropes" },
-      { from: "ai", text: "You grip the ropes and haul yourself across, hand over hand, to the far side.", after: [{ type: "roll", label: "Strength", roll: 15, mod: 3, target: 12, result: "hit", outcome: "Success" }] }
-    ]
-  };
-  const gsStartTag = (g) => {
-    const t = g.tags[0];
-    return t === "FREE" ? /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "free" }, "Free") : /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "open", go: false }, t === "FIRST" ? "First " + g.ed[0] + " free" : "Pass");
-  };
-  const gsTyped = (say) => /* @__PURE__ */ React$1.createElement(GsCopyBubble, { wrap: true, edge: true }, say);
-  const GsStartChat = ({ title, say, turns, caption, plain }) => /* @__PURE__ */ React$1.createElement("figure", { className: "mcp-chatfig hw-chatfig" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, title), /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { start: "top", turns: [{ from: "user", text: plain ? say : gsTyped(say) }, ...turns], label: title + " " + say }), /* @__PURE__ */ React$1.createElement("figcaption", null, caption));
-  const GsStart = () => {
-    const gs = useGs();
-    const d = GS_START_DELVE;
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(DS.CardRow, { kind: "chat", title: "Start", className: "hw-start" }, /* @__PURE__ */ React$1.createElement(
-      GsStartChat,
-      {
-        title: "In any chat, type",
-        say: gsPromptText({ kind: "games" }),
-        caption: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Your AI shows you the games, and you pick one to play. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("games") }, "See the games")),
-        turns: [{ from: "ai", text: "Here are today’s games. Pick one, or type a game’s name.", after: [{ type: "menu", label: "Today’s games", items: GS_START_GAMES.map((gid) => {
-          const g = GS_GAMES[gid];
-          return { name: g.name, line: g.blurb, art: GS_ART[g.art].svg, meta: gsStartTag(g) };
-        }) }] }]
-      }
-    ), /* @__PURE__ */ React$1.createElement(
-      GsStartChat,
-      {
-        title: "To go straight to one, type",
-        say: gsPromptText({ kind: "game", gid: "delve" }),
-        caption: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Name a game, or a past edition, and your AI starts it. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go(GS_GAMES.delve.route) }, "Go to Delve")),
-        turns: [{ from: "ai", text: ["**" + d.title + "**", d.first + d.rest], after: [{ type: "entities", items: d.heroes, className: "hw-heroes" }] }, ...d.more]
-      }
-    ), /* @__PURE__ */ React$1.createElement(
-      GsStartChat,
-      {
-        plain: true,
-        title: "For a reminder or a hint, type",
-        say: "Remind me how accusing works in Accuse",
-        caption: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Ask your AI how a game works, or for a hint when you’re stuck. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go(GS_GAMES.mystery.route) }, "Go to Accuse")),
-        turns: [
-          { from: "ai", text: "Every clue is already given, so you work it out from those. You get one accusation: who, with what and where. I’ll ask you to confirm it before it counts." },
-          { from: "user", text: "I’m stuck" },
-          { from: "ai", text: "I can ask the game for a hint, which shows on your shared result. Or we can talk it through, and you do the working out. Which would you like?" },
-          { from: "user", text: "A hint, please" },
-          { from: "ai", blocks: [{ type: "clues", groups: [{ kind: "Hint", facts: [{ text: "Madame Zara was not in the costume tent.", new: true }] }] }], text: "You have 1 hint left." }
-        ]
-      }
-    )), /* @__PURE__ */ React$1.createElement("p", { className: "hw-chg" }, /* @__PURE__ */ React$1.createElement(GsAgainGlyph, null), /* @__PURE__ */ React$1.createElement("span", null, "Change games whenever you like. In a new chat, type ", /* @__PURE__ */ React$1.createElement("b", null, "Play After Pixels"), " again to pick up an unfinished game where you left off.")));
-  };
-  const GsAgainGlyph = () => /* @__PURE__ */ React$1.createElement("svg", { className: "mcp-ico hw-chg-ic", viewBox: "0 0 24 24", width: "20", height: "20", "aria-hidden": "true", focusable: "false", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "square", strokeLinejoin: "miter" }, /* @__PURE__ */ React$1.createElement("path", { d: "M19 12a7 7 0 1 1-2.1-5" }), /* @__PURE__ */ React$1.createElement("path", { d: "M17.5 3v4.2h-4.2" }));
-  const GS_HW_PLAY = [
-    ["Pick a game", "Choose from your AI’s list, or ask by name."],
-    ["Play in the chat", "Tell your AI your move. The game plays it out."],
-    ["Stop any time", "Your game saves as you go. Come back later and carry on."],
-    ["Finish & share", "The game keeps your record. Share it, or pick another game."]
-  ];
-  const GS_TOP_ART = ["word", "escape", "delve", "casebook", "where", "barrow", "derelict", "hunter", "murder"];
-  const GsBandCovers = () => /* @__PURE__ */ React$1.createElement("span", { className: "hw-band-covers", "aria-hidden": "true" }, [...GS_TOP_ART, ...GS_TOP_ART].map((a, i) => GS_ART[a] ? /* @__PURE__ */ React$1.createElement("span", { key: i, className: "hw-band-cover", dangerouslySetInnerHTML: { __html: GS_ART[a].svg } }) : null));
-  const GsTop = () => /* @__PURE__ */ React$1.createElement("header", { className: "hw-top2" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "How it works"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-lead" }, "Add ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), " once to ChatGPT, Claude or another AI app. Then, in any chat, type"), /* @__PURE__ */ React$1.createElement("div", { className: "hw-band" }, /* @__PURE__ */ React$1.createElement("span", { className: "hw-band-games" }, /* @__PURE__ */ React$1.createElement(GsBandCovers, null), /* @__PURE__ */ React$1.createElement("span", { className: "hw-band-on" }, /* @__PURE__ */ React$1.createElement(GsCopyBubble, null, gsPromptText({ kind: "games" }))))), /* @__PURE__ */ React$1.createElement("p", { className: "hw-t-after" }, "Pick a game, and your AI plays it with you."));
-  const GsConnect = () => {
-    const gs = useGs();
-    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(GsTop, null), /* @__PURE__ */ React$1.createElement("section", { id: "hw-setup", className: "hw-sec" }, /* @__PURE__ */ React$1.createElement(GsSetup, null)), /* @__PURE__ */ React$1.createElement("section", { id: "hw-start", className: "hw-sec gs-stack-md" }, /* @__PURE__ */ React$1.createElement(GsStart, null)), /* @__PURE__ */ React$1.createElement("section", { id: "hw-playing", className: "hw-sec gs-stack-md" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", tabIndex: -1 }, "Playing"), /* @__PURE__ */ React$1.createElement(DS.StepCards, null, GS_HW_PLAY.map(([title, line], i) => /* @__PURE__ */ React$1.createElement(DS.StepCard, { key: title, art: /* @__PURE__ */ React$1.createElement("img", { src: "assets/how-it-works/step-" + (i + 1) + ".svg", alt: "" }), title, line }))), /* @__PURE__ */ React$1.createElement("p", { className: "hw-more" }, "Fresh games daily and weekly, and every past edition is there to play. Some games are free, and others give you their first edition free. Everything else comes with ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("pass") }, "the Pass"), ".")), /* @__PURE__ */ React$1.createElement("section", { className: "hw-sec gs-stack-md", "aria-labelledby": "hw-who" }, /* @__PURE__ */ React$1.createElement("h2", { id: "hw-who", className: "mcp-t-sec" }, "Who does what"), /* @__PURE__ */ React$1.createElement(DS.Card, { className: "hw-who" }, /* @__PURE__ */ React$1.createElement("div", { className: "hw-who-row" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Your AI"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "Your AI does the talking, and the game relies on it to pass each move on accurately. If your AI app lets you choose a model, a mid-range one does that reliably. The lightest may lose track of the game, and the top ones aren’t needed.")), /* @__PURE__ */ React$1.createElement("div", { className: "hw-who-row" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "The game engine"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "The game sets the rules, throws the dice and keeps your record. If your AI ever says otherwise, the game’s record is the one that counts."))), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "Your AI never asks you to pay. Playing uses your own AI plan and counts towards its usage limits. We never charge for that usage.")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-band" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-grid2" }, /* @__PURE__ */ React$1.createElement("section", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Disconnecting"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "To disconnect, remove ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), " where you added it. Your results and history stay in your account.")), /* @__PURE__ */ React$1.createElement("section", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Help"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "Stuck? Write to ", /* @__PURE__ */ React$1.createElement("a", { href: "mailto:" + GS_SUPPORT }, GS_SUPPORT), " and tell us which app you use.")))));
   };
   const GsPlayBox = ({ id }) => {
     const gs = useGs();

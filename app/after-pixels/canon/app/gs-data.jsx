@@ -16,7 +16,7 @@ export const GS = {
   tax: 'Prices include tax', // no full stop where it stands alone (the user, 2026-11-18); Plans adds one because it runs into the purchase sentence.
   taxShort: 'includes tax',
   purchase: 'Purchases only ever happen on this site; your AI will never ask you to pay.',
-  works: 'ChatGPT · Claude · Gemini · Grok · Muse · and more',
+  works: 'ChatGPT · Claude · Muse · Grok · Gemini · and more',
 };
 
 // Covers: a few flat basic shapes in the cover colours on a cover background. Each declares its ground and how it extends
