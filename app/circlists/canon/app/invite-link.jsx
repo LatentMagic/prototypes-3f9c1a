@@ -39,7 +39,7 @@
 //            height holding nothing of value — not even the domain, which would
 //            imply part of the link already exists.
 //   working  pressed; the link is being signed. The box draws the brand spinner
-//            at its small size; Get a link only disables (ui.md Decision-53).
+//            at its small size; Get a link only disables (ui/decisions.md Decision-53).
 //   ready    the link is there, and the box plays .circ-glow — the app's arrival
 //            wash, the same signal a card that just landed plays. The live
 //            region says so.

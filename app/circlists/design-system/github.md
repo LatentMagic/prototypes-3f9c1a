@@ -14,7 +14,7 @@ path: wiki/projects/circlists/
 
 Published at LatentMagic/prototypes-3f9c1a → `app/circlists/canon/`. Mirrored from it: `tokens.css` values, `brand/assets`, `brand/motion`, `app/primitives.jsx` (Button, Field, Icon, Avatar, LogoMark). Never edited from here.
 
-## wiki — brand and voice
+## monorepo wiki — brand and voice
 
 repo: LatentMagic/monorepo
 branch: main

@@ -127,7 +127,7 @@ const CircleSignal = ({ state }) => {
 // pill. Its words come from the sort control's own label so the two can't
 // drift. Under newest first it is unchanged.
 //
-// phase (ui.md Decision-29/31): 'busy' puts the brand spinner in the pill's
+// phase (ui/decisions.md Decision-29/31): 'busy' puts the brand spinner in the pill's
 // face from the tap until the cards land, with the box and name held (the
 // label stays laid out but hidden, so the width cannot jump). 'spent' fades
 // the pill on the receipt's curve once the cards stand beneath it. null is

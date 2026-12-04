@@ -1,7 +1,7 @@
 # Upstream and downstream repos
 
 This project is the **prototype workspace** for Circlists. It sits in the middle
-of a four-repo working context: intent is refined upstream, the prototype is
+of a three-repo working context: intent is refined upstream, the prototype is
 built here, and it is published downstream for development to build against.
 
 Read all of it live. Only `brand/` is mirrored into this project.
@@ -10,7 +10,8 @@ Read all of it live. Only `brand/` is mirrored into this project.
 business-ops  ──►  this project  ──►  prototypes-3f9c1a
 (refine intent)    (build the rig)    (publish for dev)
        ▲                  ▲
-       └── wiki ──────────┴── monorepo (spec + governance)
+       └──── monorepo ────┘
+      (spec, governance, wiki)
 ```
 
 ## business-ops — where the work comes from
@@ -38,14 +39,13 @@ Per ticket folder:
 It owns none of the truth: the monorepo spec is canonical for behaviour, the
 wiki holds vetted product knowledge.
 
-## monorepo — the spec and the governance
+## monorepo — the spec, the governance and the wiki
 
 repo: LatentMagic/monorepo
 branch: main
 
 **Project specs** — `wiki/projects/circlists/`: the stable set. `prd.md`,
-`hld/`, `ui/`, `glossary/`, plus `requirements/CIRC-###-*.md` and
-`changes/LM-###-*/`. Canonical for behaviour. Cite by path and id; never copy in
+`hld/`, `ui/`, `glossary/`, plus `requirements/CIRC-###-*.md`. Canonical for behaviour. Cite by path and id; never copy in
 (`ui/` alone is 390KB). The code that makes it manifest is also in this repo,
 and does not need reading for design work.
 
@@ -59,13 +59,8 @@ bear directly on what we do here:
 - `wiki/governance/process/design-prototypes.md` — how our output is treated
   downstream (below).
 
-## wiki — vetted product knowledge
-
-repo: LatentMagic/monorepo
-branch: main
-path: wiki/projects/circlists/
-
-Longstanding information: copy voice (`voice.md` — read it live
+**Wiki** — the same folder, `wiki/projects/circlists/`, holds vetted product
+knowledge. Longstanding information: copy voice (`voice.md` — read it live
 before writing product copy), positioning, homepage, marketing. Its `brand/`
 subdirectory is the **one thing mirrored here**, at the project root as
 `brand/`, because the app loads `brand/assets/*` at runtime by that path.
