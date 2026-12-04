@@ -7,10 +7,8 @@
     "ignoreRules": [],
     "ignoreFiles": [
       "**/playground-*-lofi.*",
-      "index.html",
       "server.js",
       "tools/**",
-      "worktrees/*/index.html",
       "worktrees/*/server.js",
       "worktrees/*/tools/**",
       "app/**",
