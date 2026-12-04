@@ -12,7 +12,11 @@
       "tools/**",
       "worktrees/*/index.html",
       "worktrees/*/server.js",
-      "worktrees/*/tools/**"
+      "worktrees/*/tools/**",
+      "app/**",
+      "kit/project/**",
+      "worktrees/*/app/**",
+      "worktrees/*/kit/project/**"
     ],
     "ignoreValues": [
       {
