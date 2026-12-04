@@ -2,14 +2,14 @@
 
 Read 2026-10-06 from `main` of both repos (pulled, up to date). Status labels: deployed = monorepo `main`; specced = in a stable spec; prototype = `../prototypes/app/circlists/canon/` only.
 
-**Finding that shapes everything:** `specs/governance/standards/ux-principles.md` is short and states principles, not components. It never names a modal, a bottom sheet, a button style, a toast or an icon swap beyond "adaptive by exception". The component choices live in the Circlists product spec (`specs/projects/circlists/ui.md`, specced, Circlists-only) and in code.
+**Finding that shapes everything:** `wiki/governance/standards/ux-principles.md` is short and states principles, not components. It never names a modal, a bottom sheet, a button style, a toast or an icon swap beyond "adaptive by exception". The component choices live in the Circlists product spec (`wiki/projects/circlists/ui/overview.md` and its pages, specced, Circlists-only) and in code.
 
 | # | Decision | Where | Status | In ux-principles.md? | Look-neutral? |
 |---|---|---|---|---|---|
 | 1 | Desktop modal or anchored popover becomes a bottom sheet on a phone; hover becomes tap | ux-principles.md "Responsive and adaptive design" | specced | Yes: "a desktop modal, or a popover anchored to a control, becomes a bottom sheet on a phone; hover becomes tap" | Yes |
-| 2 | Breakpoint for that swap is per surface, not global (640 / 520 / 1024 px) | `specs/projects/circlists/ui.md` line ~137-146; `libs/circlists/frontend/feed/.../add-link-surface.component.css` (40rem) | deployed + specced | No: the standard gives no number | Yes (numbers only) |
-| 3 | Confirmation dialogs stay one centred dialog at every width, never a sheet | Circlists ui.md line ~146 | specced | No | Yes |
-| 4 | Focus returns to the opener on close; sheet/popover rests above the keyboard | ux-principles.md "Focus restoration"; Circlists ui.md line ~116 | specced | Focus: yes. Keyboard: no | Yes |
+| 2 | Breakpoint for that swap is per surface, not global (640 / 520 / 1024 px) | `wiki/projects/circlists/ui/patterns.md` (Adaptive exceptions); `libs/circlists/frontend/feed/.../add-link-surface.component.css` (40rem) | deployed + specced | No: the standard gives no number | Yes (numbers only) |
+| 3 | Confirmation dialogs stay one centred dialog at every width, never a sheet | Circlists `ui/` pages | specced | No | Yes |
+| 4 | Focus returns to the opener on close; sheet/popover rests above the keyboard | ux-principles.md "Focus restoration"; Circlists `ui/` pages | specced | Focus: yes. Keyboard: no | Yes |
 | 5 | Icon changes form on a completed action: Share becomes a check for 1600 ms; Save is outline bookmark then filled | `libs/circlists/frontend/feed/src/lib/ui/card-menu/card-menu.component.html` (`shareState() === 'copied' ? 'lucideCheck' : 'lucideShare'`); prototype `app/card-share.jsx`, `app/primitives.jsx` | deployed (share, in the card menu); prototype (standing share icon, bell outline/filled) | No | Yes |
 | 6 | No toasts or success banners; the changed state is the acknowledgement; failures surface calmly in place | Circlists ui.md lines ~120-122, 365 | specced | Partly: "Visibility of system status... instant result is its own acknowledgement"; "Errors present in place". The no-toast rule itself is not there | Yes |
 | 7 | Inline errors, shown only after first submit, then live; focus moves to first invalid field | ux-principles.md "Deferred validation", "Errors present in place", "A refused submit moves focus"; code `focus-first-invalid`, `form-field` | deployed + specced | Yes, all three | Yes |

@@ -1,6 +1,6 @@
 # Visual foundations
 
-The monorepo's `specs/projects/mcp-games/DESIGN.md` holds every value of After Pixels' look: colour, type, spacing, shape, surfaces, backgrounds, transparency, motion, focus, borders and where colour goes. This design system is a working copy of it and never restates those values. `tokens/*.css` is the prototype's copy of the tokens, and it follows the deployed CSS (`apps/mcp-games-web/src/design-system/`). Where a token here differs from `DESIGN.md`, `DESIGN.md` wins.
+The monorepo's `wiki/projects/mcp-games/DESIGN.md` holds every value of After Pixels' look: colour, type, spacing, shape, surfaces, backgrounds, transparency, motion, focus, borders and where colour goes. This design system is a working copy of it and never restates those values. `tokens/*.css` is the prototype's copy of the tokens, and it follows the deployed CSS (`apps/mcp-games-web/src/design-system/`). Where a token here differs from `DESIGN.md`, `DESIGN.md` wins.
 
 **Prototype deltas.** A token the prototype uses and the deployed CSS lacks stays in `tokens/`, marked as a delta in a comment beside it, such as `--white` in `tokens/colors.css`. A delta is not a value of the platform.
 

@@ -11,7 +11,7 @@ upstream: pbakaus/impeccable @ b0594c72d180 — v4.1.2, Apache 2.0. Body below i
 
 ## In this project — read this before the rest
 
-- **Our visual law wins, always.** `tokens.css`, `brand/circlists-brand.md`, the monorepo's `specs/governance/standards/ux-principles.md`, `MOBILE.md` and `ARCHITECTURE.md` are binding. Impeccable supplies *process and vocabulary*, never a palette, a typeface or a "visual world". If a playbook says to choose or replace a visual language, that instruction does not apply to Circlists surfaces — the language is already chosen.
+- **Our visual law wins, always.** `tokens.css`, `brand/circlists-brand.md`, the monorepo's `wiki/governance/standards/ux-principles.md`, `MOBILE.md` and `ARCHITECTURE.md` are binding. Impeccable supplies *process and vocabulary*, never a palette, a typeface or a "visual world". If a playbook says to choose or replace a visual language, that instruction does not apply to Circlists surfaces — the language is already chosen.
 - **Do not write Impeccable's artifacts.** No `PRODUCT.md`, no `DESIGN.md`, no `.impeccable/`, no surface briefs. Our equivalents exist: `docs/ABOUT.md` (product truth), `tokens.css` + the brand pack (visual truth), the monorepo specs (behaviour truth). `init`, `document` and `doctor` were deliberately not copied for this reason.
 - **No CLI here.** There is no node, no `npx impeccable`, no hooks, no anti-pattern detector, no live-browser overlay, no sub-agents. Every command is a read-and-follow playbook; ignore any instruction to run a script, and never claim a detector result you did not observe.
 - **Ratification still governs.** Impeccable's "go all out, no hedging" is about craft, not authority: present options, recommend one, stop and wait (`CLAUDE.md`, Ratification). Its "verify in bounded passes" rule is compatible with ours — build, inspect once, fix in a batch, stop.
@@ -31,7 +31,7 @@ Core principles:
 
 ## Setup (adapted)
 
-1. Load this project's context instead of running upstream's `context.mjs`: `CLAUDE.md`, then `docs/ABOUT.md` for product truth, `tokens.css` + `brand/circlists-brand.md` for visual truth, and the relevant monorepo spec (`specs/projects/circlists/`) for behaviour. For app-posture work add `MOBILE.md`; for any convention-setting decision add `specs/governance/standards/ux-principles.md`.
+1. Load this project's context instead of running upstream's `context.mjs`: `CLAUDE.md`, then `docs/ABOUT.md` for product truth, `tokens.css` + `brand/circlists-brand.md` for visual truth, and the relevant monorepo spec (`wiki/projects/circlists/`) for behaviour. For app-posture work add `MOBILE.md`; for any convention-setting decision add `wiki/governance/standards/ux-principles.md`.
 2. Before acting, load the one playbook that owns the request: the Commands table's reference for an explicit or clearly implied sub-command, or [references/new-work.md](references/new-work.md) for a new surface — remembering that here a "new surface" is built in a playground or candidate build, on the existing visual world. Then inspect the target and at least one representative source of incumbent visual truth (tokens, theme, CSS, component) before editing.
 3. After analysis and direction are resolved, load [references/craft-floor.md](references/craft-floor.md) immediately before editing UI. It carries the quality floor, the absolute bans, and the reflexes no detector catches. Do not load it for planning-only work.
 
@@ -74,7 +74,7 @@ Choose the mode from the requested surface, not the product. See [references/ope
 | `delight [target]` | Enhance | Add personality and memorable touches | [references/delight.md](references/delight.md) |
 | `overdrive [target]` | Enhance | Push past conventional limits | [references/overdrive.md](references/overdrive.md) |
 | `visualize [target]` | Enhance | Data display and diagrams | [references/visualize.md](references/visualize.md) |
-| `clarify [target]` | Fix | Improve UX copy, labels, and error messages — against the wiki's voice doc, not generic UX copy taste | [references/clarify.md](references/clarify.md) |
+| `clarify [target]` | Fix | Improve UX copy, labels, and error messages — against the voice doc in the monorepo's `wiki/projects/circlists/voice.md`, not generic UX copy taste | [references/clarify.md](references/clarify.md) |
 | `adapt [target]` | Fix | Adapt for different devices and screen sizes | [references/adapt.md](references/adapt.md) · app posture: [references/adapt.native.md](references/adapt.native.md) |
 | `optimize [target]` | Fix | Diagnose and fix UI performance | [references/optimize.md](references/optimize.md) |
 | — | Review | Finish review as a checklist you run yourself | [references/finish-reviewer.md](references/finish-reviewer.md) |

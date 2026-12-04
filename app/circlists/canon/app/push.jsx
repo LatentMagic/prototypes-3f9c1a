@@ -137,7 +137,7 @@ const CircPushAsk = ({ onTurnOn, onDismiss, atRest = false }) => {
 //   refused at the device level → a STATEMENT naming where to turn it back on.
 //     Not a disabled switch: the app genuinely cannot change this, and a dead
 //     control that says so only by being grey is the pattern
-//     specs/governance/standards/ux-principles.md rules out.
+//     wiki/governance/standards/ux-principles.md rules out.
 //   an iOS browser tab → a statement naming the one route to delivery. Same
 //     reasoning: there is no control that could work here.
 //   a browser that cannot deliver at all → NO CARD. An in-app browser — a link

@@ -2,7 +2,7 @@
 
 ## Page layout
 
-This design system follows the monorepo's `specs/governance/standards/ux-principles.md`, which holds the rules for how any screen behaves, and the monorepo's `specs/projects/mcp-games/DESIGN.md`, which holds the look and voice. The principles below hold for every After Pixels screen on top of it; the components are one proven answer, not the only shape a page can take. A new problem can call for a new layout, as long as it passes both.
+This design system follows the monorepo's `wiki/governance/standards/ux-principles.md`, which holds the rules for how any screen behaves, and the monorepo's `wiki/projects/mcp-games/DESIGN.md`, which holds the look and voice. The principles below hold for every After Pixels screen on top of it; the components are one proven answer, not the only shape a page can take. A new problem can call for a new layout, as long as it passes both.
 
 - **Group by meaning.** Related information sits together in one clear compartment; unrelated information is visibly apart. Fewer, larger, well-grouped pieces read better than many small ones. Lots of small text with little grouping reads as flicker.
 - **Keep the phone short.** Every block added is scrolling on a phone. Show a summary on the page and move the full set one tap away (its own page, a Disclosure, a panel). If a phone page needs a long scroll to reach the second important thing, cut or move content rather than shrinking it.

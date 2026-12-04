@@ -6,9 +6,9 @@ This design system mirrors the following, in this order of truth (see CLAUDE.md)
 
 repo: LatentMagic/monorepo
 branch: main
-path: specs/projects/circlists/
+path: wiki/projects/circlists/
 
-`ui.md` (tokens, component vocabulary, patterns; ~575KB: copy in, read, delete in the same turn), `prd.md`, `hld.md`, `glossary.md`, `requirements/`. Governance: `specs/governance/standards/ux-principles.md`.
+`ui/` (`overview.md` is the front page; `design-language.md` holds the tokens, `components.md` the component vocabulary, `patterns.md` the patterns; `decisions.md` is ~330KB: copy in, read, delete in the same turn), `prd.md`, `hld/`, `glossary/`, `requirements/`. Governance: `wiki/governance/standards/ux-principles.md`.
 
 ## prototype — Claude Design project 3f1df829-2c1f-4d73-ba41-17bf783de9b7
 
@@ -16,9 +16,9 @@ Published at LatentMagic/prototypes-3f9c1a → `app/circlists/canon/`. Mirrored 
 
 ## wiki — brand and voice
 
-repo: LatentMagic/wiki
+repo: LatentMagic/monorepo
 branch: main
-path: wiki/products/circlists/
+path: wiki/projects/circlists/
 
 ## Last sync
 
@@ -52,9 +52,9 @@ monorepo: read live — `ui.md` (full), `prd.md`, `ui-design.md`. wiki: `circlis
 
 | Here | Built from |
 | --- | --- |
-| `tokens.css` | prototype `tokens.css`; monorepo `ui.md` § Design tokens |
+| `tokens.css` | prototype `tokens.css`; monorepo `ui/design-language.md` |
 | `components/*` | prototype `app/primitives.jsx` |
-| `components/overlay/` | monorepo `ux-principles.md` § Responsive and adaptive design; `ui.md` § Component vocabulary, Patterns → Responsive; prototype card-menu and Delete dialog markup |
-| `cards/pattern-*` | prototype `app/feed.jsx`, `shell.jsx`, `invite-link.jsx`, `circlists.html` styles; `ui.md` § Component vocabulary |
-| `assets/brand/` | brand pack `circlists-brand-pack-2026-10-22` `assets/` (wiki `wiki/products/circlists/brand/`) |
+| `components/overlay/` | monorepo `ux-principles.md` § Responsive and adaptive design; `ui/components.md`, `ui/patterns.md` § Adaptive exceptions; prototype card-menu and Delete dialog markup |
+| `cards/pattern-*` | prototype `app/feed.jsx`, `shell.jsx`, `invite-link.jsx`, `circlists.html` styles; `ui/components.md` |
+| `assets/brand/` | brand pack `circlists-brand-pack-2026-10-22` `assets/` (monorepo `wiki/projects/circlists/brand/`) |
 | `cards/colors-*`, `cards/type-*`, `cards/pattern-inline-link.html` | brand pack `circlists-brand.md` §1, §5; prototype `tokens.css`, `circlists.html` `.circ-doorlink` |

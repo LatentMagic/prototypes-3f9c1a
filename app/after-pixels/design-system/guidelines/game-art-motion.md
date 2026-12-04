@@ -6,7 +6,7 @@ The motion and shape rules apply to any game's art, whichever component draws it
 
 ## The art rule and each game's story
 
-The monorepo's `specs/projects/mcp-games/DESIGN.md` holds the art rule (under *Games*), which picture takes which art (*Which art a picture takes*) and each game's art story and cover palette. This file keeps how art moves and how it is drawn.
+The monorepo's `wiki/projects/mcp-games/DESIGN.md` holds the art rule (under *Games*), which picture takes which art (*Which art a picture takes*) and each game's art story and cover palette. This file keeps how art moves and how it is drawn.
 
 To choose a move, write the piece's story as one line: "At rest, X. On hover it becomes Y, by Z." Then pick the move that does Z. A move borrowed from another piece's hover, with no sense of the game, is the wrong move.
 

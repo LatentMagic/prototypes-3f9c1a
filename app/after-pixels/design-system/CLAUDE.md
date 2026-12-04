@@ -2,7 +2,7 @@
 
 **The kit** is the pack of rules, aids (Config, States, QA) and skills that every LatentMagic prototype shares. It lives at `LatentMagic/prototypes-3f9c1a`, `kit/project/`. A message headed "Kit update" carries a change made there into this project: it changes the shared rules, not the product. **Kit version: 8.** Each kit update raises it by one.
 
-- This folder is a working copy of the After Pixels design system. The monorepo's `specs/projects/mcp-games/DESIGN.md` is canonical for the look and voice, and this copy follows it. The copy is changed here, from Claude Code, and canon (`../canon/`) builds it in from here. Any change requires a build: `npm run build:ds` (rewrites `_ds_bundle.js` and the component list in `_ds_manifest.json`), then canon's `npm run build`, both from the repo root, and commit both outputs. There is no `_ds/` copy to refresh and no prompt to send to a product agent.
+- This folder is a working copy of the After Pixels design system. The monorepo's `wiki/projects/mcp-games/DESIGN.md` is canonical for the look and voice, and this copy follows it. The copy is changed here, from Claude Code, and canon (`../canon/`) builds it in from here. Any change requires a build: `npm run build:ds` (rewrites `_ds_bundle.js` and the component list in `_ds_manifest.json`), then canon's `npm run build`, both from the repo root, and commit both outputs. There is no `_ds/` copy to refresh and no prompt to send to a product agent.
 - File names are lowercase kebab-case: `card-row.html`, `pg-card-row.jsx`. No spaces, title case or underscores.
 - `in-your-own-words` — say back what you think the user's goals are and the problem they are trying to solve. **Declared only:** fires on `$in-your-own-words` or `/in-your-own-words`, never on its own.
 

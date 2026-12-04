@@ -1,6 +1,6 @@
 # Page patterns
 
-This file gives the layout values for the pages written for each game: the product page, the game page in the Library and the session page. Whoever builds or checks one of those pages reads it beside the page's standard in the monorepo, at `specs/projects/mcp-games/pages/`. A standard gives the page's sections in order and names its look by the pattern names below; each heading here is one of those names, so keep each name as it is. The principles in [layout-and-patterns.md](layout-and-patterns.md) hold for every pattern here.
+This file gives the layout values for the pages written for each game: the product page, the game page in the Library and the session page. Whoever builds or checks one of those pages reads it beside the page's standard in the monorepo, at `wiki/projects/mcp-games/pages/`. A standard gives the page's sections in order and names its look by the pattern names below; each heading here is one of those names, so keep each name as it is. The principles in [layout-and-patterns.md](layout-and-patterns.md) hold for every pattern here.
 
 ## Page frame
 

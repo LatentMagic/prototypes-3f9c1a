@@ -1,6 +1,6 @@
 # Content
 
-A summary. The wiki's `wiki/products/circlists/circlists-copy-voice.md` is canonical.
+A summary. The monorepo wiki's `wiki/projects/circlists/voice.md` is canonical.
 
 - Calm, direct, present tense, verb-led. Evergreen copy: no first-visit framing.
 - Use **circle**, never "space". **List** over "queue". Never "keep up" or "catch up".

@@ -2,7 +2,7 @@
 
 Circlists is a shared list of articles, videos and podcasts for a small circle (2–10 people). Someone drops a link and everyone sees it; each person consumes it at their own pace. Built by LatentMagic.
 
-This system collects the Circlists tokens, brand and components so humans and agents can build on-brand Circlists surfaces. It mirrors the specs and the prototype; `CLAUDE.md` has the working rules and the order of truth. Binding UI law is the live `specs/governance/standards/ux-principles.md` in `LatentMagic/monorepo`.
+This system collects the Circlists tokens, brand and components so humans and agents can build on-brand Circlists surfaces. It mirrors the specs and the prototype; `CLAUDE.md` has the working rules and the order of truth. Binding UI law is the live `wiki/governance/standards/ux-principles.md` in `LatentMagic/monorepo`.
 
 ## Guides
 
