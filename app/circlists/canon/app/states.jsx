@@ -909,7 +909,7 @@ const CIRC_STATE_REGISTER = [
   // the pill is out of sight, so the live-signal dot lights on the circle.
   { group: 'Feed: arrivals and New', id: 'sort-oldest-refresh-active', label: 'Oldest first — a refresh finds cards; they wait behind New', stage: (c) => c.stagePile({ partway: true, queued: 2, refreshAfter: 1200 }) },
   { group: 'Feed: arrivals and New', id: 'sort-oldest-refresh-history', label: 'Oldest first, History — a refresh finds cards; the dot lights', stage: (c) => c.stagePile({ tab: 'read', read: 13, queued: 2, refreshAfter: 1200 }) },
-  // A failed pill tap (ui.md Decision-29): tap New and the spinner runs in the
+  // A failed pill tap (ui/decisions.md Decision-29): tap New and the spinner runs in the
   // pill's face, then the pill silently returns to rest. The arrivals stay
   // staged, the list is unchanged and nothing is announced. Under oldest
   // first, the circle stays oldest first. Every tap in these states fails.

@@ -69,7 +69,7 @@ state the ticket is about — leaving a circle, a dormant circle, a payment retr
 a click path.
 
 Upstream law: monorepo
-[`specs/governance/process/design-prototypes.md`](https://github.com/LatentMagic/monorepo/blob/main/specs/governance/process/design-prototypes.md)
+[`wiki/governance/process/design-prototypes.md`](https://github.com/LatentMagic/monorepo/blob/main/wiki/governance/process/design-prototypes.md)
 — read it live (see `github.md`). It sets how our output is treated downstream, and two clauses bear
 directly on the register. Validation compares the rendered surface against the prototype **live in a
 browser, side by side** — which is what an address is for: the reviewer opens the state rather than

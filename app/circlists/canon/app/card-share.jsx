@@ -44,7 +44,7 @@
 //
 // A member of that circle. Everyone else — a non-member, a member of a
 // different circle, a card deleted for everyone — meets the not-found page,
-// which deliberately never says whether the thing exists (hld.md Decision-44).
+// which deliberately never says whether the thing exists (hld/decisions.md Decision-44).
 // That is the entire privacy answer and it needed nothing new: the page built
 // for item 5 already answers this question correctly.
 // ============================================================================

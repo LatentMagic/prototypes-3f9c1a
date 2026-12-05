@@ -47,7 +47,7 @@ const circShareExtractUrl = (payload) => {
 // A candidate-build entry sets window.CIRC_STATE_KEY before app scripts load so
 // its persisted state never mixes with the main app's. Absent -> unchanged.
 // v13: the seed drops Backend Pod from eleven members to ten (the cap is hard —
-// hld.md Decision-15 — so eleven was staging a state the product forbids, and it
+// hld/decisions.md Decision-15 — so eleven was staging a state the product forbids, and it
 // rendered "11 of 10 members" on the members header). `spaces` is persisted, so
 // without this bump a returning visitor restores the eleven-member circle and the
 // fix is invisible to the one person it was made for. Same reasoning as
@@ -751,7 +751,7 @@ const CircApp = () => {
   // person following it has read it.
   //
   //   not a member / deleted / no such card ──▶ not-found, which never says
-  //       which of those it was (hld.md Decision-44). The privacy answer needed
+  //       which of those it was (hld/decisions.md Decision-44). The privacy answer needed
   //       no new screen.
   //   otherwise                             ──▶ the card's Overview, read or
   //       unread alike. ONE destination (LM-797): read-state decides what
@@ -825,7 +825,7 @@ const CircApp = () => {
   // Accept: the click is what moves the feed, and it is the one moment a card
   // travels. It stamps the mark; the drawn line stays exactly where it is.
   //
-  // It LOADS, in both orders (ui.md Decision-29 as amended by Decision-31;
+  // It LOADS, in both orders (ui/decisions.md Decision-29 as amended by Decision-31;
   // LM-786 sort, ruled 2026-09-25). From the click, the brand spinner takes the
   // pill's face, with its box and accessible name held, for exactly as long
   // as the reload runs: no minimum beat. Once the arrivals stand in the list,

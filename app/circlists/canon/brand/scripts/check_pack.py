@@ -9,8 +9,8 @@
      tracking) match brand_tokens.py, and the generated files carry them.
   4. Contrast: the text neutrals are AA on cream and white, as the spec says.
 
-Usage: python check_pack.py [path-to-tokens.css]   (default: prototypes/app/circlists/canon/tokens.css beside the
-wiki or business-ops repo). Needs the wiki venv, because it imports the build scripts' constants. Writes nothing."""
+Usage: python check_pack.py [path-to-tokens.css]   (default: prototypes/app/circlists/canon/tokens.css in the
+prototypes repo beside the monorepo checkout). Needs the brand scripts' dependencies, because it imports the build scripts' constants. Writes nothing."""
 import math, os, re, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,8 +23,9 @@ import build_lockup, build_motion, build_rasters
 def default_tokens():
     p = HERE
     while p != os.path.dirname(p):
-        if os.path.basename(p) in ("latentmagic-business-ops", "harness-intent-wiki"):
-            return os.path.join(os.path.dirname(p), "prototypes", "app", "circlists", "canon", "tokens.css")
+        candidate = os.path.join(os.path.dirname(p), "prototypes", "app", "circlists", "canon", "tokens.css")
+        if os.path.exists(candidate):
+            return candidate
         p = os.path.dirname(p)
     return ""
 
@@ -142,7 +143,7 @@ try:
     if f["head"].unitsPerEm != FONT_UPM: fail("numbers", "FONT_UPM %d, font %d" % (FONT_UPM, f["head"].unitsPerEm))
     if f["OS/2"].sCapHeight != CAP: fail("numbers", "CAP %g, font %d" % (CAP, f["OS/2"].sCapHeight))
 except ImportError:
-    fail("numbers", "fontTools missing: run with the wiki venv")
+    fail("numbers", "fontTools missing: run with a Python that has the brand scripts' dependencies")
 try:
     build_motion.check()
 except AssertionError as e:

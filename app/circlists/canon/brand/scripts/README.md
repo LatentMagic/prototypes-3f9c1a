@@ -33,7 +33,7 @@ It first deletes every generated file in `assets/` (the hand-written `.md` files
 - `cairosvg` and `Pillow`: `build_rasters.py` (SVG to PNG, PNG to multi-size ICO).
 - The rest, including `build_board.py`, `build_mark.py`, `build_lockup.py` and `build_motion.py`, is standard library only.
 
-`build_all.sh` uses the wiki's existing venv, `harness-intent-wiki/.venv/bin/python` (override with `PY=...`). Install nothing into it.
+`build_all.sh` runs `python3`; set `PY=...` to a Python that has these dependencies.
 
 ## The font
 
@@ -48,4 +48,4 @@ It first deletes every generated file in `assets/` (the hand-written `.md` files
 - **Numbers.** The spec's numbers (box, radii, stroke, badge, 72%, corner radius, safe zone, lockup ratios, tittle, tracking) against `brand_tokens.py` and the generated files, and the motion files against the tokens. Open the motion SVGs in a real browser to judge them: a headless screenshot reports working motion as dead.
 - **Contrast.** The text neutrals are AA on cream and white.
 
-Run `$PY check_pack.py [path-to-tokens.css]`; the path defaults to `prototypes/app/circlists/canon/tokens.css` beside the wiki or business-ops repo.
+Run `$PY check_pack.py [path-to-tokens.css]`; the path defaults to `prototypes/app/circlists/canon/tokens.css` in the prototypes repo beside the monorepo checkout.

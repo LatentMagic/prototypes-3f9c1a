@@ -1,7 +1,7 @@
 # Upstream and downstream repos
 
 This project is the **prototype workspace** for Circlists. It sits in the middle
-of a four-repo working context: intent is refined upstream, the prototype is
+of a three-repo working context: intent is refined upstream, the prototype is
 built here, and it is published downstream for development to build against.
 
 Read all of it live. Only `brand/` is mirrored into this project.
@@ -10,7 +10,8 @@ Read all of it live. Only `brand/` is mirrored into this project.
 business-ops  ──►  this project  ──►  prototypes-3f9c1a
 (refine intent)    (build the rig)    (publish for dev)
        ▲                  ▲
-       └── wiki ──────────┴── monorepo (spec + governance)
+       └──── monorepo ────┘
+      (spec, governance, wiki)
 ```
 
 ## business-ops — where the work comes from
@@ -38,34 +39,28 @@ Per ticket folder:
 It owns none of the truth: the monorepo spec is canonical for behaviour, the
 wiki holds vetted product knowledge.
 
-## monorepo — the spec and the governance
+## monorepo — the spec, the governance and the wiki
 
 repo: LatentMagic/monorepo
 branch: main
 
-**Project specs** — `specs/projects/circlists/`: the stable set. `prd.md`,
-`hld.md`, `ui.md`, `glossary.md`, plus `requirements/CIRC-###-*.md` and
-`changes/LM-###-*/`. Canonical for behaviour. Cite by path and id; never copy in
-(`ui.md` alone is 145KB). The code that makes it manifest is also in this repo,
+**Project specs** — `wiki/projects/circlists/`: the stable set. `prd.md`,
+`hld/`, `ui/`, `glossary/`, plus `requirements/CIRC-###-*.md`. Canonical for behaviour. Cite by path and id; never copy in
+(`ui/` alone is 390KB). The code that makes it manifest is also in this repo,
 and does not need reading for design work.
 
-**Governance** — `specs/governance/`, catalogued in its `INDEX.md`. Two docs
+**Governance** — `wiki/governance/`, catalogued in `wiki/conventions/organisation.md`. Two docs
 bear directly on what we do here:
-- `specs/governance/standards/ux-principles.md` — **cross-app UI design law**, and
+- `wiki/governance/standards/ux-principles.md` — **cross-app UI design law**, and
   binding: domain-aligned placement, responsive-by-default/adaptive-by-exception,
   consistent affordances, prefer-a-statement-to-a-disabled-control, non-flicker
   loading, rationed confirmation, deferred validation, focus restoration, touch
   floor. Read it before any design decision that sets a convention.
-- `specs/governance/process/design-prototypes.md` — how our output is treated
+- `wiki/governance/process/design-prototypes.md` — how our output is treated
   downstream (below).
 
-## wiki — vetted product knowledge
-
-repo: LatentMagic/wiki
-branch: main
-path: wiki/products/circlists/
-
-Longstanding information: copy voice (`circlists-copy-voice.md` — read it live
+**Wiki** — the same folder, `wiki/projects/circlists/`, holds vetted product
+knowledge. Longstanding information: copy voice (`voice.md` — read it live
 before writing product copy), positioning, homepage, marketing. Its `brand/`
 subdirectory is the **one thing mirrored here**, at the project root as
 `brand/`, because the app loads `brand/assets/*` at runtime by that path.
@@ -84,7 +79,7 @@ where which states exist is read, not here. Also holds `homepage/`, `motion/`
 and `brand/`.
 
 Governance is explicit that what we ship is **a prototype, not a specification**
-(`specs/governance/process/design-prototypes.md`): visual intent — design
+(`wiki/governance/process/design-prototypes.md`): visual intent — design
 language, tokens, layout, typography — is binding, and copy is direction rather
 than contract, but implementation choices (animation, component selection,
 structural markup) are re-evaluated against the real component library during
@@ -434,7 +429,7 @@ prototypes tree: 4dea94e0f327 (app/circlists/)
 
 | Surface | Built from |
 | --- | --- |
-| `circlists.html` + `app/*` | monorepo `specs/projects/circlists/ui.md`, `hld.md`; governance `standards/ux-principles.md` |
+| `circlists.html` + `app/*` | monorepo `wiki/projects/circlists/ui/overview.md`, `hld/overview.md`; governance `standards/ux-principles.md` |
 | `pg-*.html` rigs | a prompt in business-ops `work/apps/circlists/<ticket>/_resources/prompts/` |
-| brand assets (`brand/`) | wiki `wiki/products/circlists/brand/` |
-| product copy | wiki `wiki/products/circlists/circlists-copy-voice.md` |
+| brand assets (`brand/`) | monorepo `wiki/projects/circlists/brand/` |
+| product copy | monorepo `wiki/projects/circlists/voice.md` |

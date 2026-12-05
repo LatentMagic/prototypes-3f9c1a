@@ -414,7 +414,7 @@ const MembersSurface = ({ space, isChampion, championName, onInvite, onManageFun
           line — recessive metadata beside the section it counts, per
           Decision-32. The trailing noun is dropped: the label two inches to the
           left already says `Members`, so `3 of 10 members` said it twice on one
-          row. ui.md Decision-22's wording was written for a standalone line,
+          row. ui/decisions.md Decision-22's wording was written for a standalone line,
           where the noun was the only thing naming what was counted; beside a
           label it carries nothing. */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>

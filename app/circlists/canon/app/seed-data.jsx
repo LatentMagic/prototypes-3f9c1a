@@ -147,7 +147,7 @@ function seedSpaces(userEmail) {
       name: 'Backend Pod',
       description: 'Where the backend team keeps what’s worth reading before it gets lost in chat — scaling, reliability, the occasional queue rant.',
       funded: true, dormancy: null, champion: 'You', championEmail: userEmail,
-      // TEN of ten, not eleven. The cap is hard (hld.md Decision-15 rejects the
+      // TEN of ten, not eleven. The cap is hard (hld/decisions.md Decision-15 rejects the
       // eleventh membership atomically), so a circle can never actually hold 11 —
       // and this fixture was rendering "11 of 10 members" on the members header,
       // staging a state the spec forbids. `full` is `members.length >= SPACE_CAP`,

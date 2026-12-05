@@ -3,8 +3,8 @@
 ## Sources
 
 - Local hand-off folder `design-system/` (README.md, rules.md, design-system.html, circlists-reuse.md, ux-principles.md, shots/). Copies are in `guidelines/source/` and `guidelines/source-shots/`, kept as the hand-off was. Where a copy differs from the guidelines, the guidelines hold, and the look, values and copy rules are the monorepo's `DESIGN.md` (`guidelines/voice.md`). Decisions dated 2026-10-06.
-- GitHub: [LatentMagic/monorepo @ main, `specs/governance/standards/`](https://github.com/LatentMagic/monorepo/tree/main/specs/governance/standards), chiefly [`ux-principles.md`](https://github.com/LatentMagic/monorepo/blob/main/specs/governance/standards/ux-principles.md), the cross-app UX standard. Explore the repo further (`error-handling.md`, `validation.md`, Circlists specs) for more context when designing.
-- [`specs/projects/mcp-games/DESIGN.md`](https://github.com/LatentMagic/monorepo/blob/main/specs/projects/mcp-games/DESIGN.md): the canonical look and voice of After Pixels. Its values, the art rule and each game's art story are never restated here.
+- GitHub: [LatentMagic/monorepo @ main, `wiki/governance/standards/`](https://github.com/LatentMagic/monorepo/tree/main/wiki/governance/standards), chiefly [`ux-principles.md`](https://github.com/LatentMagic/monorepo/blob/main/wiki/governance/standards/ux-principles.md), the cross-app UX standard. Explore the repo further (`error-handling.md`, `validation.md`, Circlists specs) for more context when designing.
+- [`wiki/projects/mcp-games/DESIGN.md`](https://github.com/LatentMagic/monorepo/blob/main/wiki/projects/mcp-games/DESIGN.md): the canonical look and voice of After Pixels. Its values, the art rule and each game's art story are never restated here.
 - `guidelines/ui-standard.md` names where this system meets the standard.
 
 **Not decided upstream** (do not invent): how shapes are assembled into a cover, the layout of any screen that `guidelines/page-patterns.md` does not cover, product features. The owner supplied the logo mark (`assets/logo.svg`).
@@ -23,7 +23,7 @@
 - `ui_kits/shop/`: click-through composing the components (All games, game page with delete dialog, sign in; working states on Add to Claude, Delete save and Sign in).
 - `guidelines/cards/`: foundation and pattern specimen cards.
 - `guidelines/ui-standard.md`: where components meet the cross-app standard.
-- `guidelines/page-patterns.md`: the page frame, breakpoints and the named patterns that the monorepo's page standards (`specs/projects/mcp-games/pages/`) refer to.
+- `guidelines/page-patterns.md`: the page frame, breakpoints and the named patterns that the monorepo's page standards (`wiki/projects/mcp-games/pages/`) refer to.
 - `guidelines/voice.md`: a pointer to the monorepo's copy rules.
 - `guidelines/game-art-motion.md`: game art motion, when art moves, hover surface, touch, and the describe-then-draw rule for art in each frame shape. The three pieces in it are examples.
 - `assets/logo.svg` (mark) and `assets/logo/` (PNG 16, 32, 180, 512, 1024), supplied by the owner.

@@ -1,6 +1,6 @@
 # Circlists — What It Is
 
-Stable one-pager for designers and collaborators. Durable essence only — no delivery status, no spec detail, no PR trail. Live product memory (volatile) lives in the wiki Circlists entity.
+Stable one-pager for designers and collaborators. Durable essence only — no delivery status, no spec detail, no PR trail. Live product memory (volatile) lives in the monorepo's `wiki/projects/circlists/`.
 
 ## The product
 
@@ -38,4 +38,4 @@ What it is not — as durable as what it is:
 
 ---
 
-*Source of truth: wiki Circlists entity — https://github.com/LatentMagic/wiki. This file is a stable distillation; when the two disagree, the wiki wins.*
+*Source of truth: the monorepo's `wiki/projects/circlists/` — https://github.com/LatentMagic/monorepo/tree/main/wiki/projects/circlists. This file is a stable distillation; when the two disagree, the wiki wins.*

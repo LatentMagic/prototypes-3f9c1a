@@ -1,6 +1,6 @@
 # After Pixels design rules
 
-The monorepo's `specs/projects/mcp-games/DESIGN.md` holds the values: colour, type, spacing, shape and movement. The logo (mark, lockup, favicon and app icon) is in the After Pixels brand pack in the wiki, which `DESIGN.md` links. This file keeps only rules that `DESIGN.md` does not state.
+The monorepo's `wiki/projects/mcp-games/DESIGN.md` holds the values: colour, type, spacing, shape and movement. The logo (mark, lockup, favicon and app icon) is in the After Pixels brand pack in the monorepo's `wiki/projects/mcp-games/brand/`, which `DESIGN.md` links. This file keeps only rules that `DESIGN.md` does not state.
 
 ## Buttons
 - Main: off-white fill, dark text.
@@ -15,7 +15,7 @@ The monorepo's `specs/projects/mcp-games/DESIGN.md` holds the values: colour, ty
 - Reduced motion: everything snaps; a busy button drops its spinner and its label pulses gently instead.
 
 ## Cross-app standard
-`specs/governance/standards/ux-principles.md` in the monorepo settles three things that matter most here: only a panel changes shape on a phone, so a dialog stays a centred window and a menu opens at its control at every width (updated 2026-10-08; the hand-off's "a pop-up is a window on desktop and a bottom sheet on phones" is superseded); delete actions look different before they are pressed; text inputs are 16px or larger.
+`wiki/governance/standards/ux-principles.md` in the monorepo settles three things that matter most here: only a panel changes shape on a phone, so a dialog stays a centred window and a menu opens at its control at every width (updated 2026-10-08; the hand-off's "a pop-up is a window on desktop and a bottom sheet on phones" is superseded); delete actions look different before they are pressed; text inputs are 16px or larger.
 
 ## Ruled out
 - Blue anywhere, and navy as a background.

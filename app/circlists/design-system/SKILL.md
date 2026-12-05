@@ -14,4 +14,4 @@ description: |
 3. Use the compiled components from `window.LatentPulseDesignSystemV010_019dca`: Button, Field, Icon, Avatar, LogoMark, and the overlays Dialog, Menu, Panel (or `Overlay kind=…`). Pick the overlay kind by its job: only a Panel becomes a sheet on a phone. Every state-changing press sets Button's `loading` until the result.
 4. For anything else, copy markup from the `cards/pattern-*.html` reference cards, or read the prototype's `app/` source.
 5. Brand assets live in `assets/brand/` (`mark/`, `wordmark/`, `lockup/`, `icons/`, `motion/`, `native/`), exactly as the brand pack ships them. There is one mark and one wordmark, with no variants.
-6. Write copy against the wiki's `circlists-copy-voice.md`: circle (never space), list, Mark as done, Active / History.
+6. Write copy against the monorepo's `wiki/projects/circlists/voice.md`: circle (never space), list, Mark as done, Active / History.

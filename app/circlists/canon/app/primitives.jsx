@@ -75,7 +75,7 @@ const Icon = ({ name, size = 20, color = 'currentColor', style = {}, strokeWidth
   );
 };
 
-// ---- Ring: the in-button ring (ui.md Decision-13) --------------------------
+// ---- Ring: the in-button ring (ui/decisions.md Decision-13) --------------------------
 // A small plain ring drawn before a button's label from the press until the
 // action comes back. Not the brand spinner, which never sits inside a button.
 const Ring = ({ size = 14, light = true }) => (
