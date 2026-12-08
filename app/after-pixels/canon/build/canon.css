@@ -850,6 +850,26 @@ button.mcp-cb-ent{cursor:pointer}
   .gs-sc-duo { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 64px; }
   .gs-sc-panel { grid-template-columns: auto; align-self: stretch; align-content: center; column-gap: 32px; width: auto; margin-top: calc(-1 * (29px + 24px)); padding: 0 0 0 64px; border-top: 0; border-left: 1px solid var(--line); }
 }
+/* CountFigure (count-figure.jsx): a count as a figure. Moved from canon's gs-salvage.css as it was; Salvage's haul and Accuse's hints card size it. */
+/* the number is scoped by its element (div.slv-big b) so it keeps its weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
+.slv-big { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
+div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
+.slv-big small { font: var(--type-small); color: var(--muted); margin-left: 2px; }
+@container dv2 (min-width: 672px) {
+  div.slv-big b { font-size: 44px; }
+}
+/* SheetFold (sheet-fold.jsx): a section that folds open and shut by grid rows, and the swap animation its contents use.
+   Moved from canon's gs-escape-sheet.css as it was. */
+/* The system's dropdown: height by grid rows (0fr to 1fr) over 220ms, the transition always on the element so it runs. */
+.esx-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--time-dropdown) var(--ease), opacity var(--time-dropdown) var(--ease); }
+.esx-fold > div { overflow: hidden; min-height: 0; }
+.esx-fold.is-open { grid-template-rows: 1fr; opacity: 1; }
+@keyframes esx-in { from { opacity: 0; transform: translateY(6px); } }
+.esx-in { animation: esx-in var(--time-swap) var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .esx-fold { transition: none; }
+  .esx-in { animation: none; }
+}
 /* Guess's session parts (guess.jsx): the board, its tiles and hint row, and the ring, places and answer in the session card's
    panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash.
    Moved from canon's gs-word.css as it was. */
@@ -942,6 +962,216 @@ button.mcp-cb-ent{cursor:pointer}
 .wd-ans { display: grid; justify-items: center; gap: 8px; width: 100%; }
 .wd-ans-row { display: flex; gap: 4px; }
 .wd-ans-t { width: calc(var(--t) * .5); height: calc(var(--t) * .5); font-size: calc(var(--t) * .26); border: 1.5px solid #918B80; color: #ABA79E; }
+/* Accuse's session parts (accuse.jsx): the case notebook, the board of cards with pen marks, and the Hints and culprit cards in the
+   session card's panel (shared/session-card.css, imported before this file). Moved from canon's gs-accuse.css as it was. The now card
+   (canon's gs-accuse-now.css) reuses .acc-hc and .acc-case. */
+
+/* ---- The sheet the notebook is: the sheet surface (.dv4) and its chips and reader (.esx-*). Moved from canon's gs-delve.css and
+   gs-escape-sheet.css; Escape's and Delve's sheets in canon draw from the same rules. ---- */
+.dv4-lay { display: grid; gap: var(--gs-sec-gap, 16px); min-width: 0; }
+.dv4 { container: dv4 / inline-size; display: grid; gap: 16px; align-content: start; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
+@container gs (min-width: 720px) {
+  .dv4 { padding: 24px; }
+}
+.esx-sheet { position: relative; gap: 0; padding: 12px 16px; }
+.esx-mk { flex: none; display: grid; place-items: center; width: 16px; height: 16px; }
+.esx-slip { position: relative; display: block; width: 14px; height: 14px; background: var(--off-white); }
+.esx-slip::before, .esx-slip::after { content: ''; position: absolute; left: 2px; right: 2px; height: 1.5px; background: var(--card); }
+.esx-slip::before { top: 4px; }
+.esx-slip::after { top: 8px; }
+.esx-read { display: grid; gap: 6px; margin-top: 12px; padding: 12px; background: var(--page); }
+.esx-nm { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.esx-sheet .esx-nm > b { font: 600 14px/1.3 var(--font-text); color: var(--text); }
+.esx-tx { margin: 0; font: 400 16px/1.5 var(--font-text); color: var(--text); }
+.esx-chip:is(button) { background: none; border: 1px solid var(--control-edge); color: var(--text); cursor: pointer; transition: background var(--time-swap) var(--ease), border-color var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
+.esx-chip:is(button):active:active { transform: scale(var(--press-scale)); }
+@media (hover: hover) { .esx-chip:is(button):hover:hover { background: color-mix(in srgb, var(--text) 6%, transparent); } }
+.esx-chip[aria-expanded="true"][aria-expanded="true"] { border-color: var(--off-white); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.esx-sheet button:focus-visible { outline: 2px solid var(--off-white); outline-offset: 2px; }
+.esx-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+@container dv4 (max-width: 480px) { .esx-sheet .esx-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.esx-chip { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; height: 52px; overflow: hidden; padding: 8px 10px 8px 8px; font: 600 14px/1.2 var(--font-text); text-align: left; }
+.esx-sheet .esx-chip > b { font: inherit; min-width: 0; overflow-wrap: break-word; }
+.esx-num { align-self: center; justify-self: center; font-family: var(--font-heading); font-weight: 700; color: var(--text); font-size: var(--size-page-title); line-height: 34px; height: 34px; white-space: nowrap; }
+.esx-num i { font-style: normal; color: var(--muted); font-size: 60%; }
+@media (prefers-reduced-motion: reduce) {
+  .esx-chip { transition: none; }
+}
+
+
+.acc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Notebook: folder tabs. The open tab is the folder's own colour and runs into it (no rule between), so the tab and the
+   folder read as one piece; the closed tabs sit behind, on the card's colour. ---- */
+.acc-nb { gap: 0; }
+.acc-tabs { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; align-items: end; margin-top: 8px; }
+/* a tab's top corners are cut at 45 degrees (8px), its edge drawn as a 1px outer shape behind a fill inset 1px, so the edge
+   follows the cut corners unbroken (a plain border is clipped off at the corners). */
+.acc-tab { --edge: var(--control-edge); --fill: var(--card); --cut: polygon(0 100%, 0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%);
+  position: relative; display: grid; gap: 4px; justify-items: start; min-width: 0; margin-top: 4px; padding: 8px 10px 10px; background: var(--edge); border: 0; clip-path: var(--cut);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; }
+.acc-tab::before { content: ''; position: absolute; inset: 1px 1px 0 1px; background: var(--fill); clip-path: polygon(0 100%, 0 7.6px, 7.6px 0, calc(100% - 7.6px) 0, 100% 7.6px, 100% 100%); }
+.acc-tab > * { position: relative; }
+@media (hover: hover) { .acc-tab:not(:disabled):not(.is-open):hover { --fill: color-mix(in srgb, var(--text) 6%, var(--card)); } }
+/* the open tab stands 4px taller than the rest; the others keep 4px above them, so the row's height (and everything under
+   it) does not move when a tab opens or shuts. */
+.acc-tab.is-open { --edge: var(--off-white); --fill: var(--page); margin-top: 0; padding-bottom: 14px; margin-bottom: -1px; z-index: 1; }
+.acc-tab:disabled { --edge: var(--line); color: var(--muted); cursor: default; }
+.acc-tl { display: flex; align-items: center; gap: 6px; min-width: 0; font: 600 var(--size-2xs)/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.acc-tn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-ic svg { width: 14px; height: 14px; color: var(--text); }
+.acc-tab:disabled .acc-ic svg, .acc-tab:disabled .esx-num { color: var(--muted); }
+.acc-tab .esx-num { font: 700 20px/22px var(--font-heading); height: 22px; }
+/* with every tab shut, a rule in the tabs' own edge colour closes the row off along their feet, so the tabs don't read as open-bottomed boxes. */
+.acc-tabs[data-open="n"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--control-edge); z-index: 2; }
+/* the open tab and its folder share one off-white edge, the selection colour, so the pair reads as one piece. */
+.acc-folder { background: var(--page); border: 1px solid var(--off-white); padding: 0 12px 12px; }
+.acc-folder .esx-read { background: var(--card); }
+/* below a 672px sheet each tab shows its icon and count only, and the open folder names itself. The longest name
+   (Suspects, with its icon: about 82px) needs a tab of about 102px with its padding; at 672px a tab is about 108px. Hidden any later,
+   a name runs into the tab's cut corner. */
+.acc-fh { display: none; }
+@container dv4 (max-width: 671px) {
+  .acc-tabs { gap: 3px; }
+  .acc-tab { justify-items: center; padding: 8px 4px 8px; }
+  .acc-tab.is-open { padding-bottom: 12px; }
+  .acc-tn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .acc-fh { display: block; padding-top: 12px; font: 600 var(--size-2xs)/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+}
+
+/* ---- Board: the case's cards as three ruled columns, pen marks drawn over them. ---- */
+.acc-card .gs-sc-board { justify-items: stretch; width: 100%; }
+.acc-bd { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; width: 100%; }
+/* from a 672px card (the shared session card's line, the design system's session-card.css), the board and the panel sit side by side and, as on
+   Guess, Chain and Salvage, centre as one group in the card: the space left of the board equals the space right of the panel, and
+   the rule is 64px from each. The board is as wide as its longest names, and shrinks before it pushes the panel out of the card. */
+@container dv2 (min-width: 672px) {
+  .acc-card .gs-sc-duo { grid-template-columns: minmax(0, max-content) auto; }
+}
+/* each row is as tall as its tallest name across the three columns, so the row rules run straight across the board; a
+   one-line name sits centred in its row. Subgrid: the columns and their lists share the board's five row tracks. */
+.acc-bd { grid-template-rows: repeat(5, auto); }
+.acc-col { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+/* scoped by .acc-col so the list keeps its margin over a host page's own ul rule loaded after this file (canon's .gs-root ul). */
+.acc-bd .acc-col ul { display: grid; grid-row: span 4; grid-template-rows: subgrid; list-style: none; margin: 8px 0 0; padding: 0; }
+.acc-bd li { display: flex; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); font: 400 16px/1.3 var(--font-text); color: var(--text); }
+.acc-bd li:first-child { border-top: 1px solid var(--line); }
+/* the board's ruled rows already end in a line, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css):
+   a phone never shows the board's line and then a second rule. The session-page standard (Joe, 2026-11-06). From a 672px card the
+   panel's left rule stays. */
+.acc-card .gs-sc-panel { border-top: 0; }
+/* a name never runs past its column, on any window from 280px. Where the columns get narrow the board's gaps and type step
+   down: 14px names with 16px gaps on a phone and on a wide card under 752px (there the columns are about 90px, and the deployed
+   cases' longest words, Conservatory and Clapperboard, are about 88px at 14px against 100px at 16px); 12px with 8px gaps under a
+   251px card (a 280px window). A word still wider than its column breaks inside itself rather than run into the gap; the pen
+   marks are measured from the words, so they follow it. */
+.acc-bd li { overflow-wrap: anywhere; }
+@container dv2 (max-width: 460px) { .acc-bd { gap: 0 16px; } .acc-bd li { font-size: 14px; padding: 10px 0; } }
+@container dv2 (max-width: 250px) { .acc-bd { gap: 0 8px; } .acc-bd li { font-size: 12px; } }
+@container dv2 (min-width: 672px) and (max-width: 751px) { .acc-bd { gap: 0 16px; } .acc-bd li { font-size: 14px; padding-inline: 0; } }
+.acc-m { font-weight: 600; }
+.acc-ov { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.acc-ov path { fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.acc-ov .g { stroke: var(--success); }
+.acc-ov .a { stroke: var(--warning); }
+
+/* ---- Panel: Hints (Salvage's Big, gs-salvage.css), then The culprit. ---- */
+/* The case card: a card with its top right corner folded. */
+.acc-case { position: relative; display: grid; gap: 2px; justify-items: center; width: 240px; max-width: 100%; box-sizing: border-box; padding: 14px 12px;
+  border: 1px solid var(--control-edge); background: var(--card); text-align: center; }
+.acc-case::after, .acc-hc::after { content: ''; position: absolute; top: -1px; right: -1px; width: 14px; height: 14px;
+  background: linear-gradient(225deg, var(--page) 50%, var(--control-edge) 50% calc(50% + 1px), var(--popup) calc(50% + 1px)); }
+.acc-case.is-open { border-color: var(--line); }
+.acc-tag { margin-bottom: 8px; padding: 5px 8px; font: 600 11px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; background: var(--tag-neutral-bg); }
+.acc-tag.is-ok { color: var(--success); }
+.acc-tag.is-bad { color: var(--warning); }
+.acc-name { font: 700 20px/1.2 var(--font-heading); color: var(--text); }
+.acc-sent { max-width: 220px; font: 400 14px/1.45 var(--font-text); color: var(--muted); text-wrap: balance; }
+.acc-blank { display: block; width: 160px; max-width: 100%; height: 22px; margin-top: 6px; border-bottom: 1.5px solid var(--control-edge); }
+.acc-blank.is-s { width: 190px; height: 14px; margin-top: 4px; border-bottom-color: var(--line); }
+
+/* ---- Hints: a card of its own with the case card's edge, corner and height; its count larger. ---- */
+.acc-hc { position: relative; display: grid; place-items: center; box-sizing: border-box; min-width: 104px; padding: 14px 16px;
+  border: 1px solid var(--control-edge); background: var(--card); }
+.acc-hc.is-open { border-color: var(--line); }
+.acc-hc .slv-big b { font-size: 48px; }
+/* as the groundwork card draws the panel: on a phone (a card under 672px) Hints and The culprit side by side under the board,
+   both captions on one line and both cards one height, the Hints card as narrow as its count; from 672px, beside the board, Hints
+   above The culprit, the two cards one width. */
+@container dv2 (max-width: 671px) {
+  .acc-card .gs-sc-panel { grid-template-columns: auto minmax(0, 240px); justify-content: center; column-gap: 12px; }
+  .acc-card .gs-sc-row { grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .acc-card .gs-sc-row > .gs-sc-cap { justify-self: center; }
+  .acc-card .acc-hc, .acc-card .acc-case { width: 100%; height: 100%; align-content: center; }
+  /* The culprit's card is as wide as its share of the panel, never as wide as its longest line, so on a 320px or 375px
+     window its blank lines shrink to fit and nothing runs past the card. */
+  .acc-card .acc-case { grid-template-columns: minmax(0, 1fr); }
+}
+/* on a card 264px inside or narrower (a window of about 320px or narrower; 375px is 309px inside and stays side by side),
+   Hints sits above The culprit, the two cards one width, each as wide as the panel, captions centred: side by side, The culprit's
+   column is under 140px, so its tag wraps and its sentence runs a word or two a line. */
+@container dv2 (max-width: 264px) {
+  .acc-card .gs-sc-panel { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
+  .acc-card .acc-hc, .acc-card .acc-case { height: auto; }
+}
+@container dv2 (min-width: 672px) { .acc-card .acc-hc { width: 240px; max-width: 100%; } }
+/* Where's session parts (where.jsx): the log, the globe and the chart, on the session card (shared/session-card.css, imported
+   before this file). Moved from canon's gs-where.css as it was; the now card's own rules stay in canon and reuse the globe and chart. */
+
+/* ---- Parts ---- */
+.wh-cap { font: 600 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.wh-say { font: 600 13px/1.2 var(--font-text); color: var(--text); text-align: center; }
+.is-none > .wh-say { color: var(--muted); }
+.wh-n, .wh-km { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* The board: every line keeps its rule, the last included.
+   the board ends in a line of its own, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css): a phone
+   never shows two rules stacked under the board. The session-page standard, as on Accuse (Joe, 2026-11-06). */
+.wh-log { display: grid; width: 100%; }
+.wh-line { display: grid; grid-template-columns: 56px 1fr auto; align-items: end; gap: 16px; height: 44px; padding: 0 4px 8px 0; box-sizing: border-box;
+  border-bottom: 1px solid var(--line); font: 600 14px/1 var(--font-text); }
+.wh-card .gs-sc-panel { border-top: 0; }
+/* the margin rule is inset 8px from each line's top, so it never touches the rule above (Joe, 2026-10-31). */
+.wh-line > .wh-n, .wh-line.is-head > span:first-child { align-self: stretch; display: grid; place-items: end center; margin-top: 8px; border-right: 1px solid var(--control-edge); }
+.wh-log .wh-line b { font: 700 18px/1 var(--font-heading); color: var(--text); }
+.wh-line.is-found b, .wh-line.is-found .wh-km { color: var(--success); }
+.wh-line.is-head { height: 32px; font: 600 11px/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.wh-line.is-head > span:last-child { text-align: right; }
+
+/* ---- The figures. On the session card at Guess's ring size: 104px, 128px from a 672px card. ---- */
+.wh-card { --fig: 104px; }
+@container dv2 (min-width: 672px) { .wh-card { --fig: 128px; } }
+.wh-globe, .wh-chart { display: grid; justify-items: center; gap: 8px; }
+.wh-globe svg, .wh-chart svg { display: block; width: var(--fig); height: var(--fig); }
+.wh-globe path { fill: transparent; stroke: var(--line); stroke-width: 1.5; }
+.wh-globe path.is-far { fill: color-mix(in srgb, var(--text) 22%, var(--card)); }
+.wh-globe path.is-mid { fill: color-mix(in srgb, var(--text) 45%, var(--card)); }
+.wh-globe path.is-near { fill: color-mix(in srgb, var(--text) 75%, var(--card)); }
+.wh-globe path.is-found { fill: var(--success); }
+.wh-g-eq { stroke: var(--line); stroke-width: 1.5; }
+.wh-g-rim { fill: none; stroke: var(--control-edge); stroke-width: 2; }
+.wh-ch-box { fill: none; stroke: var(--control-edge); stroke-width: 2; }
+.wh-ch-grid { stroke: var(--line); stroke-width: 1; }
+.wh-ch-n { fill: var(--muted); font: 700 11px/1 var(--font-heading); text-anchor: middle; }
+.wh-ch-bear { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 3; }
+.wh-ch-end { fill: none; stroke: var(--text); stroke-width: 2; }
+.wh-ch-from { fill: var(--text); }
+.wh-chart.is-none svg { opacity: .5; }
+
+/* ---- The session card ---- */
+/* The country on a loss: the panel's last row, full width on a phone (as Guess's word). */
+.wh-a { display: grid; justify-items: center; gap: 8px; }
+.wh-card .wh-a b { font: 700 20px/1.1 var(--font-heading); color: var(--muted); }
+.wh-card .gs-sc-board { width: 100%; justify-items: stretch; }
+/* desktop, as on Guess, Chain and Salvage: the board (400px at most) and the panel centre as one group in the card, the space
+   left of the board equal to the space right of the panel, and the rule 64px from each (the design system's session-card.css). Guesses and Hint side
+   by side, the country under both. */
+@container dv2 (min-width: 672px) {
+  .wh-card .gs-sc-duo { grid-template-columns: minmax(0, max-content) auto; }
+  .wh-card .gs-sc-board { grid-template-columns: minmax(0, 400px); width: auto; justify-self: stretch; justify-content: center; }
+  .wh-card .wh-log { width: 100%; }
+  .wh-card .gs-sc-panel { grid-template-columns: auto auto; column-gap: 40px; row-gap: 24px; }
+}
 
 /* The product's stylesheets, in the order index.html used to link them: a later file wins a tie, so this order is the cascade. */
 /* ============================================================================
@@ -1049,12 +1279,7 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
   .dvH-fm .dv6-bar > span { grid-column: auto; align-self: center; }
 }
 /* ---- from delve-v4.html ---- */
-/* ---- The sheet card: the session card's surface. ---- */
-.dv4-lay { display: grid; gap: var(--gs-sec-gap); min-width: 0; }
-.dv4 { container: dv4 / inline-size; display: grid; gap: 16px; align-content: start; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
-@container gs (min-width: 720px) {
-  .dv4 { padding: 24px; }
-}
+/* ---- The sheet card's surface (.dv4) is the design system's (design-system/components/session/accuse.css). ---- */
 /* Glyph boxes: a square per thing, line-drawn; a used one goes grey and struck; an empty slot is a faint outline. */
 .dv4-g { position: relative; flex: none; width: 32px; height: 32px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--control-edge); color: var(--text); }
 .dv4-g.is-used { box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
@@ -3101,53 +3326,25 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 }
 @media (prefers-reduced-motion: reduce) { .es-lane { transition: none; } .es-lane:active { transform: none; } }
 /* Escape's character sheet (app/gs-escape-sheet.jsx): three stat cards and the latest slot, their chips and the reader.
-   The card is Delve's sheet surface (.dv4, .dv4-g in gs-delve.css), so this file is imported after it. */
+   The card is the sheet surface (.dv4, the design system's session/accuse.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g is in gs-delve.css. */
 
-/* at rest the sheet is at most one row of Delve's sheet tall (Delve's sheet card: 134px at 390); its padding is Delve's tight sheet's. */
-.esx-sheet { position: relative; gap: 0; padding: 12px 16px; }
 
 /* ---- Marks. Every mark (square, slip, door, pouch) shows as a 14px box in a 16px cell, in the cards, the chips and the reader alike, so no group's mark is bigger than another's. ---- */
-.esx-mk { flex: none; display: grid; place-items: center; width: 16px; height: 16px; }
 .esx-sq { display: block; width: 14px; height: 14px; background: var(--off-white); }
 /* not looked at reads on the thing itself, with no word: a plain empty square, thin solid outline, its name muted in italics. */
 .esx-sq.is-unread { background: none; outline: 1px solid var(--control-edge); outline-offset: -1px; }
 .esx-door { color: var(--text); }
 .esx-door svg { width: 14px; height: 14px; }
-.esx-slip { position: relative; display: block; width: 14px; height: 14px; background: var(--off-white); }
-.esx-slip::before, .esx-slip::after { content: ''; position: absolute; left: 2px; right: 2px; height: 1.5px; background: var(--card); }
-.esx-slip::before { top: 4px; }
-.esx-slip::after { top: 8px; }
 .dv4-g.esx-g { width: 14px; height: 14px; margin: 1px; }
 .dv4-g.esx-g svg { width: 10px; height: 10px; }
 
-/* The system's dropdown: height by grid rows (0fr to 1fr) over 220ms, the transition always on the element so it runs. */
-.esx-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--time-dropdown) var(--ease), opacity var(--time-dropdown) var(--ease); }
-.esx-fold > div { overflow: hidden; min-height: 0; }
-.esx-fold.is-open { grid-template-rows: 1fr; opacity: 1; }
-@keyframes esx-in { from { opacity: 0; transform: translateY(6px); } }
-.esx-in { animation: esx-in var(--time-swap) var(--ease); }
 
-/* A thing opened: its name and mark at 14px, then its sentence in the system's body (16/1.5). */
-.esx-read { display: grid; gap: 6px; margin-top: 12px; padding: 12px; background: var(--page); }
-.esx-nm { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.esx-nm > b { font: 600 14px/1.3 var(--font-text); color: var(--text); }
-.esx-tx { margin: 0; font: 400 16px/1.5 var(--font-text); color: var(--text); }
 
 /* ---- Tappable and static. A tappable chip has a 1px control-edge border, the pointer, a 6% hover fill, the press scale and the focus ring; static text has none of these. Open, its border turns off-white. ---- */
-.esx-chip:is(button) { background: none; border: 1px solid var(--control-edge); color: var(--text); cursor: pointer; transition: background var(--time-swap) var(--ease), border-color var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
-.esx-chip:is(button):active:active { transform: scale(var(--press-scale)); }
-@media (hover: hover) { .esx-chip:is(button):hover:hover { background: color-mix(in srgb, var(--text) 6%, transparent); } }
-.esx-chip[aria-expanded="true"][aria-expanded="true"] { border-color: var(--off-white); background: color-mix(in srgb, var(--text) 6%, transparent); }
-.esx-sheet button:focus-visible { outline: 2px solid var(--off-white); outline-offset: 2px; }
 .esx-still { display: flex; align-items: center; gap: 8px; min-width: 0; border: 1px solid transparent; color: var(--muted); }
 .esx-still .esx-rn { display: grid; font: 600 14px/1.2 var(--font-text); }
 .esx-still.is-unread .esx-rn { font-style: italic; }
 
-/* ---- A group opened: its things as chips in an even grid. Three equal columns filling the row, two on a phone (card under 480px); every chip is 52px tall (two lines of its 14px name, plus padding), tappable or not; a long name wraps inside its chip rather than spanning columns. ---- */
-.esx-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-@container dv4 (max-width: 480px) { .esx-sheet .esx-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.esx-chip { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; height: 52px; overflow: hidden; padding: 8px 10px 8px 8px; font: 600 14px/1.2 var(--font-text); text-align: left; }
-.esx-chip > b { font: inherit; min-width: 0; overflow-wrap: break-word; }
 
 /* ---- The cards on the left, the latest slot across the rest of the row. ---- */
 /* the row may shrink below its text's width (min-width: 0), so the latest line's ellipsis takes the squeeze, not the card's edge (a 776px window overran it by 7.5px). */
@@ -3178,8 +3375,6 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .esx-cards { display: grid; grid-template-columns: repeat(3, 120px); gap: 8px; flex: none; }
 .esx-hole { position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; box-sizing: border-box; border: 1.5px solid var(--control-edge); border-radius: 50%; }
 .esx-cl1 { display: flex; align-items: center; gap: 6px; height: 16px; font: 600 var(--size-2xs)/16px var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.esx-num { align-self: center; justify-self: center; font-family: var(--font-heading); font-weight: 700; color: var(--text); font-size: var(--size-page-title); line-height: 34px; height: 34px; white-space: nowrap; }
-.esx-num i { font-style: normal; color: var(--muted); font-size: 60%; }
 @container dv4 (max-width: 560px) {
   .esx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .esx-card { height: 80px; padding: 8px; }
@@ -3193,8 +3388,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .esx-fold, .esx-card, .esx-chip { transition: none; }
-  .esx-in { animation: none; }
+  .esx-card { transition: none; }
 }
 /* Guess: the now card and the cover (app/gs-word.jsx). The session page's board and card are the design system's,
    components/session/guess.css. Imported by canon.css in the order listed there; later files win ties. */
@@ -3246,63 +3440,8 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .wd-cover-miss { transition: none; } }
 .pg-mini-art { display: block; width: 64px; height: 48px; }
 .pg-mini-art > .mcp-art { width: 100%; height: 100%; }
-/* Where's session card and library now card (app/gs-where.jsx). The session card is the shared one (the design system's session-card.css), and
-   this file is imported after it. */
-
-/* ---- Parts ---- */
-.wh-cap { font: 600 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.wh-say { font: 600 13px/1.2 var(--font-text); color: var(--text); text-align: center; }
-.is-none > .wh-say { color: var(--muted); }
-.wh-n, .wh-km { color: var(--muted); font-variant-numeric: tabular-nums; }
-
-/* The board: every line keeps its rule, the last included.
-   the board ends in a line of its own, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css): a phone
-   never shows two rules stacked under the board. The session-page standard, as on Accuse (Joe, 2026-11-06). */
-.wh-log { display: grid; width: 100%; }
-.wh-line { display: grid; grid-template-columns: 56px 1fr auto; align-items: end; gap: 16px; height: 44px; padding: 0 4px 8px 0; box-sizing: border-box;
-  border-bottom: 1px solid var(--line); font: 600 14px/1 var(--font-text); }
-.wh-card .gs-sc-panel { border-top: 0; }
-/* the margin rule is inset 8px from each line's top, so it never touches the rule above (Joe, 2026-10-31). */
-.wh-line > .wh-n, .wh-line.is-head > span:first-child { align-self: stretch; display: grid; place-items: end center; margin-top: 8px; border-right: 1px solid var(--control-edge); }
-.wh-line b { font: 700 18px/1 var(--font-heading); color: var(--text); }
-.wh-line.is-found b, .wh-line.is-found .wh-km { color: var(--success); }
-.wh-line.is-head { height: 32px; font: 600 11px/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.wh-line.is-head > span:last-child { text-align: right; }
-
-/* ---- The figures. On the session card at Guess's ring size: 104px, 128px from a 672px card. ---- */
-.wh-card { --fig: 104px; }
-@container dv2 (min-width: 672px) { .wh-card { --fig: 128px; } }
-.wh-globe, .wh-chart { display: grid; justify-items: center; gap: 8px; }
-.wh-globe svg, .wh-chart svg { display: block; width: var(--fig); height: var(--fig); }
-.wh-globe path { fill: transparent; stroke: var(--line); stroke-width: 1.5; }
-.wh-globe path.is-far { fill: color-mix(in srgb, var(--text) 22%, var(--card)); }
-.wh-globe path.is-mid { fill: color-mix(in srgb, var(--text) 45%, var(--card)); }
-.wh-globe path.is-near { fill: color-mix(in srgb, var(--text) 75%, var(--card)); }
-.wh-globe path.is-found { fill: var(--success); }
-.wh-g-eq { stroke: var(--line); stroke-width: 1.5; }
-.wh-g-rim { fill: none; stroke: var(--control-edge); stroke-width: 2; }
-.wh-ch-box { fill: none; stroke: var(--control-edge); stroke-width: 2; }
-.wh-ch-grid { stroke: var(--line); stroke-width: 1; }
-.wh-ch-n { fill: var(--muted); font: 700 11px/1 var(--font-heading); text-anchor: middle; }
-.wh-ch-bear { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 3; }
-.wh-ch-end { fill: none; stroke: var(--text); stroke-width: 2; }
-.wh-ch-from { fill: var(--text); }
-.wh-chart.is-none svg { opacity: .5; }
-
-/* ---- The session card ---- */
-/* The country on a loss: the panel's last row, full width on a phone (as Guess's word). */
-.wh-a { display: grid; justify-items: center; gap: 8px; }
-.wh-a b { font: 700 20px/1.1 var(--font-heading); color: var(--muted); }
-.wh-card .gs-sc-board { width: 100%; justify-items: stretch; }
-/* desktop, as on Guess, Chain and Salvage: the board (400px at most) and the panel centre as one group in the card, the space
-   left of the board equal to the space right of the panel, and the rule 64px from each (the design system's session-card.css). Guesses and Hint side
-   by side, the country under both. */
-@container dv2 (min-width: 672px) {
-  .wh-card .gs-sc-duo { grid-template-columns: minmax(0, max-content) auto; }
-  .wh-card .gs-sc-board { grid-template-columns: minmax(0, 400px); width: auto; justify-self: stretch; justify-content: center; }
-  .wh-card .wh-log { width: 100%; }
-  .wh-card .gs-sc-panel { grid-template-columns: auto auto; column-gap: 40px; row-gap: 24px; }
-}
+/* Where's library now card (app/gs-where.jsx). The session parts it reuses (the globe and the chart) are the design system's
+   (design-system/components/session/where.css). */
 
 /* ---- The now card: the last guess, then the globe and the chart as one group that never splits (Joe, 2026-10-31). ---- */
 .wh-now { container: whnow / inline-size; position: relative; }
@@ -3611,9 +3750,6 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 
 /* ---- Haul: the number as large as Guess's guesses figure in its ring (36px, 44px from a 672px card: the design system's session/guess.css .wd-ring-n b). ---- */
 .slv-haul { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 28px; }
-.slv-big { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
-.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
-.slv-big small { font: var(--type-small); color: var(--muted); margin-left: 2px; }
 
 /* ---- Kit: the icons on one row, the names under them; a name that wraps never moves an icon. ---- */
 .slv-kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 76px); justify-content: center; gap: 8px 12px; }
@@ -3641,7 +3777,6 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .slv-card .gs-sc-panel { grid-template-columns: minmax(0, 1fr); }
 @container dv2 (min-width: 672px) {
   .slv-sea { --c: clamp(24px, calc((100cqi - 16px - 24px - 129px - 252px) / 8), 44px); }
-  .slv-big b { font-size: 44px; }
   /* the divider runs the card's full height, as on Guess (the shared rule rises past the Result row), while Haul and Kit
      centre on the Sea: the panel's top padding takes back that rise (29px Result row + 24px gap). */
   .slv-card .gs-sc-panel { padding-top: calc(29px + 24px); }
@@ -3679,124 +3814,6 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .svn > .lb-now-in { min-height: 132px; grid-template-rows: auto; }
   .svn-pic { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 }
-/* Accuse's session page (app/gs-accuse.jsx). The notebook is Escape's sheet (.dv4 .esx-sheet, gs-escape-sheet.css) and the card is
-   the session card (.gs-sc, the design system's session-card.css), so this file is imported after both. The now card (gs-accuse-now.css) reuses the
-   panel's two cards (.acc-hc, .acc-case). */
-.acc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* ---- Notebook: folder tabs. The open tab is the folder's own colour and runs into it (no rule between), so the tab and the
-   folder read as one piece; the closed tabs sit behind, on the card's colour. ---- */
-.acc-nb { gap: 0; }
-.acc-tabs { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; align-items: end; margin-top: 8px; }
-/* a tab's top corners are cut at 45 degrees (8px), its edge drawn as a 1px outer shape behind a fill inset 1px, so the edge
-   follows the cut corners unbroken (a plain border is clipped off at the corners). */
-.acc-tab { --edge: var(--control-edge); --fill: var(--card); --cut: polygon(0 100%, 0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%);
-  position: relative; display: grid; gap: 4px; justify-items: start; min-width: 0; margin-top: 4px; padding: 8px 10px 10px; background: var(--edge); border: 0; clip-path: var(--cut);
-  color: var(--text); font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; }
-.acc-tab::before { content: ''; position: absolute; inset: 1px 1px 0 1px; background: var(--fill); clip-path: polygon(0 100%, 0 7.6px, 7.6px 0, calc(100% - 7.6px) 0, 100% 7.6px, 100% 100%); }
-.acc-tab > * { position: relative; }
-@media (hover: hover) { .acc-tab:not(:disabled):not(.is-open):hover { --fill: color-mix(in srgb, var(--text) 6%, var(--card)); } }
-/* the open tab stands 4px taller than the rest; the others keep 4px above them, so the row's height (and everything under
-   it) does not move when a tab opens or shuts. */
-.acc-tab.is-open { --edge: var(--off-white); --fill: var(--page); margin-top: 0; padding-bottom: 14px; margin-bottom: -1px; z-index: 1; }
-.acc-tab:disabled { --edge: var(--line); color: var(--muted); cursor: default; }
-.acc-tl { display: flex; align-items: center; gap: 6px; min-width: 0; font: 600 var(--size-2xs)/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.acc-tn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.acc-ic svg { width: 14px; height: 14px; color: var(--text); }
-.acc-tab:disabled .acc-ic svg, .acc-tab:disabled .esx-num { color: var(--muted); }
-.acc-tab .esx-num { font: 700 20px/22px var(--font-heading); height: 22px; }
-/* with every tab shut, a rule in the tabs' own edge colour closes the row off along their feet, so the tabs don't read as open-bottomed boxes. */
-.acc-tabs[data-open="n"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--control-edge); z-index: 2; }
-/* the open tab and its folder share one off-white edge, the selection colour, so the pair reads as one piece. */
-.acc-folder { background: var(--page); border: 1px solid var(--off-white); padding: 0 12px 12px; }
-.acc-folder .esx-read { background: var(--card); }
-/* below a 672px sheet each tab shows its icon and count only, and the open folder names itself. The longest name
-   (Suspects, with its icon: about 82px) needs a tab of about 102px with its padding; at 672px a tab is about 108px. Hidden any later,
-   a name runs into the tab's cut corner. */
-.acc-fh { display: none; }
-@container dv4 (max-width: 671px) {
-  .acc-tabs { gap: 3px; }
-  .acc-tab { justify-items: center; padding: 8px 4px 8px; }
-  .acc-tab.is-open { padding-bottom: 12px; }
-  .acc-tn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .acc-fh { display: block; padding-top: 12px; font: 600 var(--size-2xs)/1.3 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-}
-
-/* ---- Board: the case's cards as three ruled columns, pen marks drawn over them. ---- */
-.acc-card .gs-sc-board { justify-items: stretch; width: 100%; }
-.acc-bd { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; width: 100%; }
-/* from a 672px card (the shared session card's line, the design system's session-card.css), the board and the panel sit side by side and, as on
-   Guess, Chain and Salvage, centre as one group in the card: the space left of the board equals the space right of the panel, and
-   the rule is 64px from each. The board is as wide as its longest names, and shrinks before it pushes the panel out of the card. */
-@container dv2 (min-width: 672px) {
-  .acc-card .gs-sc-duo { grid-template-columns: minmax(0, max-content) auto; }
-}
-/* each row is as tall as its tallest name across the three columns, so the row rules run straight across the board; a
-   one-line name sits centred in its row. Subgrid: the columns and their lists share the board's five row tracks. */
-.acc-bd { grid-template-rows: repeat(5, auto); }
-.acc-col { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
-.acc-bd ul { display: grid; grid-row: span 4; grid-template-rows: subgrid; list-style: none; margin: 8px 0 0; padding: 0; }
-.acc-bd li { display: flex; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); font: 400 16px/1.3 var(--font-text); color: var(--text); }
-.acc-bd li:first-child { border-top: 1px solid var(--line); }
-/* the board's ruled rows already end in a line, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css):
-   a phone never shows the board's line and then a second rule. The session-page standard (Joe, 2026-11-06). From a 672px card the
-   panel's left rule stays. */
-.acc-card .gs-sc-panel { border-top: 0; }
-/* a name never runs past its column, on any window from 280px. Where the columns get narrow the board's gaps and type step
-   down: 14px names with 16px gaps on a phone and on a wide card under 752px (there the columns are about 90px, and the deployed
-   cases' longest words, Conservatory and Clapperboard, are about 88px at 14px against 100px at 16px); 12px with 8px gaps under a
-   251px card (a 280px window). A word still wider than its column breaks inside itself rather than run into the gap; the pen
-   marks are measured from the words, so they follow it. */
-.acc-bd li { overflow-wrap: anywhere; }
-@container dv2 (max-width: 460px) { .acc-bd { gap: 0 16px; } .acc-bd li { font-size: 14px; padding: 10px 0; } }
-@container dv2 (max-width: 250px) { .acc-bd { gap: 0 8px; } .acc-bd li { font-size: 12px; } }
-@container dv2 (min-width: 672px) and (max-width: 751px) { .acc-bd { gap: 0 16px; } .acc-bd li { font-size: 14px; padding-inline: 0; } }
-.acc-m { font-weight: 600; }
-.acc-ov { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.acc-ov path { fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.acc-ov .g { stroke: var(--success); }
-.acc-ov .a { stroke: var(--warning); }
-
-/* ---- Panel: Hints (Salvage's Big, gs-salvage.css), then The culprit. ---- */
-/* The case card: a card with its top right corner folded. */
-.acc-case { position: relative; display: grid; gap: 2px; justify-items: center; width: 240px; max-width: 100%; box-sizing: border-box; padding: 14px 12px;
-  border: 1px solid var(--control-edge); background: var(--card); text-align: center; }
-.acc-case::after, .acc-hc::after { content: ''; position: absolute; top: -1px; right: -1px; width: 14px; height: 14px;
-  background: linear-gradient(225deg, var(--page) 50%, var(--control-edge) 50% calc(50% + 1px), var(--popup) calc(50% + 1px)); }
-.acc-case.is-open { border-color: var(--line); }
-.acc-tag { margin-bottom: 8px; padding: 5px 8px; font: 600 11px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; background: var(--tag-neutral-bg); }
-.acc-tag.is-ok { color: var(--success); }
-.acc-tag.is-bad { color: var(--warning); }
-.acc-name { font: 700 20px/1.2 var(--font-heading); color: var(--text); }
-.acc-sent { max-width: 220px; font: 400 14px/1.45 var(--font-text); color: var(--muted); text-wrap: balance; }
-.acc-blank { display: block; width: 160px; max-width: 100%; height: 22px; margin-top: 6px; border-bottom: 1.5px solid var(--control-edge); }
-.acc-blank.is-s { width: 190px; height: 14px; margin-top: 4px; border-bottom-color: var(--line); }
-
-/* ---- Hints: a card of its own with the case card's edge, corner and height; its count larger. ---- */
-.acc-hc { position: relative; display: grid; place-items: center; box-sizing: border-box; min-width: 104px; padding: 14px 16px;
-  border: 1px solid var(--control-edge); background: var(--card); }
-.acc-hc.is-open { border-color: var(--line); }
-.acc-hc .slv-big b { font-size: 48px; }
-/* as the groundwork card draws the panel: on a phone (a card under 672px) Hints and The culprit side by side under the board,
-   both captions on one line and both cards one height, the Hints card as narrow as its count; from 672px, beside the board, Hints
-   above The culprit, the two cards one width. */
-@container dv2 (max-width: 671px) {
-  .acc-card .gs-sc-panel { grid-template-columns: auto minmax(0, 240px); justify-content: center; column-gap: 12px; }
-  .acc-card .gs-sc-row { grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
-  .acc-card .gs-sc-row > .gs-sc-cap { justify-self: center; }
-  .acc-card .acc-hc, .acc-card .acc-case { width: 100%; height: 100%; align-content: center; }
-  /* The culprit's card is as wide as its share of the panel, never as wide as its longest line, so on a 320px or 375px
-     window its blank lines shrink to fit and nothing runs past the card. */
-  .acc-card .acc-case { grid-template-columns: minmax(0, 1fr); }
-}
-/* on a card 264px inside or narrower (a window of about 320px or narrower; 375px is 309px inside and stays side by side),
-   Hints sits above The culprit, the two cards one width, each as wide as the panel, captions centred: side by side, The culprit's
-   column is under 140px, so its tag wraps and its sentence runs a word or two a line. */
-@container dv2 (max-width: 264px) {
-  .acc-card .gs-sc-panel { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
-  .acc-card .acc-hc, .acc-card .acc-case { height: auto; }
-}
-@container dv2 (min-width: 672px) { .acc-card .acc-hc { width: 240px; max-width: 100%; } }
 /* Accuse's now card on its library game page (app/gs-accuse-now.jsx): the session page's panel in small, the Hints card beside the
    culprit's case card (.acc-hc, .acc-case, gs-accuse.css). */
 .acn { container: acn / inline-size; position: relative; }

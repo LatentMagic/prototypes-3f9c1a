@@ -1,0 +1,58 @@
+/* Where's session parts (where.jsx): the log, the globe and the chart, on the session card (shared/session-card.css, imported
+   before this file). Moved from canon's gs-where.css as it was; the now card's own rules stay in canon and reuse the globe and chart. */
+
+/* ---- Parts ---- */
+.wh-cap { font: 600 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.wh-say { font: 600 13px/1.2 var(--font-text); color: var(--text); text-align: center; }
+.is-none > .wh-say { color: var(--muted); }
+.wh-n, .wh-km { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* The board: every line keeps its rule, the last included.
+   the board ends in a line of its own, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css): a phone
+   never shows two rules stacked under the board. The session-page standard, as on Accuse (Joe, 2026-11-06). */
+.wh-log { display: grid; width: 100%; }
+.wh-line { display: grid; grid-template-columns: 56px 1fr auto; align-items: end; gap: 16px; height: 44px; padding: 0 4px 8px 0; box-sizing: border-box;
+  border-bottom: 1px solid var(--line); font: 600 14px/1 var(--font-text); }
+.wh-card .gs-sc-panel { border-top: 0; }
+/* the margin rule is inset 8px from each line's top, so it never touches the rule above (Joe, 2026-10-31). */
+.wh-line > .wh-n, .wh-line.is-head > span:first-child { align-self: stretch; display: grid; place-items: end center; margin-top: 8px; border-right: 1px solid var(--control-edge); }
+.wh-log .wh-line b { font: 700 18px/1 var(--font-heading); color: var(--text); }
+.wh-line.is-found b, .wh-line.is-found .wh-km { color: var(--success); }
+.wh-line.is-head { height: 32px; font: 600 11px/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.wh-line.is-head > span:last-child { text-align: right; }
+
+/* ---- The figures. On the session card at Guess's ring size: 104px, 128px from a 672px card. ---- */
+.wh-card { --fig: 104px; }
+@container dv2 (min-width: 672px) { .wh-card { --fig: 128px; } }
+.wh-globe, .wh-chart { display: grid; justify-items: center; gap: 8px; }
+.wh-globe svg, .wh-chart svg { display: block; width: var(--fig); height: var(--fig); }
+.wh-globe path { fill: transparent; stroke: var(--line); stroke-width: 1.5; }
+.wh-globe path.is-far { fill: color-mix(in srgb, var(--text) 22%, var(--card)); }
+.wh-globe path.is-mid { fill: color-mix(in srgb, var(--text) 45%, var(--card)); }
+.wh-globe path.is-near { fill: color-mix(in srgb, var(--text) 75%, var(--card)); }
+.wh-globe path.is-found { fill: var(--success); }
+.wh-g-eq { stroke: var(--line); stroke-width: 1.5; }
+.wh-g-rim { fill: none; stroke: var(--control-edge); stroke-width: 2; }
+.wh-ch-box { fill: none; stroke: var(--control-edge); stroke-width: 2; }
+.wh-ch-grid { stroke: var(--line); stroke-width: 1; }
+.wh-ch-n { fill: var(--muted); font: 700 11px/1 var(--font-heading); text-anchor: middle; }
+.wh-ch-bear { stroke: var(--text); stroke-width: 2; stroke-dasharray: 5 3; }
+.wh-ch-end { fill: none; stroke: var(--text); stroke-width: 2; }
+.wh-ch-from { fill: var(--text); }
+.wh-chart.is-none svg { opacity: .5; }
+
+/* ---- The session card ---- */
+/* The country on a loss: the panel's last row, full width on a phone (as Guess's word). */
+.wh-a { display: grid; justify-items: center; gap: 8px; }
+.wh-card .wh-a b { font: 700 20px/1.1 var(--font-heading); color: var(--muted); }
+.wh-card .gs-sc-board { width: 100%; justify-items: stretch; }
+/* desktop, as on Guess, Chain and Salvage: the board (400px at most) and the panel centre as one group in the card, the space
+   left of the board equal to the space right of the panel, and the rule 64px from each (the design system's session-card.css). Guesses and Hint side
+   by side, the country under both. */
+@container dv2 (min-width: 672px) {
+  .wh-card .gs-sc-duo { grid-template-columns: minmax(0, max-content) auto; }
+  .wh-card .gs-sc-board { grid-template-columns: minmax(0, 400px); width: auto; justify-self: stretch; justify-content: center; }
+  .wh-card .wh-log { width: 100%; }
+  .wh-card .gs-sc-panel { grid-template-columns: auto auto; column-gap: 40px; row-gap: 24px; }
+}
+

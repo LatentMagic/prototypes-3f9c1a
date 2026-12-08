@@ -7,7 +7,7 @@
 // the words of its moves. The sheet has no fold. Styles: app/gs-escape-sheet.css (the card itself is Delve's sheet surface, .dv4).
 // ============================================================================
 import React from 'react';
-import { GS_ES1, GS_SESSIONS } from './gs-data.jsx';
+import { DS, GS_ES1, GS_SESSIONS } from './gs-data.jsx';
 
 // ---- The room's text, verbatim (content/escape/1.v3.json). `open` is the text once its lock gave way (the lock's rewrite), `lit` the
 // text once the clock hands are set (the clock-hands lock's rewrites). An object with neither keeps its text. ----
@@ -102,11 +102,6 @@ const EsxMark = ({ it }) => {
 };
 const ESX_GMARK = { room: { kind: 'room' }, notes: { kind: 'note' }, pockets: { kind: 'item', used: false } };
 
-// Height open and shut by grid rows (0fr to 1fr), the system's dropdown motion; it keeps its last content while it shuts.
-export const EsxFold = ({ open, children }) => {
-  const kept = React.useRef(null); if (open) kept.current = children;
-  return <div className={'esx-fold' + (open ? ' is-open' : '')}><div>{open ? children : kept.current}</div></div>;
-};
 // opened text is never left under the prototype's floating aids: once it has opened, the page scrolls it up to clear the
 // bottom 150px, after every open and swap, but never lifts the sheet's top above 80px, so swaps cannot creep the sheet away.
 const esxReveal = (el, wait = 260) => setTimeout(() => { if (!el) return; const r = el.getBoundingClientRect(); const lim = window.innerHeight - 150;
@@ -127,7 +122,7 @@ const EsxChip = ({ it, sel, pick }) => (esxOpens(it)
   : <EsxStill it={it} />);
 // a thing opens into ONE reader under its chips, never under the tapped chip, so a swap never moves the chips.
 const EsxReader = ({ it }) => { const read = React.useRef(null); useEsxReveal(read, it && it.id);
-  return <div ref={read}><EsxFold open={!!it}>{it && <EsxRead it={it} />}</EsxFold></div>; };
+  return <div ref={read}><DS.SheetFold open={!!it}>{it && <EsxRead it={it} />}</DS.SheetFold></div>; };
 // A group opened: its things as chips in an even grid.
 const EsxChips = ({ grp, sel, pick }) => <div key={grp.key} className="esx-chips esx-in" role="group" aria-label={grp.head}>
   {grp.items.map((it) => <EsxChip key={it.id} it={it} sel={sel} pick={pick} />)}</div>;
@@ -167,7 +162,7 @@ export const EsSheet = ({ sid }) => {
           <b className="esx-num">{n}{of && <i>{of}</i>}</b>
         </button>; })}</div>
       <EsxLatest lt={lt} /></div>
-    <EsxFold open={!!grp}>{grp && <EsxChips grp={grp} sel={sel} pick={(id) => setSel(sel === id ? null : id)} />}</EsxFold>
+    <DS.SheetFold open={!!grp}>{grp && <EsxChips grp={grp} sel={sel} pick={(id) => setSel(sel === id ? null : id)} />}</DS.SheetFold>
     <EsxReader it={it} />
   </section>;
 };

@@ -103,12 +103,7 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
   .dvH-fm .dv6-bar > span { grid-column: auto; align-self: center; }
 }
 /* ---- from delve-v4.html ---- */
-/* ---- The sheet card: the session card's surface. ---- */
-.dv4-lay { display: grid; gap: var(--gs-sec-gap); min-width: 0; }
-.dv4 { container: dv4 / inline-size; display: grid; gap: 16px; align-content: start; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
-@container gs (min-width: 720px) {
-  .dv4 { padding: 24px; }
-}
+/* ---- The sheet card's surface (.dv4) is the design system's (design-system/components/session/accuse.css). ---- */
 /* Glyph boxes: a square per thing, line-drawn; a used one goes grey and struck; an empty slot is a faint outline. */
 .dv4-g { position: relative; flex: none; width: 32px; height: 32px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--control-edge); color: var(--text); }
 .dv4-g.is-used { box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }

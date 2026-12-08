@@ -21,7 +21,6 @@ import React from 'react';
 import { DS, useGs, GS_SESSIONS, GS_DV_TURNCOAT, GS_DV_WON_BY_USE, gsEdPick, gsLiveSid } from './gs-data.jsx';
 import { dlRecord, dlFigures, dlShareRow } from './gs-delve-record.jsx';
 import { LbNowCard } from './gs-library.jsx';
-import { EsxFold } from './gs-escape-sheet.jsx';
 import { DV_NEXT } from './gs-delve-library.jsx';
 import { GS_SESSION_BODY, GS_SESSION_QUIET } from './registry.js';
 
@@ -253,7 +252,7 @@ const DlChip = ({ id, label, atk, dmg, foe, lone, still, body }) => { const [ope
   return (<div className={'dvC-side' + (foe ? ' is-foe' : '') + (lone ? ' is-lone' : '')}>{label && <p className="dvC-lab">{label}</p>}
     {still ? <div className="esx-card dvC-chip is-still">{inner}</div>
       : <button type="button" className={'esx-card dvC-chip' + (open ? ' is-open' : '')} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{inner}</button>}
-    {!still && <div id={id} className="dvC-fold"><EsxFold open={open}>{open && <DlChipBreak atk={atk} dmg={dmg} />}</EsxFold></div>}
+    {!still && <div id={id} className="dvC-fold"><DS.SheetFold open={open}>{open && <DlChipBreak atk={atk} dmg={dmg} />}</DS.SheetFold></div>}
   </div>); };
 // What a use did, from the turn's outcome and in one tense: damage dealt, hit points healed or light restored ("8 damage", "+10 hit points", "+3 light").
 const dlEffect = (r) => (r.dealt ? { sign: '', n: r.dealt, word: 'damage' } : r.healed ? { sign: '+', n: r.healed, word: 'hit points' } : r.restored ? { sign: '+', n: r.restored, word: 'light' } : null);
@@ -388,7 +387,7 @@ const DlCell = ({ label, used, title, children }) => (<div className={'dv7-cell'
 const DlMeter = ({ label, n, of }) => (<div className="dv6-bar"><span>{label}</span><DS.ProgressBar label={label} value={n} max={of} showValue={false} /><small>{n + '/' + of}</small></div>);
 
 // 3B (owner, 2026-10-29): the hero; hit points, threat and, where the edition has the light module, its light stacked on one grid; then five tabs: Stats, Advantage, Pack (with its free slots), Ability and Fight. Clues and the bargain join once the record holds them.
-// The sheet's tabs are Escape's tap cards (esx-cards, EsxFold); a tab adds only its icon.
+// The sheet's tabs are Escape's tap cards (esx-cards, DS.SheetFold); a tab adds only its icon.
 // the layout is chosen by the sheet's own content width, never the window, with four steps: one row of name, bars and five tabs from 796px; from 610px the name and bars side by side with the five tabs full width under them; from 340.02px the name line over the bars over the five tabs; at 340px and under the tabs become a list, icon beside word. A step's tabs are as wide as their share of the row, at most 140px, and their words remain at least 11px.
 // every two-row layout opens folded to the name and bars; the whole header is the fold, its chevron centred on it. The one-row layout has no fold.
 // the sheet card has no padding of its own: each part carries the 16px side gutter, so the header's hover tint runs edge to edge of the card. The layout steps are still measured on the card's width less that gutter, 796px and the rest.
@@ -443,9 +442,9 @@ const DlTabs = ({ groups, card, setCard }) => (<div className="esx-cards dl-tabs
   </button>))}</div>);
 // The open tab's contents under the row: rows for Pack, Ability and Fight, the sheet's own cells for Stats and Advantage.
 const DlPanel = ({ groups, card }) => { const grp = groups.find((g) => g.key === card);
-  return (<EsxFold open={!!grp}>{grp && (grp.rows
+  return (<DS.SheetFold open={!!grp}>{grp && (grp.rows
     ? <div key={grp.key} className="dvp-rows dl-panel esx-in" role="group" aria-label={grp.head}>{grp.rows.map((r) => <DlTapRow key={r.key} {...r} />)}</div>
-    : <div key={grp.key} className={'dl-panel dl-cellpanel esx-in ' + grp.cls} role="group" aria-label={grp.head}><div className="dv7-cells">{grp.cells}</div>{grp.after}</div>)}</EsxFold>); };
+    : <div key={grp.key} className={'dl-panel dl-cellpanel esx-in ' + grp.cls} role="group" aria-label={grp.head}><div className="dv7-cells">{grp.cells}</div>{grp.after}</div>)}</DS.SheetFold>); };
 // The header: the name, then the bars. Below one row it is the fold: the chevron's button is stretched over the whole header, so a tap anywhere on it folds the tabs, while the bars stay readable to a screen reader. One row hides the button in CSS, so the header never waits on a render to change layout.
 const DlHead = ({ c, folded, fold }) => (<div className="dl-head is-fold">
   <div className="dv7-grp is-hero"><p className="dv7-hero"><b>{c.name}</b><span>{c.cls}</span></p></div>

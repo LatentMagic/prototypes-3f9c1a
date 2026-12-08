@@ -5,22 +5,21 @@
 // Accuse. Styles: app/gs-accuse-now.css.
 // ============================================================================
 import React from 'react';
-import { useGs, GS_SESSIONS } from './gs-data.jsx';
+import { DS, useGs, GS_SESSIONS } from './gs-data.jsx';
 import { LbNowCard } from './gs-library.jsx';
 import { edList } from './gs-history.jsx';
-import { AccHintsCard, AccCulprit, accWithWhere, accResult } from './gs-accuse.jsx';
 
 const AcnPic = ({ no, p }) => (
   <div className="acn-pic" role="img"
-    aria-label={'Case ' + no + ', ' + accResult(p).word.toLowerCase() + ', ' + p.hints + ' of 2 hints.' + (p.live ? '' : ' The culprit: ' + p.cs.truth[0] + ', ' + accWithWhere(p.cs))}>
+    aria-label={'Case ' + no + ', ' + p.r.word.toLowerCase() + ', ' + p.hints + ' of 2 hints.' + (p.live ? '' : ' The culprit: ' + p.cs.truth[0] + ', ' + p.where)}>
     <div className="acn-pair" aria-hidden="true">
-      <div className="acn-col"><span className="gs-sc-cap">Hints</span><AccHintsCard p={p} /></div>
-      <div className="acn-col"><span className="gs-sc-cap">The culprit</span><AccCulprit p={p} /></div>
+      <div className="acn-col"><span className="gs-sc-cap">Hints</span><DS.AccuseHints p={p} /></div>
+      <div className="acn-col"><span className="gs-sc-cap">The culprit</span><DS.AccuseCulprit p={p} /></div>
     </div>
   </div>);
 
 // Not yet played: the case open, no hints taken.
-const ACN_FRESH = { hints: 0, live: true, right: false };
+const ACN_FRESH = { hints: 0, live: true, right: false, r: { tone: 'live', word: 'In progress' } };
 
 export const AcNow = ({ c, done, none }) => {
   const gs = useGs();
@@ -30,7 +29,7 @@ export const AcNow = ({ c, done, none }) => {
       <AcnPic no={no} p={ACN_FRESH} />
     </LbNowCard>);
   const sid = done ? c.today : c.liveSid;
-  const s = GS_SESSIONS[sid]; const p = s.acc; const r = accResult(p);
+  const s = GS_SESSIONS[sid]; const p = DS.AccuseSession.read(s); const r = p.r;
   return (
     <LbNowCard gid="mystery" title={title} result={{ kind: r.tone, label: r.word }} open={() => gs.go('session', { id: sid })} next={c.next} className="acn">
       <AcnPic no={no} p={p} />

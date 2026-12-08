@@ -771,6 +771,235 @@
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-move " + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-label" }, label), list.length > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-parts" }, list.map((p, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: i === 0 ? "mcp-move-lead" : "mcp-move-rest" }, i > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-sep" }, ", "), p))));
     }
     const SessionMoves = ({ s }) => /* @__PURE__ */ React2.createElement("section", { className: "gs-moves" }, /* @__PURE__ */ React2.createElement(Disclosure, { title: "Every move (" + s.lines.length + ")" }, /* @__PURE__ */ React2.createElement(MoveList, { label: "Every move" }, s.lines.map((l, i) => /* @__PURE__ */ React2.createElement(MoveRow, { key: i, label: l[0], parts: l.slice(1) })))));
+    const SheetFold = ({ open, children }) => {
+      const kept = React2.useRef(null);
+      if (open) kept.current = children;
+      return /* @__PURE__ */ React2.createElement("div", { className: "esx-fold" + (open ? " is-open" : "") }, /* @__PURE__ */ React2.createElement("div", null, open ? children : kept.current));
+    };
+    const CountFigure = ({ n, of, cap }) => /* @__PURE__ */ React2.createElement("div", { className: "slv-big", role: "img", "aria-label": n + " of " + of + (cap ? " " + cap : "") }, /* @__PURE__ */ React2.createElement("b", { "aria-hidden": "true" }, n), /* @__PURE__ */ React2.createElement("small", { "aria-hidden": "true" }, "/", of, cap ? " " + cap : ""));
+    const accLow2 = (x) => x.charAt(0).toLowerCase() + x.slice(1);
+    const accWithWhere = (cs) => "with the " + accLow2(cs.truth[1]) + ", in the " + accLow2(cs.truth[2]) + ".";
+    const accResult = (p) => p.live ? { tone: "live", word: "In progress" } : p.right ? { tone: "ok", word: "Solved" } : { tone: "bad", word: "Failed" };
+    const ACC_IC = {
+      scene: "M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5",
+      suspects: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21c0-4 3.4-6 7.5-6s7.5 2 7.5 6",
+      weapons: "M5 19L17 7M14 4l6 6M4 20l2-2",
+      places: "M6 21V3.5h12V21M3.5 21h17M14.5 12.5h.01",
+      hints: "M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3zM9.5 19h5M10.5 21.5h3"
+    };
+    const accGroups = (p) => {
+      const C = p.cs;
+      const named = (k, list) => list.map(([name, text]) => ({ id: k + ":" + name, name, text }));
+      return [
+        { key: "scene", head: "Setting", items: C.scene, count: null },
+        { key: "suspects", head: "Suspects", items: named("s", C.suspects), count: null },
+        { key: "weapons", head: "Weapons", items: named("w", C.weapons), count: null },
+        { key: "places", head: "Places", items: named("p", C.places), count: null },
+        { key: "clues", head: "Clues", items: C.clues.map((text, i) => ({ id: "c" + i, name: "Clue " + (i + 1), text })) },
+        { key: "hints", head: "Hints", items: C.hints.slice(0, p.hints).map((text, i) => ({ id: "h" + i, name: "Hint " + (i + 1), text })) }
+      ];
+    };
+    const AccIcon = ({ k }) => k === "clues" ? /* @__PURE__ */ React2.createElement("span", { className: "esx-mk", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("i", { className: "esx-slip" })) : /* @__PURE__ */ React2.createElement("span", { className: "esx-mk acc-ic", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "square", strokeLinejoin: "miter" }, /* @__PURE__ */ React2.createElement("path", { d: ACC_IC[k] })));
+    const AccuseNotebook = ({ p }) => {
+      const g = React2.useMemo(() => accGroups(p), [p]);
+      const [open, setOpen] = React2.useState(null);
+      const [sel, setSel] = React2.useState(null);
+      const grp = g.find((x) => x.key === open);
+      const it = sel && grp && grp.items.find((x) => x.id === sel);
+      return /* @__PURE__ */ React2.createElement("section", { className: "dv4 esx-sheet acc-nb", "aria-label": "Notebook" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, "Notebook"), /* @__PURE__ */ React2.createElement("div", { className: "acc-tabs", role: "tablist", "data-open": grp ? "y" : "n" }, g.map((x) => /* @__PURE__ */ React2.createElement(
+        "button",
+        {
+          key: x.key,
+          type: "button",
+          role: "tab",
+          "aria-selected": open === x.key,
+          "aria-expanded": open === x.key,
+          disabled: !x.items.length,
+          "aria-label": x.head + (x.count === null ? "" : " " + x.items.length),
+          className: "acc-tab" + (open === x.key ? " is-open" : ""),
+          onClick: () => {
+            setOpen(open === x.key ? null : x.key);
+            setSel(null);
+          }
+        },
+        /* @__PURE__ */ React2.createElement("span", { className: "acc-tl" }, /* @__PURE__ */ React2.createElement(AccIcon, { k: x.key }), /* @__PURE__ */ React2.createElement("span", { className: "acc-tn" }, x.head)),
+        /* @__PURE__ */ React2.createElement("b", { className: "esx-num" }, x.count === null ? " " : x.items.length)
+      ))), /* @__PURE__ */ React2.createElement(SheetFold, { open: !!grp }, grp && /* @__PURE__ */ React2.createElement("div", { className: "acc-folder", role: "tabpanel", "aria-label": grp.head }, /* @__PURE__ */ React2.createElement("span", { className: "acc-fh" }, grp.head), /* @__PURE__ */ React2.createElement("div", { key: grp.key, className: "esx-chips esx-in" }, grp.items.map((x) => /* @__PURE__ */ React2.createElement("button", { key: x.id, type: "button", className: "esx-chip", "aria-expanded": sel === x.id, onClick: () => setSel(sel === x.id ? null : x.id) }, /* @__PURE__ */ React2.createElement("b", null, x.name)))), /* @__PURE__ */ React2.createElement(SheetFold, { open: !!it }, it && /* @__PURE__ */ React2.createElement("div", { key: it.id, className: "esx-read esx-in" }, /* @__PURE__ */ React2.createElement("span", { className: "esx-nm" }, /* @__PURE__ */ React2.createElement("b", null, it.name)), /* @__PURE__ */ React2.createElement("p", { className: "esx-tx" }, it.text))))));
+    };
+    const accSeed = (s) => {
+      let h = 2166136261;
+      for (const c of s) {
+        h ^= c.charCodeAt(0);
+        h = Math.imul(h, 16777619);
+      }
+      return () => {
+        h += 1831565813;
+        let t = h;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    };
+    const accSmooth = (p) => {
+      let d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+      for (let i = 0; i < p.length - 1; i++) {
+        const a = p[i - 1] || p[i];
+        const b = p[i];
+        const c = p[i + 1];
+        const e = p[i + 2] || c;
+        d += " C" + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1)).join(" ");
+      }
+      return d;
+    };
+    const accRing = (L, T, R, B, r) => {
+      const cx = (L + R) / 2;
+      const cy = (T + B) / 2;
+      const rx = (R - L) / 2;
+      const ry = (B - T) / 2;
+      const tilt = (r() - 0.5) * 0.06;
+      const a0 = -2 + (r() - 0.5) * 0.4;
+      const p = [];
+      for (let i = 0; i <= 22; i++) {
+        const t = i / 22;
+        const a = a0 + Math.PI * 2.2 * t;
+        const f = 1 + (r() - 0.5) * 0.05 + 0.08 * (t - 0.5);
+        const x = Math.cos(a) * rx * f;
+        const y = Math.sin(a) * ry * f;
+        p.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);
+      }
+      return accSmooth(p);
+    };
+    const accLine = (x1, x2, y, r) => {
+      const p = [];
+      const n = Math.max(2, Math.round((x2 - x1) / 30));
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        p.push([x1 + (x2 - x1) * t, y + 0.8 * (t - 0.5) + (r() - 0.5) * 1.2]);
+      }
+      return accSmooth(p);
+    };
+    const accRects = (el) => {
+      const g = document.createRange();
+      g.selectNodeContents(el.firstChild);
+      return [...g.getClientRects()].filter((q) => q.width > 1);
+    };
+    const accDraw = (host, ov) => {
+      const H = host.getBoundingClientRect();
+      let out = "";
+      host.querySelectorAll("[data-pen]").forEach((el) => {
+        const k = el.dataset.pen;
+        const r = accSeed(el.textContent + k);
+        const rs = accRects(el);
+        if (!rs.length) return;
+        const L = Math.min(...rs.map((q) => q.left)) - H.left;
+        const R = Math.max(...rs.map((q) => q.right)) - H.left;
+        const T = Math.min(...rs.map((q) => q.top)) - H.top;
+        const B = Math.max(...rs.map((q) => q.bottom)) - H.top;
+        const C = el.closest(".acc-col").getBoundingClientRect();
+        if (k !== "miss") out += '<path class="' + (k === "right" ? "g" : "a") + '" d="' + accRing(Math.max(L - 7, C.left - H.left - 5), T - 4, Math.min(R + 7, C.right - H.left + 5), B + 3, r) + '"/>';
+        else rs.forEach((q) => {
+          out += '<path class="g" d="' + accLine(q.left - H.left - 1, q.right - H.left + 1, q.bottom - H.top + 1, r) + '"/>';
+        });
+      });
+      ov.innerHTML = out;
+    };
+    const ACC_HEADS = ["Suspects", "Weapons", "Places"];
+    const AccuseBoard = ({ p }) => {
+      const host = React2.useRef(null);
+      const ov = React2.useRef(null);
+      React2.useLayoutEffect(() => {
+        const draw = () => host.current && accDraw(host.current, ov.current);
+        draw();
+        if (document.fonts) document.fonts.ready.then(draw);
+        const ro = new ResizeObserver(draw);
+        ro.observe(host.current);
+        return () => ro.disconnect();
+      }, [p]);
+      const mark = (k, name) => {
+        if (!p.pick) return null;
+        const mine = p.pick[k] === name;
+        const t = p.cs.truth[k] === name;
+        return mine ? t ? "right" : "wrong" : t ? "miss" : null;
+      };
+      const say = { right: ", your pick, right", wrong: ", your pick, wrong", miss: ", the answer" };
+      return /* @__PURE__ */ React2.createElement("div", { className: "acc-bd", ref: host }, [p.cs.suspects, p.cs.weapons, p.cs.places].map((list, k) => /* @__PURE__ */ React2.createElement("div", { key: k, className: "acc-col" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, ACC_HEADS[k]), /* @__PURE__ */ React2.createElement("ul", null, list.map(([name]) => {
+        const m = mark(k, name);
+        return /* @__PURE__ */ React2.createElement("li", { key: name }, m ? /* @__PURE__ */ React2.createElement("span", { className: "acc-m", "data-pen": m }, name, /* @__PURE__ */ React2.createElement("span", { className: "acc-sr" }, say[m])) : name);
+      })))), /* @__PURE__ */ React2.createElement("svg", { className: "acc-ov", ref: ov, "aria-hidden": "true" }));
+    };
+    const AccuseCulprit = ({ p }) => p.live ? /* @__PURE__ */ React2.createElement("div", { className: "acc-case is-open" }, /* @__PURE__ */ React2.createElement("span", { className: "acc-tag" }, "Case open"), /* @__PURE__ */ React2.createElement("span", { className: "acc-blank" }), /* @__PURE__ */ React2.createElement("span", { className: "acc-blank is-s" })) : /* @__PURE__ */ React2.createElement("div", { className: "acc-case" }, /* @__PURE__ */ React2.createElement("span", { className: "acc-tag " + (p.right ? "is-ok" : "is-bad") }, p.right ? "Case closed" : "Case cold"), /* @__PURE__ */ React2.createElement("span", { className: "acc-name" }, p.cs.truth[0]), /* @__PURE__ */ React2.createElement("span", { className: "acc-sent" }, accWithWhere(p.cs)));
+    const AccuseHints = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "acc-hc" + (p.live ? " is-open" : "") }, /* @__PURE__ */ React2.createElement(CountFigure, { n: p.hints, of: 2 }));
+    const accPlay = (s) => ({ ...s.acc, r: accResult(s.acc), where: s.acc.cs ? accWithWhere(s.acc.cs) : null });
+    const AccuseSession = ({ s }) => {
+      const p = accPlay(s);
+      return /* @__PURE__ */ React2.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React2.createElement(AccuseNotebook, { p }), /* @__PURE__ */ React2.createElement(
+        SessionCard,
+        {
+          r: p.r,
+          className: "acc-card",
+          board: /* @__PURE__ */ React2.createElement(AccuseBoard, { p }),
+          rows: [["Hints", /* @__PURE__ */ React2.createElement(AccuseHints, { p })], ["The culprit", /* @__PURE__ */ React2.createElement(AccuseCulprit, { p })]]
+        }
+      ), s.lines.length > 0 && /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+    };
+    AccuseSession.read = accPlay;
+    AccuseSession.sample = {
+      kind: "puzzle",
+      gid: "mystery",
+      game: "Accuse",
+      art: "murder",
+      number: 64,
+      date: "Tuesday 6 October",
+      hints: 2,
+      live: false,
+      loss: true,
+      result: "Failed",
+      share: "Failed",
+      shareLines: ["Accuse No. 64 · failed · 2 hints 💡💡", "suspect ✗ · weapon ✓ · place ✓"],
+      lines: [
+        ["Hint", "Anneliese Berger was not in the games room."],
+        ["Hint", "Whoever carried the snow shovel was not in the great hall."],
+        ["Accusation", "Rick Dawson: Wrong", "the snow shovel: Right", "the cable car hut: Right"]
+      ],
+      acc: {
+        hints: 2,
+        pick: ["Rick Dawson", "Snow shovel", "Cable car hut"],
+        live: false,
+        right: false,
+        cs: {
+          no: 64,
+          // The deployed case's scene, word for word: the setting's description, then who the victim was (case-generator.ts).
+          scene: [{ id: "scene", name: "The scene", text: "An avalanche has blocked the only road down the mountain, and the guests are stuck at the Edelweiss Lodge until the snowploughs come. Klaus Berger had raised the prices, called in old debts and insulted every one of his guests at dinner." }],
+          suspects: [
+            ["Mr Piers Fairfax", "A land agent who wants to build a hotel where the lodge stands."],
+            ["Toby Lang", "A young instructor whose job depends on Berger’s mood."],
+            ["Anneliese Berger", "His wife, who wants a divorce he refuses to give."],
+            ["Rick Dawson", "A champion skier whose medal Berger said was won by cheating."]
+          ],
+          weapons: [
+            ["Hunting knife", "With a short, sharp blade."],
+            ["Bottle of schnapps", "Strong, and nearly full."],
+            ["Snow shovel", "Steel-edged."],
+            ["Climbing rope", "Red, and very strong."]
+          ],
+          places: [
+            ["Great hall", "Antlers over a stone fireplace."],
+            ["Games room", "A dartboard and a chess table."],
+            ["Cable car hut", "A cold hut at the top of the lift."],
+            ["Cellar bar", "Low, warm and full of pipe smoke."]
+          ],
+          clues: [
+            "Whoever carried the snow shovel was not in the games room.",
+            "The killer was in the cable car hut.",
+            "Anneliese Berger was not in the great hall.",
+            "Anneliese Berger carried the snow shovel.",
+            "Rick Dawson was in the cellar bar."
+          ],
+          hints: ["Anneliese Berger was not in the games room.", "Whoever carried the snow shovel was not in the great hall."],
+          truth: ["Anneliese Berger", "Snow shovel", "Cable car hut"]
+        }
+      }
+    };
     const wdScore = (word, answer) => {
       const w = word.split("");
       const a = answer.split("");
@@ -867,6 +1096,78 @@
         ["Guess 2", "SLATE", "S is in place", "L and T are in the word", "A and E are not in the word"],
         ["Hint", "Letter 2 is T."],
         ["Guess 3", "STILL", "Every letter is in place"]
+      ]
+    };
+    const whKm = (km) => km.toLocaleString("en-GB") + " km";
+    const whDist = (km) => km === null ? "Found" : km === 0 ? "Border" : whKm(km);
+    const whBand = (km) => km === null ? "found" : km >= 1e3 ? "far" : km >= 100 ? "mid" : "near";
+    const WH_POINTS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
+    const whRead = (s) => {
+      const g = [];
+      let hint = null;
+      let answer = null;
+      (s.lines || []).forEach((l) => {
+        if (/^Guess/.test(l[0])) {
+          const km = /^Found/.test(l[2]) ? null : /^Shares/.test(l[2]) ? 0 : Number(l[2].split(" ")[0].replace(/,/g, ""));
+          g.push({ n: g.length + 1, c: l[1], km, band: whBand(km), dist: whDist(km) });
+        } else if (l[0] === "Hint") {
+          const m = /lies (\S+) of (.+)$/.exec(l[1]);
+          if (m) hint = { dir: m[1], from: m[2], after: g.length };
+        } else if (l[0] === "Answer") answer = l[1];
+      });
+      const live = !!s.live;
+      const lost = !live && answer !== null;
+      const r = live ? { tone: "live", word: "In progress" } : lost ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
+      return { g, hint, answer: lost ? answer : g.length ? g[g.length - 1].c : null, live, lost, r };
+    };
+    const whSay = (p) => p.hint ? p.hint.dir[0].toUpperCase() + p.hint.dir.slice(1) + " of " + p.hint.from : p.live ? "Not used yet" : "No hint";
+    const WhereLog = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "wh-log" }, /* @__PURE__ */ React2.createElement("div", { className: "wh-line is-head" }, /* @__PURE__ */ React2.createElement("span", null, "Guess"), /* @__PURE__ */ React2.createElement("span", null, "Country"), /* @__PURE__ */ React2.createElement("span", null, "Distance")), p.g.map((g) => /* @__PURE__ */ React2.createElement("div", { key: g.n, className: "wh-line is-" + g.band }, /* @__PURE__ */ React2.createElement("span", { className: "wh-n" }, g.n), /* @__PURE__ */ React2.createElement("b", null, g.c), /* @__PURE__ */ React2.createElement("span", { className: "wh-km" }, g.dist))));
+    const WhereGlobe = ({ p }) => {
+      const c = 60;
+      const R = 52;
+      const lon = [-90, -60, -30, 0, 30, 60, 90].map((d) => d * Math.PI / 180);
+      const down = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l < 0 ? 0 : 1) + " " + c + " " + (c + R);
+      const up = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l > 0 ? 0 : 1) + " " + c + " " + (c - R);
+      return /* @__PURE__ */ React2.createElement("div", { className: "wh-globe" + (p.g.length ? "" : " is-none"), role: "img", "aria-label": p.g.length + " of six guesses" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5].map((i) => /* @__PURE__ */ React2.createElement("path", { key: i, className: i < p.g.length ? "is-" + p.g[i].band : "is-spare", d: "M " + c + " " + (c - R) + " " + down(lon[i]) + " " + up(lon[i + 1]) + " Z" })), /* @__PURE__ */ React2.createElement("line", { x1: c - R, y1: c, x2: c + R, y2: c, className: "wh-g-eq" }), /* @__PURE__ */ React2.createElement("circle", { cx: c, cy: c, r: R, className: "wh-g-rim" })), /* @__PURE__ */ React2.createElement("span", { className: "wh-say" }, p.g.length, " of 6"));
+    };
+    const WhereChart = ({ p }) => {
+      const h = p.hint;
+      const a = h ? (WH_POINTS.indexOf(h.dir) * 45 - 90) * Math.PI / 180 : 0;
+      const c = 60;
+      const L = 44;
+      return /* @__PURE__ */ React2.createElement("div", { className: "wh-chart" + (h ? "" : " is-none"), role: "img", "aria-label": h ? "Hint: the country lies " + h.dir + " of " + h.from : whSay(p) }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("rect", { x: "8", y: "8", width: "104", height: "104", className: "wh-ch-box" }), [34, 60, 86].map((v) => /* @__PURE__ */ React2.createElement("g", { key: v }, /* @__PURE__ */ React2.createElement("line", { x1: v, y1: "8", x2: v, y2: "112", className: "wh-ch-grid" }), /* @__PURE__ */ React2.createElement("line", { x1: "8", y1: v, x2: "112", y2: v, className: "wh-ch-grid" }))), /* @__PURE__ */ React2.createElement("text", { x: "60", y: "22", className: "wh-ch-n" }, "N"), h && /* @__PURE__ */ React2.createElement("line", { x1: c, y1: c, x2: c + Math.cos(a) * L, y2: c + Math.sin(a) * L, className: "wh-ch-bear" }), h && /* @__PURE__ */ React2.createElement("circle", { cx: c + Math.cos(a) * L, cy: c + Math.sin(a) * L, r: "4", className: "wh-ch-end" }), /* @__PURE__ */ React2.createElement("circle", { cx: c, cy: c, r: "5", className: "wh-ch-from" })), /* @__PURE__ */ React2.createElement("span", { className: "wh-say" }, whSay(p)));
+    };
+    const WhereSession = ({ s }) => {
+      const p = whRead(s);
+      return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+        SessionCard,
+        {
+          r: p.r,
+          className: "wh-card",
+          board: /* @__PURE__ */ React2.createElement(WhereLog, { p }),
+          rows: [["Guesses", /* @__PURE__ */ React2.createElement(WhereGlobe, { p })], ["Hint", /* @__PURE__ */ React2.createElement(WhereChart, { p })]],
+          last: p.lost && /* @__PURE__ */ React2.createElement("div", { className: "wh-a" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, "The country"), /* @__PURE__ */ React2.createElement("b", null, p.answer))
+        }
+      ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+    };
+    WhereSession.read = whRead;
+    WhereSession.sample = {
+      kind: "puzzle",
+      gid: "where",
+      game: "Where",
+      art: "where",
+      number: 21,
+      hints: 1,
+      result: "Found in 3 of 6",
+      date: "Tuesday 6 October",
+      figures: ["3 of 6 guesses", "1 hint"],
+      share: "Found in 3 of 6",
+      shareLines: ["Where No. 21 · found in 3 of 6 · 1 hint", "○ ● ◉"],
+      lines: [
+        ["Guess 1", "Spain", "1,110 km from the hidden country, border to border"],
+        ["Guess 2", "Poland", "80 km from the hidden country, border to border"],
+        ["Hint", "The hidden country lies south of Poland"],
+        ["Guess 3", "Hungary", "Found it"]
       ]
     };
     function Card({ title, action, children, className = "", style, href, onClick, label, chevron = true }) {
@@ -1286,6 +1587,11 @@
     ns.Icon = Icon2;
     ns.ChatPlayback = ChatPlayback;
     ns.SpeechBubble = SpeechBubble;
+    ns.AccuseNotebook = AccuseNotebook;
+    ns.AccuseBoard = AccuseBoard;
+    ns.AccuseCulprit = AccuseCulprit;
+    ns.AccuseHints = AccuseHints;
+    ns.AccuseSession = AccuseSession;
     ns.GuessRow = GuessRow;
     ns.GuessHint = GuessHint;
     ns.GuessBoard = GuessBoard;
@@ -1293,8 +1599,14 @@
     ns.GuessPlaces = GuessPlaces;
     ns.GuessAnswer = GuessAnswer;
     ns.GuessSession = GuessSession;
+    ns.CountFigure = CountFigure;
     ns.SessionCard = SessionCard;
     ns.SessionMoves = SessionMoves;
+    ns.SheetFold = SheetFold;
+    ns.WhereLog = WhereLog;
+    ns.WhereGlobe = WhereGlobe;
+    ns.WhereChart = WhereChart;
+    ns.WhereSession = WhereSession;
     ns.Card = Card;
     ns.Heading = Heading;
     ns.CardRow = CardRow;
@@ -3073,11 +3385,6 @@
     return /* @__PURE__ */ React$1.createElement("span", { className: "esx-mk", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", { className: "esx-sq" + (it.seen ? "" : " is-unread") }));
   };
   const ESX_GMARK = { room: { kind: "room" }, notes: { kind: "note" }, pockets: { kind: "item", used: false } };
-  const EsxFold = ({ open, children }) => {
-    const kept = React$1.useRef(null);
-    if (open) kept.current = children;
-    return /* @__PURE__ */ React$1.createElement("div", { className: "esx-fold" + (open ? " is-open" : "") }, /* @__PURE__ */ React$1.createElement("div", null, open ? children : kept.current));
-  };
   const esxReveal = (el, wait = 260) => setTimeout(() => {
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -3095,7 +3402,7 @@
   const EsxReader = ({ it }) => {
     const read = React$1.useRef(null);
     useEsxReveal(read, it && it.id);
-    return /* @__PURE__ */ React$1.createElement("div", { ref: read }, /* @__PURE__ */ React$1.createElement(EsxFold, { open: !!it }, it && /* @__PURE__ */ React$1.createElement(EsxRead, { it })));
+    return /* @__PURE__ */ React$1.createElement("div", { ref: read }, /* @__PURE__ */ React$1.createElement(DS.SheetFold, { open: !!it }, it && /* @__PURE__ */ React$1.createElement(EsxRead, { it })));
   };
   const EsxChips = ({ grp, sel, pick }) => /* @__PURE__ */ React$1.createElement("div", { key: grp.key, className: "esx-chips esx-in", role: "group", "aria-label": grp.head }, grp.items.map((it) => /* @__PURE__ */ React$1.createElement(EsxChip, { key: it.id, it, sel, pick })));
   const esxLastLine = (sid) => GS_SESSIONS[sid].lines.filter(([label]) => /^(Move \d+|Hint|Item)$/.test(label)).pop();
@@ -3150,7 +3457,7 @@
         /* @__PURE__ */ React$1.createElement("span", { className: "esx-cl1" }, /* @__PURE__ */ React$1.createElement(EsxMark, { it: ESX_GMARK[x.key] }), /* @__PURE__ */ React$1.createElement("span", null, x.head)),
         /* @__PURE__ */ React$1.createElement("b", { className: "esx-num" }, n, of && /* @__PURE__ */ React$1.createElement("i", null, of))
       );
-    })), /* @__PURE__ */ React$1.createElement(EsxLatest, { lt })), /* @__PURE__ */ React$1.createElement(EsxFold, { open: !!grp }, grp && /* @__PURE__ */ React$1.createElement(EsxChips, { grp, sel, pick: (id) => setSel(sel === id ? null : id) })), /* @__PURE__ */ React$1.createElement(EsxReader, { it }));
+    })), /* @__PURE__ */ React$1.createElement(EsxLatest, { lt })), /* @__PURE__ */ React$1.createElement(DS.SheetFold, { open: !!grp }, grp && /* @__PURE__ */ React$1.createElement(EsxChips, { grp, sel, pick: (id) => setSel(sel === id ? null : id) })), /* @__PURE__ */ React$1.createElement(EsxReader, { it }));
   };
   const ES_SIDS = { under: "escape-week", par: "escape-par", over: "escape-over", hard: "escape-hard" };
   const esFinished = (gs) => gsEdPick("escape", gs) || ES_SIDS[gs.review.escape] || "escape-week";
@@ -3719,7 +4026,7 @@
   const DlChip = ({ id, label, atk, dmg, foe, lone, still, body }) => {
     const [open, setOpen] = React$1.useState(false);
     const inner = body || /* @__PURE__ */ React$1.createElement("span", { className: "dvC-in" }, /* @__PURE__ */ React$1.createElement("span", { className: "dvC-hit" }, /* @__PURE__ */ React$1.createElement("span", { className: "dvT-tot" }, atk.t), /* @__PURE__ */ React$1.createElement("span", { className: "dvC-vs" }, /* @__PURE__ */ React$1.createElement("span", null, atk.vs), /* @__PURE__ */ React$1.createElement("span", { className: "dvH-out " + atk.out[1] }, atk.out[0]))), dmg && /* @__PURE__ */ React$1.createElement("span", { className: "dvC-dm" }, /* @__PURE__ */ React$1.createElement("b", null, dmg.t), " damage"));
-    return /* @__PURE__ */ React$1.createElement("div", { className: "dvC-side" + (foe ? " is-foe" : "") + (lone ? " is-lone" : "") }, label && /* @__PURE__ */ React$1.createElement("p", { className: "dvC-lab" }, label), still ? /* @__PURE__ */ React$1.createElement("div", { className: "esx-card dvC-chip is-still" }, inner) : /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "esx-card dvC-chip" + (open ? " is-open" : ""), "aria-expanded": open, "aria-controls": id, onClick: () => setOpen(!open) }, inner), !still && /* @__PURE__ */ React$1.createElement("div", { id, className: "dvC-fold" }, /* @__PURE__ */ React$1.createElement(EsxFold, { open }, open && /* @__PURE__ */ React$1.createElement(DlChipBreak, { atk, dmg }))));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "dvC-side" + (foe ? " is-foe" : "") + (lone ? " is-lone" : "") }, label && /* @__PURE__ */ React$1.createElement("p", { className: "dvC-lab" }, label), still ? /* @__PURE__ */ React$1.createElement("div", { className: "esx-card dvC-chip is-still" }, inner) : /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "esx-card dvC-chip" + (open ? " is-open" : ""), "aria-expanded": open, "aria-controls": id, onClick: () => setOpen(!open) }, inner), !still && /* @__PURE__ */ React$1.createElement("div", { id, className: "dvC-fold" }, /* @__PURE__ */ React$1.createElement(DS.SheetFold, { open }, open && /* @__PURE__ */ React$1.createElement(DlChipBreak, { atk, dmg }))));
   };
   const dlEffect = (r) => r.dealt ? { sign: "", n: r.dealt, word: "damage" } : r.healed ? { sign: "+", n: r.healed, word: "hit points" } : r.restored ? { sign: "+", n: r.restored, word: "light" } : null;
   const dlMoveSaid = (r) => (r.use ? r.what === "Weakness" ? ["Gear", "Weak spot"] : r.what === "Gear" ? ["Gear"] : [r.ult ? "Ultimate" : "Ability", r.name] : r.fight ? r.action === "Heavy attack" ? ["Heavy attack", r.move] : ["Base attack", r.weapon] : r.action ? [r.action] : []).filter(Boolean);
@@ -3981,7 +4288,7 @@
   const DlTabs = ({ groups, card, setCard }) => /* @__PURE__ */ React$1.createElement("div", { className: "esx-cards dl-tabs", style: { "--dl-tabs": groups.length } }, groups.map((g) => /* @__PURE__ */ React$1.createElement("button", { key: g.key, type: "button", className: "esx-card dl-tab" + (card === g.key ? " is-open" : ""), "aria-expanded": card === g.key, "aria-label": g.say ? g.head + ", " + g.say : g.head, onClick: () => setCard(card === g.key ? null : g.key) }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: g.icon, size: 24 }), /* @__PURE__ */ React$1.createElement("span", { className: "dl-tab-w" }, g.head))));
   const DlPanel = ({ groups, card }) => {
     const grp = groups.find((g) => g.key === card);
-    return /* @__PURE__ */ React$1.createElement(EsxFold, { open: !!grp }, grp && (grp.rows ? /* @__PURE__ */ React$1.createElement("div", { key: grp.key, className: "dvp-rows dl-panel esx-in", role: "group", "aria-label": grp.head }, grp.rows.map((r) => /* @__PURE__ */ React$1.createElement(DlTapRow, { key: r.key, ...r }))) : /* @__PURE__ */ React$1.createElement("div", { key: grp.key, className: "dl-panel dl-cellpanel esx-in " + grp.cls, role: "group", "aria-label": grp.head }, /* @__PURE__ */ React$1.createElement("div", { className: "dv7-cells" }, grp.cells), grp.after)));
+    return /* @__PURE__ */ React$1.createElement(DS.SheetFold, { open: !!grp }, grp && (grp.rows ? /* @__PURE__ */ React$1.createElement("div", { key: grp.key, className: "dvp-rows dl-panel esx-in", role: "group", "aria-label": grp.head }, grp.rows.map((r) => /* @__PURE__ */ React$1.createElement(DlTapRow, { key: r.key, ...r }))) : /* @__PURE__ */ React$1.createElement("div", { key: grp.key, className: "dl-panel dl-cellpanel esx-in " + grp.cls, role: "group", "aria-label": grp.head }, /* @__PURE__ */ React$1.createElement("div", { className: "dv7-cells" }, grp.cells), grp.after)));
   };
   const DlHead = ({ c, folded, fold }) => /* @__PURE__ */ React$1.createElement("div", { className: "dl-head is-fold" }, /* @__PURE__ */ React$1.createElement("div", { className: "dv7-grp is-hero" }, /* @__PURE__ */ React$1.createElement("p", { className: "dv7-hero" }, /* @__PURE__ */ React$1.createElement("b", null, c.name), /* @__PURE__ */ React$1.createElement("span", null, c.cls))), /* @__PURE__ */ React$1.createElement(DlMeters, { c }), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "dl-fold", "aria-expanded": !folded, "aria-controls": "dl-sheet-tabs", "aria-label": "Character sheet details", onClick: fold }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20 })));
   const DlSheet = ({ c }) => {
@@ -4504,8 +4811,7 @@
       );
     }));
   };
-  const Big = ({ n, of, cap }) => /* @__PURE__ */ React$1.createElement("div", { className: "slv-big", role: "img", "aria-label": n + " of " + of + (cap ? " " + cap : "") }, /* @__PURE__ */ React$1.createElement("b", { "aria-hidden": "true" }, n), /* @__PURE__ */ React$1.createElement("small", { "aria-hidden": "true" }, "/", of, cap ? " " + cap : ""));
-  const SlvHaul = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "slv-haul" }, /* @__PURE__ */ React$1.createElement(Big, { n: p.dives, of: SLV_DIVES, cap: "dives" }), /* @__PURE__ */ React$1.createElement(Big, { n: p.raised.size, of: 5, cap: "wrecks" }));
+  const SlvHaul = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "slv-haul" }, /* @__PURE__ */ React$1.createElement(DS.CountFigure, { n: p.dives, of: SLV_DIVES, cap: "dives" }), /* @__PURE__ */ React$1.createElement(DS.CountFigure, { n: p.raised.size, of: 5, cap: "wrecks" }));
   const SLV_ST = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "square", strokeLinejoin: "miter" };
   const ICON = {
     sonar: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("circle", { cx: "5", cy: "12", r: "1.6", fill: "currentColor" }), /* @__PURE__ */ React$1.createElement("path", { d: "M9 8.5a5 5 0 0 1 0 7M12.5 5.5a9.5 9.5 0 0 1 0 13M16 3a13 13 0 0 1 0 18" })),
@@ -4552,284 +4858,16 @@
     const r = SLV_RESULT[p.state];
     return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "salvage", title, result: { kind: r.tone, label: r.word }, open: () => gs.go("session", { id: sid }), next: c.next, className: "svn" }, /* @__PURE__ */ React$1.createElement(SvnPic, { p }));
   };
-  const ACC_CASE = {
-    no: 64,
-    // The deployed case's scene, word for word: the setting's description, then who the victim was (case-generator.ts).
-    scene: [{ id: "scene", name: "The scene", text: "An avalanche has blocked the only road down the mountain, and the guests are stuck at the Edelweiss Lodge until the snowploughs come. Klaus Berger had raised the prices, called in old debts and insulted every one of his guests at dinner." }],
-    suspects: [
-      ["Mr Piers Fairfax", "A land agent who wants to build a hotel where the lodge stands."],
-      ["Toby Lang", "A young instructor whose job depends on Berger’s mood."],
-      ["Anneliese Berger", "His wife, who wants a divorce he refuses to give."],
-      ["Rick Dawson", "A champion skier whose medal Berger said was won by cheating."]
-    ],
-    weapons: [
-      ["Hunting knife", "With a short, sharp blade."],
-      ["Bottle of schnapps", "Strong, and nearly full."],
-      ["Snow shovel", "Steel-edged."],
-      ["Climbing rope", "Red, and very strong."]
-    ],
-    places: [
-      ["Great hall", "Antlers over a stone fireplace."],
-      ["Games room", "A dartboard and a chess table."],
-      ["Cable car hut", "A cold hut at the top of the lift."],
-      ["Cellar bar", "Low, warm and full of pipe smoke."]
-    ],
-    clues: [
-      "Whoever carried the snow shovel was not in the games room.",
-      "The killer was in the cable car hut.",
-      "Anneliese Berger was not in the great hall.",
-      "Anneliese Berger carried the snow shovel.",
-      "Rick Dawson was in the cellar bar."
-    ],
-    hints: ["Anneliese Berger was not in the games room.", "Whoever carried the snow shovel was not in the great hall."],
-    truth: ["Anneliese Berger", "Snow shovel", "Cable car hut"]
-  };
-  const ACC_CASE_13 = {
-    scene: [{ id: "scene", name: "The scene", text: "The city’s richest people have come in evening dress to see the museum’s new treasures, and the doors were locked at nine. Sir Basil had paid for every treasure in the building, and he had just accused one of his guests of selling him a fake without saying which." }],
-    suspects: [
-      ["Lady Clementine Hartwell", "His sister, who has run the museum for twenty years and is afraid of being sent away."],
-      ["Mr Owen Price", "A night watchman with a gambling problem."],
-      ["Dr Marion Pike", "The curator, who chose every piece and would be ruined by a fake."],
-      ["Mr Teodor Lukas", "A dealer who sold Sir Basil many of his finest pieces."]
-    ],
-    weapons: [
-      ["Velvet rope", "Unhooked from the barriers."],
-      ["Poisoned toffee apple", "Sticky, and bitter underneath."],
-      ["Ceremonial sword", "With a jewelled handle."],
-      ["Marble bust", "The head of a Roman emperor."]
-    ],
-    places: [
-      ["Grand foyer", "Where the guests were greeted."],
-      ["Butterfly room", "Glass cases of pinned wings."],
-      ["Dinosaur hall", "A great skeleton under the dome."],
-      ["Portrait corridor", "Where old portraits stare down from the walls."]
-    ],
-    clues: [
-      "The killer handled the poisoned toffee apple.",
-      "Whoever was in the portrait corridor handled the poisoned toffee apple.",
-      "Dr Marion Pike was in the dinosaur hall.",
-      "Mr Teodor Lukas was not in the portrait corridor.",
-      "Lady Clementine Hartwell was in the butterfly room."
-    ],
-    hints: ["The killer was in the portrait corridor.", "Mr Teodor Lukas was not the killer."],
-    truth: ["Mr Owen Price", "Poisoned toffee apple", "Portrait corridor"]
-  };
-  const ACC_TRUTH = ACC_CASE.truth;
-  const accLow = (x) => x.charAt(0).toLowerCase() + x.slice(1);
-  const accWithWhere = (cs = ACC_CASE) => "with the " + accLow(cs.truth[1]) + ", in the " + accLow(cs.truth[2]) + ".";
-  const accWrong = (part) => ACC_TRUTH.map((t, k) => k === part ? [ACC_CASE.suspects, ACC_CASE.weapons, ACC_CASE.places][k].map((c) => c[0]).find((n) => n !== t) : t);
-  const accResult = (p) => p.live ? { tone: "live", word: "In progress" } : p.right ? { tone: "ok", word: "Solved" } : { tone: "bad", word: "Failed" };
-  const accSession = ({ no, date, hints, pick, cs = ACC_CASE }) => {
-    const live = !pick;
-    const right = !live && pick.every((x, i) => x === cs.truth[i]);
-    const hintLines = cs.hints.slice(0, hints).map((h) => ["Hint", h]);
-    const accPart = (x, k) => (k ? "the " + accLow(x) : x) + ": " + (x === cs.truth[k] ? "Right" : "Wrong");
-    const lines = live ? hintLines : [...hintLines, ["Accusation", ...pick.map(accPart)]];
-    const result = accResult({ live, right }).word;
-    const shareLines = live ? null : [
-      "Accuse No. " + no + " · " + result.toLowerCase() + (hints ? " · " + hints + (hints === 1 ? " hint " : " hints ") + "💡".repeat(hints) : ""),
-      ...right ? [] : [["suspect", "weapon", "place"].map((k, i) => k + " " + (pick[i] === cs.truth[i] ? "✓" : "✗")).join(" · ")]
-    ];
-    return {
-      kind: "puzzle",
-      gid: "mystery",
-      game: "Accuse",
-      art: "murder",
-      number: no,
-      date,
-      hints,
-      live,
-      loss: !live && !right,
-      result,
-      share: live ? null : result,
-      shareLines,
-      lines,
-      acc: { hints, pick, live, right, cs }
-    };
-  };
-  const ACC_IC = {
-    scene: "M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5",
-    suspects: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21c0-4 3.4-6 7.5-6s7.5 2 7.5 6",
-    weapons: "M5 19L17 7M14 4l6 6M4 20l2-2",
-    places: "M6 21V3.5h12V21M3.5 21h17M14.5 12.5h.01",
-    hints: "M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3zM9.5 19h5M10.5 21.5h3"
-  };
-  const accGroups = (p) => {
-    const C = p.cs;
-    const named = (k, list) => list.map(([name, text]) => ({ id: k + ":" + name, name, text }));
-    return [
-      { key: "scene", head: "Setting", items: C.scene, count: null },
-      { key: "suspects", head: "Suspects", items: named("s", C.suspects), count: null },
-      { key: "weapons", head: "Weapons", items: named("w", C.weapons), count: null },
-      { key: "places", head: "Places", items: named("p", C.places), count: null },
-      { key: "clues", head: "Clues", items: C.clues.map((text, i) => ({ id: "c" + i, name: "Clue " + (i + 1), text })) },
-      { key: "hints", head: "Hints", items: C.hints.slice(0, p.hints).map((text, i) => ({ id: "h" + i, name: "Hint " + (i + 1), text })) }
-    ];
-  };
-  const AccIcon = ({ k }) => k === "clues" ? /* @__PURE__ */ React$1.createElement("span", { className: "esx-mk", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", { className: "esx-slip" })) : /* @__PURE__ */ React$1.createElement("span", { className: "esx-mk acc-ic", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "square", strokeLinejoin: "miter" }, /* @__PURE__ */ React$1.createElement("path", { d: ACC_IC[k] })));
-  const AccNotebook = ({ p }) => {
-    const g = React$1.useMemo(() => accGroups(p), [p]);
-    const [open, setOpen] = React$1.useState(null);
-    const [sel, setSel] = React$1.useState(null);
-    const grp = g.find((x) => x.key === open);
-    const it = sel && grp && grp.items.find((x) => x.id === sel);
-    return /* @__PURE__ */ React$1.createElement("section", { className: "dv4 esx-sheet acc-nb", "aria-label": "Notebook" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, "Notebook"), /* @__PURE__ */ React$1.createElement("div", { className: "acc-tabs", role: "tablist", "data-open": grp ? "y" : "n" }, g.map((x) => /* @__PURE__ */ React$1.createElement(
-      "button",
-      {
-        key: x.key,
-        type: "button",
-        role: "tab",
-        "aria-selected": open === x.key,
-        "aria-expanded": open === x.key,
-        disabled: !x.items.length,
-        "aria-label": x.head + (x.count === null ? "" : " " + x.items.length),
-        className: "acc-tab" + (open === x.key ? " is-open" : ""),
-        onClick: () => {
-          setOpen(open === x.key ? null : x.key);
-          setSel(null);
-        }
-      },
-      /* @__PURE__ */ React$1.createElement("span", { className: "acc-tl" }, /* @__PURE__ */ React$1.createElement(AccIcon, { k: x.key }), /* @__PURE__ */ React$1.createElement("span", { className: "acc-tn" }, x.head)),
-      /* @__PURE__ */ React$1.createElement("b", { className: "esx-num" }, x.count === null ? " " : x.items.length)
-    ))), /* @__PURE__ */ React$1.createElement(EsxFold, { open: !!grp }, grp && /* @__PURE__ */ React$1.createElement("div", { className: "acc-folder", role: "tabpanel", "aria-label": grp.head }, /* @__PURE__ */ React$1.createElement("span", { className: "acc-fh" }, grp.head), /* @__PURE__ */ React$1.createElement("div", { key: grp.key, className: "esx-chips esx-in" }, grp.items.map((x) => /* @__PURE__ */ React$1.createElement("button", { key: x.id, type: "button", className: "esx-chip", "aria-expanded": sel === x.id, onClick: () => setSel(sel === x.id ? null : x.id) }, /* @__PURE__ */ React$1.createElement("b", null, x.name)))), /* @__PURE__ */ React$1.createElement(EsxFold, { open: !!it }, it && /* @__PURE__ */ React$1.createElement("div", { key: it.id, className: "esx-read esx-in" }, /* @__PURE__ */ React$1.createElement("span", { className: "esx-nm" }, /* @__PURE__ */ React$1.createElement("b", null, it.name)), /* @__PURE__ */ React$1.createElement("p", { className: "esx-tx" }, it.text))))));
-  };
-  const accSeed = (s) => {
-    let h = 2166136261;
-    for (const c of s) {
-      h ^= c.charCodeAt(0);
-      h = Math.imul(h, 16777619);
-    }
-    return () => {
-      h += 1831565813;
-      let t = h;
-      t = Math.imul(t ^ t >>> 15, t | 1);
-      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  };
-  const accSmooth = (p) => {
-    let d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
-    for (let i = 0; i < p.length - 1; i++) {
-      const a = p[i - 1] || p[i];
-      const b = p[i];
-      const c = p[i + 1];
-      const e = p[i + 2] || c;
-      d += " C" + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1)).join(" ");
-    }
-    return d;
-  };
-  const accRing = (L, T, R, B, r) => {
-    const cx = (L + R) / 2;
-    const cy = (T + B) / 2;
-    const rx = (R - L) / 2;
-    const ry = (B - T) / 2;
-    const tilt = (r() - 0.5) * 0.06;
-    const a0 = -2 + (r() - 0.5) * 0.4;
-    const p = [];
-    for (let i = 0; i <= 22; i++) {
-      const t = i / 22;
-      const a = a0 + Math.PI * 2.2 * t;
-      const f = 1 + (r() - 0.5) * 0.05 + 0.08 * (t - 0.5);
-      const x = Math.cos(a) * rx * f;
-      const y = Math.sin(a) * ry * f;
-      p.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);
-    }
-    return accSmooth(p);
-  };
-  const accLine = (x1, x2, y, r) => {
-    const p = [];
-    const n = Math.max(2, Math.round((x2 - x1) / 30));
-    for (let i = 0; i <= n; i++) {
-      const t = i / n;
-      p.push([x1 + (x2 - x1) * t, y + 0.8 * (t - 0.5) + (r() - 0.5) * 1.2]);
-    }
-    return accSmooth(p);
-  };
-  const accRects = (el) => {
-    const g = document.createRange();
-    g.selectNodeContents(el.firstChild);
-    return [...g.getClientRects()].filter((q) => q.width > 1);
-  };
-  const accDraw = (host, ov) => {
-    const H = host.getBoundingClientRect();
-    let out = "";
-    host.querySelectorAll("[data-pen]").forEach((el) => {
-      const k = el.dataset.pen;
-      const r = accSeed(el.textContent + k);
-      const rs = accRects(el);
-      if (!rs.length) return;
-      const L = Math.min(...rs.map((q) => q.left)) - H.left;
-      const R = Math.max(...rs.map((q) => q.right)) - H.left;
-      const T = Math.min(...rs.map((q) => q.top)) - H.top;
-      const B = Math.max(...rs.map((q) => q.bottom)) - H.top;
-      const C = el.closest(".acc-col").getBoundingClientRect();
-      if (k !== "miss") out += '<path class="' + (k === "right" ? "g" : "a") + '" d="' + accRing(Math.max(L - 7, C.left - H.left - 5), T - 4, Math.min(R + 7, C.right - H.left + 5), B + 3, r) + '"/>';
-      else rs.forEach((q) => {
-        out += '<path class="g" d="' + accLine(q.left - H.left - 1, q.right - H.left + 1, q.bottom - H.top + 1, r) + '"/>';
-      });
-    });
-    ov.innerHTML = out;
-  };
-  const ACC_HEADS = ["Suspects", "Weapons", "Places"];
-  const AccBoard = ({ p }) => {
-    const host = React$1.useRef(null);
-    const ov = React$1.useRef(null);
-    React$1.useLayoutEffect(() => {
-      const draw = () => host.current && accDraw(host.current, ov.current);
-      draw();
-      if (document.fonts) document.fonts.ready.then(draw);
-      const ro = new ResizeObserver(draw);
-      ro.observe(host.current);
-      return () => ro.disconnect();
-    }, [p]);
-    const mark = (k, name) => {
-      if (!p.pick) return null;
-      const mine = p.pick[k] === name;
-      const t = p.cs.truth[k] === name;
-      return mine ? t ? "right" : "wrong" : t ? "miss" : null;
-    };
-    const say = { right: ", your pick, right", wrong: ", your pick, wrong", miss: ", the answer" };
-    return /* @__PURE__ */ React$1.createElement("div", { className: "acc-bd", ref: host }, [p.cs.suspects, p.cs.weapons, p.cs.places].map((list, k) => /* @__PURE__ */ React$1.createElement("div", { key: k, className: "acc-col" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, ACC_HEADS[k]), /* @__PURE__ */ React$1.createElement("ul", null, list.map(([name]) => {
-      const m = mark(k, name);
-      return /* @__PURE__ */ React$1.createElement("li", { key: name }, m ? /* @__PURE__ */ React$1.createElement("span", { className: "acc-m", "data-pen": m }, name, /* @__PURE__ */ React$1.createElement("span", { className: "acc-sr" }, say[m])) : name);
-    })))), /* @__PURE__ */ React$1.createElement("svg", { className: "acc-ov", ref: ov, "aria-hidden": "true" }));
-  };
-  const AccCulprit = ({ p }) => p.live ? /* @__PURE__ */ React$1.createElement("div", { className: "acc-case is-open" }, /* @__PURE__ */ React$1.createElement("span", { className: "acc-tag" }, "Case open"), /* @__PURE__ */ React$1.createElement("span", { className: "acc-blank" }), /* @__PURE__ */ React$1.createElement("span", { className: "acc-blank is-s" })) : /* @__PURE__ */ React$1.createElement("div", { className: "acc-case" }, /* @__PURE__ */ React$1.createElement("span", { className: "acc-tag " + (p.right ? "is-ok" : "is-bad") }, p.right ? "Case closed" : "Case cold"), /* @__PURE__ */ React$1.createElement("span", { className: "acc-name" }, p.cs.truth[0]), /* @__PURE__ */ React$1.createElement("span", { className: "acc-sent" }, accWithWhere(p.cs)));
-  const AccHintsCard = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "acc-hc" + (p.live ? " is-open" : "") }, /* @__PURE__ */ React$1.createElement(Big, { n: p.hints, of: 2 }));
-  const AccPage = ({ s }) => {
-    const p = s.acc;
-    return /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(AccNotebook, { p }), /* @__PURE__ */ React$1.createElement(
-      DS.SessionCard,
-      {
-        r: accResult(p),
-        className: "acc-card",
-        board: /* @__PURE__ */ React$1.createElement(AccBoard, { p }),
-        rows: [["Hints", /* @__PURE__ */ React$1.createElement(AccHintsCard, { p })], ["The culprit", /* @__PURE__ */ React$1.createElement(AccCulprit, { p })]]
-      }
-    ), s.lines.length > 0 && /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
-  };
-  const AccBody = ({ s, sid }) => /* @__PURE__ */ React$1.createElement(AccPage, { key: sid, s });
-  const initGsAccuse = () => {
-    GS_SESSION_BODY.mystery = AccBody;
-    Object.assign(GS_SESSIONS, {
-      "mystery-today": accSession({ no: ACC_CASE.no, date: GS.today, hints: 2, pick: ["Rick Dawson", "Snow shovel", "Cable car hut"] }),
-      "mystery-today-avg": accSession({ no: ACC_CASE.no, date: GS.today, hints: 0, pick: ACC_TRUTH }),
-      "mystery-today-hard": accSession({ no: ACC_CASE.no, date: GS.today, hints: 2, pick: ACC_CASE_13.truth, cs: ACC_CASE_13 }),
-      "mystery-live": accSession({ no: ACC_CASE.no, date: GS.today, hints: 1, pick: null }),
-      "mystery-begun": accSession({ no: ACC_CASE.no, date: GS.today, hints: 0, pick: null }),
-      "mystery-1004": accSession({ no: 62, date: "Sunday 4 October", hints: 1, pick: ACC_TRUTH })
-    });
-  };
   const AcnPic = ({ no, p }) => /* @__PURE__ */ React$1.createElement(
     "div",
     {
       className: "acn-pic",
       role: "img",
-      "aria-label": "Case " + no + ", " + accResult(p).word.toLowerCase() + ", " + p.hints + " of 2 hints." + (p.live ? "" : " The culprit: " + p.cs.truth[0] + ", " + accWithWhere(p.cs))
+      "aria-label": "Case " + no + ", " + p.r.word.toLowerCase() + ", " + p.hints + " of 2 hints." + (p.live ? "" : " The culprit: " + p.cs.truth[0] + ", " + p.where)
     },
-    /* @__PURE__ */ React$1.createElement("div", { className: "acn-pair", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("div", { className: "acn-col" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, "Hints"), /* @__PURE__ */ React$1.createElement(AccHintsCard, { p })), /* @__PURE__ */ React$1.createElement("div", { className: "acn-col" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, "The culprit"), /* @__PURE__ */ React$1.createElement(AccCulprit, { p })))
+    /* @__PURE__ */ React$1.createElement("div", { className: "acn-pair", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("div", { className: "acn-col" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, "Hints"), /* @__PURE__ */ React$1.createElement(DS.AccuseHints, { p })), /* @__PURE__ */ React$1.createElement("div", { className: "acn-col" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, "The culprit"), /* @__PURE__ */ React$1.createElement(DS.AccuseCulprit, { p })))
   );
-  const ACN_FRESH = { hints: 0, live: true, right: false };
+  const ACN_FRESH = { hints: 0, live: true, right: false, r: { tone: "live", word: "In progress" } };
   const AcNow = ({ c, done, none }) => {
     const gs = useGs();
     const no = GS_SESSIONS[c.today].number;
@@ -4837,8 +4875,8 @@
     if (none) return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "mystery", title, play: () => gs.playReq({ kind: "edition", e: edList(gs, "mystery")[0] }), next: c.next, className: "acn" }, /* @__PURE__ */ React$1.createElement(AcnPic, { no, p: ACN_FRESH }));
     const sid = done ? c.today : c.liveSid;
     const s = GS_SESSIONS[sid];
-    const p = s.acc;
-    const r = accResult(p);
+    const p = DS.AccuseSession.read(s);
+    const r = p.r;
     return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "mystery", title, result: { kind: r.tone, label: r.word }, open: () => gs.go("session", { id: sid }), next: c.next, className: "acn" }, /* @__PURE__ */ React$1.createElement(AcnPic, { no, p }));
   };
   const CPR_SHIP_LIB = {};
@@ -5084,6 +5122,111 @@
     CPR_FREE_READY = { escape: "Your free room is ready", barrow: "Chapter 1 is ready", delve: "Your free run is ready" };
     CPR_PASS_READY = { casebook: "Case 1 is ready", delve: "This week’s run is ready" };
   }
+  const ACC_CASE = {
+    no: 64,
+    // The deployed case's scene, word for word: the setting's description, then who the victim was (case-generator.ts).
+    scene: [{ id: "scene", name: "The scene", text: "An avalanche has blocked the only road down the mountain, and the guests are stuck at the Edelweiss Lodge until the snowploughs come. Klaus Berger had raised the prices, called in old debts and insulted every one of his guests at dinner." }],
+    suspects: [
+      ["Mr Piers Fairfax", "A land agent who wants to build a hotel where the lodge stands."],
+      ["Toby Lang", "A young instructor whose job depends on Berger’s mood."],
+      ["Anneliese Berger", "His wife, who wants a divorce he refuses to give."],
+      ["Rick Dawson", "A champion skier whose medal Berger said was won by cheating."]
+    ],
+    weapons: [
+      ["Hunting knife", "With a short, sharp blade."],
+      ["Bottle of schnapps", "Strong, and nearly full."],
+      ["Snow shovel", "Steel-edged."],
+      ["Climbing rope", "Red, and very strong."]
+    ],
+    places: [
+      ["Great hall", "Antlers over a stone fireplace."],
+      ["Games room", "A dartboard and a chess table."],
+      ["Cable car hut", "A cold hut at the top of the lift."],
+      ["Cellar bar", "Low, warm and full of pipe smoke."]
+    ],
+    clues: [
+      "Whoever carried the snow shovel was not in the games room.",
+      "The killer was in the cable car hut.",
+      "Anneliese Berger was not in the great hall.",
+      "Anneliese Berger carried the snow shovel.",
+      "Rick Dawson was in the cellar bar."
+    ],
+    hints: ["Anneliese Berger was not in the games room.", "Whoever carried the snow shovel was not in the great hall."],
+    truth: ["Anneliese Berger", "Snow shovel", "Cable car hut"]
+  };
+  const ACC_CASE_13 = {
+    scene: [{ id: "scene", name: "The scene", text: "The city’s richest people have come in evening dress to see the museum’s new treasures, and the doors were locked at nine. Sir Basil had paid for every treasure in the building, and he had just accused one of his guests of selling him a fake without saying which." }],
+    suspects: [
+      ["Lady Clementine Hartwell", "His sister, who has run the museum for twenty years and is afraid of being sent away."],
+      ["Mr Owen Price", "A night watchman with a gambling problem."],
+      ["Dr Marion Pike", "The curator, who chose every piece and would be ruined by a fake."],
+      ["Mr Teodor Lukas", "A dealer who sold Sir Basil many of his finest pieces."]
+    ],
+    weapons: [
+      ["Velvet rope", "Unhooked from the barriers."],
+      ["Poisoned toffee apple", "Sticky, and bitter underneath."],
+      ["Ceremonial sword", "With a jewelled handle."],
+      ["Marble bust", "The head of a Roman emperor."]
+    ],
+    places: [
+      ["Grand foyer", "Where the guests were greeted."],
+      ["Butterfly room", "Glass cases of pinned wings."],
+      ["Dinosaur hall", "A great skeleton under the dome."],
+      ["Portrait corridor", "Where old portraits stare down from the walls."]
+    ],
+    clues: [
+      "The killer handled the poisoned toffee apple.",
+      "Whoever was in the portrait corridor handled the poisoned toffee apple.",
+      "Dr Marion Pike was in the dinosaur hall.",
+      "Mr Teodor Lukas was not in the portrait corridor.",
+      "Lady Clementine Hartwell was in the butterfly room."
+    ],
+    hints: ["The killer was in the portrait corridor.", "Mr Teodor Lukas was not the killer."],
+    truth: ["Mr Owen Price", "Poisoned toffee apple", "Portrait corridor"]
+  };
+  const ACC_TRUTH = ACC_CASE.truth;
+  const accLow = (x) => x.charAt(0).toLowerCase() + x.slice(1);
+  const accWrong = (part) => ACC_TRUTH.map((t, k) => k === part ? [ACC_CASE.suspects, ACC_CASE.weapons, ACC_CASE.places][k].map((c) => c[0]).find((n) => n !== t) : t);
+  const accSession = ({ no, date, hints, pick, cs = ACC_CASE }) => {
+    const live = !pick;
+    const right = !live && pick.every((x, i) => x === cs.truth[i]);
+    const hintLines = cs.hints.slice(0, hints).map((h) => ["Hint", h]);
+    const accPart = (x, k) => (k ? "the " + accLow(x) : x) + ": " + (x === cs.truth[k] ? "Right" : "Wrong");
+    const lines = live ? hintLines : [...hintLines, ["Accusation", ...pick.map(accPart)]];
+    const result = DS.AccuseSession.read({ acc: { live, right } }).r.word;
+    const shareLines = live ? null : [
+      "Accuse No. " + no + " · " + result.toLowerCase() + (hints ? " · " + hints + (hints === 1 ? " hint " : " hints ") + "💡".repeat(hints) : ""),
+      ...right ? [] : [["suspect", "weapon", "place"].map((k, i) => k + " " + (pick[i] === cs.truth[i] ? "✓" : "✗")).join(" · ")]
+    ];
+    return {
+      kind: "puzzle",
+      gid: "mystery",
+      game: "Accuse",
+      art: "murder",
+      number: no,
+      date,
+      hints,
+      live,
+      loss: !live && !right,
+      result,
+      share: live ? null : result,
+      shareLines,
+      lines,
+      acc: { hints, pick, live, right, cs }
+    };
+  };
+  const AccBody = ({ s, sid }) => /* @__PURE__ */ React$1.createElement(DS.AccuseSession, { key: sid, s });
+  const initGsAccuse = () => {
+    GS_SESSION_BODY.mystery = AccBody;
+    Object.assign(GS_SESSIONS, {
+      "mystery-today": accSession({ no: ACC_CASE.no, date: GS.today, hints: 2, pick: ["Rick Dawson", "Snow shovel", "Cable car hut"] }),
+      "mystery-today-avg": accSession({ no: ACC_CASE.no, date: GS.today, hints: 0, pick: ACC_TRUTH }),
+      "mystery-today-hard": accSession({ no: ACC_CASE.no, date: GS.today, hints: 2, pick: ACC_CASE_13.truth, cs: ACC_CASE_13 }),
+      "mystery-live": accSession({ no: ACC_CASE.no, date: GS.today, hints: 1, pick: null }),
+      "mystery-begun": accSession({ no: ACC_CASE.no, date: GS.today, hints: 0, pick: null }),
+      "mystery-1004": accSession({ no: 62, date: "Sunday 4 October", hints: 1, pick: ACC_TRUTH })
+    });
+  };
   let pzMis;
   let PZ;
   let PZ_WORDS;
@@ -12975,73 +13118,21 @@ How it works
     const config = shown.filter((s) => s !== concept);
     return /* @__PURE__ */ React$1.createElement("header", { className: "gs-top pg-top", "aria-label": "Playground: " + def.title, ...framed ? { inert: "", "aria-hidden": "true" } : {} }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap pg-top-in" }, concept && /* @__PURE__ */ React$1.createElement(PgPick, { s: concept, v: pgValue(concept) }), /* @__PURE__ */ React$1.createElement("div", { className: "pg-tools" }, config.length > 0 && /* @__PURE__ */ React$1.createElement(PgConfig, { settings: config }), (narrow || fitted) && /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "pg-fit-btn", "aria-pressed": fitted, onClick: () => setFit(!fitted) }, "Fit"))));
   };
-  const whKm = (km) => km.toLocaleString("en-GB") + " km";
-  const whDist = (km) => km === null ? "Found" : km === 0 ? "Border" : whKm(km);
-  const whBand = (km) => km === null ? "found" : km >= 1e3 ? "far" : km >= 100 ? "mid" : "near";
-  const WH_POINTS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
-  const whRead = (s) => {
-    const g = [];
-    let hint = null;
-    let answer = null;
-    (s.lines || []).forEach((l) => {
-      if (/^Guess/.test(l[0])) {
-        const km = /^Found/.test(l[2]) ? null : /^Shares/.test(l[2]) ? 0 : Number(l[2].split(" ")[0].replace(/,/g, ""));
-        g.push({ n: g.length + 1, c: l[1], km, band: whBand(km) });
-      } else if (l[0] === "Hint") {
-        const m = /lies (\S+) of (.+)$/.exec(l[1]);
-        if (m) hint = { dir: m[1], from: m[2], after: g.length };
-      } else if (l[0] === "Answer") answer = l[1];
-    });
-    const live = !!s.live;
-    const lost = !live && answer !== null;
-    const r = live ? { tone: "live", word: "In progress" } : lost ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
-    return { g, hint, answer: lost ? answer : g.length ? g[g.length - 1].c : null, live, lost, r };
-  };
-  const whSay = (p) => p.hint ? p.hint.dir[0].toUpperCase() + p.hint.dir.slice(1) + " of " + p.hint.from : p.live ? "Not used yet" : "No hint";
-  const WhLog = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "wh-log" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-line is-head" }, /* @__PURE__ */ React$1.createElement("span", null, "Guess"), /* @__PURE__ */ React$1.createElement("span", null, "Country"), /* @__PURE__ */ React$1.createElement("span", null, "Distance")), p.g.map((g) => /* @__PURE__ */ React$1.createElement("div", { key: g.n, className: "wh-line is-" + g.band }, /* @__PURE__ */ React$1.createElement("span", { className: "wh-n" }, g.n), /* @__PURE__ */ React$1.createElement("b", null, g.c), /* @__PURE__ */ React$1.createElement("span", { className: "wh-km" }, whDist(g.km)))));
-  const WhGlobe = ({ p }) => {
-    const c = 60;
-    const R = 52;
-    const lon = [-90, -60, -30, 0, 30, 60, 90].map((d) => d * Math.PI / 180);
-    const down = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l < 0 ? 0 : 1) + " " + c + " " + (c + R);
-    const up = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l > 0 ? 0 : 1) + " " + c + " " + (c - R);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "wh-globe" + (p.g.length ? "" : " is-none"), role: "img", "aria-label": p.g.length + " of six guesses" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5].map((i) => /* @__PURE__ */ React$1.createElement("path", { key: i, className: i < p.g.length ? "is-" + p.g[i].band : "is-spare", d: "M " + c + " " + (c - R) + " " + down(lon[i]) + " " + up(lon[i + 1]) + " Z" })), /* @__PURE__ */ React$1.createElement("line", { x1: c - R, y1: c, x2: c + R, y2: c, className: "wh-g-eq" }), /* @__PURE__ */ React$1.createElement("circle", { cx: c, cy: c, r: R, className: "wh-g-rim" })), /* @__PURE__ */ React$1.createElement("span", { className: "wh-say" }, p.g.length, " of 6"));
-  };
-  const WhChart = ({ p }) => {
-    const h = p.hint;
-    const a = h ? (WH_POINTS.indexOf(h.dir) * 45 - 90) * Math.PI / 180 : 0;
-    const c = 60;
-    const L = 44;
-    return /* @__PURE__ */ React$1.createElement("div", { className: "wh-chart" + (h ? "" : " is-none"), role: "img", "aria-label": h ? "Hint: the country lies " + h.dir + " of " + h.from : whSay(p) }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("rect", { x: "8", y: "8", width: "104", height: "104", className: "wh-ch-box" }), [34, 60, 86].map((v) => /* @__PURE__ */ React$1.createElement("g", { key: v }, /* @__PURE__ */ React$1.createElement("line", { x1: v, y1: "8", x2: v, y2: "112", className: "wh-ch-grid" }), /* @__PURE__ */ React$1.createElement("line", { x1: "8", y1: v, x2: "112", y2: v, className: "wh-ch-grid" }))), /* @__PURE__ */ React$1.createElement("text", { x: "60", y: "22", className: "wh-ch-n" }, "N"), h && /* @__PURE__ */ React$1.createElement("line", { x1: c, y1: c, x2: c + Math.cos(a) * L, y2: c + Math.sin(a) * L, className: "wh-ch-bear" }), h && /* @__PURE__ */ React$1.createElement("circle", { cx: c + Math.cos(a) * L, cy: c + Math.sin(a) * L, r: "4", className: "wh-ch-end" }), /* @__PURE__ */ React$1.createElement("circle", { cx: c, cy: c, r: "5", className: "wh-ch-from" })), /* @__PURE__ */ React$1.createElement("span", { className: "wh-say" }, whSay(p)));
-  };
-  const WhSessBody = ({ s }) => {
-    const p = whRead(s);
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      DS.SessionCard,
-      {
-        r: p.r,
-        className: "wh-card",
-        board: /* @__PURE__ */ React$1.createElement(WhLog, { p }),
-        rows: [["Guesses", /* @__PURE__ */ React$1.createElement(WhGlobe, { p })], ["Hint", /* @__PURE__ */ React$1.createElement(WhChart, { p })]],
-        last: p.lost && /* @__PURE__ */ React$1.createElement("div", { className: "wh-a" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, "The country"), /* @__PURE__ */ React$1.createElement("b", null, p.answer))
-      }
-    ), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
-  };
   const WH_NOW_RESULT = { ok: { kind: "ok", label: "Solved" }, bad: { kind: "bad", label: "Failed" }, live: { kind: "live", label: "In progress" } };
   const WH_FRESH = { g: [], hint: null, live: true };
   const WhNow = ({ c, done, none, children }) => {
     const gs = useGs();
-    if (none) return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "where", title: "#" + GS_SESSIONS[c.today].number, play: () => gs.playReq({ kind: "edition", e: edList(gs, "where")[0] }), next: c.next, className: "wh-now" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-row" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-last is-none" }, /* @__PURE__ */ React$1.createElement("span", { className: "wh-cap" }, "Last guess"), /* @__PURE__ */ React$1.createElement("b", null, "None yet")), /* @__PURE__ */ React$1.createElement("div", { className: "wh-figs" }, /* @__PURE__ */ React$1.createElement(WhGlobe, { p: WH_FRESH }), /* @__PURE__ */ React$1.createElement(WhChart, { p: WH_FRESH }))));
+    if (none) return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "where", title: "#" + GS_SESSIONS[c.today].number, play: () => gs.playReq({ kind: "edition", e: edList(gs, "where")[0] }), next: c.next, className: "wh-now" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-row" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-last is-none" }, /* @__PURE__ */ React$1.createElement("span", { className: "wh-cap" }, "Last guess"), /* @__PURE__ */ React$1.createElement("b", null, "None yet")), /* @__PURE__ */ React$1.createElement("div", { className: "wh-figs" }, /* @__PURE__ */ React$1.createElement(DS.WhereGlobe, { p: WH_FRESH }), /* @__PURE__ */ React$1.createElement(DS.WhereChart, { p: WH_FRESH }))));
     const sid = done ? c.today : c.liveSid;
     const s = GS_SESSIONS[sid];
     if (!s) return children;
-    const p = whRead(s);
+    const p = DS.WhereSession.read(s);
     const g = p.g[p.g.length - 1];
     if (!g) return children;
-    return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "where", title: "#" + s.number, result: WH_NOW_RESULT[p.r.tone], open: () => gs.go("session", { id: sid }), next: c.next, className: "wh-now" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-row" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-last is-" + (p.lost ? "lost" : g.band) }, /* @__PURE__ */ React$1.createElement("span", { className: "wh-cap" }, p.lost ? "The country" : "Last guess"), /* @__PURE__ */ React$1.createElement("b", null, p.lost ? p.answer : g.c), /* @__PURE__ */ React$1.createElement("span", { className: "wh-km" }, p.lost ? "Not found" : whDist(g.km))), /* @__PURE__ */ React$1.createElement("div", { className: "wh-figs" }, /* @__PURE__ */ React$1.createElement(WhGlobe, { p }), /* @__PURE__ */ React$1.createElement(WhChart, { p }))));
+    return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "where", title: "#" + s.number, result: WH_NOW_RESULT[p.r.tone], open: () => gs.go("session", { id: sid }), next: c.next, className: "wh-now" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-row" }, /* @__PURE__ */ React$1.createElement("div", { className: "wh-last is-" + (p.lost ? "lost" : g.band) }, /* @__PURE__ */ React$1.createElement("span", { className: "wh-cap" }, p.lost ? "The country" : "Last guess"), /* @__PURE__ */ React$1.createElement("b", null, p.lost ? p.answer : g.c), /* @__PURE__ */ React$1.createElement("span", { className: "wh-km" }, p.lost ? "Not found" : g.dist)), /* @__PURE__ */ React$1.createElement("div", { className: "wh-figs" }, /* @__PURE__ */ React$1.createElement(DS.WhereGlobe, { p }), /* @__PURE__ */ React$1.createElement(DS.WhereChart, { p }))));
   };
   const initGsWhere = () => {
-    GS_SESSION_BODY.where = WhSessBody;
+    GS_SESSION_BODY.where = DS.WhereSession;
     GS_NOW.where = WhNow;
   };
   const chnRead = (s) => {

@@ -7,4 +7,8 @@
 @import url("tokens/base.css");
 @import url("components/components.css");
 @import url("components/session/shared/session-card.css");
+@import url("components/session/shared/count-figure.css");
+@import url("components/session/shared/sheet-fold.css");
 @import url("components/session/guess.css");
+@import url("components/session/accuse.css");
+@import url("components/session/where.css");

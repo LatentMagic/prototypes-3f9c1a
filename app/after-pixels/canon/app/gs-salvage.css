@@ -37,9 +37,6 @@
 
 /* ---- Haul: the number as large as Guess's guesses figure in its ring (36px, 44px from a 672px card: the design system's session/guess.css .wd-ring-n b). ---- */
 .slv-haul { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 28px; }
-.slv-big { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
-.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
-.slv-big small { font: var(--type-small); color: var(--muted); margin-left: 2px; }
 
 /* ---- Kit: the icons on one row, the names under them; a name that wraps never moves an icon. ---- */
 .slv-kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 76px); justify-content: center; gap: 8px 12px; }
@@ -67,7 +64,6 @@
 .slv-card .gs-sc-panel { grid-template-columns: minmax(0, 1fr); }
 @container dv2 (min-width: 672px) {
   .slv-sea { --c: clamp(24px, calc((100cqi - 16px - 24px - 129px - 252px) / 8), 44px); }
-  .slv-big b { font-size: 44px; }
   /* the divider runs the card's full height, as on Guess (the shared rule rises past the Result row), while Haul and Kit
      centre on the Sea: the panel's top padding takes back that rise (29px Result row + 24px gap). */
   .slv-card .gs-sc-panel { padding-top: calc(29px + 24px); }

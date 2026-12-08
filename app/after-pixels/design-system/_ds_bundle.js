@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"GuessRow","sourcePath":"components/session/guess.jsx"},{"name":"GuessHint","sourcePath":"components/session/guess.jsx"},{"name":"GuessBoard","sourcePath":"components/session/guess.jsx"},{"name":"GuessRing","sourcePath":"components/session/guess.jsx"},{"name":"GuessPlaces","sourcePath":"components/session/guess.jsx"},{"name":"GuessAnswer","sourcePath":"components/session/guess.jsx"},{"name":"GuessSession","sourcePath":"components/session/guess.jsx"},{"name":"SessionCard","sourcePath":"components/session/shared/session-card.jsx"},{"name":"SessionMoves","sourcePath":"components/session/shared/session-moves.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/session/guess.jsx":"040bf7a621b8","components/session/shared/session-card.jsx":"04b0974bf414","components/session/shared/session-moves.jsx":"4c1ba2b3a7f0","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"AccuseNotebook","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseBoard","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseCulprit","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseHints","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseSession","sourcePath":"components/session/accuse.jsx"},{"name":"GuessRow","sourcePath":"components/session/guess.jsx"},{"name":"GuessHint","sourcePath":"components/session/guess.jsx"},{"name":"GuessBoard","sourcePath":"components/session/guess.jsx"},{"name":"GuessRing","sourcePath":"components/session/guess.jsx"},{"name":"GuessPlaces","sourcePath":"components/session/guess.jsx"},{"name":"GuessAnswer","sourcePath":"components/session/guess.jsx"},{"name":"GuessSession","sourcePath":"components/session/guess.jsx"},{"name":"CountFigure","sourcePath":"components/session/shared/count-figure.jsx"},{"name":"SessionCard","sourcePath":"components/session/shared/session-card.jsx"},{"name":"SessionMoves","sourcePath":"components/session/shared/session-moves.jsx"},{"name":"SheetFold","sourcePath":"components/session/shared/sheet-fold.jsx"},{"name":"WhereLog","sourcePath":"components/session/where.jsx"},{"name":"WhereGlobe","sourcePath":"components/session/where.jsx"},{"name":"WhereChart","sourcePath":"components/session/where.jsx"},{"name":"WhereSession","sourcePath":"components/session/where.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/session/accuse.jsx":"156f39dd9b6e","components/session/guess.jsx":"040bf7a621b8","components/session/shared/count-figure.jsx":"677d02dab80c","components/session/shared/session-card.jsx":"04b0974bf414","components/session/shared/session-moves.jsx":"4c1ba2b3a7f0","components/session/shared/sheet-fold.jsx":"34325d756cb5","components/session/where.jsx":"34619f72fe7c","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
 (function(React2) {
   "use strict";
   function usePress() {
@@ -771,6 +771,235 @@
     return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-move " + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-label" }, label), list.length > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-parts" }, list.map((p, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: i === 0 ? "mcp-move-lead" : "mcp-move-rest" }, i > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-sep" }, ", "), p))));
   }
   const SessionMoves = ({ s }) => /* @__PURE__ */ React2.createElement("section", { className: "gs-moves" }, /* @__PURE__ */ React2.createElement(Disclosure, { title: "Every move (" + s.lines.length + ")" }, /* @__PURE__ */ React2.createElement(MoveList, { label: "Every move" }, s.lines.map((l, i) => /* @__PURE__ */ React2.createElement(MoveRow, { key: i, label: l[0], parts: l.slice(1) })))));
+  const SheetFold = ({ open, children }) => {
+    const kept = React2.useRef(null);
+    if (open) kept.current = children;
+    return /* @__PURE__ */ React2.createElement("div", { className: "esx-fold" + (open ? " is-open" : "") }, /* @__PURE__ */ React2.createElement("div", null, open ? children : kept.current));
+  };
+  const CountFigure = ({ n, of, cap }) => /* @__PURE__ */ React2.createElement("div", { className: "slv-big", role: "img", "aria-label": n + " of " + of + (cap ? " " + cap : "") }, /* @__PURE__ */ React2.createElement("b", { "aria-hidden": "true" }, n), /* @__PURE__ */ React2.createElement("small", { "aria-hidden": "true" }, "/", of, cap ? " " + cap : ""));
+  const accLow = (x) => x.charAt(0).toLowerCase() + x.slice(1);
+  const accWithWhere = (cs) => "with the " + accLow(cs.truth[1]) + ", in the " + accLow(cs.truth[2]) + ".";
+  const accResult = (p) => p.live ? { tone: "live", word: "In progress" } : p.right ? { tone: "ok", word: "Solved" } : { tone: "bad", word: "Failed" };
+  const ACC_IC = {
+    scene: "M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5",
+    suspects: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21c0-4 3.4-6 7.5-6s7.5 2 7.5 6",
+    weapons: "M5 19L17 7M14 4l6 6M4 20l2-2",
+    places: "M6 21V3.5h12V21M3.5 21h17M14.5 12.5h.01",
+    hints: "M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3zM9.5 19h5M10.5 21.5h3"
+  };
+  const accGroups = (p) => {
+    const C = p.cs;
+    const named = (k, list) => list.map(([name, text]) => ({ id: k + ":" + name, name, text }));
+    return [
+      { key: "scene", head: "Setting", items: C.scene, count: null },
+      { key: "suspects", head: "Suspects", items: named("s", C.suspects), count: null },
+      { key: "weapons", head: "Weapons", items: named("w", C.weapons), count: null },
+      { key: "places", head: "Places", items: named("p", C.places), count: null },
+      { key: "clues", head: "Clues", items: C.clues.map((text, i) => ({ id: "c" + i, name: "Clue " + (i + 1), text })) },
+      { key: "hints", head: "Hints", items: C.hints.slice(0, p.hints).map((text, i) => ({ id: "h" + i, name: "Hint " + (i + 1), text })) }
+    ];
+  };
+  const AccIcon = ({ k }) => k === "clues" ? /* @__PURE__ */ React2.createElement("span", { className: "esx-mk", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("i", { className: "esx-slip" })) : /* @__PURE__ */ React2.createElement("span", { className: "esx-mk acc-ic", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "square", strokeLinejoin: "miter" }, /* @__PURE__ */ React2.createElement("path", { d: ACC_IC[k] })));
+  const AccuseNotebook = ({ p }) => {
+    const g = React2.useMemo(() => accGroups(p), [p]);
+    const [open, setOpen] = React2.useState(null);
+    const [sel, setSel] = React2.useState(null);
+    const grp = g.find((x) => x.key === open);
+    const it = sel && grp && grp.items.find((x) => x.id === sel);
+    return /* @__PURE__ */ React2.createElement("section", { className: "dv4 esx-sheet acc-nb", "aria-label": "Notebook" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, "Notebook"), /* @__PURE__ */ React2.createElement("div", { className: "acc-tabs", role: "tablist", "data-open": grp ? "y" : "n" }, g.map((x) => /* @__PURE__ */ React2.createElement(
+      "button",
+      {
+        key: x.key,
+        type: "button",
+        role: "tab",
+        "aria-selected": open === x.key,
+        "aria-expanded": open === x.key,
+        disabled: !x.items.length,
+        "aria-label": x.head + (x.count === null ? "" : " " + x.items.length),
+        className: "acc-tab" + (open === x.key ? " is-open" : ""),
+        onClick: () => {
+          setOpen(open === x.key ? null : x.key);
+          setSel(null);
+        }
+      },
+      /* @__PURE__ */ React2.createElement("span", { className: "acc-tl" }, /* @__PURE__ */ React2.createElement(AccIcon, { k: x.key }), /* @__PURE__ */ React2.createElement("span", { className: "acc-tn" }, x.head)),
+      /* @__PURE__ */ React2.createElement("b", { className: "esx-num" }, x.count === null ? " " : x.items.length)
+    ))), /* @__PURE__ */ React2.createElement(SheetFold, { open: !!grp }, grp && /* @__PURE__ */ React2.createElement("div", { className: "acc-folder", role: "tabpanel", "aria-label": grp.head }, /* @__PURE__ */ React2.createElement("span", { className: "acc-fh" }, grp.head), /* @__PURE__ */ React2.createElement("div", { key: grp.key, className: "esx-chips esx-in" }, grp.items.map((x) => /* @__PURE__ */ React2.createElement("button", { key: x.id, type: "button", className: "esx-chip", "aria-expanded": sel === x.id, onClick: () => setSel(sel === x.id ? null : x.id) }, /* @__PURE__ */ React2.createElement("b", null, x.name)))), /* @__PURE__ */ React2.createElement(SheetFold, { open: !!it }, it && /* @__PURE__ */ React2.createElement("div", { key: it.id, className: "esx-read esx-in" }, /* @__PURE__ */ React2.createElement("span", { className: "esx-nm" }, /* @__PURE__ */ React2.createElement("b", null, it.name)), /* @__PURE__ */ React2.createElement("p", { className: "esx-tx" }, it.text))))));
+  };
+  const accSeed = (s) => {
+    let h = 2166136261;
+    for (const c of s) {
+      h ^= c.charCodeAt(0);
+      h = Math.imul(h, 16777619);
+    }
+    return () => {
+      h += 1831565813;
+      let t = h;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  };
+  const accSmooth = (p) => {
+    let d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i - 1] || p[i];
+      const b = p[i];
+      const c = p[i + 1];
+      const e = p[i + 2] || c;
+      d += " C" + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1)).join(" ");
+    }
+    return d;
+  };
+  const accRing = (L, T, R, B, r) => {
+    const cx = (L + R) / 2;
+    const cy = (T + B) / 2;
+    const rx = (R - L) / 2;
+    const ry = (B - T) / 2;
+    const tilt = (r() - 0.5) * 0.06;
+    const a0 = -2 + (r() - 0.5) * 0.4;
+    const p = [];
+    for (let i = 0; i <= 22; i++) {
+      const t = i / 22;
+      const a = a0 + Math.PI * 2.2 * t;
+      const f = 1 + (r() - 0.5) * 0.05 + 0.08 * (t - 0.5);
+      const x = Math.cos(a) * rx * f;
+      const y = Math.sin(a) * ry * f;
+      p.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]);
+    }
+    return accSmooth(p);
+  };
+  const accLine = (x1, x2, y, r) => {
+    const p = [];
+    const n = Math.max(2, Math.round((x2 - x1) / 30));
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      p.push([x1 + (x2 - x1) * t, y + 0.8 * (t - 0.5) + (r() - 0.5) * 1.2]);
+    }
+    return accSmooth(p);
+  };
+  const accRects = (el) => {
+    const g = document.createRange();
+    g.selectNodeContents(el.firstChild);
+    return [...g.getClientRects()].filter((q) => q.width > 1);
+  };
+  const accDraw = (host, ov) => {
+    const H = host.getBoundingClientRect();
+    let out = "";
+    host.querySelectorAll("[data-pen]").forEach((el) => {
+      const k = el.dataset.pen;
+      const r = accSeed(el.textContent + k);
+      const rs = accRects(el);
+      if (!rs.length) return;
+      const L = Math.min(...rs.map((q) => q.left)) - H.left;
+      const R = Math.max(...rs.map((q) => q.right)) - H.left;
+      const T = Math.min(...rs.map((q) => q.top)) - H.top;
+      const B = Math.max(...rs.map((q) => q.bottom)) - H.top;
+      const C = el.closest(".acc-col").getBoundingClientRect();
+      if (k !== "miss") out += '<path class="' + (k === "right" ? "g" : "a") + '" d="' + accRing(Math.max(L - 7, C.left - H.left - 5), T - 4, Math.min(R + 7, C.right - H.left + 5), B + 3, r) + '"/>';
+      else rs.forEach((q) => {
+        out += '<path class="g" d="' + accLine(q.left - H.left - 1, q.right - H.left + 1, q.bottom - H.top + 1, r) + '"/>';
+      });
+    });
+    ov.innerHTML = out;
+  };
+  const ACC_HEADS = ["Suspects", "Weapons", "Places"];
+  const AccuseBoard = ({ p }) => {
+    const host = React2.useRef(null);
+    const ov = React2.useRef(null);
+    React2.useLayoutEffect(() => {
+      const draw = () => host.current && accDraw(host.current, ov.current);
+      draw();
+      if (document.fonts) document.fonts.ready.then(draw);
+      const ro = new ResizeObserver(draw);
+      ro.observe(host.current);
+      return () => ro.disconnect();
+    }, [p]);
+    const mark = (k, name) => {
+      if (!p.pick) return null;
+      const mine = p.pick[k] === name;
+      const t = p.cs.truth[k] === name;
+      return mine ? t ? "right" : "wrong" : t ? "miss" : null;
+    };
+    const say = { right: ", your pick, right", wrong: ", your pick, wrong", miss: ", the answer" };
+    return /* @__PURE__ */ React2.createElement("div", { className: "acc-bd", ref: host }, [p.cs.suspects, p.cs.weapons, p.cs.places].map((list, k) => /* @__PURE__ */ React2.createElement("div", { key: k, className: "acc-col" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, ACC_HEADS[k]), /* @__PURE__ */ React2.createElement("ul", null, list.map(([name]) => {
+      const m = mark(k, name);
+      return /* @__PURE__ */ React2.createElement("li", { key: name }, m ? /* @__PURE__ */ React2.createElement("span", { className: "acc-m", "data-pen": m }, name, /* @__PURE__ */ React2.createElement("span", { className: "acc-sr" }, say[m])) : name);
+    })))), /* @__PURE__ */ React2.createElement("svg", { className: "acc-ov", ref: ov, "aria-hidden": "true" }));
+  };
+  const AccuseCulprit = ({ p }) => p.live ? /* @__PURE__ */ React2.createElement("div", { className: "acc-case is-open" }, /* @__PURE__ */ React2.createElement("span", { className: "acc-tag" }, "Case open"), /* @__PURE__ */ React2.createElement("span", { className: "acc-blank" }), /* @__PURE__ */ React2.createElement("span", { className: "acc-blank is-s" })) : /* @__PURE__ */ React2.createElement("div", { className: "acc-case" }, /* @__PURE__ */ React2.createElement("span", { className: "acc-tag " + (p.right ? "is-ok" : "is-bad") }, p.right ? "Case closed" : "Case cold"), /* @__PURE__ */ React2.createElement("span", { className: "acc-name" }, p.cs.truth[0]), /* @__PURE__ */ React2.createElement("span", { className: "acc-sent" }, accWithWhere(p.cs)));
+  const AccuseHints = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "acc-hc" + (p.live ? " is-open" : "") }, /* @__PURE__ */ React2.createElement(CountFigure, { n: p.hints, of: 2 }));
+  const accPlay = (s) => ({ ...s.acc, r: accResult(s.acc), where: s.acc.cs ? accWithWhere(s.acc.cs) : null });
+  const AccuseSession = ({ s }) => {
+    const p = accPlay(s);
+    return /* @__PURE__ */ React2.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React2.createElement(AccuseNotebook, { p }), /* @__PURE__ */ React2.createElement(
+      SessionCard,
+      {
+        r: p.r,
+        className: "acc-card",
+        board: /* @__PURE__ */ React2.createElement(AccuseBoard, { p }),
+        rows: [["Hints", /* @__PURE__ */ React2.createElement(AccuseHints, { p })], ["The culprit", /* @__PURE__ */ React2.createElement(AccuseCulprit, { p })]]
+      }
+    ), s.lines.length > 0 && /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+  };
+  AccuseSession.read = accPlay;
+  AccuseSession.sample = {
+    kind: "puzzle",
+    gid: "mystery",
+    game: "Accuse",
+    art: "murder",
+    number: 64,
+    date: "Tuesday 6 October",
+    hints: 2,
+    live: false,
+    loss: true,
+    result: "Failed",
+    share: "Failed",
+    shareLines: ["Accuse No. 64 · failed · 2 hints 💡💡", "suspect ✗ · weapon ✓ · place ✓"],
+    lines: [
+      ["Hint", "Anneliese Berger was not in the games room."],
+      ["Hint", "Whoever carried the snow shovel was not in the great hall."],
+      ["Accusation", "Rick Dawson: Wrong", "the snow shovel: Right", "the cable car hut: Right"]
+    ],
+    acc: {
+      hints: 2,
+      pick: ["Rick Dawson", "Snow shovel", "Cable car hut"],
+      live: false,
+      right: false,
+      cs: {
+        no: 64,
+        // The deployed case's scene, word for word: the setting's description, then who the victim was (case-generator.ts).
+        scene: [{ id: "scene", name: "The scene", text: "An avalanche has blocked the only road down the mountain, and the guests are stuck at the Edelweiss Lodge until the snowploughs come. Klaus Berger had raised the prices, called in old debts and insulted every one of his guests at dinner." }],
+        suspects: [
+          ["Mr Piers Fairfax", "A land agent who wants to build a hotel where the lodge stands."],
+          ["Toby Lang", "A young instructor whose job depends on Berger’s mood."],
+          ["Anneliese Berger", "His wife, who wants a divorce he refuses to give."],
+          ["Rick Dawson", "A champion skier whose medal Berger said was won by cheating."]
+        ],
+        weapons: [
+          ["Hunting knife", "With a short, sharp blade."],
+          ["Bottle of schnapps", "Strong, and nearly full."],
+          ["Snow shovel", "Steel-edged."],
+          ["Climbing rope", "Red, and very strong."]
+        ],
+        places: [
+          ["Great hall", "Antlers over a stone fireplace."],
+          ["Games room", "A dartboard and a chess table."],
+          ["Cable car hut", "A cold hut at the top of the lift."],
+          ["Cellar bar", "Low, warm and full of pipe smoke."]
+        ],
+        clues: [
+          "Whoever carried the snow shovel was not in the games room.",
+          "The killer was in the cable car hut.",
+          "Anneliese Berger was not in the great hall.",
+          "Anneliese Berger carried the snow shovel.",
+          "Rick Dawson was in the cellar bar."
+        ],
+        hints: ["Anneliese Berger was not in the games room.", "Whoever carried the snow shovel was not in the great hall."],
+        truth: ["Anneliese Berger", "Snow shovel", "Cable car hut"]
+      }
+    }
+  };
   const wdScore = (word, answer) => {
     const w = word.split("");
     const a = answer.split("");
@@ -867,6 +1096,78 @@
       ["Guess 2", "SLATE", "S is in place", "L and T are in the word", "A and E are not in the word"],
       ["Hint", "Letter 2 is T."],
       ["Guess 3", "STILL", "Every letter is in place"]
+    ]
+  };
+  const whKm = (km) => km.toLocaleString("en-GB") + " km";
+  const whDist = (km) => km === null ? "Found" : km === 0 ? "Border" : whKm(km);
+  const whBand = (km) => km === null ? "found" : km >= 1e3 ? "far" : km >= 100 ? "mid" : "near";
+  const WH_POINTS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
+  const whRead = (s) => {
+    const g = [];
+    let hint = null;
+    let answer = null;
+    (s.lines || []).forEach((l) => {
+      if (/^Guess/.test(l[0])) {
+        const km = /^Found/.test(l[2]) ? null : /^Shares/.test(l[2]) ? 0 : Number(l[2].split(" ")[0].replace(/,/g, ""));
+        g.push({ n: g.length + 1, c: l[1], km, band: whBand(km), dist: whDist(km) });
+      } else if (l[0] === "Hint") {
+        const m = /lies (\S+) of (.+)$/.exec(l[1]);
+        if (m) hint = { dir: m[1], from: m[2], after: g.length };
+      } else if (l[0] === "Answer") answer = l[1];
+    });
+    const live = !!s.live;
+    const lost = !live && answer !== null;
+    const r = live ? { tone: "live", word: "In progress" } : lost ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
+    return { g, hint, answer: lost ? answer : g.length ? g[g.length - 1].c : null, live, lost, r };
+  };
+  const whSay = (p) => p.hint ? p.hint.dir[0].toUpperCase() + p.hint.dir.slice(1) + " of " + p.hint.from : p.live ? "Not used yet" : "No hint";
+  const WhereLog = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "wh-log" }, /* @__PURE__ */ React2.createElement("div", { className: "wh-line is-head" }, /* @__PURE__ */ React2.createElement("span", null, "Guess"), /* @__PURE__ */ React2.createElement("span", null, "Country"), /* @__PURE__ */ React2.createElement("span", null, "Distance")), p.g.map((g) => /* @__PURE__ */ React2.createElement("div", { key: g.n, className: "wh-line is-" + g.band }, /* @__PURE__ */ React2.createElement("span", { className: "wh-n" }, g.n), /* @__PURE__ */ React2.createElement("b", null, g.c), /* @__PURE__ */ React2.createElement("span", { className: "wh-km" }, g.dist))));
+  const WhereGlobe = ({ p }) => {
+    const c = 60;
+    const R = 52;
+    const lon = [-90, -60, -30, 0, 30, 60, 90].map((d) => d * Math.PI / 180);
+    const down = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l < 0 ? 0 : 1) + " " + c + " " + (c + R);
+    const up = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l > 0 ? 0 : 1) + " " + c + " " + (c - R);
+    return /* @__PURE__ */ React2.createElement("div", { className: "wh-globe" + (p.g.length ? "" : " is-none"), role: "img", "aria-label": p.g.length + " of six guesses" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5].map((i) => /* @__PURE__ */ React2.createElement("path", { key: i, className: i < p.g.length ? "is-" + p.g[i].band : "is-spare", d: "M " + c + " " + (c - R) + " " + down(lon[i]) + " " + up(lon[i + 1]) + " Z" })), /* @__PURE__ */ React2.createElement("line", { x1: c - R, y1: c, x2: c + R, y2: c, className: "wh-g-eq" }), /* @__PURE__ */ React2.createElement("circle", { cx: c, cy: c, r: R, className: "wh-g-rim" })), /* @__PURE__ */ React2.createElement("span", { className: "wh-say" }, p.g.length, " of 6"));
+  };
+  const WhereChart = ({ p }) => {
+    const h = p.hint;
+    const a = h ? (WH_POINTS.indexOf(h.dir) * 45 - 90) * Math.PI / 180 : 0;
+    const c = 60;
+    const L = 44;
+    return /* @__PURE__ */ React2.createElement("div", { className: "wh-chart" + (h ? "" : " is-none"), role: "img", "aria-label": h ? "Hint: the country lies " + h.dir + " of " + h.from : whSay(p) }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("rect", { x: "8", y: "8", width: "104", height: "104", className: "wh-ch-box" }), [34, 60, 86].map((v) => /* @__PURE__ */ React2.createElement("g", { key: v }, /* @__PURE__ */ React2.createElement("line", { x1: v, y1: "8", x2: v, y2: "112", className: "wh-ch-grid" }), /* @__PURE__ */ React2.createElement("line", { x1: "8", y1: v, x2: "112", y2: v, className: "wh-ch-grid" }))), /* @__PURE__ */ React2.createElement("text", { x: "60", y: "22", className: "wh-ch-n" }, "N"), h && /* @__PURE__ */ React2.createElement("line", { x1: c, y1: c, x2: c + Math.cos(a) * L, y2: c + Math.sin(a) * L, className: "wh-ch-bear" }), h && /* @__PURE__ */ React2.createElement("circle", { cx: c + Math.cos(a) * L, cy: c + Math.sin(a) * L, r: "4", className: "wh-ch-end" }), /* @__PURE__ */ React2.createElement("circle", { cx: c, cy: c, r: "5", className: "wh-ch-from" })), /* @__PURE__ */ React2.createElement("span", { className: "wh-say" }, whSay(p)));
+  };
+  const WhereSession = ({ s }) => {
+    const p = whRead(s);
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+      SessionCard,
+      {
+        r: p.r,
+        className: "wh-card",
+        board: /* @__PURE__ */ React2.createElement(WhereLog, { p }),
+        rows: [["Guesses", /* @__PURE__ */ React2.createElement(WhereGlobe, { p })], ["Hint", /* @__PURE__ */ React2.createElement(WhereChart, { p })]],
+        last: p.lost && /* @__PURE__ */ React2.createElement("div", { className: "wh-a" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, "The country"), /* @__PURE__ */ React2.createElement("b", null, p.answer))
+      }
+    ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+  };
+  WhereSession.read = whRead;
+  WhereSession.sample = {
+    kind: "puzzle",
+    gid: "where",
+    game: "Where",
+    art: "where",
+    number: 21,
+    hints: 1,
+    result: "Found in 3 of 6",
+    date: "Tuesday 6 October",
+    figures: ["3 of 6 guesses", "1 hint"],
+    share: "Found in 3 of 6",
+    shareLines: ["Where No. 21 · found in 3 of 6 · 1 hint", "○ ● ◉"],
+    lines: [
+      ["Guess 1", "Spain", "1,110 km from the hidden country, border to border"],
+      ["Guess 2", "Poland", "80 km from the hidden country, border to border"],
+      ["Hint", "The hidden country lies south of Poland"],
+      ["Guess 3", "Hungary", "Found it"]
     ]
   };
   function Card({ title, action, children, className = "", style, href, onClick, label, chevron = true }) {
@@ -1286,6 +1587,11 @@
   ns.Icon = Icon;
   ns.ChatPlayback = ChatPlayback;
   ns.SpeechBubble = SpeechBubble;
+  ns.AccuseNotebook = AccuseNotebook;
+  ns.AccuseBoard = AccuseBoard;
+  ns.AccuseCulprit = AccuseCulprit;
+  ns.AccuseHints = AccuseHints;
+  ns.AccuseSession = AccuseSession;
   ns.GuessRow = GuessRow;
   ns.GuessHint = GuessHint;
   ns.GuessBoard = GuessBoard;
@@ -1293,8 +1599,14 @@
   ns.GuessPlaces = GuessPlaces;
   ns.GuessAnswer = GuessAnswer;
   ns.GuessSession = GuessSession;
+  ns.CountFigure = CountFigure;
   ns.SessionCard = SessionCard;
   ns.SessionMoves = SessionMoves;
+  ns.SheetFold = SheetFold;
+  ns.WhereLog = WhereLog;
+  ns.WhereGlobe = WhereGlobe;
+  ns.WhereChart = WhereChart;
+  ns.WhereSession = WhereSession;
   ns.Card = Card;
   ns.Heading = Heading;
   ns.CardRow = CardRow;

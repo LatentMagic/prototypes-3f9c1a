@@ -1,6 +1,40 @@
-/* Accuse's session page (app/gs-accuse.jsx). The notebook is Escape's sheet (.dv4 .esx-sheet, gs-escape-sheet.css) and the card is
-   the session card (.gs-sc, the design system's session-card.css), so this file is imported after both. The now card (gs-accuse-now.css) reuses the
-   panel's two cards (.acc-hc, .acc-case). */
+/* Accuse's session parts (accuse.jsx): the case notebook, the board of cards with pen marks, and the Hints and culprit cards in the
+   session card's panel (shared/session-card.css, imported before this file). Moved from canon's gs-accuse.css as it was. The now card
+   (canon's gs-accuse-now.css) reuses .acc-hc and .acc-case. */
+
+/* ---- The sheet the notebook is: the sheet surface (.dv4) and its chips and reader (.esx-*). Moved from canon's gs-delve.css and
+   gs-escape-sheet.css; Escape's and Delve's sheets in canon draw from the same rules. ---- */
+.dv4-lay { display: grid; gap: var(--gs-sec-gap, 16px); min-width: 0; }
+.dv4 { container: dv4 / inline-size; display: grid; gap: 16px; align-content: start; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
+@container gs (min-width: 720px) {
+  .dv4 { padding: 24px; }
+}
+.esx-sheet { position: relative; gap: 0; padding: 12px 16px; }
+.esx-mk { flex: none; display: grid; place-items: center; width: 16px; height: 16px; }
+.esx-slip { position: relative; display: block; width: 14px; height: 14px; background: var(--off-white); }
+.esx-slip::before, .esx-slip::after { content: ''; position: absolute; left: 2px; right: 2px; height: 1.5px; background: var(--card); }
+.esx-slip::before { top: 4px; }
+.esx-slip::after { top: 8px; }
+.esx-read { display: grid; gap: 6px; margin-top: 12px; padding: 12px; background: var(--page); }
+.esx-nm { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.esx-sheet .esx-nm > b { font: 600 14px/1.3 var(--font-text); color: var(--text); }
+.esx-tx { margin: 0; font: 400 16px/1.5 var(--font-text); color: var(--text); }
+.esx-chip:is(button) { background: none; border: 1px solid var(--control-edge); color: var(--text); cursor: pointer; transition: background var(--time-swap) var(--ease), border-color var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
+.esx-chip:is(button):active:active { transform: scale(var(--press-scale)); }
+@media (hover: hover) { .esx-chip:is(button):hover:hover { background: color-mix(in srgb, var(--text) 6%, transparent); } }
+.esx-chip[aria-expanded="true"][aria-expanded="true"] { border-color: var(--off-white); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.esx-sheet button:focus-visible { outline: 2px solid var(--off-white); outline-offset: 2px; }
+.esx-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+@container dv4 (max-width: 480px) { .esx-sheet .esx-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.esx-chip { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; height: 52px; overflow: hidden; padding: 8px 10px 8px 8px; font: 600 14px/1.2 var(--font-text); text-align: left; }
+.esx-sheet .esx-chip > b { font: inherit; min-width: 0; overflow-wrap: break-word; }
+.esx-num { align-self: center; justify-self: center; font-family: var(--font-heading); font-weight: 700; color: var(--text); font-size: var(--size-page-title); line-height: 34px; height: 34px; white-space: nowrap; }
+.esx-num i { font-style: normal; color: var(--muted); font-size: 60%; }
+@media (prefers-reduced-motion: reduce) {
+  .esx-chip { transition: none; }
+}
+
+
 .acc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---- Notebook: folder tabs. The open tab is the folder's own colour and runs into it (no rule between), so the tab and the
@@ -54,7 +88,8 @@
    one-line name sits centred in its row. Subgrid: the columns and their lists share the board's five row tracks. */
 .acc-bd { grid-template-rows: repeat(5, auto); }
 .acc-col { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
-.acc-bd ul { display: grid; grid-row: span 4; grid-template-rows: subgrid; list-style: none; margin: 8px 0 0; padding: 0; }
+/* scoped by .acc-col so the list keeps its margin over a host page's own ul rule loaded after this file (canon's .gs-root ul). */
+.acc-bd .acc-col ul { display: grid; grid-row: span 4; grid-template-rows: subgrid; list-style: none; margin: 8px 0 0; padding: 0; }
 .acc-bd li { display: flex; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); font: 400 16px/1.3 var(--font-text); color: var(--text); }
 .acc-bd li:first-child { border-top: 1px solid var(--line); }
 /* the board's ruled rows already end in a line, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css):
