@@ -1,0 +1,7 @@
+import React from 'react';
+// Height open and shut by grid rows (0fr to 1fr), the system's dropdown motion; it keeps its last content while it shuts.
+// Styles: sheet-fold.css.
+export const SheetFold = ({ open, children }) => {
+  const kept = React.useRef(null); if (open) kept.current = children;
+  return <div className={'esx-fold' + (open ? ' is-open' : '')}><div>{open ? children : kept.current}</div></div>;
+};

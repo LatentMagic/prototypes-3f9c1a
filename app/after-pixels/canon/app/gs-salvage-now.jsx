@@ -5,10 +5,10 @@
 // (gs-salvage.jsx). PzNow (gs-pass-library.jsx) shows it for Salvage. Styles: app/gs-salvage-now.css.
 // ============================================================================
 import React from 'react';
-import { useGs, GS_SESSIONS } from './gs-data.jsx';
+import { useGs, GS_SESSIONS, DS } from './gs-data.jsx';
 import { LbNowCard } from './gs-library.jsx';
 import { edList } from './gs-history.jsx';
-import { SLV_WRECKS, SLV_DIVES, SLV_ALL, SLV_PLAYS, SLV_RESULT, SLV_ST, ICON } from './gs-salvage.jsx';
+import { SLV_WRECKS, SLV_DIVES, SLV_ALL, SLV_PLAYS, SLV_RESULT } from './gs-salvage.jsx';
 
 // A hull in ninths of a square, as the session page draws one (the pill inset 1/9 each side), so it is never stretched: raised, a faint
 // outlined pill with a disc for every square; otherwise dashed with a disc for each square already hit, filled from the left.
@@ -38,7 +38,7 @@ const SvnHull = ({ w, p }) => {
 const SvnTools = ({ p }) => (
   <ul className="svn-tools" aria-hidden="true">{SLV_ALL.map((k) => (
     <li key={k} className={'slv-tool t-' + k + (p.tools[k] ? ' is-used' : '')}>
-      <span className="slv-bx"><svg viewBox="0 0 24 24" aria-hidden="true" {...SLV_ST}>{ICON[k]}</svg></span>
+      <span className="slv-bx">{DS.SalvageSession.toolIcon(k)}</span>
     </li>))}</ul>);
 
 const SvnPic = ({ p }) => {

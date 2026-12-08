@@ -6,3 +6,15 @@
 @import url("tokens/effects.css");
 @import url("tokens/base.css");
 @import url("components/components.css");
+@import url("components/session/shared/session-card.css");
+@import url("components/session/shared/count-figure.css");
+@import url("components/session/shared/sheet-fold.css");
+@import url("components/session/shared/session-result.css");
+@import url("components/session/guess.css");
+@import url("components/session/shared/sheet-surface.css");
+@import url("components/session/accuse.css");
+@import url("components/session/where.css");
+@import url("components/session/chain.css");
+@import url("components/session/common.css");
+@import url("components/session/salvage.css");
+@import url("components/session/delve.css");

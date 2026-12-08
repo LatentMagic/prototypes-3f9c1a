@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- The five shapes of the share card's spatter (apps/mcp-games-web/share-card/og.html), at their deployed places on the 1200x630 card. Sharp squares and one circle, as in the mark; no ground. -->
+  <rect x="70" y="150" width="120" height="120" fill="#4cc38a"/>
+  <rect x="70" y="300" width="120" height="120" fill="#4cc38a"/>
+  <rect x="-40" y="450" width="120" height="120" fill="#2c5a44"/>
+  <circle cx="1075" cy="175" r="65" fill="#d66847"/>
+  <rect x="1010" y="330" width="110" height="110" fill="#346f52"/>
+</svg>

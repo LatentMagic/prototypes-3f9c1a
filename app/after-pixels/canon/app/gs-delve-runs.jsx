@@ -1,12 +1,11 @@
 // ============================================================================
 // After Pixels — Delve's long and detailed sample runs, for the session page and the Now card at their worst (hard states):
 // a 20-stop and a 25-stop route with returns, a run that earns all five key moments (one roll earning two), a fight in progress and a fight lost.
-// Each run is written as dice and turned into the record's lines, plus `detail` (the bonuses named, the damage roll, the foe's bonus) that app/gs-delve.jsx reads by roll number, by app/gs-delve-record.jsx.
+// Each run is written as dice and turned into the record's lines, plus `detail` (the bonuses named, the damage roll, the foe's bonus) that the design system's DelveSession reads by roll number; the recorder is the design system's (DelveSession.recorder).
 // SAMPLE: the dice and damage faces below; every bonus, grade, damage and health follows from the game's rules there.
 // Loads after app/gs-delve.jsx, whose sessions it copies.
 // ============================================================================
-import { GS_SESSIONS, GS_DV_TURNCOAT } from './gs-data.jsx';
-import { dlRecorder, dlRecord, dlFigures } from './gs-delve-record.jsx';
+import { GS_SESSIONS, GS_DV_TURNCOAT, dlRecorder, dlRecord, dlFigures } from './gs-data.jsx';
 
 // Seeded dice, so the long runs are the same every load.
 const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };

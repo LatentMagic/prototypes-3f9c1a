@@ -13,7 +13,7 @@ import React from 'react';
 import { useGs, GS_GAMES, DS, gsLink, GS_SESSIONS, GS_ED_SIDS, gsEdPick, gsStartsOver, gsSessDate, gsFresh, GS_BARROW_CREDIT, gsLiveSid, gsBegunId } from './gs-data.jsx';
 import { GsNotFound } from './gs-site.jsx';
 import { GsCover } from './gs-parts.jsx';
-import { GsGap, gsOr } from './gs-game.jsx';
+import { GsGap } from './gs-game.jsx';
 import { lbCopy, LbBackTo } from './gs-library.jsx';
 import { PZ } from './gs-puzzles-library.jsx';
 import { gsSessEd } from './gs-connect.jsx';
@@ -86,32 +86,6 @@ export const GsSharePopup = ({ open, onClose, lines, linkOnly }) => {
   );
 };
 
-// The session card a daily puzzle's body is built on (Guess's, Where's, Chain's): the result statement top left; below it the game's
-// board, and beside it a panel ruled off at its left, a captioned figure per row (Guesses, Hint) and an optional last row (the
-// answer on a loss). Phone: the result, the board, then the figures side by side under a rule. Styles: app/gs-sess-card.css.
-export const GsSessCard = ({ r, board, rows, last, className = '', style }) => (
-  <section className={'dv2 gs-sc ' + className} style={style} aria-label="How it went">
-    {r && <div className="dv7r-band"><h2 className={'dv7r-word is-' + r.tone}>{r.word}</h2></div>}
-    <div className="gs-sc-duo">
-      <div className="gs-sc-board">{board}</div>
-      <div className="gs-sc-panel">
-        {rows.map(([cap, fig]) => <div key={cap} className="gs-sc-row"><span className="gs-sc-cap">{cap}</span>{fig}</div>)}
-        {last}
-      </div>
-    </div>
-  </section>);
-
-// Every move: the game's list as the design system's MoveList, closed, below the game's own section; the same for every game.
-export const GsMoves = ({ s }) => (
-  <section className="gs-moves">
-    <DS.Disclosure title={'Every move (' + s.lines.length + ')'}>
-      <DS.MoveList label="Every move">
-        {s.lines.map((l, i) => <DS.MoveRow key={i} label={l[0]} parts={l.slice(1)} />)}
-      </DS.MoveList>
-    </DS.Disclosure>
-  </section>
-);
-
 // ---- The one session head. A game supplies data only: its name, its edition's name or number, the day played, its art, which actions apply. ----
 // The label's game name.
 const gsHeadGame = (s) => (s.gid && GS_GAMES[s.gid] ? GS_GAMES[s.gid].name : s.game);
@@ -130,13 +104,6 @@ const GsSessHead = ({ art, label, title, actions, replay }) => (
       <h1 className="gs-h1 gs-sess-title">{title}</h1>
       {actions && <div className="gs-sess-acts">{actions}</div>}
     </div>
-  </section>
-);
-// The result and figures a head does not carry: a game with no body of its own tells them here, under the head.
-export const GsSessResult = ({ s, title }) => (
-  <section className="gs-stack-md" style={{ justifyItems: 'start' }}>
-    <h2 className="mcp-t-sec">{gsOr(s.result)}</h2>
-    {(s.figures || []).filter((f) => f !== title).length > 0 && <div className="gs-figs">{s.figures.filter((f) => f !== title).map((f, i) => <span key={i} className="gs-fig">{gsOr(f)}</span>)}</div>}
   </section>
 );
 
@@ -200,7 +167,7 @@ const GsSessionRecord = () => {
   const back = s.gid && <div className="gs-wrap gs-backbar" style={{ paddingTop: 24 }}><LbBackTo gid={s.gid} /></div>;
   // A game's own session body: GS_SESSION_BODY[gid] draws its part under the shared head (Escape's: app/gs-escape.jsx), result included.
   // A game without one shows the result and the closed list.
-  const list = s.lines.length > 0 ? <GsMoves s={s} /> : null;
+  const list = s.lines.length > 0 ? <DS.SessionMoves s={s} /> : null;
   const Body = GS_SESSION_BODY && GS_SESSION_BODY[s.gid];
   const body = Body ? <Body s={s} sid={sid} /> : list;
   const title = gsHeadTitle(s, ed);
@@ -214,7 +181,7 @@ const GsSessionRecord = () => {
           : s.live ? <DS.Button onClick={() => gs.play(s.game, sid)}>Play</DS.Button>
           : <>{again}{text && <DS.Button onClick={() => setShare(true)}>Share</DS.Button>}</>
       } />
-      {!Body && <GsSessResult s={s} title={title} />}
+      {!Body && <DS.SessionResult s={s} title={title} />}
 
       {body}
 

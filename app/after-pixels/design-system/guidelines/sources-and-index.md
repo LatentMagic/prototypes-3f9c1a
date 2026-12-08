@@ -28,7 +28,9 @@
 - `guidelines/game-art-motion.md`: game art motion, when art moves, hover surface, touch, and the describe-then-draw rule for art in each frame shape. The three pieces in it are examples.
 - `assets/logo.svg` (mark) and `assets/logo/` (PNG 16, 32, 180, 512, 1024), supplied by the owner.
 - `assets/shapes/`: the shape set (currentColor fills).
-- `assets/icons/{line,ui}/`, `assets/covers/`, `assets/shape-blocks/`: SVGs extracted from the hand-off.
+- `assets/icons/{line,ui}/`, `assets/covers/{daily-puzzles,dungeon-quest,weekly-interrogation}.svg`, `assets/shape-blocks/`: SVGs extracted from the hand-off.
+- `assets/covers/{guess,accuse,where,salvage,chain,common,delve}.svg`: the seven live games' still covers, copied byte for byte from the monorepo's `libs/mcp-games/frontend/shared/ui/src/assets/covers/`. A change to one is made there, then copied here.
+- `assets/spatter/share-card-spatter.svg`: the share card's five spatter shapes at their deployed places on the 1200x630 card, drawn from `apps/mcp-games-web/share-card/og.html`.
 - `SKILL.md`, `thumbnail.html`.
 
 Component inventory = every piece the hand-off's design-system.html defines. **Intentional additions:** `Icon` (wrapper so the hand-off's glyphs are reusable), `Heading` (the three heading sizes as one component), `ButtonPair` (the hand-off's `.pair` layout), `Menu` (the menu kind of overlay, added 2026-10-08 for the cross-app overlay rule), `PageGrid` and `ListRow`/`RowList` (2026-10-08, lifted from the Casebook library page review, option 16).

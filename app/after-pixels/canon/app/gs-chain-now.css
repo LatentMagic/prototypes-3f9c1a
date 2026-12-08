@@ -1,5 +1,5 @@
 /* Chain's now card on its library game page (app/gs-chain-now.jsx): Today's link, in the session page's tiles, joints and links
-   (gs-chain.css) and on Guess's tiles (gs-word.css: .wd-t, --wd-dash). */
+   (the design system's session/chain.css) and on Guess's tiles (the design system's session/guess.css: .wd-t, --wd-dash). */
 
 /* The card: the body takes the spare height above the pinned action row, and the picture centres in it, full width, in its own
    band under the head; nothing stretches the card. */

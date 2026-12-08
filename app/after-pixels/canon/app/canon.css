@@ -2,8 +2,7 @@
 @import '../../design-system/styles.css';
 
 /* The product's stylesheets, in the order index.html used to link them: a later file wins a tie, so this order is the cascade. */
-@import './gs-delve.css';
-@import './gs-sess-card.css';
+@import './gs-delve-now.css';
 @import './aids.css';
 @import './gs-shell.css';
 @import './gs-player.css';
@@ -23,10 +22,7 @@
 @import './gs-where.css';
 @import './fit.css';
 @import './playground.css';
-@import './gs-chain.css';
 @import './gs-chain-now.css';
 @import './gs-common.css';
-@import './gs-salvage.css';
 @import './gs-salvage-now.css';
-@import './gs-accuse.css';
 @import './gs-accuse-now.css';

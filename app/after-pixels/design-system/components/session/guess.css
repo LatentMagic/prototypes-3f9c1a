@@ -1,0 +1,91 @@
+/* Guess's session parts (guess.jsx): the board, its tiles and hint row, and the ring, places and answer in the session card's
+   panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash. */
+
+/* ---- Guess (1236): the session page's board and cover (guess.jsx) ---- */
+/* Tiles are square. Phone: from the column's width (page and card padding, the number gutters out), up to 64px. From 640px:
+   from the window's height, so the hard play fits under the head on a laptop, 56 to 72px. */
+.wd-board { display: grid; gap: var(--g); justify-content: center; }
+.wd-row { display: grid; grid-template-columns: repeat(5, var(--t)); gap: var(--g); }
+.wd-t { box-sizing: border-box; display: grid; place-items: center; width: var(--t); height: var(--t); font: 700 calc(var(--t) * .5)/1 var(--font-heading); text-transform: uppercase; }
+/* Tile colours, ruled 2026-10-27; every letter meets AA on its tile or the card. */
+.wd-t.is-hit { background: #4CC38A; color: #08140E; }
+.wd-t.is-near { background: #E5A63B; color: #1B1917; }
+.wd-t.is-miss { border: 2px solid #918B80; color: #ABA79E; }
+.wd-t.is-empty { border: 2px solid #746E65; }
+/* the hint's dashed edge is drawn, not a dashed border: iPhone Safari drops the side dashes of a 1.5px dashed border on
+   a small box, leaving only the top and bottom (Joe, 2026-10-30). 1.5px dashes 4px long, 3px apart, on all four sides. */
+:root { --wd-dash:
+  linear-gradient(90deg, #918B80 4px, transparent 0) top / 7px 1.5px repeat-x,
+  linear-gradient(90deg, #918B80 4px, transparent 0) bottom / 7px 1.5px repeat-x,
+  linear-gradient(180deg, #918B80 4px, transparent 0) left / 1.5px 7px repeat-y,
+  linear-gradient(180deg, #918B80 4px, transparent 0) right / 1.5px 7px repeat-y; }
+/* The hint row, from the owner's reference (2026-10-28): half a tile high (at least 40px), a dashed off-white edge, the letter
+   at the left and "Hint" at the right; dotted marks across the rest of the row. */
+.wd-hrow { display: flex; align-items: center; gap: var(--g); width: calc(5 * var(--t) + 4 * var(--g)); height: max(40px, calc(var(--t) * .5)); }
+/* The columns either side of the hint stay empty: no marks, which clashed with the hint's dashed edge (owner, 2026-10-28). */
+.wd-dots { flex: 1 1 0; min-width: 0; }
+.wd-dots.is-l { flex: none; width: calc(var(--p) * (var(--t) + var(--g)) - var(--g)); }
+/* The hint in the grey of a letter not in the word (owner, 2026-10-28). */
+.wd-t.is-hint { flex: none; width: var(--t); height: 100%; background: var(--wd-dash); color: #ABA79E; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(clamp(4px, calc(var(--t) * .09), 10px) + 2px);
+  font: 700 clamp(16px, calc(var(--t) * .3), 20px)/1 var(--font-heading); }
+/* the hint stays one tile wide at every tile size; its padding, letter and "Hint" scale with the tile so both always fit. */
+.wd-t.is-hint::after { content: 'Hint'; font: 600 clamp(10px, calc(var(--t) * .16), 13px)/1 var(--font-text); letter-spacing: .04em; text-transform: uppercase; }
+/* on a phone the hint row is .7 of a tile high (at least 34px), so it stays a rectangle now the number gutters make the tiles
+   smaller (about 49px at 390px wide); the letter sits over "Hint". */
+@container gs (max-width: 639px) { .wd-hrow { height: max(34px, calc(var(--t) * .7)); } .wd-t.is-hint { flex-direction: column; justify-content: center; gap: 1px; padding: 0; font-size: 16px; } .wd-t.is-hint::after { font-size: 10px; } }
+/* Each row's number in a gutter at its left (the hint row's is empty), mirrored by an empty gutter at the right so the tiles
+   stay centred while the board has the card to itself. */
+.wd-nrow { display: grid; grid-template-columns: 20px auto 20px; align-items: center; gap: 8px; font: 600 13px/1 var(--font-text); }
+.wd-n { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+@container gs (min-width: 640px) {
+  .wd-nrow { grid-template-columns: 24px auto 24px; gap: 12px; font-size: 14px; }
+}
+/* from 900px the result sits to the right of the board, centred on its height, so the card is wide rather than tall.
+   Beside it the numbers' mirrored gutter goes, and the number column is exactly one digit wide (1ch in the numbers' own
+   font) on every row, the hint row's empty one included, so the card hugs the numbers and the hint stays in its columns. */
+@container gs (min-width: 900px) {
+  .wd-nrow { grid-template-columns: 1ch auto; } .wd-nrow > span:last-child { display: none; }
+}
+/* ---- Guess's session card (guess.jsx GuessSession, on the shared SessionCard, shared/session-card.css). ---- */
+/* The ring: 104px, 128px from a 672px card. */
+.wd-ring { position: relative; width: 104px; height: 104px; }
+.wd-ring svg { display: block; width: 100%; height: 100%; }
+.wd-ring circle { fill: none; stroke-width: 12; stroke: var(--line); }
+.wd-ring circle.is-used { stroke: #918B80; }
+.wd-ring circle.is-win { stroke: var(--success); }
+.wd-ring circle.is-lost { stroke: var(--warning); }
+.wd-ring-n { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; }
+/* scoped by .wd-ring so the number keeps its weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
+.wd-ring .wd-ring-n b { font: 700 36px/1 var(--font-heading); color: var(--text); }
+@container dv2 (min-width: 672px) { .wd-ring { width: 128px; height: 128px; } .wd-ring .wd-ring-n b { font-size: 44px; } }
+/* The hint among five places: 30px squares, 36px from a 672px card. */
+.wd-places { --pt: 30px; display: grid; justify-items: center; gap: 10px; }
+.wd-places-row { display: flex; gap: 4px; }
+.wd-place { box-sizing: border-box; width: var(--pt); height: var(--pt); display: grid; place-items: center; background: var(--line); }
+.wd-place.is-hint { background: var(--wd-dash); color: #ABA79E; font: 700 calc(var(--pt) * .5)/1 var(--font-heading); }
+.wd-places-note { font: 600 13px/1.2 var(--font-text); color: var(--muted); }
+/* where the five places do not fit, the hint shows its own square alone, as on the now card, and nothing runs past the
+   card's edge. On a phone the five (166px) show while the Hint's half of the panel is at least 150px, spilling at most 8px into the card's padding. */
+.wd-place-one { display: none; }
+@container dv2 (max-width: 671.98px) {
+  .wd-card .gs-sc-row { container: wdhint / inline-size; width: 100%; }
+}
+@container wdhint (max-width: 149.98px) { .wd-places-row { display: none; } .wd-place-one { display: grid; } }
+/* beside the board (from a 672px card) the panel is as wide as its content, so the board, rule and panel centre as one
+   group, and its content always fits: the ring (128px), or on a loss the word, whose tiles are half the board's. Where the card
+   is too narrow for that, the board's tiles shrink below their size from the window's height (to about 63px at a 678px card,
+   57px on a loss). The five places (196px) show only where they fit beside the board at its full size (board 5 tiles + 104px,
+   64px, the rule and the panel's 65px, 196px); elsewhere the hint's square alone. */
+@container dv2 (min-width: 672px) {
+  .wd-card .gs-sc-duo { --t: min(clamp(56px, calc((100vh - 560px) / 5), 72px), calc((100cqi - 104px - 129px - 128px) / 5)); }
+  .wd-card:has(.wd-ans) .gs-sc-duo { --t: min(clamp(56px, calc((100vh - 560px) / 5), 72px), calc((100cqi - 104px - 129px - 128px) / 5), calc((100cqi - 104px - 129px - 16px) / 7.5)); }
+  .wd-places-row { display: none; } .wd-place-one { display: grid; }
+  .wd-places { --pt: 36px; }
+}
+@container dv2 (min-width: calc(5 * clamp(56px, (100vh - 560px) / 5, 72px) + 104px + 129px + 196px)) {
+  .wd-places-row { display: flex; } .wd-place-one { display: none; }
+}
+/* The word on a loss: tiles at half the board's, outlined in the ring's grey, the letters in the grey of a letter not in the word. */
+.wd-ans { display: grid; justify-items: center; gap: 8px; width: 100%; }
+.wd-ans-row { display: flex; gap: 4px; }
+.wd-ans-t { width: calc(var(--t) * .5); height: calc(var(--t) * .5); font-size: calc(var(--t) * .26); border: 1.5px solid #918B80; color: #ABA79E; }

@@ -1,23 +1,25 @@
 // ============================================================================
-// This file only generates sample data for the prototype; an engineer builds nothing from it. The platform's own engine is the source of every rule.
-// After Pixels — Delve's sample-run recorder: the dice of a play go in, its record comes out (lines, `detail`, hit points, threat, rolls).
+// This file only generates sample data; an engineer builds nothing from it. The platform's own engine is the source of every rule.
+// Delve's sample-run recorder: the dice of a play go in, its record comes out (lines, `detail`, hit points, threat, rolls).
 // Every sample run on the session page and the Now card is written as steps and turned into its record here, so the arithmetic is the engine's and never typed twice:
 // d20 + bonus = total, the grade against the target (a partial success starts 5 below it, a natural 20 always succeeds, a natural 1 always fails), a hit against the foe's armour class,
 // the damage roll (a critical hit rolls the die twice), the foe's health after each blow, the foe's roll back while it stands, the escalation die, hit points and threat.
+// It is reached as DelveSession.record, .recorder, .figures and .shareRow (delve.jsx),
+// which canon's sample plays and DelveSession.sample use.
 // SAMPLE: the dice and faces a run is given.
 // ============================================================================
 
 // A hero: the defence, the six stat modifiers, the skills the class is trained in, the attack stat, the weapon proficiency, the heavy attack and its bonus, the weapon's damage type
 // (hero-class.ts: the fighter and the rogue; Hal is a fighter).
 const FIGHTER = { defence: 16, stats: { Strength: 3, Dexterity: 1, Constitution: 2, Intelligence: 0, Wisdom: 0, Charisma: 0 }, trained: ['Athletics', 'Intimidation', 'Perception', 'Survival'], stat: 'Strength', abbr: 'STR', prof: 'Martial', heavyBonus: 2, type: 'Slashing' };
-export const DL_HERO_RULES = {
+const DL_HERO_RULES = {
   'Bryn the Fighter': { ...FIGHTER, heavy: 'Cleave' },
   'Hal the Woodcutter': { ...FIGHTER, heavy: 'Timberfall' },
   'Wren the Rogue': { defence: 14, stats: { Strength: 0, Dexterity: 3, Constitution: 1, Intelligence: 1, Wisdom: 0, Charisma: 2 }, trained: ['Stealth', 'Acrobatics', 'Sleight of Hand', 'Deception', 'Perception', 'Investigation', 'Persuasion'], stat: 'Dexterity', abbr: 'DEX', prof: 'Simple', heavy: 'Flurry', heavyBonus: 4, type: 'Piercing' },
 };
 // A foe by its room: its name, health, armour class (light 12, medium 14, heavy 16), attack bonus and damage die and modifier from its role (minion +2 d3+0, standard +3 d3+1, lieutenant +4 d3+1, boss +8 d3+1).
 // A band (members) is one foe with one member's health for each member; each member standing rolls its die when it hits.
-export const DL_FOE_RULES = {
+const DL_FOE_RULES = {
   'the warren': { name: 'The goblin sentries', short: 'Sentries', max: 10, members: 2, ac: 12, atk: 2, die: 3, mod: 0 },
   "snaggle's den": { name: 'Snaggle', short: 'Snaggle', max: 27, ac: 14, atk: 4, die: 3, mod: 1 },
   'the great hall': { name: 'The briar knight', short: 'The briar knight', max: 16, ac: 14, atk: 3, die: 3, mod: 1 },
@@ -25,8 +27,8 @@ export const DL_FOE_RULES = {
   'the shrine cavern': { name: 'Grizzletooth', short: 'Grizzletooth', max: 44, ac: 12, atk: 8, die: 3, mod: 1, phaseAt: 22 },
 };
 // A hazard: no foe and no roll back; a partial success costs its partial harm, a failure its harm and 1 threat (2 on a natural 1) (scene-game.ts foeOutcomeOf).
-export const DL_HAZARD_RULES = { 'the thorn stair': { harm: 2, partial: 2 } };
-export const dlSum = (mods) => mods.reduce((n, p) => n + (p[0] === '−' ? -p[1] : p[1]), 0);
+const DL_HAZARD_RULES = { 'the thorn stair': { harm: 2, partial: 2 } };
+const dlSum = (mods) => mods.reduce((n, p) => n + (p[0] === '−' ? -p[1] : p[1]), 0);
 const nat = (die) => (die === 20 ? 'Natural 20' : die === 1 ? 'Natural 1' : null);
 const sumText = (die, other, mods, vs) => { const net = dlSum(mods);
   return (other != null ? 'd20s ' + other + ' and ' + die + ', kept ' + die : 'd20 ' + die) + (net < 0 ? ' - ' : ' + ') + Math.abs(net) + ' = ' + (die + net) + ' vs ' + vs; };

@@ -1,0 +1,8 @@
+/* CountFigure (count-figure.jsx): a count as a figure. Salvage's haul and Accuse's hints card size it. */
+/* the number is scoped by its element (div.slv-big b) so it keeps its weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
+.slv-big { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
+div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
+.slv-big small { font: var(--type-small); color: var(--muted); margin-left: 2px; }
+@container dv2 (min-width: 672px) {
+  div.slv-big b { font-size: 44px; }
+}

@@ -18,7 +18,7 @@
 .es-res { display: flex; align-items: center; gap: 24px; min-width: 0; }
 .es-res > .es-od { margin-right: 20px; }
 .es-rest { display: grid; gap: 8px; min-width: 0; }
-/* the shared band (dv7r-*, gs-delve.css) in Escape's result: the word and the par line side by side, stacked under 560px as the shared band stacks. */
+/* the shared band (dv7r-*, the design system's session/shared/session-card.css) in Escape's result: the word and the par line side by side, stacked under 560px as the shared band stacks. */
 .es-rest .dv7r-line.is-over { color: var(--warning); }
 @container gs (max-width: 559.98px) {
   .es-rest .dv7r-band { flex-direction: column; align-items: flex-start; gap: 4px; }

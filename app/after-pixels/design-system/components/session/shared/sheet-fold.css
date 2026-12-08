@@ -1,0 +1,11 @@
+/* SheetFold (sheet-fold.jsx): a section that folds open and shut by grid rows, and the swap animation its contents use. */
+/* The system's dropdown: height by grid rows (0fr to 1fr) over 220ms, the transition always on the element so it runs. */
+.esx-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--time-dropdown) var(--ease), opacity var(--time-dropdown) var(--ease); }
+.esx-fold > div { overflow: hidden; min-height: 0; }
+.esx-fold.is-open { grid-template-rows: 1fr; opacity: 1; }
+@keyframes esx-in { from { opacity: 0; transform: translateY(6px); } }
+.esx-in { animation: esx-in var(--time-swap) var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .esx-fold { transition: none; }
+  .esx-in { animation: none; }
+}
