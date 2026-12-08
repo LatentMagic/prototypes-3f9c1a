@@ -62,7 +62,7 @@ Each route's component is imported into `main.jsx` from its file. Where that doe
 | Product page (`word`, `delve`, `escape`…) | `gpGame` in `gs-player.jsx` → `GsGamePage` in `gs-game.jsx` |
 | Library game page (the game's route, `page: 'record'`) | `GS_LIBRARY[id]`, set by the game's file: `gs-puzzles-library.jsx` (the daily puzzles and Escape), `gs-casebook.jsx`, `gs-delve-library.jsx`, `gs-hunter-library.jsx`, `gs-more-games.jsx`. `registerPassLibrary()` (`gs-pass-library.jsx`) then replaces the daily puzzles', Escape's, Casebook's and Delve's per the player's view, and adds the Barrow's. Card parts: `gs-library.jsx` |
 | Editions list (`page: 'record'`, `list: true`) | `gs-editions.jsx`, opened from `LbHead`'s link and routed in `gpGame` |
-| `session` | `gs-session.jsx`: the shared head (`GsSessHead`), then `GS_SESSION_BODY[gid]` (`gs-escape.jsx`, `gs-word.jsx`, `gs-delve.jsx`), else the result and `GsMoves` |
+| `session` | `gs-session.jsx`: the shared head (`GsSessHead`), then `GS_SESSION_BODY[gid]`, else `DS.SessionResult` and `DS.SessionMoves`. Escape's body is `gs-escape.jsx`; every other game's is its `DS.<Game>Session` (Guess, Accuse, Where, Chain, Salvage, Common, Delve), which the game's own file registers. Guess, Where, Chain and Common register it directly; Accuse (under the key `mystery`), Salvage and Delve register a small canon wrapper that renders it with props |
 </important>
 
 <important if="you are adding a route, or changing which routes show the top bar, play pop-up or demo bar">
@@ -70,7 +70,7 @@ A route in `GS_BARE` (`main.jsx`) shows no top bar, and a route in `GS_LISTING` 
 </important>
 
 <important if="you are changing a fact a screen shows, or who can play a game">
-Every fact a screen shows is held once and read from there, never retyped: in `gs-data.jsx`, or in the file that adds that game to `GS_GAMES` (`gs-where-chain-salvage.jsx`, `gs-more-games.jsx`). Who can play what is each game's `access` in `GS_GAMES`, derived by `gsAccess`. Each session's moves are `GS_SESSIONS[sid].lines`, all titled "Every move (N)" by `GsMoves` in `gs-session.jsx`, whatever the game.
+Every fact a screen shows is held once and read from there, never retyped: in `gs-data.jsx`, or in the file that adds that game to `GS_GAMES` (`gs-where-chain-salvage.jsx`, `gs-more-games.jsx`). Who can play what is each game's `access` in `GS_GAMES`, derived by `gsAccess`. Each session's moves are `GS_SESSIONS[sid].lines`, all titled "Every move (N)" by `DS.SessionMoves`, whatever the game.
 </important>
 
 <important if="you are touching a game's editions">
@@ -80,7 +80,8 @@ Every game has editions. Its word for one is `GS_GAMES[gid].ed`; its editions ar
 <important if="you are building or changing UI">
 Build from the design system's components (`DS.<Name>`) and canon's shared parts. Never build a one-off where one of these fits; if none does, say so in your report.
 - Design system: the list is in `../design-system/readme.md`; each component's use is in `../design-system/components/<group>/<Name>.prompt.md`; guidelines (layout, overlays, loading, and the values of the product, library game and session pages in `page-patterns.md`) are in `../design-system/guidelines/`. The look and voice are the monorepo's `wiki/projects/mcp-games/DESIGN.md`, and the UX standard is its `wiki/governance/standards/ux-principles.md`; read both there, since the design system keeps no copy and never restates their values.
-- Canon parts: `gs-parts.jsx` (covers, art, tags, cards, `GsStat`, top bar), `gs-site.jsx` (glyphs, spinners, `GsPart`, footer), `gs-session.jsx` (`GsMoves`, `GsSessCard` (the session card Guess's, Where's and Chain's bodies are built on: result, board, a panel of figures), share pop-up; `GsSessHead` and `GsSessResult` are used only inside it, so export one before reusing it), `gs-library.jsx` (`LbHead`, `LbResult`, `LbAch` and the other library card parts). A now card is built on `LbNowCard`, which draws the label, title, result and action row (`LbActions`); a game passes its data and its picture.
+- Canon parts: `gs-parts.jsx` (covers, art, tags, cards, `GsStat`, top bar), `gs-site.jsx` (glyphs, spinners, `GsPart`, footer), `gs-session.jsx` (the share pop-up and `GsSessHead`, which is used only inside that file, so export it before reusing it), `gs-library.jsx` (`LbHead`, `LbResult`, `LbAch` and the other library card parts). A now card is built on `LbNowCard`, which draws the label, title, result and action row (`LbActions`); a game passes its data and its picture.
+- The session page's card, moves, result and each game's body are design-system parts: `SessionCard`, `SessionMoves`, `SessionResult` and `<Game>Session`, with each game's own parts, in `../design-system/components/session/`. Their prompts are `<game>.prompt.md` there, and `shared/<part>.prompt.md` for the shared parts.
 - Changing a component is a design-system change: do it only when the brief asks.
 </important>
 
