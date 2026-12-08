@@ -2060,6 +2060,9 @@
     DelveSession.map = { col: DL_MAP_COL, gap: DL_MAP_GAP, inset: DL_MAP_INSET, few: DL_MAP_FEW };
     DelveSession.Die = DlDie;
     DelveSession.BackArrow = DlBackArrow;
+    DelveSession.groups = (c) => dlTabGroups(c, dlSlots(c));
+    DelveSession.sums = { atk: dlAtkSum, dmg: dlDmgSum, foeAtk: dlFoeAtkSum, foeDmg: dlFoeDmgSum };
+    DelveSession.meter = dlMeterOf;
     const DL_SAMPLE_TURNCOAT = "As the sentries come at you, a scrawny goblin chained to the wall behind them wrenches at his rusted staple, his back striped from the whip. It gives, and he scrambles free and turns on his masters with murder in his eyes.";
     const DL_SAMPLE_STEPS = [
       ["chk", "Wisdom", "Search the lock-keeper's niche", "Perception", 17, 15],

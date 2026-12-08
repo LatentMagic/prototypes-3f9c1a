@@ -503,6 +503,10 @@ DelveSession.useWidth = useDlWidth;
 DelveSession.map = { col: DL_MAP_COL, gap: DL_MAP_GAP, inset: DL_MAP_INSET, few: DL_MAP_FEW };
 DelveSession.Die = DlDie;
 DelveSession.BackArrow = DlBackArrow;
+// What a page that shows one part alone derives that part's inputs with: a sheet's tabs, a turn's sums and the foe's health after a turn.
+DelveSession.groups = (c) => dlTabGroups(c, dlSlots(c));
+DelveSession.sums = { atk: dlAtkSum, dmg: dlDmgSum, foeAtk: dlFoeAtkSum, foeDmg: dlFoeDmgSum };
+DelveSession.meter = dlMeterOf;
 
 // One run, copied once from canon's seeded play that the library-delve state opens (delve): run 1 of the Goblin Warren won, Bryn the
 // Fighter, written as its dice and turned into its record by the recorder. For the design system's own pages and the socials design page.

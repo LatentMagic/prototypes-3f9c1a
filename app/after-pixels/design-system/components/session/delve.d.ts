@@ -108,6 +108,12 @@ export declare namespace DelveSession{
   function Die(props:{r:DelveTurn;size?:number;sel?:boolean;behind?:boolean;surface?:string;even?:boolean;num?:number}):JSX.Element;
   /** The back-arrow a returned-to room carries. */
   function BackArrow():JSX.Element;
+  /** A sheet's tabs and what each opens, as DelveSheetTabs and DelveSheetPanel take them. */
+  function groups(c:DelveSheetData):DelveSheetGroup[];
+  /** A turn's sums, as DelveRollBreakdown takes them: the hero's attack and damage, the foe's attack and damage. */
+  const sums:{atk:(r:DelveTurn)=>DelveSum;dmg:(r:DelveTurn)=>DelveSum;foeAtk:(f:unknown)=>DelveSum;foeDmg:(f:unknown)=>DelveSum};
+  /** The foe's health after a turn, as DelveFoeMeter takes it; null when the turn met no foe. */
+  function meter(r:DelveTurn):{name:string;n:number;of:number;members?:number;standing?:number}|null;
   /** One finished run (run 1 of the Goblin Warren, won by Bryn the Fighter), to mount every part from. */
   const sample:DelveSessionData;
 }
