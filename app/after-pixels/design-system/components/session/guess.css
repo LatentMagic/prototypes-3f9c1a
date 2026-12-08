@@ -1,6 +1,5 @@
 /* Guess's session parts (guess.jsx): the board, its tiles and hint row, and the ring, places and answer in the session card's
-   panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash.
-   Moved from canon's gs-word.css as it was. */
+   panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash. */
 
 /* ---- Guess (1236): the session page's board and cover (guess.jsx) ---- */
 /* Tiles are square. Phone: from the column's width (page and card padding, the number gutters out), up to 64px. From 640px:

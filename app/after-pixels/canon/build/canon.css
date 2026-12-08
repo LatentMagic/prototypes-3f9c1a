@@ -802,7 +802,7 @@ button.mcp-cb-ent{cursor:pointer}
 /* The session card (session-card.jsx SessionCard): the card (.dv2) and its result band (.dv7r-band), then the game's board
    and a panel of captioned figures. Delve's run card and Escape's result in canon share the card and the band.
    The parts lay out by the `gs` inline-size container, which canon's page root sets; a host without it sets
-   `container: gs / inline-size` on a wrapper. Moved from canon's gs-delve.css and gs-sess-card.css as they were. */
+   `container: gs / inline-size` on a wrapper. */
 /* ---- The card. ---- */
 .dv2 { --dv-num: 28px; --dv-stop-top: 12px; container: dv2 / inline-size; display: grid; gap: 24px; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
 @container gs (min-width: 720px) {
@@ -850,7 +850,7 @@ button.mcp-cb-ent{cursor:pointer}
   .gs-sc-duo { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 64px; }
   .gs-sc-panel { grid-template-columns: auto; align-self: stretch; align-content: center; column-gap: 32px; width: auto; margin-top: calc(-1 * (29px + 24px)); padding: 0 0 0 64px; border-top: 0; border-left: 1px solid var(--line); }
 }
-/* CountFigure (count-figure.jsx): a count as a figure. Moved from canon's gs-salvage.css as it was; Salvage's haul and Accuse's hints card size it. */
+/* CountFigure (count-figure.jsx): a count as a figure. Salvage's haul and Accuse's hints card size it. */
 /* the number is scoped by its element (div.slv-big b) so it keeps its weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
 .slv-big { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
 div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
@@ -858,8 +858,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 @container dv2 (min-width: 672px) {
   div.slv-big b { font-size: 44px; }
 }
-/* SheetFold (sheet-fold.jsx): a section that folds open and shut by grid rows, and the swap animation its contents use.
-   Moved from canon's gs-escape-sheet.css as it was. */
+/* SheetFold (sheet-fold.jsx): a section that folds open and shut by grid rows, and the swap animation its contents use. */
 /* The system's dropdown: height by grid rows (0fr to 1fr) over 220ms, the transition always on the element so it runs. */
 .esx-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--time-dropdown) var(--ease), opacity var(--time-dropdown) var(--ease); }
 .esx-fold > div { overflow: hidden; min-height: 0; }
@@ -870,15 +869,13 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
   .esx-fold { transition: none; }
   .esx-in { animation: none; }
 }
-/* SessionResult (session-result.jsx): the result and its figures. Moved from canon's gs-session-history.css (.gs-figs, .gs-fig), gs-shell.css
-   (.gs-stack-md, as the part set it) and gs-game.css (.gs-gap), renamed with the part. */
+/* SessionResult (session-result.jsx): the result and its figures. */
 .sr-stack { display: grid; gap: 16px; align-content: start; justify-items: start; }
 .sr-gap { color: var(--muted); font-weight: 400; }
 .sr-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); width: 100%; max-width: 400px; }
 .sr-fig { display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; min-height: 32px; padding: 4px 12px; font-size: 14px; line-height: 1.3; border: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
 /* Guess's session parts (guess.jsx): the board, its tiles and hint row, and the ring, places and answer in the session card's
-   panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash.
-   Moved from canon's gs-word.css as it was. */
+   panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash. */
 
 /* ---- Guess (1236): the session page's board and cover (guess.jsx) ---- */
 /* Tiles are square. Phone: from the column's width (page and card padding, the number gutters out), up to 64px. From 640px:
@@ -968,12 +965,8 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 .wd-ans { display: grid; justify-items: center; gap: 8px; width: 100%; }
 .wd-ans-row { display: flex; gap: 4px; }
 .wd-ans-t { width: calc(var(--t) * .5); height: calc(var(--t) * .5); font-size: calc(var(--t) * .26); border: 1.5px solid #918B80; color: #ABA79E; }
-/* Accuse's session parts (accuse.jsx): the case notebook, the board of cards with pen marks, and the Hints and culprit cards in the
-   session card's panel (shared/session-card.css, imported before this file). Moved from canon's gs-accuse.css as it was. The now card
-   (canon's gs-accuse-now.css) reuses .acc-hc and .acc-case. */
-
-/* ---- The sheet the notebook is: the sheet surface (.dv4) and its chips and reader (.esx-*). Moved from canon's gs-delve.css and
-   gs-escape-sheet.css; Escape's and Delve's sheets in canon draw from the same rules. ---- */
+/* The sheet surface (.dv4, .dv4-lay) and the chips and reader on it (.esx-*): Accuse's notebook, Delve's character sheet and Escape's sheet in canon all draw on them, so they
+   sit here and not in any one game's file. Imported after guess.css and before accuse.css, where the rules sat in the cascade. */
 .dv4-lay { display: grid; gap: var(--gs-sec-gap, 16px); min-width: 0; }
 .dv4 { container: dv4 / inline-size; display: grid; gap: 16px; align-content: start; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
 @container gs (min-width: 720px) {
@@ -987,6 +980,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 .esx-slip::after { top: 8px; }
 .esx-read { display: grid; gap: 6px; margin-top: 12px; padding: 12px; background: var(--page); }
 .esx-nm { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* scoped by .esx-sheet so the name keeps its weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
 .esx-sheet .esx-nm > b { font: 600 14px/1.3 var(--font-text); color: var(--text); }
 .esx-tx { margin: 0; font: 400 16px/1.5 var(--font-text); color: var(--text); }
 .esx-chip:is(button) { background: none; border: 1px solid var(--control-edge); color: var(--text); cursor: pointer; transition: background var(--time-swap) var(--ease), border-color var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
@@ -997,13 +991,16 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 .esx-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 @container dv4 (max-width: 480px) { .esx-sheet .esx-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .esx-chip { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; height: 52px; overflow: hidden; padding: 8px 10px 8px 8px; font: 600 14px/1.2 var(--font-text); text-align: left; }
+/* scoped by .esx-sheet for the same reason as .esx-nm > b above. */
 .esx-sheet .esx-chip > b { font: inherit; min-width: 0; overflow-wrap: break-word; }
 .esx-num { align-self: center; justify-self: center; font-family: var(--font-heading); font-weight: 700; color: var(--text); font-size: var(--size-page-title); line-height: 34px; height: 34px; white-space: nowrap; }
 .esx-num i { font-style: normal; color: var(--muted); font-size: 60%; }
 @media (prefers-reduced-motion: reduce) {
   .esx-chip { transition: none; }
 }
-
+/* Accuse's session parts (accuse.jsx): the case notebook, the board of cards with pen marks, and the Hints and culprit cards in the
+   session card's panel (shared/session-card.css, imported before this file); the sheet it sits on is shared/sheet-surface.css. The now card
+   (canon's gs-accuse-now.css) reuses .acc-hc and .acc-case. */
 
 .acc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -1081,7 +1078,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 .acc-ov .g { stroke: var(--success); }
 .acc-ov .a { stroke: var(--warning); }
 
-/* ---- Panel: Hints (Salvage's Big, gs-salvage.css), then The culprit. ---- */
+/* ---- Panel: Hints (sized by CountFigure), then The culprit. ---- */
 /* The case card: a card with its top right corner folded. */
 .acc-case { position: relative; display: grid; gap: 2px; justify-items: center; width: 240px; max-width: 100%; box-sizing: border-box; padding: 14px 12px;
   border: 1px solid var(--control-edge); background: var(--card); text-align: center; }
@@ -1122,7 +1119,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 }
 @container dv2 (min-width: 672px) { .acc-card .acc-hc { width: 240px; max-width: 100%; } }
 /* Where's session parts (where.jsx): the log, the globe and the chart, on the session card (shared/session-card.css, imported
-   before this file). Moved from canon's gs-where.css as it was; the now card's own rules stay in canon and reuse the globe and chart. */
+   before this file). The now card's own rules stay in canon and reuse the globe and chart. */
 
 /* ---- Parts ---- */
 .wh-cap { font: 600 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
@@ -1139,6 +1136,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 .wh-card .gs-sc-panel { border-top: 0; }
 /* the margin rule is inset 8px from each line's top, so it never touches the rule above (Joe, 2026-10-31). */
 .wh-line > .wh-n, .wh-line.is-head > span:first-child { align-self: stretch; display: grid; place-items: end center; margin-top: 8px; border-right: 1px solid var(--control-edge); }
+/* scoped by .wh-log so the number keeps its weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
 .wh-log .wh-line b { font: 700 18px/1 var(--font-heading); color: var(--text); }
 .wh-line.is-found b, .wh-line.is-found .wh-km { color: var(--success); }
 .wh-line.is-head { height: 32px; font: 600 11px/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -1167,6 +1165,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 /* ---- The session card ---- */
 /* The country on a loss: the panel's last row, full width on a phone (as Guess's word). */
 .wh-a { display: grid; justify-items: center; gap: 8px; }
+/* scoped by .wh-card for the same reason as .wh-log .wh-line b above. */
 .wh-card .wh-a b { font: 700 20px/1.1 var(--font-heading); color: var(--muted); }
 .wh-card .gs-sc-board { width: 100%; justify-items: stretch; }
 /* desktop, as on Guess, Chain and Salvage: the board (400px at most) and the panel centre as one group in the card, the space
@@ -1179,7 +1178,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
   .wh-card .gs-sc-panel { grid-template-columns: auto auto; column-gap: 40px; row-gap: 24px; }
 }
 /* Chain's session parts (chain.jsx): the board of word rows and the guesses as a chain of links. Built on the shared session card
-   (session-card.css) and Guess's tiles (guess.css: .wd-t, --wd-dash), so it is imported after both. Moved from canon's gs-chain.css as it was. */
+   (session-card.css) and Guess's tiles (guess.css: .wd-t, --wd-dash), so it is imported after both. */
 
 /* the tile is 40px on a phone and 44px from 760px, shrunk only when the longest row (--chn-n tiles) would not fit the card
    (--wcap); the joint between rows is 20px; one chain unit --lu is 1.3px (1.5px from 760px), so a link stands about one tile tall;
@@ -1226,7 +1225,7 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
 .chn-key li { display: flex; align-items: center; gap: 6px; font: 600 var(--kf)/1.2 var(--font-text); color: var(--muted); }
 .chn-key b { color: var(--text); font-variant-numeric: tabular-nums; }
 .chn-key svg { flex: none; width: calc(var(--kf) * .9); height: auto; }
-/* Common's session parts (common.jsx), on the shared session card (session-card.css). Moved from canon's gs-common.css as it was; the threads' colours and the guesses
+/* Common's session parts (common.jsx), on the shared session card (session-card.css). The threads' colours and the guesses
    (.cm-pool, .cm-q) are also drawn by canon's now card (.cmn, gs-common.css), which reads them from here. */
 
 /* the bold rules (p.cm-conn b, div.cm-score b) are scoped by their element so they keep their weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
@@ -1303,7 +1302,7 @@ div.cm-score b { font: 700 48px/1 var(--font-heading); font-variant-numeric: tab
   .cm-card .cm-pool { align-self: start; margin-top: calc((48px - var(--q)) / 2); }
 }
 /* Salvage's session parts (salvage.jsx). The card is the shared one (session-card.css, from a 672px card the Sea left and the panel ruled off
-   beside it), and this file is imported after it. Moved from canon's gs-salvage.css as it was; canon's now card (gs-salvage-now.css) reuses .slv-tool and .slv-bx. */
+   beside it), and this file is imported after it. Canon's now card (gs-salvage-now.css) reuses .slv-tool and .slv-bx. */
 
 /* each tool keeps one colour wherever it shows (its corner on the sea, its icon in the kit): the design system's --tool-* tokens. The ink is the icon on a tool's solid ground. */
 .slv-card .t-sonar { --tc: var(--tool-sonar); } .slv-card .t-detector { --tc: var(--tool-detector); } .slv-card .t-net { --tc: var(--tool-dragnet); }
@@ -1374,9 +1373,8 @@ div.cm-score b { font: 700 48px/1 var(--font-heading); font-variant-numeric: tab
 }
 /* ============================================================================
    Delve's session parts (delve.jsx): the run card (3 · Band result, the route, the held roll) and the 3B character sheet.
-   Carried over from the playgrounds delve-v3.html to delve-v9.html in their cascade order, KEEP notes included; moved from canon's
-   gs-delve.css as it was. The card (.dv2), the result band (.dv7r-*), the sheet surface (.dv4) and the fold (.esx-fold) are in
-   shared/session-card.css, accuse.css and shared/sheet-fold.css, imported before this file. Canon's now card (gs-delve-now.css) reuses
+   Carried over from the playgrounds delve-v3.html to delve-v9.html in their cascade order, KEEP notes included. The card (.dv2), the result band (.dv7r-*), the sheet surface (.dv4) and the fold (.esx-fold) are in
+   shared/session-card.css, shared/sheet-surface.css and shared/sheet-fold.css, imported before this file. Canon's now card (gs-delve-now.css) reuses
    the stop box (.dv2-num) and the die. Every rule here is scoped to a dv class or a tap card, so nothing reaches another page.
    ============================================================================ */
 /* ---- from delve-v3.html ---- */
@@ -1477,7 +1475,7 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
   .dvH-fm .dv6-bar > span { grid-column: auto; align-self: center; }
 }
 /* ---- from delve-v4.html ---- */
-/* ---- The sheet card's surface (.dv4) is the design system's (design-system/components/session/accuse.css). ---- */
+/* ---- The sheet card's surface (.dv4) is the design system's (shared/sheet-surface.css). ---- */
 /* Glyph boxes: a square per thing, line-drawn; a used one goes grey and struck; an empty slot is a faint outline. */
 .dv4-g { position: relative; flex: none; width: 32px; height: 32px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--control-edge); color: var(--text); }
 .dv4-g.is-used { box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
@@ -1743,7 +1741,7 @@ svg.dl-cross { display: block; fill: none; stroke: var(--control-edge); stroke-w
 .dvC-pr + .dvC-pr { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--control-edge); }
 .dvC-pk { font: 600 12px/1.3 var(--font-text); color: var(--text); }
 
-/* ---- The tap card (.esx-card): Escape's cards, which Delve's sheet tabs and held-roll chips are. Moved from canon's gs-escape-sheet.css;
+/* ---- The tap card (.esx-card): Escape's cards, which Delve's sheet tabs and held-roll chips are.
    Escape's sheet in canon draws from the same rules. A card is 120x120 in a row of three on a desktop sheet and a third of the row by
    80px on a phone. ---- */
 .esx-card { background: var(--card); border: 1px solid var(--control-edge); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; font-variant-numeric: tabular-nums;
@@ -3550,7 +3548,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 }
 @media (prefers-reduced-motion: reduce) { .es-lane { transition: none; } .es-lane:active { transform: none; } }
 /* Escape's character sheet (app/gs-escape-sheet.jsx): three stat cards and the latest slot, their chips and the reader.
-   The card is the sheet surface (.dv4, the design system's session/accuse.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g and the tap card (.esx-card) are in its session/delve.css. */
+   The card is the sheet surface (.dv4, the design system's session/shared/sheet-surface.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g and the tap card (.esx-card) are in its session/delve.css. */
 
 
 /* ---- Marks. Every mark (square, slip, door, pouch) shows as a 14px box in a 16px cell, in the cards, the chips and the reader alike, so no group's mark is bigger than another's. ---- */
@@ -3832,7 +3830,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .svn-pic { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 }
 /* Accuse's now card on its library game page (app/gs-accuse-now.jsx): the session page's panel in small, the Hints card beside the
-   culprit's case card (.acc-hc, .acc-case, gs-accuse.css). */
+   culprit's case card (.acc-hc, .acc-case, in the design system's components/session/accuse.css). */
 .acn { container: acn / inline-size; position: relative; }
 .acn > .lb-now-in { flex: 1 1 auto; grid-template-rows: auto 1fr; }
 .acn .lb-now-in > .lb-top > .gs-vd { font: 700 20px/1.35 var(--font-heading); }

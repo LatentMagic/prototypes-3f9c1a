@@ -86,8 +86,6 @@ export const GsSharePopup = ({ open, onClose, lines, linkOnly }) => {
   );
 };
 
-// The session card (SessionCard) and Every move (SessionMoves) are the design system's, components/session/shared/.
-
 // ---- The one session head. A game supplies data only: its name, its edition's name or number, the day played, its art, which actions apply. ----
 // The label's game name.
 const gsHeadGame = (s) => (s.gid && GS_GAMES[s.gid] ? GS_GAMES[s.gid].name : s.game);
@@ -108,7 +106,6 @@ const GsSessHead = ({ art, label, title, actions, replay }) => (
     </div>
   </section>
 );
-// The result and figures a head does not carry: a game with no body of its own tells them here, under the head (the design system's SessionResult).
 
 // This edition's session ids for a game: the seeded finished play, the ones Config → This edition picks (GS_ED_SIDS), Escape's own finished plays, and the in-progress one.
 const gsEdMine = (gid) => {

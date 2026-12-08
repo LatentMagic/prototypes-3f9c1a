@@ -1,5 +1,5 @@
 /* Salvage's session parts (salvage.jsx). The card is the shared one (session-card.css, from a 672px card the Sea left and the panel ruled off
-   beside it), and this file is imported after it. Moved from canon's gs-salvage.css as it was; canon's now card (gs-salvage-now.css) reuses .slv-tool and .slv-bx. */
+   beside it), and this file is imported after it. Canon's now card (gs-salvage-now.css) reuses .slv-tool and .slv-bx. */
 
 /* each tool keeps one colour wherever it shows (its corner on the sea, its icon in the kit): the design system's --tool-* tokens. The ink is the icon on a tool's solid ground. */
 .slv-card .t-sonar { --tc: var(--tool-sonar); } .slv-card .t-detector { --tc: var(--tool-detector); } .slv-card .t-net { --tc: var(--tool-dragnet); }

@@ -2,7 +2,7 @@ import React from 'react';
 import { SessionCard } from './shared/session-card.jsx';
 import { SessionMoves } from './shared/session-moves.jsx';
 // Where's session parts (1236): the board (a ruled log of the guesses made, never the hint), and the panel's Guesses (the globe)
-// and Hint (the chart), on the shared session card, then Every move. Moved from canon's gs-where.jsx as they were; canon registers
+// and Hint (the chart), on the shared session card, then Every move. Canon registers
 // WhereSession as Where's body. A play is read from its session's lines (WhereSession.read), so every card agrees with Every guess.
 // Styles: where.css.
 

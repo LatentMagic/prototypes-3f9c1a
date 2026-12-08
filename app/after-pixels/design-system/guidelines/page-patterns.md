@@ -160,7 +160,7 @@ From a 672px card, the board and the panel sit side by side.
 - The board takes the width of its own content, up to a limit the game sets. It shrinks before it pushes the panel out of the card.
 - The panel takes the width of its own content.
 - Never give either column more width than its content, as a fixed ratio such as 1.4 to 1 does, or `1fr auto`. A column wider than its content leaves empty space beside the board, and the group no longer centres.
-- The panel carries the rule as its left border, with 64px of padding inside it (`gs-sess-card.css:22`). The rule rises past the result band (53px: the band's 29px and the card's 24px gap), so the panel centres on the whole card. A game may centre its panel on the board instead.
+- The panel carries the rule as its left border, with 64px of padding inside it (`.gs-sc-panel` in `components/session/shared/session-card.css`). The rule rises past the result band (53px: the band's 29px and the card's 24px gap), so the panel centres on the whole card. A game may centre its panel on the board instead.
 
 The shared card does this with `grid-template-columns: auto auto; justify-content: center; column-gap: 64px`. A game whose board fills its column uses `minmax(0, max-content) auto` in place of `auto auto`, so the board can shrink.
 

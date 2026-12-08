@@ -3,8 +3,8 @@ import { SessionCard } from './shared/session-card.jsx';
 import { SessionMoves } from './shared/session-moves.jsx';
 import { SheetFold } from './shared/sheet-fold.jsx';
 import { CountFigure } from './shared/count-figure.jsx';
-// Accuse's session parts (1236): the notebook, the board and the panel, on the shared session card, then Every move. Moved from
-// canon's gs-accuse.jsx as they were; canon registers AccuseSession as Accuse's body.
+// Accuse's session parts (1236): the notebook, the board and the panel, on the shared session card, then Every move.
+// Canon registers AccuseSession as Accuse's body.
 //   Notebook: Escape's sheet as a case folder. Tabs Setting, Suspects, Weapons, Places, Clues, Hints; the open tab joins the folder,
 //     which holds its chips and one reader. Hints is greyed out at 0.
 //   Board: the case's cards in three ruled columns, marked in pen once played. A ring only ever means the player's pick: green when

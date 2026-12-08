@@ -1,5 +1,5 @@
 /* Escape's character sheet (app/gs-escape-sheet.jsx): three stat cards and the latest slot, their chips and the reader.
-   The card is the sheet surface (.dv4, the design system's session/accuse.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g and the tap card (.esx-card) are in its session/delve.css. */
+   The card is the sheet surface (.dv4, the design system's session/shared/sheet-surface.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g and the tap card (.esx-card) are in its session/delve.css. */
 
 
 /* ---- Marks. Every mark (square, slip, door, pouch) shows as a 14px box in a 16px cell, in the cards, the chips and the reader alike, so no group's mark is bigger than another's. ---- */

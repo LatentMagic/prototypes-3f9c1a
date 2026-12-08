@@ -20,9 +20,7 @@ export const registerWord = () => {
 // picture centred on the whole card: the guess it ended on at full tile size (the word in quiet outlined tiles on a loss), and
 // under it the guesses as a small ring and the hint as one box. Not yet played: empty tiles, the ring at 0 and Play. ----
 // The play's events and result statement come from the design system's reader (DS.GuessSession.read), so the now card and the
-// session page mark guesses and name the result one way. The tile words below repeat the board's row label (GuessRow).
-const WD_SAY = { hit: 'in place', near: 'in the word', miss: 'not in the word' };
-export const wdSay = (g) => 'Guess ' + g.n + ', ' + g.word + ': ' + g.word.split('').map((ch, i) => ch + ' ' + WD_SAY[g.marks[i]]).join(', ');
+// session page mark guesses and name the result one way, and the tiles take the board's row label from DS.GuessSession.say.
 const WD_NR_R = 52; const WD_NR_C = 2 * Math.PI * WD_NR_R; const WD_NR_SEG = WD_NR_C / 6; const WD_NR_GAP = 7;
 const WdNowRing = ({ s, p }) => {
   const seg = (i) => (i <= p.n ? (p.won && i === p.n ? 'win' : s.loss ? 'lost' : 'used') : 'spare');
@@ -42,7 +40,7 @@ const WdNowHint = ({ s, p }) => (
   </div>);
 const WdNowTiles = ({ s, p }) => (s.loss && s.answer
   ? <div className="wd-ntiles" role="img" aria-label={'The word was ' + s.answer}>{s.answer.split('').map((ch, j) => <span key={j} className="wd-t wd-nans-t" aria-hidden="true">{ch}</span>)}</div>
-  : <div className="wd-ntiles" role="img" aria-label={wdSay(p.last)}>{p.last.word.split('').map((ch, j) => <span key={j} className={'wd-t is-' + p.last.marks[j]} aria-hidden="true">{ch}</span>)}</div>);
+  : <div className="wd-ntiles" role="img" aria-label={DS.GuessSession.say(p.last)}>{p.last.word.split('').map((ch, j) => <span key={j} className={'wd-t is-' + p.last.marks[j]} aria-hidden="true">{ch}</span>)}</div>);
 const WD_NONE = { n: 0, hint: null, won: false, last: { word: '     ', marks: ['empty', 'empty', 'empty', 'empty', 'empty'] } };
 export const WdNow = ({ c, done, none }) => {
   const gs = useGs(); const sid = none || done ? c.today : c.liveSid; const s0 = GS_SESSIONS[sid];

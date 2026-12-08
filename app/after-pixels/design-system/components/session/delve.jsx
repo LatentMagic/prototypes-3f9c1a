@@ -9,7 +9,7 @@ import { dlRecord, dlRecorder, dlFigures, dlShareRow } from './delve-record.jsx'
 // Delve's session parts (1236): the 3B character sheet, then the run card (the result as 3 · Band, the route of rooms and rolls, the held
 // roll), then Every move collapsed. Built from the playgrounds delve-v3 to delve-v9 (owner, 2026-10-29: "integrate this").
 // A run has two objects: its model `m`, DelveSession.read(s) (the record's lines read into rooms, rolls and gear), and its sheet `c`,
-// DelveSession.sheet(s, m). Moved from canon's gs-delve.jsx as they were; canon keeps the now card and registers DelveSession as Delve's
+// DelveSession.sheet(s, m). Canon keeps the now card and registers DelveSession as Delve's
 // body, passing the open roll and turn from its route and the phone layout from its width. Styles: delve.css.
 
 // SAMPLE, from deployed content (monorepo scene/src/lib/domain/archetype.ts and content/delve/1.v2.json): the stats, health, defence, heavy attack, ultimate, protection and starting gear of the fighter

@@ -62,7 +62,7 @@ Each route's component is imported into `main.jsx` from its file. Where that doe
 | Product page (`word`, `delve`, `escape`…) | `gpGame` in `gs-player.jsx` → `GsGamePage` in `gs-game.jsx` |
 | Library game page (the game's route, `page: 'record'`) | `GS_LIBRARY[id]`, set by the game's file: `gs-puzzles-library.jsx` (the daily puzzles and Escape), `gs-casebook.jsx`, `gs-delve-library.jsx`, `gs-hunter-library.jsx`, `gs-more-games.jsx`. `registerPassLibrary()` (`gs-pass-library.jsx`) then replaces the daily puzzles', Escape's, Casebook's and Delve's per the player's view, and adds the Barrow's. Card parts: `gs-library.jsx` |
 | Editions list (`page: 'record'`, `list: true`) | `gs-editions.jsx`, opened from `LbHead`'s link and routed in `gpGame` |
-| `session` | `gs-session.jsx`: the shared head (`GsSessHead`), then `GS_SESSION_BODY[gid]`, else `DS.SessionResult` and `DS.SessionMoves`. Escape's body is `gs-escape.jsx`; every other game's is its `DS.<Game>Session` (Guess, Accuse, Where, Chain, Salvage, Common, Delve), which the game's own file registers. Guess, Where, Chain and Common register it directly; Accuse (under the key `mystery`), Salvage and Delve register a small canon wrapper that renders it with props |
+| `session` | `gs-session.jsx`: the shared head (`GsSessHead`), then `GS_SESSION_BODY[gid]`, else `DS.SessionResult` and `DS.SessionMoves`. Escape's body is `gs-escape.jsx`; every other game's is its `DS.<Game>Session` (Guess, Accuse, Where, Chain, Salvage, Common, Delve), which the game's own file registers. Guess (under the key `word`), Where, Chain and Common register it directly; Accuse (under the key `mystery`), Salvage and Delve register a small canon wrapper that renders it with props |
 </important>
 
 <important if="you are adding a route, or changing which routes show the top bar, play pop-up or demo bar">
@@ -104,7 +104,7 @@ Read the copy rules in the monorepo (`LatentMagic/monorepo`) first: the shop-wid
 - **A heading's gap above it is larger than its gap below it.**
 - Measure both on the rendered page at each width you check, before anyone sees it: a gap runs between the visible edges of what is drawn (the hairline, the last text or box above it, the top of the heading's capital letters), not between element boxes, whose line-height and tap padding the eye does not see.
 - Centre by default: a short or lone row (dice, marks, tiles, a last row that does not fill) is centred on its row, and content is centred on the cross axis, unless the design says otherwise. Grid and flex start at the left and top; set the centring.
-- Never draw a dashed edge with `border` or `outline` `dashed` on a small box: iPhone Safari drops its side dashes, leaving only the top and bottom. Draw the dashes with four `linear-gradient` backgrounds, as `.wd-t.is-hint` (`gs-word.css`) and Delve's free pack slot (`gs-delve.css`) do.
+- Never draw a dashed edge with `border` or `outline` `dashed` on a small box: iPhone Safari drops its side dashes, leaving only the top and bottom. Draw the dashes with four `linear-gradient` backgrounds, as `.wd-t.is-hint` (`components/session/guess.css`) and Delve's free pack slot (`components/session/delve.css`) do.
 - Content in the app posture reads its insets as `var(--safe-area-inset-top, env(safe-area-inset-top, 0px))`; only the app posture (Config → Platform, `isApp`) sets them.
 </important>
 

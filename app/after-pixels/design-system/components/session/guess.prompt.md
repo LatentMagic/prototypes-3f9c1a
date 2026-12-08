@@ -16,4 +16,6 @@ const s = GuessSession.sample, p = GuessSession.read(s);
 
 **Layout** reads the SessionCard's tile size and the `gs` container (see SessionCard). A part shown alone sits inside an element with the classes `dv2 gs-sc wd-card`, the card's own, to take its sizes.
 
+**GuessSession.say(g)** is the spoken label of one guess, the one `GuessRow` carries. A card that draws a guess in its own tiles takes its label from it, so both describe the guess alike.
+
 **GuessSession.sample** is one finished play copied from canon's seed data, for pages that show the parts. It is data, not a part.

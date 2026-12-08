@@ -2166,8 +2166,9 @@
       });
       return { events };
     };
-    const WD_SAY2 = { hit: "in place", near: "in the word", miss: "not in the word" };
-    const GuessRow = ({ g }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-row", role: "img", "aria-label": "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY2[g.marks[i]]).join(", ") }, g.word.split("").map((ch, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "wd-t is-" + g.marks[i], "aria-hidden": "true" }, ch)));
+    const WD_SAY = { hit: "in place", near: "in the word", miss: "not in the word" };
+    const wdSay = (g) => "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ");
+    const GuessRow = ({ g }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-row", role: "img", "aria-label": wdSay(g) }, g.word.split("").map((ch, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "wd-t is-" + g.marks[i], "aria-hidden": "true" }, ch)));
     const GuessHint = ({ h }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-hrow", role: "img", "aria-label": "Hint, after guess " + h.after + ": " + h.text, style: { "--p": h.pos } }, h.pos > 0 && /* @__PURE__ */ React2.createElement("span", { className: "wd-dots is-l", "aria-hidden": "true" }), /* @__PURE__ */ React2.createElement("span", { className: "wd-t is-hint", "aria-hidden": "true" }, h.letter), /* @__PURE__ */ React2.createElement("span", { className: "wd-dots", "aria-hidden": "true" }));
     const GuessBoard = ({ s, guessesOnly }) => {
       const p = React2.useMemo(() => wdRead(s), [s]);
@@ -2215,6 +2216,7 @@
       ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
     };
     GuessSession.read = wdPlay;
+    GuessSession.say = wdSay;
     GuessSession.sample = {
       kind: "puzzle",
       gid: "word",
@@ -4786,8 +4788,6 @@
   const registerWord = () => {
     GS_SESSION_BODY.word = DS.GuessSession;
   };
-  const WD_SAY = { hit: "in place", near: "in the word", miss: "not in the word" };
-  const wdSay = (g) => "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ");
   const WD_NR_R = 52;
   const WD_NR_C = 2 * Math.PI * WD_NR_R;
   const WD_NR_SEG = WD_NR_C / 6;
@@ -4808,7 +4808,7 @@
     ))), /* @__PURE__ */ React$1.createElement("span", { className: "wd-nring-n", "aria-hidden": "true" }, p.n));
   };
   const WdNowHint = ({ s, p }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-nhint", role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-box" + (p.hint ? " is-hint" : ""), "aria-hidden": "true" }, p.hint ? p.hint.letter : ""), p.hint ? /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-cap", "aria-hidden": "true" }, "Hint") : /* @__PURE__ */ React$1.createElement("span", { className: "wd-nhint-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
-  const WdNowTiles = ({ s, p }) => s.loss && s.answer ? /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": "The word was " + s.answer }, s.answer.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t wd-nans-t", "aria-hidden": "true" }, ch))) : /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": wdSay(p.last) }, p.last.word.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t is-" + p.last.marks[j], "aria-hidden": "true" }, ch)));
+  const WdNowTiles = ({ s, p }) => s.loss && s.answer ? /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": "The word was " + s.answer }, s.answer.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t wd-nans-t", "aria-hidden": "true" }, ch))) : /* @__PURE__ */ React$1.createElement("div", { className: "wd-ntiles", role: "img", "aria-label": DS.GuessSession.say(p.last) }, p.last.word.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t is-" + p.last.marks[j], "aria-hidden": "true" }, ch)));
   const WD_NONE = { n: 0, hint: null, won: false, last: { word: "     ", marks: ["empty", "empty", "empty", "empty", "empty"] } };
   const WdNow = ({ c, done, none }) => {
     const gs = useGs();

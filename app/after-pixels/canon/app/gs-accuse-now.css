@@ -1,5 +1,5 @@
 /* Accuse's now card on its library game page (app/gs-accuse-now.jsx): the session page's panel in small, the Hints card beside the
-   culprit's case card (.acc-hc, .acc-case, gs-accuse.css). */
+   culprit's case card (.acc-hc, .acc-case, in the design system's components/session/accuse.css). */
 .acn { container: acn / inline-size; position: relative; }
 .acn > .lb-now-in { flex: 1 1 auto; grid-template-rows: auto 1fr; }
 .acn .lb-now-in > .lb-top > .gs-vd { font: 700 20px/1.35 var(--font-heading); }

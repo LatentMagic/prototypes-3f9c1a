@@ -4,7 +4,7 @@
 // Every sample run on the session page and the Now card is written as steps and turned into its record here, so the arithmetic is the engine's and never typed twice:
 // d20 + bonus = total, the grade against the target (a partial success starts 5 below it, a natural 20 always succeeds, a natural 1 always fails), a hit against the foe's armour class,
 // the damage roll (a critical hit rolls the die twice), the foe's health after each blow, the foe's roll back while it stands, the escalation die, hit points and threat.
-// Moved from canon's gs-delve-record.jsx as it was; it is reached as DelveSession.record, .recorder, .figures and .shareRow (delve.jsx),
+// It is reached as DelveSession.record, .recorder, .figures and .shareRow (delve.jsx),
 // which canon's sample plays and DelveSession.sample use.
 // SAMPLE: the dice and faces a run is given.
 // ============================================================================

@@ -11,6 +11,7 @@
 @import url("components/session/shared/sheet-fold.css");
 @import url("components/session/shared/session-result.css");
 @import url("components/session/guess.css");
+@import url("components/session/shared/sheet-surface.css");
 @import url("components/session/accuse.css");
 @import url("components/session/where.css");
 @import url("components/session/chain.css");

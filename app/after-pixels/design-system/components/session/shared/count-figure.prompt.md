@@ -1,4 +1,4 @@
-CountFigure shows a count as a figure: the number large, then "/of" and an optional word, small. It reads aloud as "n of of cap".
+CountFigure shows a count as a figure: the number large, then a slash, `of` and an optional `cap` word, small. `<CountFigure n={14} of={20} cap="dives"/>` reads aloud as "14 of 20 dives".
 
 ```jsx
 <CountFigure n={14} of={20} cap="dives"/>

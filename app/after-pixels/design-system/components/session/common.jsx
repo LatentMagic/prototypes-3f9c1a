@@ -6,7 +6,7 @@ import { SessionMoves } from './shared/session-moves.jsx';
 // from the 2026-11-03 rounds. One card on the shared session card: "Completed" top left, the board (a row of four item tiles per thread, its
 // connection under them, its points at the end), and beside it (under it on a phone) the score and the five guesses. Every move follows,
 // closed. A session carries the play it replays (`play`), which CommonSession.read replays, writing the record's lines too.
-// Moved from canon's gs-common.jsx and gs-where-chain-salvage.jsx (cmPlay) as they were; canon registers CommonSession as Common's body.
+// Canon registers CommonSession as Common's body.
 // Styles: common.css.
 
 const CM_PTS = [5, 3, 2, 1];

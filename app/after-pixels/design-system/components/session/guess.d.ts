@@ -30,6 +30,8 @@ export declare function GuessSession(props:{s:GuessSessionData}):JSX.Element;
 export declare namespace GuessSession{
   /** Reads a session into its play, which GuessRing and GuessPlaces take as `p`. */
   function read(s:GuessSessionData):GuessPlay;
+  /** The spoken label of one guess, "Guess 2, STILL: S in place, T in the word, …", which GuessRow carries; a card that shows the guess elsewhere reads it from here. */
+  function say(g:GuessGuess):string;
   /** One finished play (No. 34, STILL, solved in 3 with a hint), to mount every part from. */
   const sample:GuessSessionData;
 }

@@ -6,7 +6,7 @@ import { CountFigure } from './shared/count-figure.jsx';
 // Salvage's session parts (1236): the sea, the haul and the kit on the shared session card, then Every move. The game is worked out from
 // its moves: the plays on the invented edition 21 are held in canon as move lists, and SalvageSession.read runs one by the game's rules
 // into the play every part takes. An earlier edition's session carries no play and keeps the plain result and Every move.
-// Moved from canon's gs-salvage.jsx as they were; canon registers SalvageSession as Salvage's body. Styles: salvage.css.
+// Canon registers SalvageSession as Salvage's body. Styles: salvage.css.
 
 // ---- An invented sea, numbered edition 21 (not the deployed edition 21): five wrecks (4, 3, 3, 2, 2) and the four rows and four columns
 // whose counts the sea shows. ----

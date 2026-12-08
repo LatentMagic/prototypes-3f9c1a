@@ -6,7 +6,7 @@ import { SessionMoves } from './shared/session-moves.jsx';
 // carries the play it replays (`play`): { w: the line of words, p: [[guess, index of the word it was for]] }, replayed the engine's way
 // (game spec chain.md § 2): each word starts with one letter shown; a wrong guess shows one more; a word whose shown letters would
 // reach its length is given away. A near miss is a wrong guess that still makes a real link.
-// Moved from canon's gs-chain.jsx as it was; canon registers ChainSession as Chain's body. Styles: chain.css.
+// Canon registers ChainSession as Chain's body. Styles: chain.css.
 
 // ---- The model: per word its state (end, found, given, hidden) and letters shown; per guess its result, in order. ----
 const chnRead = (s) => {

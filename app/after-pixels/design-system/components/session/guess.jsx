@@ -2,7 +2,7 @@ import React from 'react';
 import { SessionCard } from './shared/session-card.jsx';
 import { SessionMoves } from './shared/session-moves.jsx';
 // Guess's session parts (1236): the board, the guesses ring, the hint in its place and the word on a loss, on the shared
-// session card, then Every move. Moved from canon's gs-word.jsx as they were; canon registers GuessSession as Guess's body.
+// session card, then Every move. Canon registers GuessSession as Guess's body.
 // The record holds each guess with its marks and each hint as "Letter N is X." (game spec guess.md § 2): the place of
 // the first letter not yet green. The answer is never printed; the session's answer only computes the marks.
 
@@ -27,8 +27,9 @@ const WD_SAY = { hit: 'in place', near: 'in the word', miss: 'not in the word' }
 // ---- The board (playground v6, agreed 2026-10-28): square tiles, each guess row numbered at its left; the hint a half-height
 // row where it was taken, its letter and "Hint" in a dashed grey tile at its letter's column, the rest of the row empty. In
 // progress shows only the rows played; the "In progress" tag carries the rest (owner, 2026-10-28). Tiles have no hover. ----
+const wdSay = (g) => 'Guess ' + g.n + ', ' + g.word + ': ' + g.word.split('').map((ch, i) => ch + ' ' + WD_SAY[g.marks[i]]).join(', ');
 export const GuessRow = ({ g }) => (
-  <div className="wd-row" role="img" aria-label={'Guess ' + g.n + ', ' + g.word + ': ' + g.word.split('').map((ch, i) => ch + ' ' + WD_SAY[g.marks[i]]).join(', ')}>
+  <div className="wd-row" role="img" aria-label={wdSay(g)}>
     {g.word.split('').map((ch, i) => <span key={i} className={'wd-t is-' + g.marks[i]} aria-hidden="true">{ch}</span>)}
   </div>);
 // the hint tile starts at its letter's column, one tile wide; the empty spans either side hold its place.
@@ -95,6 +96,7 @@ export const GuessSession = ({ s }) => { const p = wdPlay(s); return <>
   <SessionMoves s={s} />
 </>; };
 GuessSession.read = wdPlay;
+GuessSession.say = wdSay;
 // One play, copied once from canon's seeded play that the library-word state opens (word-today), for the design system's
 // own pages and the socials design page. Canon keeps its own seed data.
 GuessSession.sample = {

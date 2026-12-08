@@ -7,7 +7,7 @@ SessionCard is the card a game's session body is built on, below the session pag
 
 **The result statement** sits top left: the word that states the outcome outright, in the success, warning or text colour by its tone.
 
-**From a 672px card** the board and the panel sit side by side, centred, the panel ruled off at its left and rising past the result band. Below that, the board, then the figures side by side under a rule.
+**From a 672px card** the board and the panel sit side by side, centred, the panel ruled off at its left and rising past the result band. On a narrower card, the board comes first, then the figures side by side under a rule.
 
 **The game sets its board's layout** through its own class (`wd-card`, `wh-card`) in its own stylesheet. The card gives a board of tiles its tile size (`--t`) and gap (`--g`).
 

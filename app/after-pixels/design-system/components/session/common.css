@@ -1,4 +1,4 @@
-/* Common's session parts (common.jsx), on the shared session card (session-card.css). Moved from canon's gs-common.css as it was; the threads' colours and the guesses
+/* Common's session parts (common.jsx), on the shared session card (session-card.css). The threads' colours and the guesses
    (.cm-pool, .cm-q) are also drawn by canon's now card (.cmn, gs-common.css), which reads them from here. */
 
 /* the bold rules (p.cm-conn b, div.cm-score b) are scoped by their element so they keep their weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
