@@ -6,11 +6,6 @@
    Every rule here is scoped to a dv class, so nothing reaches another page. Class names keep the playgrounds' dv2- to dv8- prefixes.
    ============================================================================ */
 /* ---- from delve-v3.html ---- */
-/* ---- The card and its top: result statement, character sheet (v2's, with its heading). ---- */
-.dv2 { --dv-num: 28px; --dv-stop-top: 12px; container: dv2 / inline-size; display: grid; gap: 24px; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
-@container gs (min-width: 720px) {
-  .dv2 { padding: 24px; }
-}
 /* ---- The die (v2, agreed). ---- */
 .dv2-dbtn { position: relative; z-index: 1; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: grid; place-items: center; color: inherit; }
 .dv2-dbtn:focus-visible { outline: 2px solid var(--focus-ring, var(--off-white)); outline-offset: 2px; }
@@ -173,26 +168,7 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
 @container dv4 (max-width: calc(559.98px + 32px)) {
   .dv7-hero b { font-size: 18px; }
 }
-/* ---- from delve-v7.html ---- */
-/* v7: the result statement. 3 · Band: the word and its line on one row, split by a space (no rule: owner, 2026-10-30). */
-.dv7r-band { display: flex; align-items: center; gap: 0; min-width: 0; }
-.dv7r-word { margin: 0; font: 700 34px/1.05 var(--font-heading); letter-spacing: -.01em; text-wrap: balance; }
-.dv7r-word.is-ok { color: var(--success); }
-.dv7r-word.is-bad { color: var(--warning); }
-.dv7r-word.is-live { color: var(--text); }
-/* the line takes the system's 20px heading, so word and line read as one statement, not a heading over small print. */
-.dv7r-line { margin: 0; font: 700 20px/1.25 var(--font-heading); letter-spacing: -.01em; color: var(--text); text-wrap: balance; min-width: 0; }
-.dv7r-band .dv7r-word { padding-right: 24px; flex: none; font-size: 28px; }
-/* in the band the line is body text at label weight (Hanken 600), so only the word is display type. */
-.dv7r-band .dv7r-line { align-self: stretch; display: flex; align-items: center; font: 600 16px/1.35 var(--font-text); letter-spacing: 0; }
-@container dv2 (max-width: 559.98px) {
-  .dv7r-band { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .dv7r-band .dv7r-word { padding-right: 0; }
-  .dv7r-word { font-size: 28px; }
-  .dv7r-line { font-size: 18px; }
-  .dv7r-band .dv7r-word { font-size: 24px; }
-  .dv7r-band .dv7r-line { font-size: 16px; }
-}
+/* ---- from delve-v7.html: the result band (.dv7r-*) and the card (.dv2) are the design system's, components/session/shared/session-card.css ---- */
 /* ---- from delve-v8.html ---- */
 /* v8: the band. Its groups use 1H's group and cell anatomy. */
 .dv8-rows { display: grid; gap: 16px; }

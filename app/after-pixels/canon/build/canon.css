@@ -799,6 +799,149 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-say.is-copy:active{background:color-mix(in srgb,var(--off-white) 74%,var(--page));transform:scale(.97)}
 .mcp-say.is-copy:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mcp-say.is-copy,.mcp-say-in>span{transition:none}.mcp-say-in .b{animation:none}}
+/* The session card (session-card.jsx SessionCard): the card (.dv2) and its result band (.dv7r-band), then the game's board
+   and a panel of captioned figures. Delve's run card and Escape's result in canon share the card and the band.
+   The parts lay out by the `gs` inline-size container, which canon's page root sets; a host without it sets
+   `container: gs / inline-size` on a wrapper. Moved from canon's gs-delve.css and gs-sess-card.css as they were. */
+/* ---- The card. ---- */
+.dv2 { --dv-num: 28px; --dv-stop-top: 12px; container: dv2 / inline-size; display: grid; gap: 24px; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
+@container gs (min-width: 720px) {
+  .dv2 { padding: 24px; }
+}
+/* ---- The result band. ---- */
+/* v7: the result statement. 3 · Band: the word and its line on one row, split by a space (no rule: owner, 2026-10-30). */
+.dv7r-band { display: flex; align-items: center; gap: 0; min-width: 0; }
+.dv7r-word { margin: 0; font: 700 34px/1.05 var(--font-heading); letter-spacing: -.01em; text-wrap: balance; }
+.dv7r-word.is-ok { color: var(--success); }
+.dv7r-word.is-bad { color: var(--warning); }
+.dv7r-word.is-live { color: var(--text); }
+/* the line takes the system's 20px heading, so word and line read as one statement, not a heading over small print. */
+.dv7r-line { margin: 0; font: 700 20px/1.25 var(--font-heading); letter-spacing: -.01em; color: var(--text); text-wrap: balance; min-width: 0; }
+.dv7r-band .dv7r-word { padding-right: 24px; flex: none; font-size: 28px; }
+/* in the band the line is body text at label weight (Hanken 600), so only the word is display type. */
+.dv7r-band .dv7r-line { align-self: stretch; display: flex; align-items: center; font: 600 16px/1.35 var(--font-text); letter-spacing: 0; }
+@container dv2 (max-width: 559.98px) {
+  .dv7r-band { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .dv7r-band .dv7r-word { padding-right: 0; }
+  .dv7r-word { font-size: 28px; }
+  .dv7r-line { font-size: 18px; }
+  .dv7r-band .dv7r-word { font-size: 24px; }
+  .dv7r-band .dv7r-line { font-size: 16px; }
+}
+/* ---- The board and the panel. ---- */
+/* A board of tiles reads its tile size (--t) and gap (--g) from the card (Guess's and Chain's tiles, guess.css .wd-t).
+   the tiles read 100cqi where they are drawn, inside the card (a container), so the phone size subtracts only the number
+   gutters either side (2 x 28px): about 49px at 390px wide. From 640px: from the window's height, so the hard play fits under
+   the head on a laptop, 56 to 72px. */
+.gs-sc { --g: 6px; --t: min(64px, calc((100cqi - 2 * 28px - 4 * var(--g)) / 5)); }
+@container gs (min-width: 640px) { .gs-sc { --g: 8px; --t: clamp(56px, calc((100vh - 560px) / 5), 72px); } }
+.gs-sc-cap { font: 600 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+/* Phone: the board, then the figures side by side under a rule, each centred in half the card. */
+.gs-sc-duo { display: grid; gap: 24px; justify-items: center; }
+.gs-sc-board { display: grid; gap: 20px; justify-items: center; }
+.gs-sc-panel { display: grid; grid-template-columns: 1fr 1fr; row-gap: 20px; width: 100%; padding-top: 20px; border-top: 1px solid var(--line); }
+.gs-sc-row { display: grid; justify-items: center; align-content: start; gap: 12px; }
+/* The last row (the answer on a loss) spans the panel. */
+.gs-sc-panel > :not(.gs-sc-row) { grid-column: 1 / -1; }
+/* From a 672px card: the board and the panel side by side, centred in the card, the panel ruled off at its left.
+   the panel and its rule rise past the result band and the card's gap (29px + 24px), so the panel centres on the whole
+   card and fills the space beside the result (Joe, Guess 6a Ring lifted). */
+@container dv2 (min-width: 672px) {
+  .gs-sc-duo { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 64px; }
+  .gs-sc-panel { grid-template-columns: auto; align-self: stretch; align-content: center; column-gap: 32px; width: auto; margin-top: calc(-1 * (29px + 24px)); padding: 0 0 0 64px; border-top: 0; border-left: 1px solid var(--line); }
+}
+/* Guess's session parts (guess.jsx): the board, its tiles and hint row, and the ring, places and answer in the session card's
+   panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash.
+   Moved from canon's gs-word.css as it was. */
+
+/* ---- Guess (1236): the session page's board and cover (guess.jsx) ---- */
+/* Tiles are square. Phone: from the column's width (page and card padding, the number gutters out), up to 64px. From 640px:
+   from the window's height, so the hard play fits under the head on a laptop, 56 to 72px. */
+.wd-board { display: grid; gap: var(--g); justify-content: center; }
+.wd-row { display: grid; grid-template-columns: repeat(5, var(--t)); gap: var(--g); }
+.wd-t { box-sizing: border-box; display: grid; place-items: center; width: var(--t); height: var(--t); font: 700 calc(var(--t) * .5)/1 var(--font-heading); text-transform: uppercase; }
+/* Tile colours, ruled 2026-10-27; every letter meets AA on its tile or the card. */
+.wd-t.is-hit { background: #4CC38A; color: #08140E; }
+.wd-t.is-near { background: #E5A63B; color: #1B1917; }
+.wd-t.is-miss { border: 2px solid #918B80; color: #ABA79E; }
+.wd-t.is-empty { border: 2px solid #746E65; }
+/* the hint's dashed edge is drawn, not a dashed border: iPhone Safari drops the side dashes of a 1.5px dashed border on
+   a small box, leaving only the top and bottom (Joe, 2026-10-30). 1.5px dashes 4px long, 3px apart, on all four sides. */
+:root { --wd-dash:
+  linear-gradient(90deg, #918B80 4px, transparent 0) top / 7px 1.5px repeat-x,
+  linear-gradient(90deg, #918B80 4px, transparent 0) bottom / 7px 1.5px repeat-x,
+  linear-gradient(180deg, #918B80 4px, transparent 0) left / 1.5px 7px repeat-y,
+  linear-gradient(180deg, #918B80 4px, transparent 0) right / 1.5px 7px repeat-y; }
+/* The hint row, from the owner's reference (2026-10-28): half a tile high (at least 40px), a dashed off-white edge, the letter
+   at the left and "Hint" at the right; dotted marks across the rest of the row. */
+.wd-hrow { display: flex; align-items: center; gap: var(--g); width: calc(5 * var(--t) + 4 * var(--g)); height: max(40px, calc(var(--t) * .5)); }
+/* The columns either side of the hint stay empty: no marks, which clashed with the hint's dashed edge (owner, 2026-10-28). */
+.wd-dots { flex: 1 1 0; min-width: 0; }
+.wd-dots.is-l { flex: none; width: calc(var(--p) * (var(--t) + var(--g)) - var(--g)); }
+/* The hint in the grey of a letter not in the word (owner, 2026-10-28). */
+.wd-t.is-hint { flex: none; width: var(--t); height: 100%; background: var(--wd-dash); color: #ABA79E; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(clamp(4px, calc(var(--t) * .09), 10px) + 2px);
+  font: 700 clamp(16px, calc(var(--t) * .3), 20px)/1 var(--font-heading); }
+/* the hint stays one tile wide at every tile size; its padding, letter and "Hint" scale with the tile so both always fit. */
+.wd-t.is-hint::after { content: 'Hint'; font: 600 clamp(10px, calc(var(--t) * .16), 13px)/1 var(--font-text); letter-spacing: .04em; text-transform: uppercase; }
+/* on a phone the hint row is .7 of a tile high (at least 34px), so it stays a rectangle now the number gutters make the tiles
+   smaller (about 49px at 390px wide); the letter sits over "Hint". */
+@container gs (max-width: 639px) { .wd-hrow { height: max(34px, calc(var(--t) * .7)); } .wd-t.is-hint { flex-direction: column; justify-content: center; gap: 1px; padding: 0; font-size: 16px; } .wd-t.is-hint::after { font-size: 10px; } }
+/* Each row's number in a gutter at its left (the hint row's is empty), mirrored by an empty gutter at the right so the tiles
+   stay centred while the board has the card to itself. */
+.wd-nrow { display: grid; grid-template-columns: 20px auto 20px; align-items: center; gap: 8px; font: 600 13px/1 var(--font-text); }
+.wd-n { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+@container gs (min-width: 640px) {
+  .wd-nrow { grid-template-columns: 24px auto 24px; gap: 12px; font-size: 14px; }
+}
+/* from 900px the result sits to the right of the board, centred on its height, so the card is wide rather than tall.
+   Beside it the numbers' mirrored gutter goes, and the number column is exactly one digit wide (1ch in the numbers' own
+   font) on every row, the hint row's empty one included, so the card hugs the numbers and the hint stays in its columns. */
+@container gs (min-width: 900px) {
+  .wd-nrow { grid-template-columns: 1ch auto; } .wd-nrow > span:last-child { display: none; }
+}
+/* ---- Guess's session card (guess.jsx GuessSession, on the shared SessionCard, shared/session-card.css). ---- */
+/* The ring: 104px, 128px from a 672px card. */
+.wd-ring { position: relative; width: 104px; height: 104px; }
+.wd-ring svg { display: block; width: 100%; height: 100%; }
+.wd-ring circle { fill: none; stroke-width: 12; stroke: var(--line); }
+.wd-ring circle.is-used { stroke: #918B80; }
+.wd-ring circle.is-win { stroke: var(--success); }
+.wd-ring circle.is-lost { stroke: var(--warning); }
+.wd-ring-n { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; }
+/* scoped by .wd-ring so the number keeps its weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
+.wd-ring .wd-ring-n b { font: 700 36px/1 var(--font-heading); color: var(--text); }
+@container dv2 (min-width: 672px) { .wd-ring { width: 128px; height: 128px; } .wd-ring .wd-ring-n b { font-size: 44px; } }
+/* The hint among five places: 30px squares, 36px from a 672px card. */
+.wd-places { --pt: 30px; display: grid; justify-items: center; gap: 10px; }
+.wd-places-row { display: flex; gap: 4px; }
+.wd-place { box-sizing: border-box; width: var(--pt); height: var(--pt); display: grid; place-items: center; background: var(--line); }
+.wd-place.is-hint { background: var(--wd-dash); color: #ABA79E; font: 700 calc(var(--pt) * .5)/1 var(--font-heading); }
+.wd-places-note { font: 600 13px/1.2 var(--font-text); color: var(--muted); }
+/* where the five places do not fit, the hint shows its own square alone, as on the now card, and nothing runs past the
+   card's edge. On a phone the five (166px) show while the Hint's half of the panel is at least 150px, spilling at most 8px into the card's padding. */
+.wd-place-one { display: none; }
+@container dv2 (max-width: 671.98px) {
+  .wd-card .gs-sc-row { container: wdhint / inline-size; width: 100%; }
+}
+@container wdhint (max-width: 149.98px) { .wd-places-row { display: none; } .wd-place-one { display: grid; } }
+/* beside the board (from a 672px card) the panel is as wide as its content, so the board, rule and panel centre as one
+   group, and its content always fits: the ring (128px), or on a loss the word, whose tiles are half the board's. Where the card
+   is too narrow for that, the board's tiles shrink below their size from the window's height (to about 63px at a 678px card,
+   57px on a loss). The five places (196px) show only where they fit beside the board at its full size (board 5 tiles + 104px,
+   64px, the rule and the panel's 65px, 196px); elsewhere the hint's square alone. */
+@container dv2 (min-width: 672px) {
+  .wd-card .gs-sc-duo { --t: min(clamp(56px, calc((100vh - 560px) / 5), 72px), calc((100cqi - 104px - 129px - 128px) / 5)); }
+  .wd-card:has(.wd-ans) .gs-sc-duo { --t: min(clamp(56px, calc((100vh - 560px) / 5), 72px), calc((100cqi - 104px - 129px - 128px) / 5), calc((100cqi - 104px - 129px - 16px) / 7.5)); }
+  .wd-places-row { display: none; } .wd-place-one { display: grid; }
+  .wd-places { --pt: 36px; }
+}
+@container dv2 (min-width: calc(5 * clamp(56px, (100vh - 560px) / 5, 72px) + 104px + 129px + 196px)) {
+  .wd-places-row { display: flex; } .wd-place-one { display: none; }
+}
+/* The word on a loss: tiles at half the board's, outlined in the ring's grey, the letters in the grey of a letter not in the word. */
+.wd-ans { display: grid; justify-items: center; gap: 8px; width: 100%; }
+.wd-ans-row { display: flex; gap: 4px; }
+.wd-ans-t { width: calc(var(--t) * .5); height: calc(var(--t) * .5); font-size: calc(var(--t) * .26); border: 1.5px solid #918B80; color: #ABA79E; }
 
 /* The product's stylesheets, in the order index.html used to link them: a later file wins a tie, so this order is the cascade. */
 /* ============================================================================
@@ -809,11 +952,6 @@ button.mcp-cb-ent{cursor:pointer}
    Every rule here is scoped to a dv class, so nothing reaches another page. Class names keep the playgrounds' dv2- to dv8- prefixes.
    ============================================================================ */
 /* ---- from delve-v3.html ---- */
-/* ---- The card and its top: result statement, character sheet (v2's, with its heading). ---- */
-.dv2 { --dv-num: 28px; --dv-stop-top: 12px; container: dv2 / inline-size; display: grid; gap: 24px; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
-@container gs (min-width: 720px) {
-  .dv2 { padding: 24px; }
-}
 /* ---- The die (v2, agreed). ---- */
 .dv2-dbtn { position: relative; z-index: 1; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: grid; place-items: center; color: inherit; }
 .dv2-dbtn:focus-visible { outline: 2px solid var(--focus-ring, var(--off-white)); outline-offset: 2px; }
@@ -976,26 +1114,7 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
 @container dv4 (max-width: calc(559.98px + 32px)) {
   .dv7-hero b { font-size: 18px; }
 }
-/* ---- from delve-v7.html ---- */
-/* v7: the result statement. 3 · Band: the word and its line on one row, split by a space (no rule: owner, 2026-10-30). */
-.dv7r-band { display: flex; align-items: center; gap: 0; min-width: 0; }
-.dv7r-word { margin: 0; font: 700 34px/1.05 var(--font-heading); letter-spacing: -.01em; text-wrap: balance; }
-.dv7r-word.is-ok { color: var(--success); }
-.dv7r-word.is-bad { color: var(--warning); }
-.dv7r-word.is-live { color: var(--text); }
-/* the line takes the system's 20px heading, so word and line read as one statement, not a heading over small print. */
-.dv7r-line { margin: 0; font: 700 20px/1.25 var(--font-heading); letter-spacing: -.01em; color: var(--text); text-wrap: balance; min-width: 0; }
-.dv7r-band .dv7r-word { padding-right: 24px; flex: none; font-size: 28px; }
-/* in the band the line is body text at label weight (Hanken 600), so only the word is display type. */
-.dv7r-band .dv7r-line { align-self: stretch; display: flex; align-items: center; font: 600 16px/1.35 var(--font-text); letter-spacing: 0; }
-@container dv2 (max-width: 559.98px) {
-  .dv7r-band { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .dv7r-band .dv7r-word { padding-right: 0; }
-  .dv7r-word { font-size: 28px; }
-  .dv7r-line { font-size: 18px; }
-  .dv7r-band .dv7r-word { font-size: 24px; }
-  .dv7r-band .dv7r-line { font-size: 16px; }
-}
+/* ---- from delve-v7.html: the result band (.dv7r-*) and the card (.dv2) are the design system's, components/session/shared/session-card.css ---- */
 /* ---- from delve-v8.html ---- */
 /* v8: the band. Its groups use 1H's group and cell anatomy. */
 .dv8-rows { display: grid; gap: 16px; }
@@ -1230,29 +1349,6 @@ svg.dl-cross { display: block; fill: none; stroke: var(--control-edge); stroke-w
 .dvC-pr { display: grid; gap: 2px; min-width: 0; }
 .dvC-pr + .dvC-pr { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--control-edge); }
 .dvC-pk { font: 600 12px/1.3 var(--font-text); color: var(--text); }
-/* The session card a daily puzzle's body is built on (app/gs-session.jsx GsSessCard): Delve's card (.dv2) and result band
-   (.dv7r-band, gs-delve.css), then the game's board and a panel of captioned figures. Imported after gs-delve.css. */
-/* A board of tiles reads its tile size (--t) and gap (--g) from the card (Guess's and Chain's tiles, gs-word.css .wd-t).
-   the tiles read 100cqi where they are drawn, inside the card (a container), so the phone size subtracts only the number
-   gutters either side (2 x 28px): about 49px at 390px wide. From 640px: from the window's height, so the hard play fits under
-   the head on a laptop, 56 to 72px. */
-.gs-sc { --g: 6px; --t: min(64px, calc((100cqi - 2 * 28px - 4 * var(--g)) / 5)); }
-@container gs (min-width: 640px) { .gs-sc { --g: 8px; --t: clamp(56px, calc((100vh - 560px) / 5), 72px); } }
-.gs-sc-cap { font: 600 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-/* Phone: the board, then the figures side by side under a rule, each centred in half the card. */
-.gs-sc-duo { display: grid; gap: 24px; justify-items: center; }
-.gs-sc-board { display: grid; gap: 20px; justify-items: center; }
-.gs-sc-panel { display: grid; grid-template-columns: 1fr 1fr; row-gap: 20px; width: 100%; padding-top: 20px; border-top: 1px solid var(--line); }
-.gs-sc-row { display: grid; justify-items: center; align-content: start; gap: 12px; }
-/* The last row (the answer on a loss) spans the panel. */
-.gs-sc-panel > :not(.gs-sc-row) { grid-column: 1 / -1; }
-/* From a 672px card: the board and the panel side by side, centred in the card, the panel ruled off at its left.
-   the panel and its rule rise past the result band and the card's gap (29px + 24px), so the panel centres on the whole
-   card and fills the space beside the result (Joe, Guess 6a Ring lifted). */
-@container dv2 (min-width: 672px) {
-  .gs-sc-duo { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 64px; }
-  .gs-sc-panel { grid-template-columns: auto; align-self: stretch; align-content: center; column-gap: 32px; width: auto; margin-top: calc(-1 * (29px + 24px)); padding: 0 0 0 64px; border-top: 0; border-left: 1px solid var(--line); }
-}
 /* Prototype aids and kit scaffolding: base reset, focus rings, placeholder screen, Config pill and modal, States and QA palettes, phone frame, app posture.
    Imported by canon.css in the order listed there; later files win ties. */
 
@@ -3100,96 +3196,8 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .esx-fold, .esx-card, .esx-chip { transition: none; }
   .esx-in { animation: none; }
 }
-/* Guess: the session page board and cover, the now card (app/gs-word.jsx).
-   Imported by canon.css in the order listed there; later files win ties. */
-
-/* ---- Guess (1236): the session page's board and cover (app/gs-word.jsx) ---- */
-/* Tiles are square. Phone: from the column's width (page and card padding, the number gutters out), up to 64px. From 640px:
-   from the window's height, so the hard play fits under the head on a laptop, 56 to 72px. */
-.wd-board { display: grid; gap: var(--g); justify-content: center; }
-.wd-row { display: grid; grid-template-columns: repeat(5, var(--t)); gap: var(--g); }
-.wd-t { box-sizing: border-box; display: grid; place-items: center; width: var(--t); height: var(--t); font: 700 calc(var(--t) * .5)/1 var(--font-heading); text-transform: uppercase; }
-/* Tile colours, ruled 2026-10-27; every letter meets AA on its tile or the card. */
-.wd-t.is-hit { background: #4CC38A; color: #08140E; }
-.wd-t.is-near { background: #E5A63B; color: #1B1917; }
-.wd-t.is-miss { border: 2px solid #918B80; color: #ABA79E; }
-.wd-t.is-empty { border: 2px solid #746E65; }
-/* the hint's dashed edge is drawn, not a dashed border: iPhone Safari drops the side dashes of a 1.5px dashed border on
-   a small box, leaving only the top and bottom (Joe, 2026-10-30). 1.5px dashes 4px long, 3px apart, on all four sides. */
-:root { --wd-dash:
-  linear-gradient(90deg, #918B80 4px, transparent 0) top / 7px 1.5px repeat-x,
-  linear-gradient(90deg, #918B80 4px, transparent 0) bottom / 7px 1.5px repeat-x,
-  linear-gradient(180deg, #918B80 4px, transparent 0) left / 1.5px 7px repeat-y,
-  linear-gradient(180deg, #918B80 4px, transparent 0) right / 1.5px 7px repeat-y; }
-/* The hint row, from the owner's reference (2026-10-28): half a tile high (at least 40px), a dashed off-white edge, the letter
-   at the left and "Hint" at the right; dotted marks across the rest of the row. */
-.wd-hrow { display: flex; align-items: center; gap: var(--g); width: calc(5 * var(--t) + 4 * var(--g)); height: max(40px, calc(var(--t) * .5)); }
-/* The columns either side of the hint stay empty: no marks, which clashed with the hint's dashed edge (owner, 2026-10-28). */
-.wd-dots { flex: 1 1 0; min-width: 0; }
-.wd-dots.is-l { flex: none; width: calc(var(--p) * (var(--t) + var(--g)) - var(--g)); }
-/* The hint in the grey of a letter not in the word (owner, 2026-10-28). */
-.wd-t.is-hint { flex: none; width: var(--t); height: 100%; background: var(--wd-dash); color: #ABA79E; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(clamp(4px, calc(var(--t) * .09), 10px) + 2px);
-  font: 700 clamp(16px, calc(var(--t) * .3), 20px)/1 var(--font-heading); }
-/* the hint stays one tile wide at every tile size; its padding, letter and "Hint" scale with the tile so both always fit. */
-.wd-t.is-hint::after { content: 'Hint'; font: 600 clamp(10px, calc(var(--t) * .16), 13px)/1 var(--font-text); letter-spacing: .04em; text-transform: uppercase; }
-/* on a phone the hint row is .7 of a tile high (at least 34px), so it stays a rectangle now the number gutters make the tiles
-   smaller (about 49px at 390px wide); the letter sits over "Hint". */
-@container gs (max-width: 639px) { .wd-hrow { height: max(34px, calc(var(--t) * .7)); } .wd-t.is-hint { flex-direction: column; justify-content: center; gap: 1px; padding: 0; font-size: 16px; } .wd-t.is-hint::after { font-size: 10px; } }
-/* Each row's number in a gutter at its left (the hint row's is empty), mirrored by an empty gutter at the right so the tiles
-   stay centred while the board has the card to itself. */
-.wd-nrow { display: grid; grid-template-columns: 20px auto 20px; align-items: center; gap: 8px; font: 600 13px/1 var(--font-text); }
-.wd-n { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-@container gs (min-width: 640px) {
-  .wd-nrow { grid-template-columns: 24px auto 24px; gap: 12px; font-size: 14px; }
-}
-/* from 900px the result sits to the right of the board, centred on its height, so the card is wide rather than tall.
-   Beside it the numbers' mirrored gutter goes, and the number column is exactly one digit wide (1ch in the numbers' own
-   font) on every row, the hint row's empty one included, so the card hugs the numbers and the hint stays in its columns. */
-@container gs (min-width: 900px) {
-  .wd-nrow { grid-template-columns: 1ch auto; } .wd-nrow > span:last-child { display: none; }
-}
-/* ---- Guess's session card (app/gs-word.jsx WdSessBody, on the shared GsSessCard, gs-sess-card.css). ---- */
-/* The ring: 104px, 128px from a 672px card. */
-.wd-ring { position: relative; width: 104px; height: 104px; }
-.wd-ring svg { display: block; width: 100%; height: 100%; }
-.wd-ring circle { fill: none; stroke-width: 12; stroke: var(--line); }
-.wd-ring circle.is-used { stroke: #918B80; }
-.wd-ring circle.is-win { stroke: var(--success); }
-.wd-ring circle.is-lost { stroke: var(--warning); }
-.wd-ring-n { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; }
-.wd-ring-n b { font: 700 36px/1 var(--font-heading); color: var(--text); }
-@container dv2 (min-width: 672px) { .wd-ring { width: 128px; height: 128px; } .wd-ring-n b { font-size: 44px; } }
-/* The hint among five places: 30px squares, 36px from a 672px card. */
-.wd-places { --pt: 30px; display: grid; justify-items: center; gap: 10px; }
-.wd-places-row { display: flex; gap: 4px; }
-.wd-place { box-sizing: border-box; width: var(--pt); height: var(--pt); display: grid; place-items: center; background: var(--line); }
-.wd-place.is-hint { background: var(--wd-dash); color: #ABA79E; font: 700 calc(var(--pt) * .5)/1 var(--font-heading); }
-.wd-places-note { font: 600 13px/1.2 var(--font-text); color: var(--muted); }
-/* where the five places do not fit, the hint shows its own square alone, as on the now card, and nothing runs past the
-   card's edge. On a phone the five (166px) show while the Hint's half of the panel is at least 150px, spilling at most 8px into the card's padding. */
-.wd-place-one { display: none; }
-@container dv2 (max-width: 671.98px) {
-  .wd-card .gs-sc-row { container: wdhint / inline-size; width: 100%; }
-}
-@container wdhint (max-width: 149.98px) { .wd-places-row { display: none; } .wd-place-one { display: grid; } }
-/* beside the board (from a 672px card) the panel is as wide as its content, so the board, rule and panel centre as one
-   group, and its content always fits: the ring (128px), or on a loss the word, whose tiles are half the board's. Where the card
-   is too narrow for that, the board's tiles shrink below their size from the window's height (to about 63px at a 678px card,
-   57px on a loss). The five places (196px) show only where they fit beside the board at its full size (board 5 tiles + 104px,
-   64px, the rule and the panel's 65px, 196px); elsewhere the hint's square alone. */
-@container dv2 (min-width: 672px) {
-  .wd-card .gs-sc-duo { --t: min(clamp(56px, calc((100vh - 560px) / 5), 72px), calc((100cqi - 104px - 129px - 128px) / 5)); }
-  .wd-card:has(.wd-ans) .gs-sc-duo { --t: min(clamp(56px, calc((100vh - 560px) / 5), 72px), calc((100cqi - 104px - 129px - 128px) / 5), calc((100cqi - 104px - 129px - 16px) / 7.5)); }
-  .wd-places-row { display: none; } .wd-place-one { display: grid; }
-  .wd-places { --pt: 36px; }
-}
-@container dv2 (min-width: calc(5 * clamp(56px, (100vh - 560px) / 5, 72px) + 104px + 129px + 196px)) {
-  .wd-places-row { display: flex; } .wd-place-one { display: none; }
-}
-/* The word on a loss: tiles at half the board's, outlined in the ring's grey, the letters in the grey of a letter not in the word. */
-.wd-ans { display: grid; justify-items: center; gap: 8px; width: 100%; }
-.wd-ans-row { display: flex; gap: 4px; }
-.wd-ans-t { width: calc(var(--t) * .5); height: calc(var(--t) * .5); font-size: calc(var(--t) * .26); border: 1.5px solid #918B80; color: #ABA79E; }
+/* Guess: the now card and the cover (app/gs-word.jsx). The session page's board and card are the design system's,
+   components/session/guess.css. Imported by canon.css in the order listed there; later files win ties. */
 
 /* ---- Guess's now card (app/gs-word.jsx WdNow; Joe's pick, D2), on the shared frame (LbNowCard). ---- */
 /* the card is its own container, so it lays out by the card's width, not the window's. */
@@ -3238,7 +3246,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .wd-cover-miss { transition: none; } }
 .pg-mini-art { display: block; width: 64px; height: 48px; }
 .pg-mini-art > .mcp-art { width: 100%; height: 100%; }
-/* Where's session card and library now card (app/gs-where.jsx). The session card is the shared one (gs-sess-card.css), and
+/* Where's session card and library now card (app/gs-where.jsx). The session card is the shared one (the design system's session-card.css), and
    this file is imported after it. */
 
 /* ---- Parts ---- */
@@ -3248,7 +3256,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .wh-n, .wh-km { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* The board: every line keeps its rule, the last included.
-   the board ends in a line of its own, so on a phone the panel drops the shared card's rule above it (gs-sess-card.css): a phone
+   the board ends in a line of its own, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css): a phone
    never shows two rules stacked under the board. The session-page standard, as on Accuse (Joe, 2026-11-06). */
 .wh-log { display: grid; width: 100%; }
 .wh-line { display: grid; grid-template-columns: 56px 1fr auto; align-items: end; gap: 16px; height: 44px; padding: 0 4px 8px 0; box-sizing: border-box;
@@ -3287,7 +3295,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .wh-a b { font: 700 20px/1.1 var(--font-heading); color: var(--muted); }
 .wh-card .gs-sc-board { width: 100%; justify-items: stretch; }
 /* desktop, as on Guess, Chain and Salvage: the board (400px at most) and the panel centre as one group in the card, the space
-   left of the board equal to the space right of the panel, and the rule 64px from each (gs-sess-card.css). Guesses and Hint side
+   left of the board equal to the space right of the panel, and the rule 64px from each (the design system's session-card.css). Guesses and Hint side
    by side, the country under both. */
 @container dv2 (min-width: 672px) {
   .wh-card .gs-sc-duo { grid-template-columns: minmax(0, max-content) auto; }
@@ -3368,7 +3376,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .pg-config-opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .pg-config-opt { text-align: left; }
 /* Chain's session page body (app/gs-chain.jsx): the board of word rows and the guesses as a chain of links. Built on the shared
-   session card (gs-sess-card.css) and Guess's tiles (gs-word.css: .wd-t, --wd-dash), so it is imported after both. */
+   session card (the design system's session-card.css) and Guess's tiles (the design system's session/guess.css: .wd-t, --wd-dash), so it is imported after both. */
 
 /* the tile is 40px on a phone and 44px from 760px, shrunk only when the longest row (--chn-n tiles) would not fit the card
    (--wcap); the joint between rows is 20px; one chain unit --lu is 1.3px (1.5px from 760px), so a link stands about one tile tall;
@@ -3416,7 +3424,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .chn-key b { color: var(--text); font-variant-numeric: tabular-nums; }
 .chn-key svg { flex: none; width: calc(var(--kf) * .9); height: auto; }
 /* Chain's now card on its library game page (app/gs-chain-now.jsx): Today's link, in the session page's tiles, joints and links
-   (gs-chain.css) and on Guess's tiles (gs-word.css: .wd-t, --wd-dash). */
+   (gs-chain.css) and on Guess's tiles (the design system's session/guess.css: .wd-t, --wd-dash). */
 
 /* The card: the body takes the spare height above the pinned action row, and the picture centres in it, full width, in its own
    band under the head; nothing stretches the card. */
@@ -3464,7 +3472,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .cn .is-ends { flex-direction: column; gap: 8px; --t: 36px; }
   .cn-under { flex-direction: column; gap: 16px; }
 }
-/* Common's session page body and now card (app/gs-common.jsx), on the shared session card (gs-sess-card.css) and the now card frame. */
+/* Common's session page body and now card (app/gs-common.jsx), on the shared session card (the design system's session-card.css) and the now card frame. */
 
 /* Each thread's own colour, from Common's cover: orange, teal (lifted 20% toward cream so dark text reads on it), lilac. */
 :is(.cm-card, .cmn) .th-0 { --th: var(--cover-orange); }
@@ -3564,7 +3572,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .cmn-sum { grid-auto-flow: column; align-items: center; gap: 28px; --q: 22px; }
   .cmn-score b { font-size: 40px; }
 }
-/* Salvage's session card (app/gs-salvage.jsx). The card is the shared one (gs-sess-card.css, from a 672px card the Sea left and
+/* Salvage's session card (app/gs-salvage.jsx). The card is the shared one (the design system's session-card.css, from a 672px card the Sea left and
    the panel ruled off beside it), and this file is imported after it. */
 
 /* each tool keeps one colour wherever it shows (its corner on the sea, its icon in the kit): the design system's --tool-* tokens. The ink is the icon on a tool's solid ground. */
@@ -3601,7 +3609,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .slv-dot.is-hit.is-lost { background: var(--warning); }
 .slv-hull.is-unfound svg { display: block; }
 
-/* ---- Haul: the number as large as Guess's guesses figure in its ring (36px, 44px from a 672px card: gs-word.css .wd-ring-n b). ---- */
+/* ---- Haul: the number as large as Guess's guesses figure in its ring (36px, 44px from a 672px card: the design system's session/guess.css .wd-ring-n b). ---- */
 .slv-haul { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 28px; }
 .slv-big { display: flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
 .slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
@@ -3629,7 +3637,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 }
 
 /* ---- Arrangement. Phone: Result, Sea, Haul, Kit, stacked, each centred. The panel's two rows stack on a phone (the shared
-   card puts them side by side, and the kit needs the full width). From 672px: the shared card's rule (gs-sess-card.css). ---- */
+   card puts them side by side, and the kit needs the full width). From 672px: the shared card's rule (the design system's session-card.css). ---- */
 .slv-card .gs-sc-panel { grid-template-columns: minmax(0, 1fr); }
 @container dv2 (min-width: 672px) {
   .slv-sea { --c: clamp(24px, calc((100cqi - 16px - 24px - 129px - 252px) / 8), 44px); }
@@ -3672,7 +3680,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .svn-pic { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 }
 /* Accuse's session page (app/gs-accuse.jsx). The notebook is Escape's sheet (.dv4 .esx-sheet, gs-escape-sheet.css) and the card is
-   the session card (.gs-sc, gs-sess-card.css), so this file is imported after both. The now card (gs-accuse-now.css) reuses the
+   the session card (.gs-sc, the design system's session-card.css), so this file is imported after both. The now card (gs-accuse-now.css) reuses the
    panel's two cards (.acc-hc, .acc-case). */
 .acc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -3717,7 +3725,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 /* ---- Board: the case's cards as three ruled columns, pen marks drawn over them. ---- */
 .acc-card .gs-sc-board { justify-items: stretch; width: 100%; }
 .acc-bd { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; width: 100%; }
-/* from a 672px card (the shared session card's line, gs-sess-card.css), the board and the panel sit side by side and, as on
+/* from a 672px card (the shared session card's line, the design system's session-card.css), the board and the panel sit side by side and, as on
    Guess, Chain and Salvage, centre as one group in the card: the space left of the board equals the space right of the panel, and
    the rule is 64px from each. The board is as wide as its longest names, and shrinks before it pushes the panel out of the card. */
 @container dv2 (min-width: 672px) {
@@ -3730,7 +3738,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .acc-bd ul { display: grid; grid-row: span 4; grid-template-rows: subgrid; list-style: none; margin: 8px 0 0; padding: 0; }
 .acc-bd li { display: flex; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); font: 400 16px/1.3 var(--font-text); color: var(--text); }
 .acc-bd li:first-child { border-top: 1px solid var(--line); }
-/* the board's ruled rows already end in a line, so on a phone the panel drops the shared card's rule above it (gs-sess-card.css):
+/* the board's ruled rows already end in a line, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css):
    a phone never shows the board's line and then a second rule. The session-page standard (Joe, 2026-11-06). From a 672px card the
    panel's left rule stays. */
 .acc-card .gs-sc-panel { border-top: 0; }

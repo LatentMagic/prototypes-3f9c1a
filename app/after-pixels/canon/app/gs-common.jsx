@@ -2,15 +2,14 @@
 // After Pixels — Common's session page body and its now card (1236). Theme: earned colour. A thread's item tiles stay grey until its
 // connection is named, then take the thread's own colour from Common's cover (orange, teal, lilac); a thread not named stays grey.
 // Green is for the result statement alone. Joe's picks from the 2026-11-03 rounds (business-ops common-game session-page-picks.md).
-// Session page: one card on the shared session card (GsSessCard, gs-session.jsx): "Completed" top left, the board (a row of four item tiles
+// Session page: one card on the shared session card (DS.SessionCard): "Completed" top left, the board (a row of four item tiles
 // per thread, its connection under them, its points at the end), and beside it (under it on a phone) the score and the five guesses.
 // Every move follows, closed. Now card: the same board without words, each thread's points, the score and the guesses.
 // Reads the play each Common session carries (`play`, from gs-where-chain-salvage.jsx) through cmPlay, which also writes its lines.
 // Styles: app/gs-common.css.
 // ============================================================================
 import React from 'react';
-import { useGs, GS_SESSIONS } from './gs-data.jsx';
-import { GsMoves, GsSessCard } from './gs-session.jsx';
+import { DS, useGs, GS_SESSIONS } from './gs-data.jsx';
 import { LbNowCard } from './gs-library.jsx';
 import { edList } from './gs-history.jsx';
 import { cmPlay } from './gs-where-chain-salvage.jsx';
@@ -44,13 +43,13 @@ const CmRow = ({ x }) => (
 const CmScore = ({ p }) => (
   <div className="cm-score" role="img" aria-label={cmTotal(p) + ' of 15 points'}><b aria-hidden="true">{cmTotal(p)}</b><span aria-hidden="true">/ 15</span></div>);
 export const CmSessBody = ({ s }) => {
-  if (!s.play) return s.lines.length ? <GsMoves s={s} /> : null;
+  if (!s.play) return s.lines.length ? <DS.SessionMoves s={s} /> : null;
   const p = cmPlay(s.play, s.live);
   return <>
-    <GsSessCard r={s.live ? { tone: 'live', word: 'In progress' } : { tone: 'ok', word: 'Completed' }} className="cm-card"
+    <DS.SessionCard r={s.live ? { tone: 'live', word: 'In progress' } : { tone: 'ok', word: 'Completed' }} className="cm-card"
       board={<div className="cm-board">{p.t.map((x) => <CmRow key={x.k} x={x} />)}</div>}
       rows={[['Score', <CmScore p={p} />], ['Guesses', <CmPool p={p} />]]} />
-    <GsMoves s={s} />
+    <DS.SessionMoves s={s} />
   </>;
 };
 

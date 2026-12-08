@@ -1,6 +1,6 @@
 // ============================================================================
-// After Pixels — Chain's session page body (1236), under the shared head: one card on the shared session card (GsSessCard,
-// gs-session.jsx, as Guess's): the result word top left, the chain as the board, and beside it (under it on a phone) the guesses as a chain of
+// After Pixels — Chain's session page body (1236), under the shared head: one card on the shared session card (DS.SessionCard,
+// as Guess's): the result word top left, the chain as the board, and beside it (under it on a phone) the guesses as a chain of
 // links in the order they were made. Every guess follows, closed. Joe's pick from the low-fi round (concept 1, Linked rows).
 // Reads the play each Chain session carries (`play`, from gs-where-chain-salvage.jsx: CH_TODAY, CH_OK, CH_FAIL) and replays it
 // the engine's way (game spec chain.md § 2): each word starts with one letter shown; a wrong guess shows one more; a word whose
@@ -8,7 +8,7 @@
 // Styles: app/gs-chain.css.
 // ============================================================================
 import React from 'react';
-import { GsMoves, GsSessCard } from './gs-session.jsx';
+import { DS } from './gs-data.jsx';
 import { GS_SESSION_BODY } from './registry.js';
 
 // ---- The model: per word its state (end, found, given, hidden) and letters shown; per guess its result, in order. ----
@@ -78,14 +78,14 @@ const ChnGuesses = ({ g }) => {
 
 // --cw and --ch (each chain's drawn size) and --chn-rows (the board's rows) size the chains against the board (gs-chain.css).
 export const ChnSessBody = ({ s }) => {
-  if (!s.play) return s.lines.length ? <GsMoves s={s} /> : null;
+  if (!s.play) return s.lines.length ? <DS.SessionMoves s={s} /> : null;
   const p = chnRead(s);
   return <>
-    <GsSessCard r={p.r} className="chn-card" style={{ '--chn-n': p.long, '--chn-rows': p.w.length }}
+    <DS.SessionCard r={p.r} className="chn-card" style={{ '--chn-n': p.long, '--chn-rows': p.w.length }}
       board={<div className="chn-board">{p.w.map((x, i) => (
         <React.Fragment key={i}><ChnTiles x={x} />{i < p.w.length - 1 && <ChnJoint />}</React.Fragment>))}</div>}
       rows={[['Guesses', <ChnGuesses g={p.g} />]]} />
-    <GsMoves s={s} />
+    <DS.SessionMoves s={s} />
   </>;
 };
 

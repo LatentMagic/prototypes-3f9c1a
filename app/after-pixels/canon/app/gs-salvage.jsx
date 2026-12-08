@@ -1,6 +1,6 @@
 // ============================================================================
-// After Pixels — Salvage's session page body, under the shared head: one card on the shared session card (GsSessCard,
-// gs-session.jsx), as Guess's, Where's and Chain's are. Result top left (Completed, Failed or In progress); the Sea (an 8 by 8
+// After Pixels — Salvage's session page body, under the shared head: one card on the shared session card (DS.SessionCard),
+// as Guess's, Where's and Chain's are. Result top left (Completed, Failed or In progress); the Sea (an 8 by 8
 // grid) left; Haul (dives and wrecks) above Kit (three tools) in the panel beside it, ruled off at its left; on a phone, stacked.
 // The plays on the invented edition 21 are held here once, run by the game's rules below, so every count, mark and reach is worked
 // out from the moves: won (salvage-today), hard (salvage-today-hard), lost (salvage-today-failed), in progress (salvage-live).
@@ -8,7 +8,8 @@
 // session carries no play and keeps the plain result and list. Styles: app/gs-salvage.css.
 // ============================================================================
 import React from 'react';
-import { GsMoves, GsSessCard, GsSessResult } from './gs-session.jsx';
+import { DS } from './gs-data.jsx';
+import { GsSessResult } from './gs-session.jsx';
 import { GS_SESSION_BODY } from './registry.js';
 
 // ---- An invented sea, numbered edition 21 (not the deployed edition 21): five wrecks (4, 3, 3, 2, 2) and the four rows and four columns
@@ -157,10 +158,10 @@ const SlvKit = ({ p }) => (<ul className="slv-kit">{SLV_ALL.map((k) => { const u
 const SlvSessBody = ({ s }) => {
   const p = SLV_PLAYS[s.fx];
   // an earlier edition's session page is not designed yet: it draws the same page as today's edition, from its own play, not this fallback.
-  if (!p) return <><GsSessResult s={s} />{s.lines.length > 0 && <GsMoves s={s} />}</>;
+  if (!p) return <><GsSessResult s={s} />{s.lines.length > 0 && <DS.SessionMoves s={s} />}</>;
   return <>
-    <GsSessCard r={SLV_RESULT[p.state]} className="slv-card" board={<SlvSea p={p} />} rows={[['Haul', <SlvHaul p={p} />], ['Kit', <SlvKit p={p} />]]} />
-    <GsMoves s={s} />
+    <DS.SessionCard r={SLV_RESULT[p.state]} className="slv-card" board={<SlvSea p={p} />} rows={[['Haul', <SlvHaul p={p} />], ['Kit', <SlvKit p={p} />]]} />
+    <DS.SessionMoves s={s} />
   </>;
 };
 

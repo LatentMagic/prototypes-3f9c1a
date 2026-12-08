@@ -1,5 +1,5 @@
 // ============================================================================
-// After Pixels — Accuse's session page (1236): the notebook, the board and the panel, on the shared session card (GsSessCard).
+// After Pixels — Accuse's session page (1236): the notebook, the board and the panel, on the shared session card (DS.SessionCard).
 //   Notebook: Escape's sheet as a case folder. Tabs Setting, Suspects, Weapons, Places, Clues, Hints; the open tab joins the folder,
 //     which holds its chips and one reader. Hints is greyed out at 0.
 //   Board: the case's cards in three ruled columns, marked in pen once played. A ring only ever means the player's pick: green when
@@ -10,8 +10,7 @@
 // gs-puzzles-library.jsx). The now card (gs-accuse-now.jsx) reuses the panel's two cards. Styles: app/gs-accuse.css.
 // ============================================================================
 import React from 'react';
-import { GS, GS_SESSIONS } from './gs-data.jsx';
-import { GsMoves, GsSessCard } from './gs-session.jsx';
+import { DS, GS, GS_SESSIONS } from './gs-data.jsx';
 import { EsxFold } from './gs-escape-sheet.jsx';
 import { Big } from './gs-salvage.jsx';
 import { GS_SESSION_BODY } from './registry.js';
@@ -191,9 +190,9 @@ export const AccHintsCard = ({ p }) => <div className={'acc-hc' + (p.live ? ' is
 const AccPage = ({ s }) => { const p = s.acc;
   return <div className="dv4-lay">
     <AccNotebook p={p} />
-    <GsSessCard r={accResult(p)} className="acc-card" board={<AccBoard p={p} />}
+    <DS.SessionCard r={accResult(p)} className="acc-card" board={<AccBoard p={p} />}
       rows={[['Hints', <AccHintsCard p={p} />], ['The culprit', <AccCulprit p={p} />]]} />
-    {s.lines.length > 0 && <GsMoves s={s} />}
+    {s.lines.length > 0 && <DS.SessionMoves s={s} />}
   </div>; };
 const AccBody = ({ s, sid }) => <AccPage key={sid} s={s} />;
 

@@ -1,4 +1,4 @@
-/* Where's session card and library now card (app/gs-where.jsx). The session card is the shared one (gs-sess-card.css), and
+/* Where's session card and library now card (app/gs-where.jsx). The session card is the shared one (the design system's session-card.css), and
    this file is imported after it. */
 
 /* ---- Parts ---- */
@@ -8,7 +8,7 @@
 .wh-n, .wh-km { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* The board: every line keeps its rule, the last included.
-   the board ends in a line of its own, so on a phone the panel drops the shared card's rule above it (gs-sess-card.css): a phone
+   the board ends in a line of its own, so on a phone the panel drops the shared card's rule above it (the design system's session-card.css): a phone
    never shows two rules stacked under the board. The session-page standard, as on Accuse (Joe, 2026-11-06). */
 .wh-log { display: grid; width: 100%; }
 .wh-line { display: grid; grid-template-columns: 56px 1fr auto; align-items: end; gap: 16px; height: 44px; padding: 0 4px 8px 0; box-sizing: border-box;
@@ -47,7 +47,7 @@
 .wh-a b { font: 700 20px/1.1 var(--font-heading); color: var(--muted); }
 .wh-card .gs-sc-board { width: 100%; justify-items: stretch; }
 /* desktop, as on Guess, Chain and Salvage: the board (400px at most) and the panel centre as one group in the card, the space
-   left of the board equal to the space right of the panel, and the rule 64px from each (gs-sess-card.css). Guesses and Hint side
+   left of the board equal to the space right of the panel, and the rule 64px from each (the design system's session-card.css). Guesses and Hint side
    by side, the country under both. */
 @container dv2 (min-width: 672px) {
   .wh-card .gs-sc-duo { grid-template-columns: minmax(0, max-content) auto; }

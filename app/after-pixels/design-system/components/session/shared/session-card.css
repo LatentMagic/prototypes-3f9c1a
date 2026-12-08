@@ -1,0 +1,51 @@
+/* The session card (session-card.jsx SessionCard): the card (.dv2) and its result band (.dv7r-band), then the game's board
+   and a panel of captioned figures. Delve's run card and Escape's result in canon share the card and the band.
+   The parts lay out by the `gs` inline-size container, which canon's page root sets; a host without it sets
+   `container: gs / inline-size` on a wrapper. Moved from canon's gs-delve.css and gs-sess-card.css as they were. */
+/* ---- The card. ---- */
+.dv2 { --dv-num: 28px; --dv-stop-top: 12px; container: dv2 / inline-size; display: grid; gap: 24px; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
+@container gs (min-width: 720px) {
+  .dv2 { padding: 24px; }
+}
+/* ---- The result band. ---- */
+/* v7: the result statement. 3 · Band: the word and its line on one row, split by a space (no rule: owner, 2026-10-30). */
+.dv7r-band { display: flex; align-items: center; gap: 0; min-width: 0; }
+.dv7r-word { margin: 0; font: 700 34px/1.05 var(--font-heading); letter-spacing: -.01em; text-wrap: balance; }
+.dv7r-word.is-ok { color: var(--success); }
+.dv7r-word.is-bad { color: var(--warning); }
+.dv7r-word.is-live { color: var(--text); }
+/* the line takes the system's 20px heading, so word and line read as one statement, not a heading over small print. */
+.dv7r-line { margin: 0; font: 700 20px/1.25 var(--font-heading); letter-spacing: -.01em; color: var(--text); text-wrap: balance; min-width: 0; }
+.dv7r-band .dv7r-word { padding-right: 24px; flex: none; font-size: 28px; }
+/* in the band the line is body text at label weight (Hanken 600), so only the word is display type. */
+.dv7r-band .dv7r-line { align-self: stretch; display: flex; align-items: center; font: 600 16px/1.35 var(--font-text); letter-spacing: 0; }
+@container dv2 (max-width: 559.98px) {
+  .dv7r-band { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .dv7r-band .dv7r-word { padding-right: 0; }
+  .dv7r-word { font-size: 28px; }
+  .dv7r-line { font-size: 18px; }
+  .dv7r-band .dv7r-word { font-size: 24px; }
+  .dv7r-band .dv7r-line { font-size: 16px; }
+}
+/* ---- The board and the panel. ---- */
+/* A board of tiles reads its tile size (--t) and gap (--g) from the card (Guess's and Chain's tiles, guess.css .wd-t).
+   the tiles read 100cqi where they are drawn, inside the card (a container), so the phone size subtracts only the number
+   gutters either side (2 x 28px): about 49px at 390px wide. From 640px: from the window's height, so the hard play fits under
+   the head on a laptop, 56 to 72px. */
+.gs-sc { --g: 6px; --t: min(64px, calc((100cqi - 2 * 28px - 4 * var(--g)) / 5)); }
+@container gs (min-width: 640px) { .gs-sc { --g: 8px; --t: clamp(56px, calc((100vh - 560px) / 5), 72px); } }
+.gs-sc-cap { font: 600 12px/1.2 var(--font-text); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+/* Phone: the board, then the figures side by side under a rule, each centred in half the card. */
+.gs-sc-duo { display: grid; gap: 24px; justify-items: center; }
+.gs-sc-board { display: grid; gap: 20px; justify-items: center; }
+.gs-sc-panel { display: grid; grid-template-columns: 1fr 1fr; row-gap: 20px; width: 100%; padding-top: 20px; border-top: 1px solid var(--line); }
+.gs-sc-row { display: grid; justify-items: center; align-content: start; gap: 12px; }
+/* The last row (the answer on a loss) spans the panel. */
+.gs-sc-panel > :not(.gs-sc-row) { grid-column: 1 / -1; }
+/* From a 672px card: the board and the panel side by side, centred in the card, the panel ruled off at its left.
+   the panel and its rule rise past the result band and the card's gap (29px + 24px), so the panel centres on the whole
+   card and fills the space beside the result (Joe, Guess 6a Ring lifted). */
+@container dv2 (min-width: 672px) {
+  .gs-sc-duo { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 64px; }
+  .gs-sc-panel { grid-template-columns: auto; align-self: stretch; align-content: center; column-gap: 32px; width: auto; margin-top: calc(-1 * (29px + 24px)); padding: 0 0 0 64px; border-top: 0; border-left: 1px solid var(--line); }
+}

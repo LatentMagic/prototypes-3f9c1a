@@ -1,4 +1,4 @@
-/* Common's session page body and now card (app/gs-common.jsx), on the shared session card (gs-sess-card.css) and the now card frame. */
+/* Common's session page body and now card (app/gs-common.jsx), on the shared session card (the design system's session-card.css) and the now card frame. */
 
 /* Each thread's own colour, from Common's cover: orange, teal (lifted 20% toward cream so dark text reads on it), lilac. */
 :is(.cm-card, .cmn) .th-0 { --th: var(--cover-orange); }

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"GuessRow","sourcePath":"components/session/guess.jsx"},{"name":"GuessHint","sourcePath":"components/session/guess.jsx"},{"name":"GuessBoard","sourcePath":"components/session/guess.jsx"},{"name":"GuessRing","sourcePath":"components/session/guess.jsx"},{"name":"GuessPlaces","sourcePath":"components/session/guess.jsx"},{"name":"GuessAnswer","sourcePath":"components/session/guess.jsx"},{"name":"GuessSession","sourcePath":"components/session/guess.jsx"},{"name":"SessionCard","sourcePath":"components/session/shared/session-card.jsx"},{"name":"SessionMoves","sourcePath":"components/session/shared/session-moves.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/session/guess.jsx":"040bf7a621b8","components/session/shared/session-card.jsx":"04b0974bf414","components/session/shared/session-moves.jsx":"4c1ba2b3a7f0","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
 (function(React2) {
   "use strict";
   function usePress() {
@@ -743,6 +743,132 @@
     };
     return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("button", { type: "button", className: cls, "aria-label": "Copy: " + text, onClick: click }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-say-in" }, /* @__PURE__ */ React2.createElement("span", { className: "a" }, children), done && /* @__PURE__ */ React2.createElement("span", { className: "b", "aria-hidden": "true" }, "Copied"))), /* @__PURE__ */ React2.createElement("span", { className: "mcp-say-live", role: "status" }, done ? "Copied" : ""));
   }
+  const SessionCard = ({ r, board, rows, last, className = "", style }) => /* @__PURE__ */ React2.createElement("section", { className: "dv2 gs-sc " + className, style, "aria-label": "How it went" }, r && /* @__PURE__ */ React2.createElement("div", { className: "dv7r-band" }, /* @__PURE__ */ React2.createElement("h2", { className: "dv7r-word is-" + r.tone }, r.word)), /* @__PURE__ */ React2.createElement("div", { className: "gs-sc-duo" }, /* @__PURE__ */ React2.createElement("div", { className: "gs-sc-board" }, board), /* @__PURE__ */ React2.createElement("div", { className: "gs-sc-panel" }, rows.map(([cap, fig]) => /* @__PURE__ */ React2.createElement("div", { key: cap, className: "gs-sc-row" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, cap), fig)), last)));
+  function Disclosure({ title, children, defaultOpen = false }) {
+    const [open, setOpen] = React2.useState(defaultOpen);
+    const { pressed, handlers } = usePress();
+    const id = (React2.useId ? React2.useId() : "d") + "-body";
+    return /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc" }, /* @__PURE__ */ React2.createElement("button", { type: "button", className: "mcp-disc-btn" + (pressed ? " is-pressed" : ""), "aria-expanded": open, "aria-controls": id, onClick: () => setOpen((o) => !o), ...handlers }, /* @__PURE__ */ React2.createElement("span", null, title), /* @__PURE__ */ React2.createElement(Icon, { name: "down" })), /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc-body" + (open ? " is-open" : ""), id }, /* @__PURE__ */ React2.createElement("div", null, typeof children === "string" ? /* @__PURE__ */ React2.createElement("p", null, children) : children)));
+  }
+  const said$1 = /* @__PURE__ */ new Set();
+  const warn$1 = (m) => {
+    if (!said$1.has(m)) {
+      said$1.add(m);
+      console.warn("MoveRow: " + m);
+    }
+  };
+  const isText$1 = (v) => typeof v === "string" || typeof v === "number";
+  function MoveList({ children, label, className = "" }) {
+    return /* @__PURE__ */ React2.createElement("ol", { className: ("mcp-rows mcp-moves " + className).trim(), "aria-label": label }, React2.Children.map(children, (c, i) => c && /* @__PURE__ */ React2.createElement("li", { key: i }, c)));
+  }
+  function MoveRow({ label, parts, className = "" }) {
+    if (!isText$1(label)) warn$1('label is plain text: the line’s name ("Dexterity", "Guess 1").');
+    const list = (Array.isArray(parts) ? parts : parts == null ? [] : [parts]).filter((p) => {
+      if (isText$1(p)) return true;
+      warn$1("parts are plain strings; a part that isn’t is dropped.");
+      return false;
+    }).map(String);
+    return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-move " + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-label" }, label), list.length > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-parts" }, list.map((p, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: i === 0 ? "mcp-move-lead" : "mcp-move-rest" }, i > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-sep" }, ", "), p))));
+  }
+  const SessionMoves = ({ s }) => /* @__PURE__ */ React2.createElement("section", { className: "gs-moves" }, /* @__PURE__ */ React2.createElement(Disclosure, { title: "Every move (" + s.lines.length + ")" }, /* @__PURE__ */ React2.createElement(MoveList, { label: "Every move" }, s.lines.map((l, i) => /* @__PURE__ */ React2.createElement(MoveRow, { key: i, label: l[0], parts: l.slice(1) })))));
+  const wdScore = (word, answer) => {
+    const w = word.split("");
+    const a = answer.split("");
+    const marks = w.map(() => "miss");
+    const left = {};
+    a.forEach((ch, i) => {
+      if (w[i] === ch) marks[i] = "hit";
+      else left[ch] = (left[ch] || 0) + 1;
+    });
+    w.forEach((ch, i) => {
+      if (marks[i] !== "hit" && left[ch]) {
+        marks[i] = "near";
+        left[ch] -= 1;
+      }
+    });
+    return marks;
+  };
+  const wdRead = (s) => {
+    const events = [];
+    let n = 0;
+    (s.lines || []).forEach((l) => {
+      if (/^Guess/.test(l[0])) {
+        n += 1;
+        events.push({ kind: "guess", n, word: l[1], marks: wdScore(l[1], s.answer || l[1]) });
+      } else if (l[0] === "Hint") {
+        const m = /Letter (\d) is ([A-Z])/.exec(l[1]);
+        if (m) events.push({ kind: "hint", pos: Number(m[1]) - 1, letter: m[2], text: l[1], after: n });
+      }
+    });
+    return { events };
+  };
+  const WD_SAY = { hit: "in place", near: "in the word", miss: "not in the word" };
+  const GuessRow = ({ g }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-row", role: "img", "aria-label": "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ") }, g.word.split("").map((ch, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "wd-t is-" + g.marks[i], "aria-hidden": "true" }, ch)));
+  const GuessHint = ({ h }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-hrow", role: "img", "aria-label": "Hint, after guess " + h.after + ": " + h.text, style: { "--p": h.pos } }, h.pos > 0 && /* @__PURE__ */ React2.createElement("span", { className: "wd-dots is-l", "aria-hidden": "true" }), /* @__PURE__ */ React2.createElement("span", { className: "wd-t is-hint", "aria-hidden": "true" }, h.letter), /* @__PURE__ */ React2.createElement("span", { className: "wd-dots", "aria-hidden": "true" }));
+  const GuessBoard = ({ s, guessesOnly }) => {
+    const p = React2.useMemo(() => wdRead(s), [s]);
+    const rows = p.events.filter((e) => !guessesOnly || e.kind === "guess").map((e, i) => [e.kind === "guess" ? e.n : null, e.kind === "guess" ? /* @__PURE__ */ React2.createElement(GuessRow, { g: e }) : /* @__PURE__ */ React2.createElement(GuessHint, { h: e }), i]);
+    return /* @__PURE__ */ React2.createElement("div", { className: "wd-board" }, rows.map(([num, el, key]) => /* @__PURE__ */ React2.createElement("div", { key, className: "wd-nrow" }, /* @__PURE__ */ React2.createElement("span", { className: "wd-n", "aria-hidden": "true" }, num), el, /* @__PURE__ */ React2.createElement("span", { "aria-hidden": "true" }))));
+  };
+  const wdResult = (s) => s.live ? { tone: "live", word: "In progress" } : s.loss ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
+  const wdPlay = (s) => {
+    const ev = wdRead(s).events;
+    const guesses = ev.filter((e) => e.kind === "guess");
+    return { n: guesses.length, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss, events: ev, r: wdResult(s) };
+  };
+  const WD_RING_R = 52;
+  const WD_RING_C = 2 * Math.PI * WD_RING_R;
+  const WD_RING_SEG = WD_RING_C / 6;
+  const WD_RING_GAP = 7;
+  const GuessRing = ({ s, p }) => {
+    const seg = (i) => i <= p.n ? p.won && i === p.n ? "win" : s.loss ? "lost" : "used" : "spare";
+    return /* @__PURE__ */ React2.createElement("div", { className: "wd-ring", role: "img", "aria-label": p.n + (p.n === 1 ? " guess" : " guesses") + " of six" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ React2.createElement(
+      "circle",
+      {
+        key: i,
+        className: "is-" + seg(i),
+        cx: "64",
+        cy: "64",
+        r: WD_RING_R,
+        strokeDasharray: WD_RING_SEG - WD_RING_GAP + " " + (WD_RING_C - WD_RING_SEG + WD_RING_GAP),
+        transform: "rotate(" + (-90 + (i - 1) * 60 + WD_RING_GAP / WD_RING_C * 180) + " 64 64)"
+      }
+    ))), /* @__PURE__ */ React2.createElement("span", { className: "wd-ring-n", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("b", null, p.n)));
+  };
+  const GuessPlaces = ({ s, p }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-places" + (p.hint ? "" : " is-none"), role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React2.createElement("div", { className: "wd-places-row", "aria-hidden": "true" }, [0, 1, 2, 3, 4].map((j) => p.hint && p.hint.pos === j ? /* @__PURE__ */ React2.createElement("span", { key: j, className: "wd-place is-hint" }, p.hint.letter) : /* @__PURE__ */ React2.createElement("span", { key: j, className: "wd-place" }))), p.hint && /* @__PURE__ */ React2.createElement("span", { className: "wd-place wd-place-one is-hint", "aria-hidden": "true" }, p.hint.letter), !p.hint && /* @__PURE__ */ React2.createElement("span", { className: "wd-places-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
+  const GuessAnswer = ({ s }) => s.loss && s.answer ? /* @__PURE__ */ React2.createElement("div", { className: "wd-ans", role: "img", "aria-label": "The word was " + s.answer }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap", "aria-hidden": "true" }, "The word"), /* @__PURE__ */ React2.createElement("div", { className: "wd-ans-row", "aria-hidden": "true" }, s.answer.split("").map((ch, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "wd-t wd-ans-t" }, ch)))) : null;
+  const GuessSession = ({ s }) => {
+    const p = wdPlay(s);
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+      SessionCard,
+      {
+        className: "wd-card",
+        r: p.r,
+        board: /* @__PURE__ */ React2.createElement(GuessBoard, { s, guessesOnly: true }),
+        rows: [["Guesses", /* @__PURE__ */ React2.createElement(GuessRing, { s, p })], ["Hint", /* @__PURE__ */ React2.createElement(GuessPlaces, { s, p })]],
+        last: /* @__PURE__ */ React2.createElement(GuessAnswer, { s })
+      }
+    ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+  };
+  GuessSession.read = wdPlay;
+  GuessSession.sample = {
+    kind: "puzzle",
+    gid: "word",
+    game: "Guess",
+    art: "word",
+    number: 34,
+    answer: "STILL",
+    hints: 1,
+    result: "Solved in 3 of 6",
+    date: "Tuesday 6 October",
+    share: "Solved in 3 of 6",
+    lines: [
+      ["Guess 1", "CRANE", "C, R, A, N and E are not in the word"],
+      ["Guess 2", "SLATE", "S is in place", "L and T are in the word", "A and E are not in the word"],
+      ["Hint", "Letter 2 is T."],
+      ["Guess 3", "STILL", "Every letter is in place"]
+    ]
+  };
   function Card({ title, action, children, className = "", style, href, onClick, label, chevron = true }) {
     const { pressed, handlers } = usePress();
     const live = !!(href || onClick);
@@ -799,12 +925,6 @@
     const T = as, name = label || (typeof title === "string" ? title : "Cards"), n = React2.Children.count(children);
     return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-crow" + (kind === "chat" ? " is-chat" : kind === "tiles" ? " is-tiles" : "") + " " + className).trim() }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-crow-head" }, /* @__PURE__ */ React2.createElement(T, { className: "mcp-t-sec mcp-crow-title" }, title), at.over && /* @__PURE__ */ React2.createElement("div", { className: "mcp-crow-nav" }, /* @__PURE__ */ React2.createElement("button", { ref: prev, type: "button", className: "mcp-crow-btn", "aria-label": "Previous, " + name, "aria-disabled": at.start || void 0, style: at.start ? { opacity: 0.3, cursor: "default" } : null, onClick: () => move(-1) }, /* @__PURE__ */ React2.createElement(Icon, { name: "next", style: { transform: "rotate(180deg)" } })), /* @__PURE__ */ React2.createElement("button", { ref: next, type: "button", className: "mcp-crow-btn", "aria-label": "Next, " + name, "aria-disabled": at.end || void 0, style: at.end ? { opacity: 0.3, cursor: "default" } : null, onClick: () => move(1) }, /* @__PURE__ */ React2.createElement(Icon, { name: "next" }))), sub && /* @__PURE__ */ React2.createElement("p", { className: "mcp-crow-sub" }, sub)), /* @__PURE__ */ React2.createElement("div", { ref, className: "mcp-crow-track", role: "region", "aria-label": name, tabIndex: 0, style: { "--n": n } }, children));
   }
-  function Disclosure({ title, children, defaultOpen = false }) {
-    const [open, setOpen] = React2.useState(defaultOpen);
-    const { pressed, handlers } = usePress();
-    const id = (React2.useId ? React2.useId() : "d") + "-body";
-    return /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc" }, /* @__PURE__ */ React2.createElement("button", { type: "button", className: "mcp-disc-btn" + (pressed ? " is-pressed" : ""), "aria-expanded": open, "aria-controls": id, onClick: () => setOpen((o) => !o), ...handlers }, /* @__PURE__ */ React2.createElement("span", null, title), /* @__PURE__ */ React2.createElement(Icon, { name: "down" })), /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc-body" + (open ? " is-open" : ""), id }, /* @__PURE__ */ React2.createElement("div", null, typeof children === "string" ? /* @__PURE__ */ React2.createElement("p", null, children) : children)));
-  }
   function FormCard({ title, children, className = "", style }) {
     return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-panel " + className).trim(), style }, /* @__PURE__ */ React2.createElement("svg", { className: "mcp-deco", viewBox: "0 0 120 76", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("rect", { x: "84", y: "0", width: "36", height: "44", fill: "#328A88" }), /* @__PURE__ */ React2.createElement("rect", { x: "56", y: "0", width: "28", height: "28", fill: "#EDE8DF" }), /* @__PURE__ */ React2.createElement("circle", { cx: "102", cy: "58", r: "12", fill: "#E5A63B" })), /* @__PURE__ */ React2.createElement("div", { className: "mcp-panel-in" }, title && /* @__PURE__ */ React2.createElement("h3", { className: "mcp-t-card" }, title), children));
   }
@@ -829,17 +949,17 @@
     const m = gameMark({ soon, pass, onPass, first });
     return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-gtile " + (soon ? "is-soon " : "") + className).trim(), style }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-gtile-art" }, art, m), /* @__PURE__ */ React2.createElement("span", { className: "mcp-gtile-name" }, title), kind && /* @__PURE__ */ React2.createElement("span", { className: "mcp-gtile-kind" }, kind));
   }
-  const said$1 = /* @__PURE__ */ new Set();
-  const warn$1 = (m) => {
-    if (!said$1.has(m)) {
-      said$1.add(m);
+  const said = /* @__PURE__ */ new Set();
+  const warn = (m) => {
+    if (!said.has(m)) {
+      said.add(m);
       console.warn("ListRow: " + m);
     }
   };
-  const isText$1 = (v) => typeof v === "string" || typeof v === "number";
+  const isText = (v) => typeof v === "string" || typeof v === "number";
   const toForms = (v) => {
-    if (isText$1(v)) return [String(v)];
-    if (Array.isArray(v) && v.length && v.every(isText$1)) return v.map(String);
+    if (isText(v)) return [String(v)];
+    if (Array.isArray(v) && v.length && v.every(isText)) return v.map(String);
     return null;
   };
   const over = (el) => el.scrollWidth > el.clientWidth + 0.5;
@@ -848,7 +968,7 @@
       el.textContent = f;
       if (!over(el)) return;
     }
-    warn$1(what + ' "' + forms[forms.length - 1] + '" doesn’t fit even in its shortest form; pass a shorter form last.');
+    warn(what + ' "' + forms[forms.length - 1] + '" doesn’t fit even in its shortest form; pass a shorter form last.');
   };
   const fitTitle = (t, n, g, full) => {
     if (g) g.style.display = "";
@@ -874,15 +994,15 @@
   function ListRow({ title, game, lead, result, tone = "none", when, replay, note, meta, end, sub = false, href, onClick, label, muted = false, className = "" }) {
     const { pressed, handlers } = usePress();
     const row = React2.useRef(null), tRef = React2.useRef(null), nRef = React2.useRef(null), gRef = React2.useRef(null), sRef = React2.useRef(null), wRef = React2.useRef(null);
-    if (note != null && note !== "Replay") warn$1('note is gone; Replay is on or off (replay). "' + note + '" is shown as Replay.');
+    if (note != null && note !== "Replay") warn('note is gone; Replay is on or off (replay). "' + note + '" is shown as Replay.');
     const rep = !!replay || note != null;
     const rF = toForms(result), wF = toForms(when);
     const live = !!(href || onClick);
     const slots = sub || result != null || when != null || rep;
     const hasLead = !!lead && !sub;
-    if (game && !sub && !hasLead) warn$1('game shows only beside a cover, in a list that mixes games; "' + game + '" is dropped.');
+    if (game && !sub && !hasLead) warn('game shows only beside a cover, in a list that mixes games; "' + game + '" is dropped.');
     const gameOn = !!game && hasLead && slots;
-    const tText = isText$1(title);
+    const tText = isText(title);
     const fitKey = JSON.stringify([slots, tText && String(title), gameOn && game, rF, wF]);
     React2.useLayoutEffect(() => {
       const r = row.current;
@@ -899,7 +1019,7 @@
       ro.observe(r);
       return () => ro.disconnect();
     }, [fitKey]);
-    if (end != null && slots) warn$1("a row with a result, when or Replay takes no end Tag; it is dropped.");
+    if (end != null && slots) warn("a row with a result, when or Replay takes no end Tag; it is dropped.");
     const cls = ("mcp-row" + (live ? " is-link" : "") + (end != null && !sub && !slots ? " has-end" : "") + (hasLead ? " has-lead" : "") + (slots ? " is-slots" : "") + (slots && result != null ? " has-result" : "") + (slots && rep ? " has-note" : "") + (sub ? " is-sub" : "") + (muted ? " is-muted" : "") + (pressed ? " is-pressed" : "") + " " + className).trim();
     const go = live ? /* @__PURE__ */ React2.createElement(Icon, { name: "next", size: 20, className: "mcp-row-go" }) : /* @__PURE__ */ React2.createElement("span", { className: "mcp-row-go", "aria-hidden": "true" });
     const leadEl = hasLead && /* @__PURE__ */ React2.createElement("span", { className: "mcp-row-lead", "aria-hidden": "true" }, lead);
@@ -966,26 +1086,6 @@
       close();
       it.onSelect && it.onSelect();
     } }, it.icon && /* @__PURE__ */ React2.createElement(Icon, { name: it.icon }), it.label))));
-  }
-  const said = /* @__PURE__ */ new Set();
-  const warn = (m) => {
-    if (!said.has(m)) {
-      said.add(m);
-      console.warn("MoveRow: " + m);
-    }
-  };
-  const isText = (v) => typeof v === "string" || typeof v === "number";
-  function MoveList({ children, label, className = "" }) {
-    return /* @__PURE__ */ React2.createElement("ol", { className: ("mcp-rows mcp-moves " + className).trim(), "aria-label": label }, React2.Children.map(children, (c, i) => c && /* @__PURE__ */ React2.createElement("li", { key: i }, c)));
-  }
-  function MoveRow({ label, parts, className = "" }) {
-    if (!isText(label)) warn('label is plain text: the line’s name ("Dexterity", "Guess 1").');
-    const list = (Array.isArray(parts) ? parts : parts == null ? [] : [parts]).filter((p) => {
-      if (isText(p)) return true;
-      warn("parts are plain strings; a part that isn’t is dropped.");
-      return false;
-    }).map(String);
-    return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-move " + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-label" }, label), list.length > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-parts" }, list.map((p, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: i === 0 ? "mcp-move-lead" : "mcp-move-rest" }, i > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-sep" }, ", "), p))));
   }
   const MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   const fmt = (s) => {
@@ -1186,6 +1286,15 @@
   ns.Icon = Icon;
   ns.ChatPlayback = ChatPlayback;
   ns.SpeechBubble = SpeechBubble;
+  ns.GuessRow = GuessRow;
+  ns.GuessHint = GuessHint;
+  ns.GuessBoard = GuessBoard;
+  ns.GuessRing = GuessRing;
+  ns.GuessPlaces = GuessPlaces;
+  ns.GuessAnswer = GuessAnswer;
+  ns.GuessSession = GuessSession;
+  ns.SessionCard = SessionCard;
+  ns.SessionMoves = SessionMoves;
   ns.Card = Card;
   ns.Heading = Heading;
   ns.CardRow = CardRow;

@@ -20,7 +20,6 @@ const dlStanding = (members, health, max) => (health <= 0 ? 0 : Math.ceil((healt
 import React from 'react';
 import { DS, useGs, GS_SESSIONS, GS_DV_TURNCOAT, GS_DV_WON_BY_USE, gsEdPick, gsLiveSid } from './gs-data.jsx';
 import { dlRecord, dlFigures, dlShareRow } from './gs-delve-record.jsx';
-import { GsMoves } from './gs-session.jsx';
 import { LbNowCard } from './gs-library.jsx';
 import { EsxFold } from './gs-escape-sheet.jsx';
 import { DV_NEXT } from './gs-delve-library.jsx';
@@ -478,7 +477,7 @@ const DlBody = ({ s }) => {
   const m = React.useMemo(() => dlBuild(s), [s]); const c = React.useMemo(() => dlSheet(s, m), [s, m]);
   return <>
     <div className="dv4-lay"><DlSheet c={c} /><DlCard s={s} m={m} roll={gs.route && gs.route.roll} turn={gs.route && gs.route.turn} /></div>
-    <GsMoves s={s} />
+    <DS.SessionMoves s={s} />
   </>;
 };
 

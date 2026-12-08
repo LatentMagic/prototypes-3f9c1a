@@ -743,6 +743,132 @@
       };
       return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("button", { type: "button", className: cls, "aria-label": "Copy: " + text, onClick: click }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-say-in" }, /* @__PURE__ */ React2.createElement("span", { className: "a" }, children), done && /* @__PURE__ */ React2.createElement("span", { className: "b", "aria-hidden": "true" }, "Copied"))), /* @__PURE__ */ React2.createElement("span", { className: "mcp-say-live", role: "status" }, done ? "Copied" : ""));
     }
+    const SessionCard = ({ r, board, rows, last, className = "", style }) => /* @__PURE__ */ React2.createElement("section", { className: "dv2 gs-sc " + className, style, "aria-label": "How it went" }, r && /* @__PURE__ */ React2.createElement("div", { className: "dv7r-band" }, /* @__PURE__ */ React2.createElement("h2", { className: "dv7r-word is-" + r.tone }, r.word)), /* @__PURE__ */ React2.createElement("div", { className: "gs-sc-duo" }, /* @__PURE__ */ React2.createElement("div", { className: "gs-sc-board" }, board), /* @__PURE__ */ React2.createElement("div", { className: "gs-sc-panel" }, rows.map(([cap, fig]) => /* @__PURE__ */ React2.createElement("div", { key: cap, className: "gs-sc-row" }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap" }, cap), fig)), last)));
+    function Disclosure({ title, children, defaultOpen = false }) {
+      const [open, setOpen] = React2.useState(defaultOpen);
+      const { pressed, handlers } = usePress();
+      const id = (React2.useId ? React2.useId() : "d") + "-body";
+      return /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc" }, /* @__PURE__ */ React2.createElement("button", { type: "button", className: "mcp-disc-btn" + (pressed ? " is-pressed" : ""), "aria-expanded": open, "aria-controls": id, onClick: () => setOpen((o) => !o), ...handlers }, /* @__PURE__ */ React2.createElement("span", null, title), /* @__PURE__ */ React2.createElement(Icon2, { name: "down" })), /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc-body" + (open ? " is-open" : ""), id }, /* @__PURE__ */ React2.createElement("div", null, typeof children === "string" ? /* @__PURE__ */ React2.createElement("p", null, children) : children)));
+    }
+    const said$1 = /* @__PURE__ */ new Set();
+    const warn$1 = (m) => {
+      if (!said$1.has(m)) {
+        said$1.add(m);
+        console.warn("MoveRow: " + m);
+      }
+    };
+    const isText$1 = (v) => typeof v === "string" || typeof v === "number";
+    function MoveList({ children, label, className = "" }) {
+      return /* @__PURE__ */ React2.createElement("ol", { className: ("mcp-rows mcp-moves " + className).trim(), "aria-label": label }, React2.Children.map(children, (c, i) => c && /* @__PURE__ */ React2.createElement("li", { key: i }, c)));
+    }
+    function MoveRow({ label, parts, className = "" }) {
+      if (!isText$1(label)) warn$1('label is plain text: the line’s name ("Dexterity", "Guess 1").');
+      const list = (Array.isArray(parts) ? parts : parts == null ? [] : [parts]).filter((p) => {
+        if (isText$1(p)) return true;
+        warn$1("parts are plain strings; a part that isn’t is dropped.");
+        return false;
+      }).map(String);
+      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-move " + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-label" }, label), list.length > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-parts" }, list.map((p, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: i === 0 ? "mcp-move-lead" : "mcp-move-rest" }, i > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-sep" }, ", "), p))));
+    }
+    const SessionMoves = ({ s }) => /* @__PURE__ */ React2.createElement("section", { className: "gs-moves" }, /* @__PURE__ */ React2.createElement(Disclosure, { title: "Every move (" + s.lines.length + ")" }, /* @__PURE__ */ React2.createElement(MoveList, { label: "Every move" }, s.lines.map((l, i) => /* @__PURE__ */ React2.createElement(MoveRow, { key: i, label: l[0], parts: l.slice(1) })))));
+    const wdScore = (word, answer) => {
+      const w = word.split("");
+      const a = answer.split("");
+      const marks = w.map(() => "miss");
+      const left = {};
+      a.forEach((ch, i) => {
+        if (w[i] === ch) marks[i] = "hit";
+        else left[ch] = (left[ch] || 0) + 1;
+      });
+      w.forEach((ch, i) => {
+        if (marks[i] !== "hit" && left[ch]) {
+          marks[i] = "near";
+          left[ch] -= 1;
+        }
+      });
+      return marks;
+    };
+    const wdRead = (s) => {
+      const events = [];
+      let n = 0;
+      (s.lines || []).forEach((l) => {
+        if (/^Guess/.test(l[0])) {
+          n += 1;
+          events.push({ kind: "guess", n, word: l[1], marks: wdScore(l[1], s.answer || l[1]) });
+        } else if (l[0] === "Hint") {
+          const m = /Letter (\d) is ([A-Z])/.exec(l[1]);
+          if (m) events.push({ kind: "hint", pos: Number(m[1]) - 1, letter: m[2], text: l[1], after: n });
+        }
+      });
+      return { events };
+    };
+    const WD_SAY2 = { hit: "in place", near: "in the word", miss: "not in the word" };
+    const GuessRow = ({ g }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-row", role: "img", "aria-label": "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY2[g.marks[i]]).join(", ") }, g.word.split("").map((ch, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "wd-t is-" + g.marks[i], "aria-hidden": "true" }, ch)));
+    const GuessHint = ({ h }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-hrow", role: "img", "aria-label": "Hint, after guess " + h.after + ": " + h.text, style: { "--p": h.pos } }, h.pos > 0 && /* @__PURE__ */ React2.createElement("span", { className: "wd-dots is-l", "aria-hidden": "true" }), /* @__PURE__ */ React2.createElement("span", { className: "wd-t is-hint", "aria-hidden": "true" }, h.letter), /* @__PURE__ */ React2.createElement("span", { className: "wd-dots", "aria-hidden": "true" }));
+    const GuessBoard = ({ s, guessesOnly }) => {
+      const p = React2.useMemo(() => wdRead(s), [s]);
+      const rows = p.events.filter((e) => !guessesOnly || e.kind === "guess").map((e, i) => [e.kind === "guess" ? e.n : null, e.kind === "guess" ? /* @__PURE__ */ React2.createElement(GuessRow, { g: e }) : /* @__PURE__ */ React2.createElement(GuessHint, { h: e }), i]);
+      return /* @__PURE__ */ React2.createElement("div", { className: "wd-board" }, rows.map(([num, el, key]) => /* @__PURE__ */ React2.createElement("div", { key, className: "wd-nrow" }, /* @__PURE__ */ React2.createElement("span", { className: "wd-n", "aria-hidden": "true" }, num), el, /* @__PURE__ */ React2.createElement("span", { "aria-hidden": "true" }))));
+    };
+    const wdResult = (s) => s.live ? { tone: "live", word: "In progress" } : s.loss ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
+    const wdPlay = (s) => {
+      const ev = wdRead(s).events;
+      const guesses = ev.filter((e) => e.kind === "guess");
+      return { n: guesses.length, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss, events: ev, r: wdResult(s) };
+    };
+    const WD_RING_R = 52;
+    const WD_RING_C = 2 * Math.PI * WD_RING_R;
+    const WD_RING_SEG = WD_RING_C / 6;
+    const WD_RING_GAP = 7;
+    const GuessRing = ({ s, p }) => {
+      const seg = (i) => i <= p.n ? p.won && i === p.n ? "win" : s.loss ? "lost" : "used" : "spare";
+      return /* @__PURE__ */ React2.createElement("div", { className: "wd-ring", role: "img", "aria-label": p.n + (p.n === 1 ? " guess" : " guesses") + " of six" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ React2.createElement(
+        "circle",
+        {
+          key: i,
+          className: "is-" + seg(i),
+          cx: "64",
+          cy: "64",
+          r: WD_RING_R,
+          strokeDasharray: WD_RING_SEG - WD_RING_GAP + " " + (WD_RING_C - WD_RING_SEG + WD_RING_GAP),
+          transform: "rotate(" + (-90 + (i - 1) * 60 + WD_RING_GAP / WD_RING_C * 180) + " 64 64)"
+        }
+      ))), /* @__PURE__ */ React2.createElement("span", { className: "wd-ring-n", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("b", null, p.n)));
+    };
+    const GuessPlaces = ({ s, p }) => /* @__PURE__ */ React2.createElement("div", { className: "wd-places" + (p.hint ? "" : " is-none"), role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React2.createElement("div", { className: "wd-places-row", "aria-hidden": "true" }, [0, 1, 2, 3, 4].map((j) => p.hint && p.hint.pos === j ? /* @__PURE__ */ React2.createElement("span", { key: j, className: "wd-place is-hint" }, p.hint.letter) : /* @__PURE__ */ React2.createElement("span", { key: j, className: "wd-place" }))), p.hint && /* @__PURE__ */ React2.createElement("span", { className: "wd-place wd-place-one is-hint", "aria-hidden": "true" }, p.hint.letter), !p.hint && /* @__PURE__ */ React2.createElement("span", { className: "wd-places-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
+    const GuessAnswer = ({ s }) => s.loss && s.answer ? /* @__PURE__ */ React2.createElement("div", { className: "wd-ans", role: "img", "aria-label": "The word was " + s.answer }, /* @__PURE__ */ React2.createElement("span", { className: "gs-sc-cap", "aria-hidden": "true" }, "The word"), /* @__PURE__ */ React2.createElement("div", { className: "wd-ans-row", "aria-hidden": "true" }, s.answer.split("").map((ch, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "wd-t wd-ans-t" }, ch)))) : null;
+    const GuessSession = ({ s }) => {
+      const p = wdPlay(s);
+      return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+        SessionCard,
+        {
+          className: "wd-card",
+          r: p.r,
+          board: /* @__PURE__ */ React2.createElement(GuessBoard, { s, guessesOnly: true }),
+          rows: [["Guesses", /* @__PURE__ */ React2.createElement(GuessRing, { s, p })], ["Hint", /* @__PURE__ */ React2.createElement(GuessPlaces, { s, p })]],
+          last: /* @__PURE__ */ React2.createElement(GuessAnswer, { s })
+        }
+      ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+    };
+    GuessSession.read = wdPlay;
+    GuessSession.sample = {
+      kind: "puzzle",
+      gid: "word",
+      game: "Guess",
+      art: "word",
+      number: 34,
+      answer: "STILL",
+      hints: 1,
+      result: "Solved in 3 of 6",
+      date: "Tuesday 6 October",
+      share: "Solved in 3 of 6",
+      lines: [
+        ["Guess 1", "CRANE", "C, R, A, N and E are not in the word"],
+        ["Guess 2", "SLATE", "S is in place", "L and T are in the word", "A and E are not in the word"],
+        ["Hint", "Letter 2 is T."],
+        ["Guess 3", "STILL", "Every letter is in place"]
+      ]
+    };
     function Card({ title, action, children, className = "", style, href, onClick, label, chevron = true }) {
       const { pressed, handlers } = usePress();
       const live = !!(href || onClick);
@@ -799,12 +925,6 @@
       const T = as, name = label || (typeof title === "string" ? title : "Cards"), n = React2.Children.count(children);
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-crow" + (kind === "chat" ? " is-chat" : kind === "tiles" ? " is-tiles" : "") + " " + className).trim() }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-crow-head" }, /* @__PURE__ */ React2.createElement(T, { className: "mcp-t-sec mcp-crow-title" }, title), at.over && /* @__PURE__ */ React2.createElement("div", { className: "mcp-crow-nav" }, /* @__PURE__ */ React2.createElement("button", { ref: prev, type: "button", className: "mcp-crow-btn", "aria-label": "Previous, " + name, "aria-disabled": at.start || void 0, style: at.start ? { opacity: 0.3, cursor: "default" } : null, onClick: () => move(-1) }, /* @__PURE__ */ React2.createElement(Icon2, { name: "next", style: { transform: "rotate(180deg)" } })), /* @__PURE__ */ React2.createElement("button", { ref: next, type: "button", className: "mcp-crow-btn", "aria-label": "Next, " + name, "aria-disabled": at.end || void 0, style: at.end ? { opacity: 0.3, cursor: "default" } : null, onClick: () => move(1) }, /* @__PURE__ */ React2.createElement(Icon2, { name: "next" }))), sub && /* @__PURE__ */ React2.createElement("p", { className: "mcp-crow-sub" }, sub)), /* @__PURE__ */ React2.createElement("div", { ref, className: "mcp-crow-track", role: "region", "aria-label": name, tabIndex: 0, style: { "--n": n } }, children));
     }
-    function Disclosure({ title, children, defaultOpen = false }) {
-      const [open, setOpen] = React2.useState(defaultOpen);
-      const { pressed, handlers } = usePress();
-      const id = (React2.useId ? React2.useId() : "d") + "-body";
-      return /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc" }, /* @__PURE__ */ React2.createElement("button", { type: "button", className: "mcp-disc-btn" + (pressed ? " is-pressed" : ""), "aria-expanded": open, "aria-controls": id, onClick: () => setOpen((o) => !o), ...handlers }, /* @__PURE__ */ React2.createElement("span", null, title), /* @__PURE__ */ React2.createElement(Icon2, { name: "down" })), /* @__PURE__ */ React2.createElement("div", { className: "mcp-disc-body" + (open ? " is-open" : ""), id }, /* @__PURE__ */ React2.createElement("div", null, typeof children === "string" ? /* @__PURE__ */ React2.createElement("p", null, children) : children)));
-    }
     function FormCard({ title, children, className = "", style }) {
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-panel " + className).trim(), style }, /* @__PURE__ */ React2.createElement("svg", { className: "mcp-deco", viewBox: "0 0 120 76", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("rect", { x: "84", y: "0", width: "36", height: "44", fill: "#328A88" }), /* @__PURE__ */ React2.createElement("rect", { x: "56", y: "0", width: "28", height: "28", fill: "#EDE8DF" }), /* @__PURE__ */ React2.createElement("circle", { cx: "102", cy: "58", r: "12", fill: "#E5A63B" })), /* @__PURE__ */ React2.createElement("div", { className: "mcp-panel-in" }, title && /* @__PURE__ */ React2.createElement("h3", { className: "mcp-t-card" }, title), children));
     }
@@ -829,17 +949,17 @@
       const m = gameMark({ soon, pass, onPass, first });
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-gtile " + (soon ? "is-soon " : "") + className).trim(), style }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-gtile-art" }, art, m), /* @__PURE__ */ React2.createElement("span", { className: "mcp-gtile-name" }, title), kind && /* @__PURE__ */ React2.createElement("span", { className: "mcp-gtile-kind" }, kind));
     }
-    const said$1 = /* @__PURE__ */ new Set();
-    const warn$1 = (m) => {
-      if (!said$1.has(m)) {
-        said$1.add(m);
+    const said = /* @__PURE__ */ new Set();
+    const warn = (m) => {
+      if (!said.has(m)) {
+        said.add(m);
         console.warn("ListRow: " + m);
       }
     };
-    const isText$1 = (v) => typeof v === "string" || typeof v === "number";
+    const isText = (v) => typeof v === "string" || typeof v === "number";
     const toForms = (v) => {
-      if (isText$1(v)) return [String(v)];
-      if (Array.isArray(v) && v.length && v.every(isText$1)) return v.map(String);
+      if (isText(v)) return [String(v)];
+      if (Array.isArray(v) && v.length && v.every(isText)) return v.map(String);
       return null;
     };
     const over = (el) => el.scrollWidth > el.clientWidth + 0.5;
@@ -848,7 +968,7 @@
         el.textContent = f;
         if (!over(el)) return;
       }
-      warn$1(what + ' "' + forms[forms.length - 1] + '" doesn’t fit even in its shortest form; pass a shorter form last.');
+      warn(what + ' "' + forms[forms.length - 1] + '" doesn’t fit even in its shortest form; pass a shorter form last.');
     };
     const fitTitle = (t, n, g, full) => {
       if (g) g.style.display = "";
@@ -874,15 +994,15 @@
     function ListRow({ title, game, lead, result, tone = "none", when, replay, note, meta, end, sub = false, href, onClick, label, muted = false, className = "" }) {
       const { pressed, handlers } = usePress();
       const row = React2.useRef(null), tRef = React2.useRef(null), nRef = React2.useRef(null), gRef = React2.useRef(null), sRef = React2.useRef(null), wRef = React2.useRef(null);
-      if (note != null && note !== "Replay") warn$1('note is gone; Replay is on or off (replay). "' + note + '" is shown as Replay.');
+      if (note != null && note !== "Replay") warn('note is gone; Replay is on or off (replay). "' + note + '" is shown as Replay.');
       const rep = !!replay || note != null;
       const rF = toForms(result), wF = toForms(when);
       const live = !!(href || onClick);
       const slots = sub || result != null || when != null || rep;
       const hasLead = !!lead && !sub;
-      if (game && !sub && !hasLead) warn$1('game shows only beside a cover, in a list that mixes games; "' + game + '" is dropped.');
+      if (game && !sub && !hasLead) warn('game shows only beside a cover, in a list that mixes games; "' + game + '" is dropped.');
       const gameOn = !!game && hasLead && slots;
-      const tText = isText$1(title);
+      const tText = isText(title);
       const fitKey = JSON.stringify([slots, tText && String(title), gameOn && game, rF, wF]);
       React2.useLayoutEffect(() => {
         const r = row.current;
@@ -899,7 +1019,7 @@
         ro.observe(r);
         return () => ro.disconnect();
       }, [fitKey]);
-      if (end != null && slots) warn$1("a row with a result, when or Replay takes no end Tag; it is dropped.");
+      if (end != null && slots) warn("a row with a result, when or Replay takes no end Tag; it is dropped.");
       const cls = ("mcp-row" + (live ? " is-link" : "") + (end != null && !sub && !slots ? " has-end" : "") + (hasLead ? " has-lead" : "") + (slots ? " is-slots" : "") + (slots && result != null ? " has-result" : "") + (slots && rep ? " has-note" : "") + (sub ? " is-sub" : "") + (muted ? " is-muted" : "") + (pressed ? " is-pressed" : "") + " " + className).trim();
       const go = live ? /* @__PURE__ */ React2.createElement(Icon2, { name: "next", size: 20, className: "mcp-row-go" }) : /* @__PURE__ */ React2.createElement("span", { className: "mcp-row-go", "aria-hidden": "true" });
       const leadEl = hasLead && /* @__PURE__ */ React2.createElement("span", { className: "mcp-row-lead", "aria-hidden": "true" }, lead);
@@ -966,26 +1086,6 @@
         close();
         it.onSelect && it.onSelect();
       } }, it.icon && /* @__PURE__ */ React2.createElement(Icon2, { name: it.icon }), it.label))));
-    }
-    const said = /* @__PURE__ */ new Set();
-    const warn = (m) => {
-      if (!said.has(m)) {
-        said.add(m);
-        console.warn("MoveRow: " + m);
-      }
-    };
-    const isText = (v) => typeof v === "string" || typeof v === "number";
-    function MoveList({ children, label, className = "" }) {
-      return /* @__PURE__ */ React2.createElement("ol", { className: ("mcp-rows mcp-moves " + className).trim(), "aria-label": label }, React2.Children.map(children, (c, i) => c && /* @__PURE__ */ React2.createElement("li", { key: i }, c)));
-    }
-    function MoveRow({ label, parts, className = "" }) {
-      if (!isText(label)) warn('label is plain text: the line’s name ("Dexterity", "Guess 1").');
-      const list = (Array.isArray(parts) ? parts : parts == null ? [] : [parts]).filter((p) => {
-        if (isText(p)) return true;
-        warn("parts are plain strings; a part that isn’t is dropped.");
-        return false;
-      }).map(String);
-      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-move " + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-label" }, label), list.length > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-parts" }, list.map((p, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: i === 0 ? "mcp-move-lead" : "mcp-move-rest" }, i > 0 && /* @__PURE__ */ React2.createElement("span", { className: "mcp-move-sep" }, ", "), p))));
     }
     const MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
     const fmt = (s) => {
@@ -1186,6 +1286,15 @@
     ns.Icon = Icon2;
     ns.ChatPlayback = ChatPlayback;
     ns.SpeechBubble = SpeechBubble;
+    ns.GuessRow = GuessRow;
+    ns.GuessHint = GuessHint;
+    ns.GuessBoard = GuessBoard;
+    ns.GuessRing = GuessRing;
+    ns.GuessPlaces = GuessPlaces;
+    ns.GuessAnswer = GuessAnswer;
+    ns.GuessSession = GuessSession;
+    ns.SessionCard = SessionCard;
+    ns.SessionMoves = SessionMoves;
     ns.Card = Card;
     ns.Heading = Heading;
     ns.CardRow = CardRow;
@@ -3243,7 +3352,7 @@
     const m = React$1.useMemo(() => esBuild(s), [s]);
     const def = (m.locks.find((l) => l.exit) || m.locks[m.locks.length - 1] || {}).key;
     const [sel, setSel] = React$1.useState(() => m.locks.some((l) => l.key === gs.route.lock) ? gs.route.lock : def);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(EsSheet, { sid }), /* @__PURE__ */ React$1.createElement("section", { className: "es-card", "aria-label": "How you got out" }, /* @__PURE__ */ React$1.createElement(EsResult, { m }), /* @__PURE__ */ React$1.createElement(EsLine, { m, sel, onSel: setSel }), m.locks.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "es-detail", "aria-label": "The locks" }, /* @__PURE__ */ React$1.createElement(EsLanes, { m, sel, onSel: setSel }))), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(EsSheet, { sid }), /* @__PURE__ */ React$1.createElement("section", { className: "es-card", "aria-label": "How you got out" }, /* @__PURE__ */ React$1.createElement(EsResult, { m }), /* @__PURE__ */ React$1.createElement(EsLine, { m, sel, onSel: setSel }), m.locks.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "es-detail", "aria-label": "The locks" }, /* @__PURE__ */ React$1.createElement(EsLanes, { m, sel, onSel: setSel }))), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
   };
   const EsSessBody = (props) => /* @__PURE__ */ React$1.createElement(EsBody, { key: props.sid, ...props });
   const EsNow = ({ label, title, next, pass, first }) => {
@@ -3257,88 +3366,10 @@
   const registerEscape = () => {
     GS_SESSION_BODY.escape = EsSessBody;
   };
-  const wdScore = (word, answer) => {
-    const w = word.split("");
-    const a = answer.split("");
-    const marks = w.map(() => "miss");
-    const left = {};
-    a.forEach((ch, i) => {
-      if (w[i] === ch) marks[i] = "hit";
-      else left[ch] = (left[ch] || 0) + 1;
-    });
-    w.forEach((ch, i) => {
-      if (marks[i] !== "hit" && left[ch]) {
-        marks[i] = "near";
-        left[ch] -= 1;
-      }
-    });
-    return marks;
-  };
-  const wdRead = (s) => {
-    const events = [];
-    let n = 0;
-    (s.lines || []).forEach((l) => {
-      if (/^Guess/.test(l[0])) {
-        n += 1;
-        events.push({ kind: "guess", n, word: l[1], marks: wdScore(l[1], s.answer || l[1]) });
-      } else if (l[0] === "Hint") {
-        const m = /Letter (\d) is ([A-Z])/.exec(l[1]);
-        if (m) events.push({ kind: "hint", pos: Number(m[1]) - 1, letter: m[2], text: l[1], after: n });
-      }
-    });
-    return { events };
+  const registerWord = () => {
+    GS_SESSION_BODY.word = DS.GuessSession;
   };
   const WD_SAY = { hit: "in place", near: "in the word", miss: "not in the word" };
-  const WdRow = ({ g }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-row", role: "img", "aria-label": "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ") }, g.word.split("").map((ch, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t is-" + g.marks[i], "aria-hidden": "true" }, ch)));
-  const WdHint = ({ h }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-hrow", role: "img", "aria-label": "Hint, after guess " + h.after + ": " + h.text, style: { "--p": h.pos } }, h.pos > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "wd-dots is-l", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("span", { className: "wd-t is-hint", "aria-hidden": "true" }, h.letter), /* @__PURE__ */ React$1.createElement("span", { className: "wd-dots", "aria-hidden": "true" }));
-  const WdBoard = ({ s, guessesOnly }) => {
-    const p = React$1.useMemo(() => wdRead(s), [s]);
-    const rows = p.events.filter((e) => !guessesOnly || e.kind === "guess").map((e, i) => [e.kind === "guess" ? e.n : null, e.kind === "guess" ? /* @__PURE__ */ React$1.createElement(WdRow, { g: e }) : /* @__PURE__ */ React$1.createElement(WdHint, { h: e }), i]);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-board" }, rows.map(([num, el, key]) => /* @__PURE__ */ React$1.createElement("div", { key, className: "wd-nrow" }, /* @__PURE__ */ React$1.createElement("span", { className: "wd-n", "aria-hidden": "true" }, num), el, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }))));
-  };
-  const wdResult = (s) => s.live ? { tone: "live", word: "In progress" } : s.loss ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
-  const wdPlay = (s) => {
-    const ev = wdRead(s).events;
-    const guesses = ev.filter((e) => e.kind === "guess");
-    return { n: guesses.length, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss };
-  };
-  const WD_RING_R = 52;
-  const WD_RING_C = 2 * Math.PI * WD_RING_R;
-  const WD_RING_SEG = WD_RING_C / 6;
-  const WD_RING_GAP = 7;
-  const WdRing = ({ s, p }) => {
-    const seg = (i) => i <= p.n ? p.won && i === p.n ? "win" : s.loss ? "lost" : "used" : "spare";
-    return /* @__PURE__ */ React$1.createElement("div", { className: "wd-ring", role: "img", "aria-label": p.n + (p.n === 1 ? " guess" : " guesses") + " of six" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 128 128", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6].map((i) => /* @__PURE__ */ React$1.createElement(
-      "circle",
-      {
-        key: i,
-        className: "is-" + seg(i),
-        cx: "64",
-        cy: "64",
-        r: WD_RING_R,
-        strokeDasharray: WD_RING_SEG - WD_RING_GAP + " " + (WD_RING_C - WD_RING_SEG + WD_RING_GAP),
-        transform: "rotate(" + (-90 + (i - 1) * 60 + WD_RING_GAP / WD_RING_C * 180) + " 64 64)"
-      }
-    ))), /* @__PURE__ */ React$1.createElement("span", { className: "wd-ring-n", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("b", null, p.n)));
-  };
-  const WdPlaces = ({ s, p }) => /* @__PURE__ */ React$1.createElement("div", { className: "wd-places" + (p.hint ? "" : " is-none"), role: "img", "aria-label": p.hint ? "Hint: " + p.hint.text : s.live ? "Hint not used yet" : "No hint" }, /* @__PURE__ */ React$1.createElement("div", { className: "wd-places-row", "aria-hidden": "true" }, [0, 1, 2, 3, 4].map((j) => p.hint && p.hint.pos === j ? /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-place is-hint" }, p.hint.letter) : /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-place" }))), p.hint && /* @__PURE__ */ React$1.createElement("span", { className: "wd-place wd-place-one is-hint", "aria-hidden": "true" }, p.hint.letter), !p.hint && /* @__PURE__ */ React$1.createElement("span", { className: "wd-places-note", "aria-hidden": "true" }, s.live ? "Not used yet" : "None taken"));
-  const WdAnswer = ({ s }) => s.loss && s.answer ? /* @__PURE__ */ React$1.createElement("div", { className: "wd-ans", role: "img", "aria-label": "The word was " + s.answer }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap", "aria-hidden": "true" }, "The word"), /* @__PURE__ */ React$1.createElement("div", { className: "wd-ans-row", "aria-hidden": "true" }, s.answer.split("").map((ch, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t wd-ans-t" }, ch)))) : null;
-  const WdSessBody = ({ s }) => {
-    const p = wdPlay(s);
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      GsSessCard,
-      {
-        className: "wd-card",
-        r: wdResult(s),
-        board: /* @__PURE__ */ React$1.createElement(WdBoard, { s, guessesOnly: true }),
-        rows: [["Guesses", /* @__PURE__ */ React$1.createElement(WdRing, { s, p })], ["Hint", /* @__PURE__ */ React$1.createElement(WdPlaces, { s, p })]],
-        last: /* @__PURE__ */ React$1.createElement(WdAnswer, { s })
-      }
-    ), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
-  };
-  const registerWord = () => {
-    GS_SESSION_BODY.word = WdSessBody;
-  };
   const wdSay = (g) => "Guess " + g.n + ", " + g.word + ": " + g.word.split("").map((ch, i) => ch + " " + WD_SAY[g.marks[i]]).join(", ");
   const WD_NR_R = 52;
   const WD_NR_C = 2 * Math.PI * WD_NR_R;
@@ -3369,11 +3400,11 @@
     const s = none ? { ...s0, live: true, loss: false } : s0;
     const p = React$1.useMemo(() => {
       if (none) return WD_NONE;
-      const ev = wdRead(s).events;
+      const ev = DS.GuessSession.read(s).events;
       const g = ev.filter((e) => e.kind === "guess");
       return { n: g.length, last: g[g.length - 1] || WD_NONE.last, hint: ev.find((e) => e.kind === "hint") || null, won: !s.live && !s.loss };
     }, [s, none]);
-    const r = wdResult(s);
+    const r = DS.GuessSession.read(s).r;
     return /* @__PURE__ */ React$1.createElement(
       LbNowCard,
       {
@@ -3986,7 +4017,7 @@
     const gs = useGs();
     const m = React$1.useMemo(() => dlBuild(s), [s]);
     const c = React$1.useMemo(() => dlSheet(s, m), [s, m]);
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(DlSheet, { c }), /* @__PURE__ */ React$1.createElement(DlCard, { s, m, roll: gs.route && gs.route.roll, turn: gs.route && gs.route.turn })), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(DlSheet, { c }), /* @__PURE__ */ React$1.createElement(DlCard, { s, m, roll: gs.route && gs.route.roll, turn: gs.route && gs.route.turn })), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
   };
   const DL_NOW_MAX = 12;
   const DL_NOW_GAP_FEW = 56;
@@ -4487,8 +4518,8 @@
   }));
   const SlvSessBody = ({ s }) => {
     const p = SLV_PLAYS[s.fx];
-    if (!p) return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsSessResult, { s }), s.lines.length > 0 && /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsSessCard, { r: SLV_RESULT[p.state], className: "slv-card", board: /* @__PURE__ */ React$1.createElement(SlvSea, { p }), rows: [["Haul", /* @__PURE__ */ React$1.createElement(SlvHaul, { p })], ["Kit", /* @__PURE__ */ React$1.createElement(SlvKit, { p })]] }), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+    if (!p) return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsSessResult, { s }), s.lines.length > 0 && /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(DS.SessionCard, { r: SLV_RESULT[p.state], className: "slv-card", board: /* @__PURE__ */ React$1.createElement(SlvSea, { p }), rows: [["Haul", /* @__PURE__ */ React$1.createElement(SlvHaul, { p })], ["Kit", /* @__PURE__ */ React$1.createElement(SlvKit, { p })]] }), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
   };
   const initGsSalvage = () => {
     GS_SESSION_BODY.salvage = SlvSessBody;
@@ -4768,14 +4799,14 @@
   const AccPage = ({ s }) => {
     const p = s.acc;
     return /* @__PURE__ */ React$1.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React$1.createElement(AccNotebook, { p }), /* @__PURE__ */ React$1.createElement(
-      GsSessCard,
+      DS.SessionCard,
       {
         r: accResult(p),
         className: "acc-card",
         board: /* @__PURE__ */ React$1.createElement(AccBoard, { p }),
         rows: [["Hints", /* @__PURE__ */ React$1.createElement(AccHintsCard, { p })], ["The culprit", /* @__PURE__ */ React$1.createElement(AccCulprit, { p })]]
       }
-    ), s.lines.length > 0 && /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+    ), s.lines.length > 0 && /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
   };
   const AccBody = ({ s, sid }) => /* @__PURE__ */ React$1.createElement(AccPage, { key: sid, s });
   const initGsAccuse = () => {
@@ -8571,8 +8602,6 @@
       /* @__PURE__ */ React$1.createElement(GsShareText, { lines })
     );
   };
-  const GsSessCard = ({ r, board, rows, last, className = "", style }) => /* @__PURE__ */ React$1.createElement("section", { className: "dv2 gs-sc " + className, style, "aria-label": "How it went" }, r && /* @__PURE__ */ React$1.createElement("div", { className: "dv7r-band" }, /* @__PURE__ */ React$1.createElement("h2", { className: "dv7r-word is-" + r.tone }, r.word)), /* @__PURE__ */ React$1.createElement("div", { className: "gs-sc-duo" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-sc-board" }, board), /* @__PURE__ */ React$1.createElement("div", { className: "gs-sc-panel" }, rows.map(([cap, fig]) => /* @__PURE__ */ React$1.createElement("div", { key: cap, className: "gs-sc-row" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, cap), fig)), last)));
-  const GsMoves = ({ s }) => /* @__PURE__ */ React$1.createElement("section", { className: "gs-moves" }, /* @__PURE__ */ React$1.createElement(DS.Disclosure, { title: "Every move (" + s.lines.length + ")" }, /* @__PURE__ */ React$1.createElement(DS.MoveList, { label: "Every move" }, s.lines.map((l, i) => /* @__PURE__ */ React$1.createElement(DS.MoveRow, { key: i, label: l[0], parts: l.slice(1) })))));
   const gsHeadGame = (s) => s.gid && GS_GAMES[s.gid] ? GS_GAMES[s.gid].name : s.game;
   const gsHeadDay = (d) => typeof d === "string" ? gsShortDay(d.split(",")[0]).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*/, "$1") : d;
   const gsHeadTitle = (s, ed) => ed ? ed.title || "No. " + ed.n : s.title || (s.number != null ? "No. " + s.number : null);
@@ -8629,7 +8658,7 @@
     const kept = !canPlay && (s.live || over && s.restarted);
     const again = over && canPlay ? /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.play(s.game, sid) }, "Play again") : null;
     const back = s.gid && /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBackTo, { gid: s.gid }));
-    const list = s.lines.length > 0 ? /* @__PURE__ */ React$1.createElement(GsMoves, { s }) : null;
+    const list = s.lines.length > 0 ? /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }) : null;
     const Body = GS_SESSION_BODY && GS_SESSION_BODY[s.gid];
     const body = Body ? /* @__PURE__ */ React$1.createElement(Body, { s, sid }) : list;
     const title = gsHeadTitle(s, ed);
@@ -12988,7 +13017,7 @@ How it works
   const WhSessBody = ({ s }) => {
     const p = whRead(s);
     return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      GsSessCard,
+      DS.SessionCard,
       {
         r: p.r,
         className: "wh-card",
@@ -12996,7 +13025,7 @@ How it works
         rows: [["Guesses", /* @__PURE__ */ React$1.createElement(WhGlobe, { p })], ["Hint", /* @__PURE__ */ React$1.createElement(WhChart, { p })]],
         last: p.lost && /* @__PURE__ */ React$1.createElement("div", { className: "wh-a" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sc-cap" }, "The country"), /* @__PURE__ */ React$1.createElement("b", null, p.answer))
       }
-    ), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+    ), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
   };
   const WH_NOW_RESULT = { ok: { kind: "ok", label: "Solved" }, bad: { kind: "bad", label: "Failed" }, live: { kind: "live", label: "In progress" } };
   const WH_FRESH = { g: [], hint: null, live: true };
@@ -13081,10 +13110,10 @@ How it works
     return /* @__PURE__ */ React$1.createElement("div", { className: "chn-guesses", role: "img", "aria-label": g.length + (g.length === 1 ? " guess: " : " guesses: ") + kinds.map((x) => x[2] + " " + x[1].toLowerCase()).join(", ") }, /* @__PURE__ */ React$1.createElement(ChnChain, { g, across: true }), /* @__PURE__ */ React$1.createElement(ChnChain, { g }), /* @__PURE__ */ React$1.createElement("ul", { className: "chn-key", "aria-hidden": "true" }, kinds.map(([k, label, n]) => /* @__PURE__ */ React$1.createElement("li", { key: k }, /* @__PURE__ */ React$1.createElement("svg", { width: "12", height: "20", viewBox: "0 0 20 34" }, /* @__PURE__ */ React$1.createElement(ChnLoop, { res: k, x: 2, y: 2 })), label, " ", /* @__PURE__ */ React$1.createElement("b", null, n)))));
   };
   const ChnSessBody = ({ s }) => {
-    if (!s.play) return s.lines.length ? /* @__PURE__ */ React$1.createElement(GsMoves, { s }) : null;
+    if (!s.play) return s.lines.length ? /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }) : null;
     const p = chnRead(s);
     return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      GsSessCard,
+      DS.SessionCard,
       {
         r: p.r,
         className: "chn-card",
@@ -13092,7 +13121,7 @@ How it works
         board: /* @__PURE__ */ React$1.createElement("div", { className: "chn-board" }, p.w.map((x, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: i }, /* @__PURE__ */ React$1.createElement(ChnTiles, { x }), i < p.w.length - 1 && /* @__PURE__ */ React$1.createElement(ChnJoint, null)))),
         rows: [["Guesses", /* @__PURE__ */ React$1.createElement(ChnGuesses, { g: p.g })]]
       }
-    ), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+    ), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
   };
   const initGsChain = () => {
     GS_SESSION_BODY.chain = ChnSessBody;
@@ -13111,17 +13140,17 @@ How it works
   })), /* @__PURE__ */ React$1.createElement("span", { className: "cm-pts" }, cmClosed(x) ? x.pts : ""), cmClosed(x) && /* @__PURE__ */ React$1.createElement("p", { className: "cm-conn" }, /* @__PURE__ */ React$1.createElement("b", null, x.link)));
   const CmScore = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "cm-score", role: "img", "aria-label": cmTotal(p) + " of 15 points" }, /* @__PURE__ */ React$1.createElement("b", { "aria-hidden": "true" }, cmTotal(p)), /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, "/ 15"));
   const CmSessBody = ({ s }) => {
-    if (!s.play) return s.lines.length ? /* @__PURE__ */ React$1.createElement(GsMoves, { s }) : null;
+    if (!s.play) return s.lines.length ? /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }) : null;
     const p = cmPlay(s.play, s.live);
     return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      GsSessCard,
+      DS.SessionCard,
       {
         r: s.live ? { tone: "live", word: "In progress" } : { tone: "ok", word: "Completed" },
         className: "cm-card",
         board: /* @__PURE__ */ React$1.createElement("div", { className: "cm-board" }, p.t.map((x) => /* @__PURE__ */ React$1.createElement(CmRow, { key: x.k, x }))),
         rows: [["Score", /* @__PURE__ */ React$1.createElement(CmScore, { p })], ["Guesses", /* @__PURE__ */ React$1.createElement(CmPool, { p })]]
       }
-    ), /* @__PURE__ */ React$1.createElement(GsMoves, { s }));
+    ), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
   };
   const CmMini = ({ x }) => /* @__PURE__ */ React$1.createElement("div", { className: "cmn-row is-" + x.state + " th-" + x.k, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("span", { className: "cmn-tiles" }, [0, 1, 2, 3].map((i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "cmn-t is-" + cmItem(x, i) }))), /* @__PURE__ */ React$1.createElement("span", { className: "cmn-pts" }, cmClosed(x) ? x.pts : ""));
   const cmBoardLabel = (p) => p.t.map((x) => "thread " + (x.k + 1) + ": " + (x.state === "found" ? "named, " + x.pts + (x.pts === 1 ? " point" : " points") : x.state === "passed" ? "passed" : x.state === "lost" ? "out of guesses" : x.state === "open" ? "open" : "not reached")).join("; ");

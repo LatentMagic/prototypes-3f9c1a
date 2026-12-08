@@ -1,13 +1,12 @@
 // ============================================================================
 // Where's session card and library now card (Joe, 2026-10-31). The session card is the shared one Guess's is
-// (GsSessCard, gs-session.jsx), so its places move when Guess's do: the result top left, the board (a ruled log of the guesses
+// (DS.SessionCard), so its places move when Guess's do: the result top left, the board (a ruled log of the guesses
 // made, never the hint), and a panel ruled off at the board's right holding Guesses (the globe) and Hint (the chart). The now card is the last guess, then the globe and the chart as one group, centred on the whole card as
 // Guess's is. A play is read from its session's lines (gs-where-chain-salvage.jsx dpWhere), so the cards and Every guess agree.
 // Styles: app/gs-where.css.
 // ============================================================================
 import React from 'react';
-import { useGs, GS_SESSIONS } from './gs-data.jsx';
-import { GsMoves, GsSessCard } from './gs-session.jsx';
+import { DS, useGs, GS_SESSIONS } from './gs-data.jsx';
 import { LbNowCard } from './gs-library.jsx';
 import { edList } from './gs-history.jsx';
 import { GS_SESSION_BODY, GS_NOW } from './registry.js';
@@ -77,12 +76,12 @@ const WhChart = ({ p }) => {
     </div>);
 };
 
-// ---- The session card, on the shared GsSessCard. Desktop: Guesses and Hint side by side in the panel, the panel centred between
+// ---- The session card, on the shared DS.SessionCard. Desktop: Guesses and Hint side by side in the panel, the panel centred between
 // its rule and the card's edge, the board centred in the space left of the rule. The country shows as the panel's last row on a loss. ----
 const WhSessBody = ({ s }) => { const p = whRead(s); return <>
-  <GsSessCard r={p.r} className="wh-card" board={<WhLog p={p} />} rows={[['Guesses', <WhGlobe p={p} />], ['Hint', <WhChart p={p} />]]}
+  <DS.SessionCard r={p.r} className="wh-card" board={<WhLog p={p} />} rows={[['Guesses', <WhGlobe p={p} />], ['Hint', <WhChart p={p} />]]}
     last={p.lost && <div className="wh-a"><span className="gs-sc-cap">The country</span><b>{p.answer}</b></div>} />
-  <GsMoves s={s} />
+  <DS.SessionMoves s={s} />
 </>; };
 
 // ---- The now card: the last guess (the hidden country on a loss), then the globe and the chart, one group that never splits.

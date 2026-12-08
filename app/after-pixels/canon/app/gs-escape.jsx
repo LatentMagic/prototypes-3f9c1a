@@ -7,7 +7,6 @@
 // This week's play: in progress, else the finished play Config picks (This edition: Hard; Escape: par), else the seeded one.
 import React from 'react';
 import { gsEdPick, GS_ES_PARTS, GS_ES1_CLOSED, GS_SESSIONS, GS_ES1_PAR, DS, useGs, gsLiveSid } from './gs-data.jsx';
-import { GsMoves } from './gs-session.jsx';
 import { LbNowCard } from './gs-library.jsx';
 import { GS_SESSION_BODY } from './registry.js';
 import { EsSheet } from './gs-escape-sheet.jsx';
@@ -191,7 +190,7 @@ const EsBody = ({ s, sid }) => {
       <EsLine m={m} sel={sel} onSel={setSel} />
       {m.locks.length > 0 && <div className="es-detail" aria-label="The locks"><EsLanes m={m} sel={sel} onSel={setSel} /></div>}
     </section>
-    <GsMoves s={s} />
+    <DS.SessionMoves s={s} />
   </div>;
 };
 const EsSessBody = (props) => <EsBody key={props.sid} {...props} />;
