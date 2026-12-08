@@ -1,5 +1,5 @@
 /* The sheet surface (.dv4, .dv4-lay) and the chips and reader on it (.esx-*): Accuse's notebook, Delve's character sheet and Escape's sheet in canon all draw on them, so they
-   sit here and not in any one game's file. Imported after guess.css and before accuse.css, where the rules sat in the cascade. */
+   sit here and not in any one game's file. Imported before accuse.css and delve.css, whose rules build on these. */
 .dv4-lay { display: grid; gap: var(--gs-sec-gap, 16px); min-width: 0; }
 .dv4 { container: dv4 / inline-size; display: grid; gap: 16px; align-content: start; min-width: 0; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); padding: 16px; }
 @container gs (min-width: 720px) {
