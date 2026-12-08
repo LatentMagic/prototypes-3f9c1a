@@ -1372,14 +1372,12 @@ div.cm-score b { font: 700 48px/1 var(--font-heading); font-variant-numeric: tab
      centre on the Sea: the panel's top padding takes back that rise (29px Result row + 24px gap). */
   .slv-card .gs-sc-panel { padding-top: calc(29px + 24px); }
 }
-
-/* The product's stylesheets, in the order index.html used to link them: a later file wins a tie, so this order is the cascade. */
 /* ============================================================================
-   After Pixels — Delve's session page (1236): the run card (3 · Band result, the route, the held roll) and the 3B character sheet.
-   Read by app/gs-delve.jsx. Carried over from the playgrounds delve-v3.html to delve-v9.html in their cascade order, KEEP notes
-   included. Left out: the playground bar and its page offsets, and every rule for a concept not taken (pruned 2026-10-29: the computed
-   style of every element matched before and after, on the hard, fallen and in-progress runs and the now card, at desktop and phone width).
-   Every rule here is scoped to a dv class, so nothing reaches another page. Class names keep the playgrounds' dv2- to dv8- prefixes.
+   Delve's session parts (delve.jsx): the run card (3 · Band result, the route, the held roll) and the 3B character sheet.
+   Carried over from the playgrounds delve-v3.html to delve-v9.html in their cascade order, KEEP notes included; moved from canon's
+   gs-delve.css as it was. The card (.dv2), the result band (.dv7r-*), the sheet surface (.dv4) and the fold (.esx-fold) are in
+   shared/session-card.css, accuse.css and shared/sheet-fold.css, imported before this file. Canon's now card (gs-delve-now.css) reuses
+   the stop box (.dv2-num) and the die. Every rule here is scoped to a dv class or a tap card, so nothing reaches another page.
    ============================================================================ */
 /* ---- from delve-v3.html ---- */
 /* ---- The die (v2, agreed). ---- */
@@ -1687,36 +1685,6 @@ button.dvG-stop:active { transform: scale(var(--press-scale)); }
 .dv8.is-3b .dv8-adv .dv7-cells { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; max-width: 100%; margin: 0 auto; gap: 16px; }
 /* at the narrowest widths the columns close up rather than wrap "Longest streak": a cell is wider than its short labels, so the space between labels stays wide. */
 @media (max-width: 360px) { .dv8.is-3b .dv8-adv .dv7-cells { gap: 4px; } }
-/* The now card's route: the latest stops in one row, the key moments in one centred row beneath. Nothing in it is pressable. */
-.dl-now-route { min-width: 0; container: dlnow / inline-size; display: grid; align-content: center; }
-.dl-now-pic { --dv-num: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; pointer-events: none; }
-/* The not-started card's rooms strip (DlNowRooms): a row of boxes on the route line, the count slot empty. */
-.dl-now-rooms { display: grid; align-content: center; min-height: 92px; min-width: 0; }
-.dl-now-strip { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.dl-now-boxes { position: relative; flex: 1 1 0; min-width: 0; display: flex; justify-content: space-between; align-items: center; height: 24px; }
-.dl-now-boxes::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--control-edge); }
-.dl-now-boxes .dv2-num { min-width: 20px; height: 20px; padding: 0 2px; font-size: 11px; }
-.dl-now-tick { position: relative; z-index: 1; flex: 1 1 0; max-width: 10px; min-width: 3px; margin: 0 1.5px; height: 12px; box-sizing: border-box; background: var(--control-edge); }
-/* Boxes spread edge to edge, the route line behind; the line's ends are hidden by the first and last box. */
-.dl-now-stops { position: relative; display: flex; justify-content: space-between; align-items: center; height: var(--dv-num); min-width: 0; }
-.dl-now-loss { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 3px; }
-.dl-now-stops::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--control-edge); }
-/* Fewer than five stops gather at the few-stops gap, centred, and never wider than the row. */
-.dl-now-stops.is-few { width: min(100%, calc(var(--n) * var(--dv-num) + (var(--n) - 1) * var(--few))); margin-inline: auto; }
-/* the key dice are one row of equal columns at every width, 4px apart and each no wider than 96px, so a few dice centre as one group; DlNowKeys decides one line or two for every name together. */
-.dl-now-keys { display: grid; grid-template-columns: repeat(var(--k), minmax(0, 1fr)); gap: 0 var(--kgap); align-items: start; justify-items: center; width: min(100%, calc(var(--k) * var(--col) + (var(--k) - 1) * var(--kgap))); margin-inline: auto; min-width: 0; }
-.dl-now-key { min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.dl-now-k { display: block; white-space: nowrap; }
-.dl-now-keys.is-two .dl-now-k > span { display: block; }
-.dl-now-key .mcp-dl-die { width: min(44px, 100%); height: auto; }
-.dl-now-name { display: flex; flex-direction: column; align-items: center; font: 600 11px/1.25 var(--font-text); color: var(--muted); text-align: center; max-width: 100%; }
-/* the other rolls are 8px dots with no number, border or shadow of a button, no pointer cursor and no focus: strong filled green, weak filled yellow, a miss an empty ring, a use a filled grey dot, so each takes the same 8px slot. */
-/* on Delve's now card at the narrowest width (280px) the result word steps from 18px to the 16px body size, so "Overwhelmed" fits the half-width box it sits in instead of running 6px over it. */
-@container gs (max-width: 300px) {
-  .dl-now .lb-now-in > .lb-top > .gs-vd { font-size: 16px; }
-}
-/* Delve's now card label balances its lines, so the free first run's "THE FIRST RUN · FREE" at 320px breaks as "THE FIRST" over "RUN · FREE" and never leaves "FREE" alone on a line. */
-.dl-now .gs-label { text-wrap: balance; }
 
 /* The session page before the first roll: a quiet box in the held roll's place, saying there are none, and the rooms not yet reached dimmed. */
 /* A band's foe line: its name, then "N of M standing" in grey, on one line; both wrap as words only when the box is too narrow. */
@@ -1729,7 +1697,7 @@ svg.dl-cross { display: block; fill: none; stroke: var(--control-edge); stroke-w
 .dv2-lost { display: grid; place-items: center; }
 
 /* ---- The sheet's trained skills, two advantage marks ---- */
-/* a trained skill is a chip under a hairline: its name on the left, its total on the right, every chip one width and at least 40px tall. A row holds as many chips as fit at a chip's narrowest (100px, set by DL_CHIP_MIN in gs-delve.jsx: the widest unbreakable name, "Investigation", with the chip's padding and its total), then the chips are evened over the fewest rows that holds (7 skills at 5 a row make 4 + 3, never 5 + 2; Fighter's 4 stay on one row wherever they fit), the short last row centred. The count is read live from the container's width, at every width, never from a breakpoint. A name never truncates: a long one ("Sleight of Hand") wraps onto a second row inside its chip, and a chip is never narrower than its longest word. Its name is 12px, weight 600, in the stat labels' text colour, so it meets the text-size floor. */
+/* a trained skill is a chip under a hairline: its name on the left, its total on the right, every chip one width and at least 40px tall. A row holds as many chips as fit at a chip's narrowest (100px, set by DL_CHIP_MIN in delve.jsx: the widest unbreakable name, "Investigation", with the chip's padding and its total), then the chips are evened over the fewest rows that holds (7 skills at 5 a row make 4 + 3, never 5 + 2; Fighter's 4 stay on one row wherever they fit), the short last row centred. The count is read live from the container's width, at every width, never from a breakpoint. A name never truncates: a long one ("Sleight of Hand") wraps onto a second row inside its chip, and a chip is never narrower than its longest word. Its name is 12px, weight 600, in the stat labels' text colour, so it meets the text-size floor. */
 .dv9-rule { border-top: 1px solid var(--line); margin: 16px 0; }
 .dv9-skills { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
 .dv9-sk { box-sizing: border-box; flex: none; width: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); min-width: min-content; min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px; box-shadow: inset 0 0 0 1.5px var(--control-edge); }
@@ -1774,6 +1742,64 @@ svg.dl-cross { display: block; fill: none; stroke: var(--control-edge); stroke-w
 .dvC-pr { display: grid; gap: 2px; min-width: 0; }
 .dvC-pr + .dvC-pr { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--control-edge); }
 .dvC-pk { font: 600 12px/1.3 var(--font-text); color: var(--text); }
+
+/* ---- The tap card (.esx-card): Escape's cards, which Delve's sheet tabs and held-roll chips are. Moved from canon's gs-escape-sheet.css;
+   Escape's sheet in canon draws from the same rules. A card is 120x120 in a row of three on a desktop sheet and a third of the row by
+   80px on a phone. ---- */
+.esx-card { background: var(--card); border: 1px solid var(--control-edge); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; font-variant-numeric: tabular-nums;
+  position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: start; height: 120px; box-sizing: border-box; padding: 12px;
+  transition: background var(--time-swap) var(--ease), border-color var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
+.esx-card:active { transform: scale(var(--press-scale)); }
+@media (hover: hover) { .esx-card:hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } }
+.esx-card.is-open { border-color: var(--off-white); background: color-mix(in srgb, var(--text) 6%, var(--card)); }
+.esx-card:disabled { border-color: var(--line); background: var(--card); cursor: default; transform: none; }
+.esx-cards { display: grid; grid-template-columns: repeat(3, 120px); gap: 8px; flex: none; }
+@container dv4 (max-width: 560px) {
+  .esx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .esx-card { height: 80px; padding: 8px; }
+}
+/* in a sheet card 240px wide or less (a 280px window) the three tiles tighten their padding and gap. */
+@container dv4 (max-width: 240px) {
+  .esx-card { padding: 8px 6px; }
+  .esx-cards { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esx-card { transition: none; }
+}
+
+/* The product's stylesheets, in the order index.html used to link them: a later file wins a tie, so this order is the cascade. */
+/* Delve's now card on its library game page (gs-delve.jsx DlNow, DlNowEmpty): the latest stops and the key moments. The stop box
+   (.dv2-num) and the die are the session page's, in the design system's components/session/delve.css. */
+/* The now card's route: the latest stops in one row, the key moments in one centred row beneath. Nothing in it is pressable. */
+.dl-now-route { min-width: 0; container: dlnow / inline-size; display: grid; align-content: center; }
+.dl-now-pic { --dv-num: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; pointer-events: none; }
+/* The not-started card's rooms strip (DlNowRooms): a row of boxes on the route line, the count slot empty. */
+.dl-now-rooms { display: grid; align-content: center; min-height: 92px; min-width: 0; }
+.dl-now-strip { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dl-now-boxes { position: relative; flex: 1 1 0; min-width: 0; display: flex; justify-content: space-between; align-items: center; height: 24px; }
+.dl-now-boxes::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--control-edge); }
+.dl-now-boxes .dv2-num { min-width: 20px; height: 20px; padding: 0 2px; font-size: 11px; }
+.dl-now-tick { position: relative; z-index: 1; flex: 1 1 0; max-width: 10px; min-width: 3px; margin: 0 1.5px; height: 12px; box-sizing: border-box; background: var(--control-edge); }
+/* Boxes spread edge to edge, the route line behind; the line's ends are hidden by the first and last box. */
+.dl-now-stops { position: relative; display: flex; justify-content: space-between; align-items: center; height: var(--dv-num); min-width: 0; }
+.dl-now-loss { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 3px; }
+.dl-now-stops::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--control-edge); }
+/* Fewer than five stops gather at the few-stops gap, centred, and never wider than the row. */
+.dl-now-stops.is-few { width: min(100%, calc(var(--n) * var(--dv-num) + (var(--n) - 1) * var(--few))); margin-inline: auto; }
+/* the key dice are one row of equal columns at every width, 4px apart and each no wider than 96px, so a few dice centre as one group; DlNowKeys decides one line or two for every name together. */
+.dl-now-keys { display: grid; grid-template-columns: repeat(var(--k), minmax(0, 1fr)); gap: 0 var(--kgap); align-items: start; justify-items: center; width: min(100%, calc(var(--k) * var(--col) + (var(--k) - 1) * var(--kgap))); margin-inline: auto; min-width: 0; }
+.dl-now-key { min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dl-now-k { display: block; white-space: nowrap; }
+.dl-now-keys.is-two .dl-now-k > span { display: block; }
+.dl-now-key .mcp-dl-die { width: min(44px, 100%); height: auto; }
+.dl-now-name { display: flex; flex-direction: column; align-items: center; font: 600 11px/1.25 var(--font-text); color: var(--muted); text-align: center; max-width: 100%; }
+/* the other rolls are 8px dots with no number, border or shadow of a button, no pointer cursor and no focus: strong filled green, weak filled yellow, a miss an empty ring, a use a filled grey dot, so each takes the same 8px slot. */
+/* on Delve's now card at the narrowest width (280px) the result word steps from 18px to the 16px body size, so "Overwhelmed" fits the half-width box it sits in instead of running 6px over it. */
+@container gs (max-width: 300px) {
+  .dl-now .lb-now-in > .lb-top > .gs-vd { font-size: 16px; }
+}
+/* Delve's now card label balances its lines, so the free first run's "THE FIRST RUN · FREE" at 320px breaks as "THE FIRST" over "RUN · FREE" and never leaves "FREE" alone on a line. */
+.dl-now .gs-label { text-wrap: balance; }
 /* Prototype aids and kit scaffolding: base reset, focus rings, placeholder screen, Config pill and modal, States and QA palettes, phone frame, app posture.
    Imported by canon.css in the order listed there; later files win ties. */
 
@@ -3461,7 +3487,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .es-res { display: flex; align-items: center; gap: 24px; min-width: 0; }
 .es-res > .es-od { margin-right: 20px; }
 .es-rest { display: grid; gap: 8px; min-width: 0; }
-/* the shared band (dv7r-*, gs-delve.css) in Escape's result: the word and the par line side by side, stacked under 560px as the shared band stacks. */
+/* the shared band (dv7r-*, the design system's session/shared/session-card.css) in Escape's result: the word and the par line side by side, stacked under 560px as the shared band stacks. */
 .es-rest .dv7r-line.is-over { color: var(--warning); }
 @container gs (max-width: 559.98px) {
   .es-rest .dv7r-band { flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -3524,7 +3550,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 }
 @media (prefers-reduced-motion: reduce) { .es-lane { transition: none; } .es-lane:active { transform: none; } }
 /* Escape's character sheet (app/gs-escape-sheet.jsx): three stat cards and the latest slot, their chips and the reader.
-   The card is the sheet surface (.dv4, the design system's session/accuse.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g is in gs-delve.css. */
+   The card is the sheet surface (.dv4, the design system's session/accuse.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g and the tap card (.esx-card) are in its session/delve.css. */
 
 
 /* ---- Marks. Every mark (square, slip, door, pouch) shows as a 14px box in a 16px cell, in the cards, the chips and the reader alike, so no group's mark is bigger than another's. ---- */
@@ -3562,31 +3588,15 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .esx-l2 { display: none; }
 }
 
-/* a card is 120x120 on a desktop sheet and a third of the row by 80px on a phone; the group's mark and name sit top left; the numeral is centred in the space below; no item marks. */
-.esx-card { background: var(--card); border: 1px solid var(--control-edge); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; font-variant-numeric: tabular-nums;
-  position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: start; height: 120px; box-sizing: border-box; padding: 12px;
-  transition: background var(--time-swap) var(--ease), border-color var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
-.esx-card:active { transform: scale(var(--press-scale)); }
-@media (hover: hover) { .esx-card:hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } }
-.esx-card.is-open { border-color: var(--off-white); background: color-mix(in srgb, var(--text) 6%, var(--card)); }
-.esx-card:disabled { border-color: var(--line); background: var(--card); cursor: default; transform: none; }
-.esx-cards { display: grid; grid-template-columns: repeat(3, 120px); gap: 8px; flex: none; }
+/* a card (.esx-card, the design system's tap card in session/delve.css) is 120x120 on a desktop sheet and a third of the row by 80px on a phone; the group's mark and name sit top left; the numeral is centred in the space below; no item marks. */
 .esx-hole { position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; box-sizing: border-box; border: 1.5px solid var(--control-edge); border-radius: 50%; }
 .esx-cl1 { display: flex; align-items: center; gap: 6px; height: 16px; font: 600 var(--size-2xs)/16px var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 @container dv4 (max-width: 560px) {
-  .esx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .esx-card { height: 80px; padding: 8px; }
   .esx-num { font-size: 24px; line-height: 24px; height: 24px; }
 }
 /* in a sheet card 240px wide or less (a 280px window) the three tiles tighten their padding, label gap and letter-spacing so POCKETS ends inside the tile and the row inside the card. */
 @container dv4 (max-width: 240px) {
-  .esx-card { padding: 8px 6px; }
   .esx-cl1 { gap: 4px; letter-spacing: .02em; }
-  .esx-cards { gap: 6px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .esx-card { transition: none; }
 }
 /* Guess: the now card and the cover (app/gs-word.jsx). The session page's board and card are the design system's,
    components/session/guess.css. Imported by canon.css in the order listed there; later files win ties. */
@@ -3803,7 +3813,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .svn-hull.is-raised rect { fill: color-mix(in srgb, var(--off-white) 15%, transparent); stroke: var(--off-white); stroke-width: .6; }
 .svn-hull .svn-dash { fill: none; stroke: var(--muted); stroke-width: .5; }
 .svn-hull circle { fill: var(--off-white); }
-/* A lost play's unfound hulls take the Failed colour (the result statement's, gs-delve.css .dv7r-word.is-bad). */
+/* A lost play's unfound hulls take the Failed colour (the result statement's, the design system's .dv7r-word.is-bad). */
 .svn-hull.is-lost .svn-dash { stroke: var(--warning); }
 .svn-hull.is-lost circle { fill: var(--warning); }
 

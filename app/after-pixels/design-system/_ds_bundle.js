@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"AccuseNotebook","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseBoard","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseCulprit","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseHints","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseSession","sourcePath":"components/session/accuse.jsx"},{"name":"ChainTiles","sourcePath":"components/session/chain.jsx"},{"name":"ChainJoint","sourcePath":"components/session/chain.jsx"},{"name":"ChainLink","sourcePath":"components/session/chain.jsx"},{"name":"ChainGuesses","sourcePath":"components/session/chain.jsx"},{"name":"ChainSession","sourcePath":"components/session/chain.jsx"},{"name":"CommonPool","sourcePath":"components/session/common.jsx"},{"name":"CommonRow","sourcePath":"components/session/common.jsx"},{"name":"CommonScore","sourcePath":"components/session/common.jsx"},{"name":"CommonSession","sourcePath":"components/session/common.jsx"},{"name":"GuessRow","sourcePath":"components/session/guess.jsx"},{"name":"GuessHint","sourcePath":"components/session/guess.jsx"},{"name":"GuessBoard","sourcePath":"components/session/guess.jsx"},{"name":"GuessRing","sourcePath":"components/session/guess.jsx"},{"name":"GuessPlaces","sourcePath":"components/session/guess.jsx"},{"name":"GuessAnswer","sourcePath":"components/session/guess.jsx"},{"name":"GuessSession","sourcePath":"components/session/guess.jsx"},{"name":"SalvageClue","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageSea","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageHaul","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageKit","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageSession","sourcePath":"components/session/salvage.jsx"},{"name":"CountFigure","sourcePath":"components/session/shared/count-figure.jsx"},{"name":"SessionCard","sourcePath":"components/session/shared/session-card.jsx"},{"name":"SessionMoves","sourcePath":"components/session/shared/session-moves.jsx"},{"name":"SessionResult","sourcePath":"components/session/shared/session-result.jsx"},{"name":"SheetFold","sourcePath":"components/session/shared/sheet-fold.jsx"},{"name":"WhereLog","sourcePath":"components/session/where.jsx"},{"name":"WhereGlobe","sourcePath":"components/session/where.jsx"},{"name":"WhereChart","sourcePath":"components/session/where.jsx"},{"name":"WhereSession","sourcePath":"components/session/where.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/session/accuse.jsx":"156f39dd9b6e","components/session/chain.jsx":"bbc7045b7f45","components/session/common.jsx":"a2e6f4239e01","components/session/guess.jsx":"040bf7a621b8","components/session/salvage.jsx":"580bc3ddeac2","components/session/shared/count-figure.jsx":"677d02dab80c","components/session/shared/session-card.jsx":"04b0974bf414","components/session/shared/session-moves.jsx":"4c1ba2b3a7f0","components/session/shared/session-result.jsx":"47a6f1cb0223","components/session/shared/sheet-fold.jsx":"34325d756cb5","components/session/where.jsx":"34619f72fe7c","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"AccuseNotebook","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseBoard","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseCulprit","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseHints","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseSession","sourcePath":"components/session/accuse.jsx"},{"name":"ChainTiles","sourcePath":"components/session/chain.jsx"},{"name":"ChainJoint","sourcePath":"components/session/chain.jsx"},{"name":"ChainLink","sourcePath":"components/session/chain.jsx"},{"name":"ChainGuesses","sourcePath":"components/session/chain.jsx"},{"name":"ChainSession","sourcePath":"components/session/chain.jsx"},{"name":"CommonPool","sourcePath":"components/session/common.jsx"},{"name":"CommonRow","sourcePath":"components/session/common.jsx"},{"name":"CommonScore","sourcePath":"components/session/common.jsx"},{"name":"CommonSession","sourcePath":"components/session/common.jsx"},{"name":"DelveResult","sourcePath":"components/session/delve.jsx"},{"name":"DelveFoeMeter","sourcePath":"components/session/delve.jsx"},{"name":"DelveRollBreakdown","sourcePath":"components/session/delve.jsx"},{"name":"DelveUseEffect","sourcePath":"components/session/delve.jsx"},{"name":"DelveHeldRoll","sourcePath":"components/session/delve.jsx"},{"name":"DelveMap","sourcePath":"components/session/delve.jsx"},{"name":"DelveOpenRoom","sourcePath":"components/session/delve.jsx"},{"name":"DelveEmptyMap","sourcePath":"components/session/delve.jsx"},{"name":"DelveRunCard","sourcePath":"components/session/delve.jsx"},{"name":"DelveStats","sourcePath":"components/session/delve.jsx"},{"name":"DelveAdvantage","sourcePath":"components/session/delve.jsx"},{"name":"DelveSkills","sourcePath":"components/session/delve.jsx"},{"name":"DelveMeters","sourcePath":"components/session/delve.jsx"},{"name":"DelveSheetTabs","sourcePath":"components/session/delve.jsx"},{"name":"DelveSheetPanel","sourcePath":"components/session/delve.jsx"},{"name":"DelveSheetHead","sourcePath":"components/session/delve.jsx"},{"name":"DelveSheet","sourcePath":"components/session/delve.jsx"},{"name":"DelveSession","sourcePath":"components/session/delve.jsx"},{"name":"GuessRow","sourcePath":"components/session/guess.jsx"},{"name":"GuessHint","sourcePath":"components/session/guess.jsx"},{"name":"GuessBoard","sourcePath":"components/session/guess.jsx"},{"name":"GuessRing","sourcePath":"components/session/guess.jsx"},{"name":"GuessPlaces","sourcePath":"components/session/guess.jsx"},{"name":"GuessAnswer","sourcePath":"components/session/guess.jsx"},{"name":"GuessSession","sourcePath":"components/session/guess.jsx"},{"name":"SalvageClue","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageSea","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageHaul","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageKit","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageSession","sourcePath":"components/session/salvage.jsx"},{"name":"CountFigure","sourcePath":"components/session/shared/count-figure.jsx"},{"name":"SessionCard","sourcePath":"components/session/shared/session-card.jsx"},{"name":"SessionMoves","sourcePath":"components/session/shared/session-moves.jsx"},{"name":"SessionResult","sourcePath":"components/session/shared/session-result.jsx"},{"name":"SheetFold","sourcePath":"components/session/shared/sheet-fold.jsx"},{"name":"WhereLog","sourcePath":"components/session/where.jsx"},{"name":"WhereGlobe","sourcePath":"components/session/where.jsx"},{"name":"WhereChart","sourcePath":"components/session/where.jsx"},{"name":"WhereSession","sourcePath":"components/session/where.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/session/accuse.jsx":"156f39dd9b6e","components/session/chain.jsx":"bbc7045b7f45","components/session/common.jsx":"a2e6f4239e01","components/session/delve-record.jsx":"f9ad638f632b","components/session/delve.jsx":"e1854f1a9c82","components/session/guess.jsx":"040bf7a621b8","components/session/salvage.jsx":"580bc3ddeac2","components/session/shared/count-figure.jsx":"677d02dab80c","components/session/shared/session-card.jsx":"04b0974bf414","components/session/shared/session-moves.jsx":"4c1ba2b3a7f0","components/session/shared/session-result.jsx":"47a6f1cb0223","components/session/shared/sheet-fold.jsx":"34325d756cb5","components/session/where.jsx":"34619f72fe7c","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"dlFigures","sourcePath":"components/session/delve-record.jsx"},{"name":"dlRecord","sourcePath":"components/session/delve-record.jsx"},{"name":"dlRecorder","sourcePath":"components/session/delve-record.jsx"},{"name":"dlShareRow","sourcePath":"components/session/delve-record.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
 (function(React2) {
   "use strict";
   function usePress() {
@@ -1218,6 +1218,920 @@
     shareLines: ["Common No. 7 · 8/15", "🟧🟧🟧⬛  2", "🟦⬛⬛⬛  5", "🟪🟪🟪🟪  1"],
     lines: cmPlay(CM_SAMPLE_PLAY, false).lines
   };
+  const FIGHTER = { defence: 16, stats: { Strength: 3, Dexterity: 1, Constitution: 2, Intelligence: 0, Wisdom: 0, Charisma: 0 }, trained: ["Athletics", "Intimidation", "Perception", "Survival"], stat: "Strength", abbr: "STR", prof: "Martial", heavyBonus: 2, type: "Slashing" };
+  const DL_HERO_RULES = {
+    "Bryn the Fighter": { ...FIGHTER, heavy: "Cleave" },
+    "Hal the Woodcutter": { ...FIGHTER, heavy: "Timberfall" },
+    "Wren the Rogue": { defence: 14, stats: { Strength: 0, Dexterity: 3, Constitution: 1, Intelligence: 1, Wisdom: 0, Charisma: 2 }, trained: ["Stealth", "Acrobatics", "Sleight of Hand", "Deception", "Perception", "Investigation", "Persuasion"], stat: "Dexterity", abbr: "DEX", prof: "Simple", heavy: "Flurry", heavyBonus: 4, type: "Piercing" }
+  };
+  const DL_FOE_RULES = {
+    "the warren": { name: "The goblin sentries", short: "Sentries", max: 10, members: 2, ac: 12, atk: 2, die: 3, mod: 0 },
+    "snaggle's den": { name: "Snaggle", short: "Snaggle", max: 27, ac: 14, atk: 4, die: 3, mod: 1 },
+    "the great hall": { name: "The briar knight", short: "The briar knight", max: 16, ac: 14, atk: 3, die: 3, mod: 1 },
+    // The boss's phase: the first blow that takes it to half its health or below moves its damage modifier up 1 (scene phase, delve.md).
+    "the shrine cavern": { name: "Grizzletooth", short: "Grizzletooth", max: 44, ac: 12, atk: 8, die: 3, mod: 1, phaseAt: 22 }
+  };
+  const DL_HAZARD_RULES = { "the thorn stair": { harm: 2, partial: 2 } };
+  const dlSum = (mods) => mods.reduce((n, p) => n + (p[0] === "−" ? -p[1] : p[1]), 0);
+  const nat = (die) => die === 20 ? "Natural 20" : die === 1 ? "Natural 1" : null;
+  const sumText = (die, other, mods, vs) => {
+    const net = dlSum(mods);
+    return (other != null ? "d20s " + other + " and " + die + ", kept " + die : "d20 " + die) + (net < 0 ? " - " : " + ") + Math.abs(net) + " = " + (die + net) + " vs " + vs;
+  };
+  const dropped = (die, seed) => 1 + (seed * 5 + die * 3) % die;
+  const face = (v, sides, what) => {
+    if (!Number.isInteger(v) || v < 1 || v > sides) throw new Error("dlRecord: " + what + " face " + v + " is not on a d" + sides);
+    return v;
+  };
+  function dlRecorder(hero, hpMax, { threatMax = 12, magic = 0, name = hero } = {}) {
+    const H = DL_HERO_RULES[hero];
+    if (!H) throw new Error("dlRecord: no hero " + hero);
+    let room = null;
+    let hp = hpMax;
+    let n = 0;
+    let stepNo = 0;
+    let threat = 0;
+    let esc = 0;
+    let nat20 = 0;
+    let streak = 0;
+    let hitRun = 0;
+    let won = false;
+    const passed = /* @__PURE__ */ new Set();
+    const marks = [];
+    const foeHp = {};
+    const lines = [];
+    const detail = {};
+    const hpOf = () => "HP " + hp + "/" + hpMax;
+    const rule = () => DL_FOE_RULES[room];
+    const modOf = () => rule().mod + (rule().phaseAt != null && left() <= rule().phaseAt ? 1 : 0);
+    const left = () => foeHp[room] != null ? foeHp[room] : rule().max;
+    const answer = (f, heavyMissed, tier) => {
+      const r = rule();
+      if (!f) throw new Error("dlRecord: " + r.name + " stands and must strike back (" + room + ", roll " + n + ")");
+      const other = heavyMissed ? dropped(f.roll, n + 2) : null;
+      const hit = f.roll === 20 || f.roll !== 1 && f.roll + r.atk >= H.defence;
+      const crit = f.roll === 20 && hit;
+      let dmg = 0;
+      let dd = null;
+      const out = {};
+      if (hit) {
+        const stand = r.members ? Math.ceil(left() * r.members / r.max) : 1;
+        const need = stand * (crit ? 2 : 1);
+        const fc = (f.faces || []).slice(0, need);
+        if (fc.length < need) throw new Error("dlRecord: " + r.name + " rolls " + need + " d" + r.die + " (roll " + n + ")");
+        fc.forEach((v) => face(v, r.die, "foe"));
+        dmg = fc.reduce((a, b) => a + b, 0) + (r.members ? 0 : modOf()) + (f.dark ? 1 : 0);
+        if (!r.members && !crit && !f.dark) dd = [r.die, fc[0], modOf()];
+        else if (!r.members) out.foe = { critical: crit || void 0, dark: f.dark || void 0, dd: { die: "d" + r.die, v: fc[0], b: modOf(), extra: crit ? fc[1] : void 0 } };
+        hp = Math.max(0, hp - dmg);
+      }
+      esc = Math.min(2, esc + 1);
+      if (tier) hitRun = hitRun >= 2 || tier === "miss" ? 0 : hitRun + 1;
+      return { text: "Struck back: " + (other != null ? "d20s " + other + " and " + f.roll + ", kept " + f.roll : "d20 " + f.roll) + " + " + r.atk + " vs " + H.defence + ", " + (hit ? "hit, " + (dd ? "d" + dd[0] + " " + dd[1] + " + " + dd[2] + " = " : "") + dmg + " damage, " + hpOf() : "missed"), out };
+    };
+    const step = (k, ...a) => {
+      stepNo += 1;
+      const refuse = (why) => {
+        throw new Error("dlRecord: " + name + ", step " + stepNo + " (" + k + " " + a[0] + "): " + why);
+      };
+      if (won || hp <= 0 || threat >= threatMax) refuse("a step after the run has ended");
+      if (k === "room" || k === "back") {
+        if (room && rule() && left() > 0) refuse(rule().name + " still stands");
+        room = a[0].toLowerCase();
+        esc = 0;
+        hitRun = 0;
+        if (rule() && left() > 0) streak = 0;
+      }
+      if (k === "room") {
+        lines.push(["Room", "Entered " + a[0]]);
+        return;
+      }
+      if (k === "back") {
+        threat += 1;
+        lines.push(["Room", "Doubled back to " + a[0], "The chant +1"]);
+        return;
+      }
+      if (k === "raw") {
+        lines.push(a[0]);
+        return;
+      }
+      if (k === "chk") {
+        n += 1;
+        const [stat, action, askill, die, dc, o = {}] = a;
+        const skill = askill && H.trained.includes(askill) ? askill : null;
+        const mods = [...H.stats[stat] ? [["+", H.stats[stat], stat.slice(0, 3).toUpperCase()]] : [], ...skill ? [["+", 2, skill]] : []];
+        const total = die + dlSum(mods);
+        if (die === 20) nat20 += 1;
+        const other = streak >= 2 ? dropped(die, n) : null;
+        const grade = die === 1 ? "Failure" : die === 20 || total >= dc ? "Success" : total >= dc - 5 ? "Partial success" : "Failure";
+        const hz = DL_HAZARD_RULES[room];
+        const obstacle = room === "the chime run" && !passed.has(room);
+        const cost = hz ? grade === "Partial success" ? hz.partial : hz.harm : o.harm || 0;
+        const harm = grade === "Success" ? 0 : Math.min(cost, hp);
+        hp -= harm;
+        const paid = hz || obstacle ? grade === "Failure" ? die === 1 ? 2 : 1 : 0 : o.threat || 0;
+        threat += paid;
+        if (obstacle && grade !== "Failure") passed.add(room);
+        lines.push([stat, ...action ? [action] : [], grade, ...nat(die) ? [nat(die)] : [], sumText(die, other, mods, dc), ...harm ? [hpOf()] : [], ...paid ? ["Threat +" + paid] : []]);
+        marks.push({ n, die, total, dc, grade: grade === "Success" ? "strong" : grade === "Partial success" ? "weak" : "miss" });
+        streak = grade === "Success" ? streak + 1 : 0;
+        detail[n] = { parts: mods, skill };
+        return;
+      }
+      const r = rule();
+      if (k === "atk") {
+        n += 1;
+        const [die, o = {}] = a;
+        if (die === 20) nat20 += 1;
+        if (!r) throw new Error("dlRecord: no foe in " + room);
+        if (left() <= 0) throw new Error("dlRecord: an attack on a beaten foe (" + room + ", roll " + n + ")");
+        const mods = [["+", 3, H.abbr], ["+", 2, H.prof], ...magic ? [["+", magic, "Magic"]] : [], ...esc ? [["+", esc, "Escalation"]] : [], ...o.heavy ? [["−", 2, "Heavy"]] : []];
+        const total = die + dlSum(mods);
+        const hit = die !== 1 && (die === 20 || total >= r.ac);
+        const crit = die === 20;
+        const d = { parts: mods };
+        const adv = hitRun >= 2;
+        const other = adv ? dropped(die, n) : null;
+        let dealt = null;
+        if (hit) {
+          const fc = o.faces || [];
+          if (fc.length < (crit ? 2 : 1)) throw new Error("dlRecord: a " + (crit ? "critical hit rolls the d4 twice" : "hit rolls one d4") + " (roll " + n + ")");
+          fc.forEach((v) => face(v, 4, "d4"));
+          const parts = [...crit ? [["+", fc[1], "d4"]] : [], ["+", 3, H.abbr], ...magic ? [["+", magic, "Magic"]] : [], ...o.heavy ? [["+", H.heavyBonus, "Heavy"]] : []];
+          d.dmg = { die: "d4", v: fc[0], parts, type: H.type };
+          dealt = fc[0] + dlSum(parts);
+          foeHp[room] = Math.max(0, left() - dealt);
+        }
+        const stands = left() > 0;
+        const line = [H.stat, ...o.heavy ? ["Heavy attack: " + H.heavy] : [], hit ? "Hit" : "Miss", ...nat(die) ? [nat(die)] : [], sumText(die, other, mods, r.ac)];
+        streak = hit ? streak + 1 : 0;
+        if (adv) hitRun = 0;
+        if (stands) {
+          const ans = answer(o.foe, o.heavy && !hit, hit ? "hit" : "miss");
+          if (adv) hitRun = 0;
+          line.push(ans.text);
+          Object.assign(d, ans.out);
+        }
+        if (!stands) {
+          streak = 0;
+          if (room === "the shrine cavern") won = true;
+        }
+        marks.push({ n, die, total, dc: r.ac, grade: hit ? "strong" : "miss" });
+        lines.push(line);
+        detail[n] = d;
+        return;
+      }
+      if (k === "use") {
+        const [kind, name2, o = {}] = a;
+        const line = [kind, "Used " + name2];
+        let healed = 0;
+        if (o.heal) {
+          if (hp >= hpMax) refuse("healing at full health");
+          healed = Math.min(o.heal, hpMax - hp);
+          hp += healed;
+          line.push("Healed " + healed);
+        }
+        if (o.dmg) {
+          if (!r || left() <= 0) throw new Error("dlRecord: a blow on no foe (" + name2 + ")");
+          const was = left();
+          foeHp[room] = Math.max(0, was - o.dmg);
+          line.push(r.short + ": health " + was + " → " + foeHp[room]);
+        }
+        if (r && left() > 0 && (o.dmg || o.heal || o.light)) {
+          const ans = answer(o.foe, false, null);
+          line.push(ans.text);
+        }
+        if (o.heal) line.push(hpOf());
+        if (o.dmg && left() === 0) {
+          streak = 0;
+          if (room === "the shrine cavern") won = true;
+        }
+        lines.push(line);
+        return;
+      }
+      if (k === "weak") {
+        const [item, blow] = a;
+        if (!r || left() <= 0) throw new Error("dlRecord: a weakness blow on no foe");
+        const was = left();
+        foeHp[room] = Math.max(0, was - blow);
+        if (!left()) {
+          streak = 0;
+          if (room === "the shrine cavern") won = true;
+        }
+        lines.push(["Weakness", item, r.short + ": health " + was + " → " + foeHp[room]]);
+        return;
+      }
+      throw new Error("dlRecord: unknown step " + k);
+    };
+    return { step, foeLeft: () => room && rule() ? left() : 0, done: () => ({ lines, detail, hp, threat, rolls: n, nat20, foeHp, marks }) };
+  }
+  function dlRecord(hero, hpMax, steps, opts) {
+    const rec = dlRecorder(hero, hpMax, opts);
+    steps.forEach(([k, ...a]) => rec.step(k, ...a));
+    return rec.done();
+  }
+  const dlFigures = (rec, hpMax, threatMax = 12) => ["Threat " + rec.threat + "/" + threatMax, rec.rolls + (rec.rolls === 1 ? " roll" : " rolls"), ...rec.nat20 ? [rec.nat20 + " natural 20"] : [], "HP " + rec.hp + "/" + hpMax];
+  const dlShareRow = ({ marks }) => {
+    if (!marks.length) return null;
+    const last = marks[marks.length - 1];
+    const gap = (m) => m.total - m.dc;
+    const pick2 = /* @__PURE__ */ new Map();
+    const put = (m, name) => {
+      if (m && !pick2.has(m.n)) pick2.set(m.n, { m, name });
+    };
+    put(marks.find((m) => m.die === 20) || marks.filter((m) => m.grade === "strong").sort((a, b) => gap(b) - gap(a))[0], "Best roll");
+    put(marks.find((m) => gap(m) === 0), "Closest call");
+    put(marks.find((m) => m.die === 1) || marks.filter((m) => m.grade === "miss").sort((a, b) => gap(a) - gap(b))[0], "Worst roll");
+    pick2.set(last.n, { m: last, name: "Last roll" });
+    return [...pick2.values()].sort((a, b) => a.m.n - b.m.n).map(({ m, name }) => name + " " + (m.die === 20 ? "✨" : m.die === 1 ? "💀" : { strong: "🟩", weak: "🟨", miss: "🟥" }[m.grade]) + m.die).join(" · ");
+  };
+  const DL_OBSTACLES = { "the chime run": "The bone chimes" };
+  const DL_HAZARDS = /* @__PURE__ */ new Set(["the thorn stair"]);
+  const DL_FOES = { "the thorn stair": ["The tangle", 4], "the great hall": ["The briar knight", 16], "the warren": ["The goblin sentries", 10, 2], "snaggle's den": ["Snaggle", 27], "the shrine cavern": ["Grizzletooth", 44] };
+  const DL_HIT = { "Bryn the Fighter": 5, "Wren the Rogue": 4 };
+  const dlStanding = (members, health, max) => health <= 0 ? 0 : Math.ceil(health * members / max);
+  const DL_CARRY = 3;
+  const DL_HEROES = {
+    // Bryn is deployed content (monorepo delve/1.v2.json, archetype.ts): the heavy attack Cleave, the ultimate Shield bash (one use a run), the protection an ox shield (a name; no armour gear),
+    // the starting gear a healing draught and a crowbar (a key), 24 health, stats as the archetype sets them.
+    "Bryn the Fighter": {
+      name: "Bryn",
+      cls: "Fighter",
+      stats: { Strength: 3, Dexterity: 1, Constitution: 2, Intelligence: 0, Wisdom: 0, Charisma: 0 },
+      skills: [["Athletics", "Strength"], ["Intimidation", "Charisma"], ["Perception", "Wisdom"], ["Survival", "Wisdom"]],
+      abilities: [{ name: "Shield bash", of: 1, ult: true, does: "" }],
+      weapon: "Longsword",
+      fight: { defence: 16, acGear: 0, protection: "Ox shield", heavy: { name: "Cleave", die: "d4", modifier: 3, bonus: 2 } },
+      gear: [{ name: "Healing draught", kind: "once", does: "Heals 10" }, { name: "Crowbar", kind: "key", does: "" }]
+    },
+    // Hal, the Briar Keep's woodcutter (content/delve/3.v1.json): a fighter, so Bryn's stats, defence and 24 health; his own heavy attack Timberfall, ultimate Thunderstroke, protection the elder-bark cloak (a name, no armour value), a honey cake (heals 6) and an axe (a key).
+    "Hal the Woodcutter": {
+      name: "Hal",
+      cls: "Woodcutter",
+      fightClass: "Fighter",
+      stats: { Strength: 3, Dexterity: 1, Constitution: 2, Intelligence: 0, Wisdom: 0, Charisma: 0 },
+      skills: [["Athletics", "Strength"], ["Intimidation", "Charisma"], ["Perception", "Wisdom"], ["Survival", "Wisdom"]],
+      abilities: [{ name: "Thunderstroke", of: 1, ult: true, does: "" }],
+      weapon: "Hatchet",
+      fight: { defence: 16, acGear: 0, protection: "Elder-bark cloak", heavy: { name: "Timberfall", die: "d4", modifier: 3, bonus: 2 } },
+      gear: [{ name: "Honey cake", kind: "once", does: "Heals 6" }, { name: "Axe", kind: "key", does: "" }]
+    },
+    // Wren, from the same source (rogue): defence 14, protection a leather jerkin (a name), heavy attack Flurry, ultimate Sneak attack, 22 health, gear a healing draught and a rope (a key).
+    "Wren the Rogue": {
+      name: "Wren",
+      cls: "Rogue",
+      stats: { Strength: 0, Dexterity: 3, Constitution: 1, Intelligence: 1, Wisdom: 0, Charisma: 2 },
+      skills: [["Stealth", "Dexterity"], ["Acrobatics", "Dexterity"], ["Sleight of Hand", "Dexterity"], ["Deception", "Charisma"], ["Perception", "Wisdom"], ["Investigation", "Intelligence"], ["Persuasion", "Charisma"]],
+      abilities: [{ name: "Sneak attack", of: 1, ult: true, does: "" }],
+      weapon: "Twin daggers",
+      fight: { defence: 14, acGear: 0, protection: "Leather jerkin", heavy: { name: "Flurry", die: "d4", modifier: 3, bonus: 4 } },
+      gear: [{ name: "Healing draught", kind: "once", does: "Heals 10" }, { name: "Coil of rope", kind: "key", does: "" }]
+    }
+  };
+  const DL_GEAR_DOES = { "Pepper pouch": "Deals 4 damage", "Flask of lamp oil": "Restores 3 light" };
+  const dlGrade = (r) => (r.fight ? { strong: "Hit", miss: "Miss" } : { strong: "Success", weak: "Partial success", miss: "Failure" })[r.tier];
+  const DL_GRADE = /^(Hit|Miss)$/;
+  const DL_GRADED = /^(Success|Partial success|Failure)$/;
+  const dlStruck = (parts) => {
+    const sb = /^Struck back: (?:d20s (\d+) and (\d+), kept (\d+)|d20 (\d+))(?: \+ (\d+))? vs (\d+), (hit|missed)(?:, (?:d(\d+) (\d+) \+ (\d+) = )?(\d+) damage)?/.exec(parts.find((p) => /^Struck back: /.test(p)) || "");
+    if (!sb) return null;
+    const two = sb[1] != null;
+    const roll = +(sb[3] || sb[4]);
+    return { roll, other: two ? +sb[1] === roll ? +sb[2] : +sb[1] : null, bonus: sb[5] ? +sb[5] : 0, dc: +sb[6], hit: sb[7] === "hit", critical: roll === 20 && sb[7] === "hit", dmg: sb[11] ? +sb[11] : 0, dd: sb[8] ? { die: "d" + sb[8], v: +sb[9], b: +sb[10] } : null };
+  };
+  const dlSigned = (n) => n < 0 ? "−" : "+";
+  const dlParts = (mod, stat, d) => d && d.parts ? d.parts : mod ? [[dlSigned(mod), Math.abs(mod), stat.slice(0, 3).toUpperCase()]] : [];
+  const dlSumOf = (die, parts) => die + parts.reduce((n, p) => n + (p[0] === "−" ? -p[1] : p[1]), 0);
+  const dlRoll = (l, d) => {
+    const parts = l.slice(1).map(String);
+    const t = parts.join(" · ");
+    const m = /(?:d20s (\d+) and (\d+), kept (\d+)|d20 (\d+)) ([+-]) (\d+) = (-?\d+) vs (\d+)/.exec(t);
+    if (!m) return null;
+    const kept = +(m[3] || m[4]);
+    const two = m[1] != null;
+    const other = two ? +m[1] === kept ? +m[2] : +m[1] : null;
+    const mod = (m[5] === "-" ? -1 : 1) * +m[6];
+    const crit = /Natural 20/.test(t);
+    const fumble = /Natural 1\b/.test(t);
+    const fight = DL_GRADE.test(parts[0]) || /^Heavy attack/.test(parts[0]);
+    const tier = fumble ? "miss" : /Partial success/.test(t) ? "weak" : /\bMiss\b|Failure/.test(t) ? "miss" : /\bHit\b|\bSuccess\b/.test(t) || crit ? "strong" : "miss";
+    const hp = /HP\s+(\d+)\/(\d+)/.exec(t);
+    const bonus = dlParts(mod, l[0], d);
+    const dmg = d && d.dmg ? { ...d.dmg, total: dlSumOf(d.dmg.v, d.dmg.parts) } : null;
+    return { stat: l[0], fight, kept, other, mod, parts: bonus, dmg, skill: d && d.skill, total: +m[7], dc: +m[8], gap: +m[7] - +m[8], tier, crit, fumble, two, hp: hp ? +hp[1] : null, foe: (() => {
+      const f = dlStruck(parts);
+      return f && { ...f, ...d && d.foe };
+    })(), light: d && d.light, action: DL_GRADE.test(parts[0]) || DL_GRADED.test(parts[0]) ? "" : /^Heavy attack/.test(parts[0]) ? "Heavy attack" : parts[0], move: (/^Heavy attack: (.+)$/.exec(parts[0]) || [])[1] || "" };
+  };
+  const DL_USE_KINDS = /^(Ability|Ultimate|Gear|Weakness)$/;
+  const dlUse = (l, hero) => {
+    if (l[0] === "Weakness") {
+      const w = /^(?:the |an? )?(.+)$/i.exec(String(l[1]));
+      return w ? { use: true, what: "Weakness", name: dlCap(w[1]), tier: "use", foe: null, hp: null } : null;
+    }
+    const m = DL_USE_KINDS.test(l[0]) && /^Used (?:the |an? )?(.+)$/i.exec(String(l[1]));
+    if (!m) return null;
+    const parts = l.slice(1).map(String);
+    const sheet = DL_HEROES[hero] || DL_HEROES["Wren the Rogue"];
+    const name = dlCap(m[1]);
+    const has = [...sheet.abilities, ...sheet.gear].find((x) => x.name === name);
+    const hp = /HP\s+(\d+)\/(\d+)/.exec(parts.join(" · "));
+    const lit = /(\d+) light/i.exec(has && has.does || DL_GEAR_DOES[name] || "");
+    return { use: true, what: l[0], ult: l[0] === "Ultimate" || !!(has && has.ult), name, restored: lit ? +lit[1] : 0, tier: "use", foe: dlStruck(parts), hp: hp ? +hp[1] : null };
+  };
+  const DL_END = { won: "Winning blow", fallen: "Last blow", overrun: "Last roll", live: "Latest roll" };
+  const DL_MOMENT_ORDER = ["Best roll", "Closest call", "Worst roll", "Biggest hit"];
+  const dlMoments = (T, end) => {
+    if (!T.length) return [];
+    const last = T[T.length - 1];
+    const pool = T.filter((r) => !r.use && !r.lost);
+    const by = /* @__PURE__ */ new Map();
+    const out = [];
+    const take = (r, kicker) => {
+      if (!r) return;
+      if (!by.has(r.t)) {
+        by.set(r.t, { r, kickers: [] });
+        out.push(by.get(r.t));
+      }
+      by.get(r.t).kickers.push(kicker);
+    };
+    take(pool.find((r) => r.crit) || pool.filter((r) => !r.fight && r.tier === "strong").sort((a, b) => b.gap - a.gap)[0], "Best roll");
+    take(pool.find((r) => r.gap === 0), "Closest call");
+    take(pool.find((r) => r.fumble) || pool.filter((r) => r.tier === "miss").sort((a, b) => a.gap - b.gap)[0], "Worst roll");
+    take(pool.filter((r) => r.dmg).sort((a, b) => b.dmg.total - a.dmg.total || a.t - b.t)[0], "Biggest hit");
+    take(last, DL_END[end]);
+    out.forEach((x) => {
+      x.kickers.sort((a, b) => (DL_MOMENT_ORDER.indexOf(a) + 1 || 9) - (DL_MOMENT_ORDER.indexOf(b) + 1 || 9));
+      x.kicker = x.kickers[0];
+      x.r.big = x.kickers.includes("Biggest hit");
+    });
+    return out.sort((a, b) => a.r.t - b.r.t);
+  };
+  const dlBand = (f, health, max) => f[2] ? { members: f[2], standing: dlStanding(f[2], health, max) } : {};
+  const dlCap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const dlBuild = (s) => {
+    const stops = [];
+    const rolls = [];
+    const turns = [];
+    const order = [];
+    let cur = null;
+    let hp = s.hpMax;
+    const foeHp = {};
+    let run = 0;
+    let best = 0;
+    const passedRooms = /* @__PURE__ */ new Set();
+    const foeOf = () => {
+      const f = cur && DL_FOES[cur.name.toLowerCase()];
+      const nm = f && (s.foeName || {})[cur.key.toLowerCase()];
+      return f ? { f: nm ? [nm, ...f.slice(1)] : f, k: cur.key } : null;
+    };
+    const standing = () => {
+      const f = foeOf();
+      return !!f && !DL_HAZARDS.has(cur.name.toLowerCase()) && foeHp[f.k] !== 0;
+    };
+    const open = (name, back) => {
+      name = name && dlCap(name);
+      const key = name || "_first";
+      if (!order.includes(key)) order.push(key);
+      cur = { i: stops.length, key, name: name || "First room", back, num: order.indexOf(key) + 1, rolls: [], turns: [] };
+      stops.push(cur);
+      if (standing()) {
+        run = 0;
+      }
+    };
+    (s.lines || []).forEach((l) => {
+      if (l[0] === "Room") {
+        const p = String(l[1]);
+        open(p.replace(/^(Entered|Doubled back to) /, ""), /^Doubled back to /.test(p));
+        return;
+      }
+      if (!cur) open(null, false);
+      const wear = DL_USE_KINDS.test(l[0]) && (/→ (\d+)$/.exec(String(l[2] || "")) || l[0] === "Weakness" && /: defeated$/.test(String(l[2] || "")) && [null, 0]);
+      const fo = foeOf();
+      const foeMx = fo ? (s.foeMax || {})[fo.k.toLowerCase()] || fo.f[1] : 0;
+      const was = fo ? foeHp[fo.k] != null ? foeHp[fo.k] : foeMx : 0;
+      if (wear && fo) foeHp[fo.k] = +wear[1];
+      const downed = fo && was > 0 && foeHp[fo.k] === 0 ? { name: fo.f[0], max: foeMx, members: fo.f[2] } : null;
+      const u = dlUse(l, s.hero);
+      if (u && wear && fo) {
+        const dealt = Math.max(0, was - +wear[1]);
+        if (dealt) u.dealt = dealt;
+      }
+      if (u) {
+        const healed = /Healed (\d+)/i.exec(l.join(" · "));
+        if (healed) u.healed = +healed[1];
+      }
+      if (u) {
+        u.t = turns.length + 1;
+        u.stop = cur.i;
+        u.room = cur.name;
+        u.back = cur.back;
+        u.harm = u.hp != null ? Math.max(0, hp - u.hp) : 0;
+        if (u.hp != null) hp = u.hp;
+        if (fo && u.foe) {
+          const max = (s.foeMax || {})[fo.k.toLowerCase()] || fo.f[1];
+          u.foe = { ...u.foe, name: fo.f[0], health: foeHp[fo.k] != null ? foeHp[fo.k] : max, max, ...dlBand(fo.f, foeHp[fo.k] != null ? foeHp[fo.k] : max, max) };
+        }
+        if (fo && wear && !u.foe) u.meter = { name: fo.f[0], health: foeHp[fo.k] != null ? foeHp[fo.k] : foeMx, max: foeMx, ...dlBand(fo.f, foeHp[fo.k] != null ? foeHp[fo.k] : foeMx, foeMx) };
+        if (downed) {
+          u.downed = downed;
+          run = 0;
+        }
+        turns.push(u);
+        cur.turns.push(u);
+        return;
+      }
+      const r = dlRoll(l, (s.detail || {})[rolls.length + 1]);
+      if (!r) return;
+      const sheet = DL_HEROES[s.hero] || DL_HEROES["Wren the Rogue"];
+      r.weapon = sheet.weapon;
+      if (r.action === "Heavy attack" && !r.move) r.move = sheet.fight.heavy.name;
+      r.n = rolls.length + 1;
+      r.t = turns.length + 1;
+      r.stop = cur.i;
+      r.room = cur.name;
+      r.back = cur.back;
+      r.harm = r.hp != null ? Math.max(0, hp - r.hp) : 0;
+      if (r.hp != null) hp = r.hp;
+      const hazard = !!fo && DL_HAZARDS.has(cur.name.toLowerCase());
+      const graded = !r.action && !r.fight;
+      const obstacle = DL_OBSTACLES[cur.name.toLowerCase()];
+      if (obstacle && graded && !passedRooms.has(cur.key) && r.tier !== "miss") {
+        passedRooms.add(cur.key);
+        r.passed = obstacle;
+      }
+      if (hazard && graded) {
+        const max = (s.foeMax || {})[fo.k.toLowerCase()] || fo.f[1];
+        const left = foeHp[fo.k] != null ? foeHp[fo.k] : max;
+        foeHp[fo.k] = Math.max(0, left - (r.tier === "strong" ? r.crit ? 4 : 2 : r.tier === "weak" ? 1 : 0));
+        r.meter = { name: fo.f[0], health: foeHp[fo.k], max };
+        if (left > 0 && foeHp[fo.k] === 0) r.downed = { name: fo.f[0], max };
+      }
+      const cost = l.find((v) => /^Threat \+\d+$/.test(String(v)));
+      if (cost) r.threat = +String(cost).split("+")[1];
+      if (fo && !hazard && (!r.action || r.action === "Heavy attack")) {
+        const left = foeHp[fo.k] != null ? foeHp[fo.k] : (s.foeMax || {})[fo.k.toLowerCase()] || fo.f[1];
+        const dmg = r.dmg ? r.dmg.total : (fo.f[2] ? DL_HIT[s.hero] || 4 : 1) * (r.crit ? 2 : 1);
+        foeHp[fo.k] = r.tier === "miss" ? left : Math.max(0, left - dmg);
+        if (left > 0 && foeHp[fo.k] === 0) r.downed = { name: fo.f[0], max: foeMx, members: fo.f[2] };
+        if (r.foe) {
+          const max = (s.foeMax || {})[fo.k.toLowerCase()] || fo.f[1];
+          r.foe = { ...r.foe, name: fo.f[0], health: foeHp[fo.k], max, ...dlBand(fo.f, foeHp[fo.k], max) };
+        }
+      }
+      const won = r.tier === "strong";
+      run = won ? run + 1 : 0;
+      best = Math.max(best, run);
+      if (fo && !hazard && foeHp[fo.k] === 0) {
+        run = 0;
+      }
+      rolls.push(r);
+      turns.push(r);
+      cur.rolls.push(r);
+      cur.turns.push(r);
+    });
+    const end = s.live ? "live" : s.end;
+    const lost = cur && !s.live && s.lostOff ? { lost: true, over: !!s.lostOff.over, harm: s.lostOff.harm || 0, name: s.lostOff.name, t: turns.length + 1, stop: cur.i, room: cur.name, back: cur.back } : null;
+    if (lost) {
+      cur.turns.push(lost);
+      hp = Math.max(0, hp - lost.harm);
+    }
+    const moments = dlMoments(lost ? [...turns, lost] : turns, end);
+    const closer = turns[turns.length - 1];
+    if (closer && closer.use && end === "won") closer.won = true;
+    return { stops, rolls, turns, lostMark: lost, hp, run, longest: best, end, lost: !!lost, mom: Object.fromEntries(moments.map((x) => [x.r.t, x])) };
+  };
+  const dlMid = (name) => name.replace(/^The /, "the ");
+  const dlSay = (r, foe = true) => r.lost && r.over ? "The threat filled in " + dlMid(r.room) + ": " + r.name : r.lost ? "Fell in " + dlMid(r.room) + ": " + r.name + ", " + r.harm + " damage, 0 hit points left" : r.use ? dlKindSay(r.what) + " used, " + r.room + ": " + r.name + (foe && r.foe ? r.foe.hit ? ", the foe hit back" : ", the foe missed back" : "") + (r.downed ? ", " + r.downed.name + " beaten" : "") : "Roll " + r.n + ", " + r.room + ": " + (r.action ? r.action + ", " : "") + r.stat + " " + r.total + " against " + r.dc + ", " + dlGrade(r).toLowerCase() + (r.crit ? ", natural 20" : r.fumble ? ", natural 1" : "") + (r.two ? ", two dice, the higher kept" : "") + (foe && r.foe ? r.foe.hit ? ", the foe hit back" : ", the foe missed back" : "") + (r.downed ? ", " + r.downed.name + " beaten" : "") + (r.passed ? ", " + r.passed + " passed" : "");
+  const DL_HEX = "18,0 36,10 36,30 18,40 0,30 0,10";
+  const DL_RIM = "18,-3.5 39,8 39,32 18,43.5 -3,32 -3,8";
+  const DlDie = ({ r, size = 36, sel, behind = false, surface, even = false, num }) => r.lost ? /* @__PURE__ */ React2.createElement("svg", { className: "dl-cross", viewBox: "0 0 12 12", width: Math.round(size * 0.45), height: Math.round(size * 0.45), "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ React2.createElement("path", { d: "M2 2l8 8M10 2l-8 8" })) : r.use ? /* @__PURE__ */ React2.createElement(DelveUseDie, { selected: sel, surface, size, won: !!r.won }) : /* @__PURE__ */ React2.createElement(DelveDie, { even, num, kind: r.tier, value: r.kept, other: r.two ? r.other : void 0, behind, crit: r.crit, biggest: !!r.big && r.tier === "strong", fumble: r.fumble, selected: sel, surface, size });
+  const DlDieBtn = ({ r, size, act, on, lit, even, num }) => r.lost ? /* @__PURE__ */ React2.createElement("span", { className: "dv2-lost", role: "img", "aria-label": dlSay(r), style: { width: size, height: Math.round(size * 40 / 36) } }, /* @__PURE__ */ React2.createElement(DlDie, { r, size })) : /* @__PURE__ */ React2.createElement("button", { type: "button", className: "dv2-dbtn", "aria-pressed": act === r.t, "aria-label": dlSay(r), "data-t": r.t, onClick: () => on.sel(r.t), onMouseEnter: () => on.hov(r.t), onMouseLeave: () => on.hov(null) }, /* @__PURE__ */ React2.createElement(DlDie, { r, size, even, num, sel: act === r.t || lit === r.t }));
+  const dlWord = (m) => ({ live: "In progress", fallen: "Fallen", won: "Triumphed", overrun: "Overwhelmed" })[m.end];
+  const dlTone = (m) => m.end === "won" ? "ok" : m.end === "live" ? "live" : "bad";
+  const DelveResult = ({ s, m }) => {
+    const line = m.end === "live" ? null : s.result;
+    return /* @__PURE__ */ React2.createElement("div", { className: "dv7r-band" }, /* @__PURE__ */ React2.createElement("h2", { className: "dv7r-word is-" + dlTone(m) }, dlWord(m)), line && /* @__PURE__ */ React2.createElement("p", { className: "dv7r-line" }, line));
+  };
+  const DlFoeDie = ({ f, size = 34 }) => /* @__PURE__ */ React2.createElement(DelveFoeDie, { value: f.roll, other: f.other != null ? f.other : void 0, hit: f.hit, surface: "popup", size });
+  const dlMeterOf = (r) => {
+    const x = r.foe ? r.foe : r.meter ? r.meter : r.downed ? { name: r.downed.name, health: 0, max: r.downed.max, members: r.downed.members, standing: 0 } : null;
+    return x && { name: x.name, n: x.health, of: x.max, members: x.members, standing: x.standing };
+  };
+  const DelveFoeMeter = ({ mt }) => mt.members ? /* @__PURE__ */ React2.createElement("div", { className: "dv6-band" }, /* @__PURE__ */ React2.createElement("b", null, mt.name), " ", /* @__PURE__ */ React2.createElement("span", null, mt.standing === mt.members ? "all " + mt.members : mt.standing + " of " + mt.members, " standing")) : /* @__PURE__ */ React2.createElement(DlMeter, { label: mt.name, n: mt.n, of: mt.of });
+  const dlBeat = (r) => r.downed ? r.downed.name + " beaten" : r.passed ? r.passed + " passed" : "";
+  const dlCost = (r) => [r.harm > 0 && !r.foe && "Hit points −" + r.harm, r.threat > 0 && "Threat +" + r.threat, r.light > 0 && "Light −" + r.light].filter(Boolean).join(" · ");
+  const dlKindSay = (k) => k === "Weakness" ? "Weak spot" : k;
+  const dlOutTone = (r) => r.fumble ? "err" : { strong: "ok", weak: "part" }[r.tier] || "";
+  const dlAtkSum = (r) => ({ d: [r.kept, "d20"], adv: r.two, drop: r.other, m: r.parts, t: r.total, vs: "vs " + (r.fight ? "AC " : "DC ") + r.dc, out: [dlGrade(r), dlOutTone(r)] });
+  const dlDmgSum = (r) => ({ d: [r.dmg.v, r.dmg.die], m: r.dmg.parts, t: r.dmg.total, typ: r.dmg.type });
+  const dlFoeAtkSum = (f) => ({ d: [f.roll, "d20"], adv: f.other != null, drop: f.other, m: f.bonus ? [["+", f.bonus, "Bonus"]] : [], t: f.roll + f.bonus, vs: "vs AC " + f.dc, out: f.hit ? [f.critical ? "Critical hit" : "Hit", "err"] : ["Miss", ""] });
+  const dlFoeDmgSum = (f) => ({ d: f.dd ? [f.dd.v, f.dd.die] : null, m: [...f.dd && f.dd.extra ? [["+", f.dd.extra, f.dd.die]] : [], ...f.dd && f.dd.b ? [["+", f.dd.b, "Bonus"]] : [], ...f.dark ? [["+", 1, "Dark"]] : []], t: f.dmg });
+  const DlNamed = ({ s, total }) => /* @__PURE__ */ React2.createElement("span", { className: "dvH-pn" }, /* @__PURE__ */ React2.createElement("span", { className: "dvH-c" }, /* @__PURE__ */ React2.createElement("b", null, s.d[0]), s.drop != null && /* @__PURE__ */ React2.createElement(React2.Fragment, null, " ", /* @__PURE__ */ React2.createElement("span", { className: "dvH-x", "aria-label": s.drop + ", dropped" }, s.drop)), " ", s.d[1]), s.m.map((p, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "dvH-c" }, p[0], " ", /* @__PURE__ */ React2.createElement("b", null, p[1]), " ", p[2])), total != null && /* @__PURE__ */ React2.createElement("span", { className: "dvH-c" }, "= ", /* @__PURE__ */ React2.createElement("b", null, total)));
+  const dlTitle = (names) => [...names.filter((n) => n === DL_END.live), ...names.filter((n) => n !== DL_END.live)].join(" · ");
+  const dlInk = (r, key) => r.crit ? [2, 1.5] : r.big || key ? [2, 1.7] : [5, 5];
+  const DL_HELD_DIE = 32;
+  const DL_MAP_NUM = 9;
+  const DL_ROOM_NUM = 44 * 15 / 46;
+  const DlInkFrame = ({ w, h, children }) => /* @__PURE__ */ React2.createElement("span", { className: "dvH-ink", style: { width: w, height: h } }, children);
+  const DlHeldHead = ({ r, x }) => {
+    const size = DL_HELD_DIE * (46 - 2 * 5) / (46 - 2 * dlInk(r, !!x && !r.use)[0]);
+    const foeSize = Math.round(DL_HELD_DIE * 40 / 46);
+    const names = x ? x.kickers : [r.use ? r.room : "Roll " + r.n];
+    const roll = x && !r.use ? "Roll " + r.n : "";
+    return /* @__PURE__ */ React2.createElement("div", { className: "dvH-hd" }, /* @__PURE__ */ React2.createElement("div", { className: "dvH-tt" }, /* @__PURE__ */ React2.createElement("p", { className: "dvH-k" }, dlTitle(names).split(" · ").map((name, i) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: name }, i > 0 && " · ", /* @__PURE__ */ React2.createElement("span", null, name)))), (roll || dlBeat(r)) && /* @__PURE__ */ React2.createElement("p", { className: "dvH-rm" }, roll, roll && dlBeat(r) && /* @__PURE__ */ React2.createElement(React2.Fragment, null, " ", /* @__PURE__ */ React2.createElement("span", { className: "dvH-sep" }, "· ")), dlBeat(r) && /* @__PURE__ */ React2.createElement("span", { className: "dvH-beat" }, dlBeat(r)))), /* @__PURE__ */ React2.createElement("div", { className: "dvH-dd" }, /* @__PURE__ */ React2.createElement(DlInkFrame, { w: size * (46 - 2 * dlInk(r, !!x && !r.use)[0]) / 46, h: size * (50 - 2 * dlInk(r, !!x && !r.use)[1]) / 46 }, /* @__PURE__ */ React2.createElement(DlDie, { r, size, even: !!x && !r.use, num: DL_HELD_DIE * 15 / 46, surface: "popup", behind: true })), r.foe && /* @__PURE__ */ React2.createElement(DlInkFrame, { w: foeSize * 36 / 40, h: Math.round(foeSize * 44 / 40) * 40 / 44 }, /* @__PURE__ */ React2.createElement(DlFoeDie, { f: r.foe, size: foeSize }))));
+  };
+  const DlChipBreak = ({ atk, dmg }) => /* @__PURE__ */ React2.createElement("div", { className: "dvH-pnl" }, /* @__PURE__ */ React2.createElement("div", { className: "dvC-pr" }, dmg && /* @__PURE__ */ React2.createElement("span", { className: "dvC-pk" }, "Attack"), /* @__PURE__ */ React2.createElement(DlNamed, { s: atk, total: atk.t })), dmg && /* @__PURE__ */ React2.createElement("div", { className: "dvC-pr" }, /* @__PURE__ */ React2.createElement("span", { className: "dvC-pk" }, "Damage", dmg.typ && dmg.typ.toLowerCase() !== "damage" ? " · " + dmg.typ : ""), dmg.d ? /* @__PURE__ */ React2.createElement(DlNamed, { s: dmg, total: dmg.t }) : /* @__PURE__ */ React2.createElement("span", { className: "dvH-pn" }, /* @__PURE__ */ React2.createElement("span", { className: "dvH-c" }, /* @__PURE__ */ React2.createElement("b", null, dmg.t)))));
+  const DelveRollBreakdown = ({ id, label, atk, dmg, foe, lone, still, body }) => {
+    const [open, setOpen] = React2.useState(false);
+    const inner = body || /* @__PURE__ */ React2.createElement("span", { className: "dvC-in" }, /* @__PURE__ */ React2.createElement("span", { className: "dvC-hit" }, /* @__PURE__ */ React2.createElement("span", { className: "dvT-tot" }, atk.t), /* @__PURE__ */ React2.createElement("span", { className: "dvC-vs" }, /* @__PURE__ */ React2.createElement("span", null, atk.vs), /* @__PURE__ */ React2.createElement("span", { className: "dvH-out " + atk.out[1] }, atk.out[0]))), dmg && /* @__PURE__ */ React2.createElement("span", { className: "dvC-dm" }, /* @__PURE__ */ React2.createElement("b", null, dmg.t), " damage"));
+    return /* @__PURE__ */ React2.createElement("div", { className: "dvC-side" + (foe ? " is-foe" : "") + (lone ? " is-lone" : "") }, label && /* @__PURE__ */ React2.createElement("p", { className: "dvC-lab" }, label), still ? /* @__PURE__ */ React2.createElement("div", { className: "esx-card dvC-chip is-still" }, inner) : /* @__PURE__ */ React2.createElement("button", { type: "button", className: "esx-card dvC-chip" + (open ? " is-open" : ""), "aria-expanded": open, "aria-controls": id, onClick: () => setOpen(!open) }, inner), !still && /* @__PURE__ */ React2.createElement("div", { id, className: "dvC-fold" }, /* @__PURE__ */ React2.createElement(SheetFold, { open }, open && /* @__PURE__ */ React2.createElement(DlChipBreak, { atk, dmg }))));
+  };
+  const dlEffect = (r) => r.dealt ? { sign: "", n: r.dealt, word: "damage" } : r.healed ? { sign: "+", n: r.healed, word: "hit points" } : r.restored ? { sign: "+", n: r.restored, word: "light" } : null;
+  const dlMoveSaid = (r) => (r.use ? r.what === "Weakness" ? ["Gear", "Weak spot"] : r.what === "Gear" ? ["Gear"] : [r.ult ? "Ultimate" : "Ability", r.name] : r.fight ? r.action === "Heavy attack" ? ["Heavy attack", r.move] : ["Base attack", r.weapon] : r.action ? [r.action] : []).filter(Boolean);
+  const DelveUseEffect = ({ r }) => {
+    const e = dlEffect(r);
+    const item = r.what === "Gear" || r.what === "Weakness";
+    const eff = e && /* @__PURE__ */ React2.createElement("span", { className: "dvC-dm" + (item ? "" : " is-solo") }, /* @__PURE__ */ React2.createElement("b", null, e.sign + e.n), " ", e.word);
+    return /* @__PURE__ */ React2.createElement("span", { className: "dvC-in" }, item || !eff ? /* @__PURE__ */ React2.createElement("span", { className: "dvC-item" }, r.name) : null, eff);
+  };
+  const DlHeldRoll = ({ r, x }) => {
+    const mt = dlMeterOf(r);
+    const cost = dlCost(r);
+    const f = r.foe;
+    const parts = cost.split(" · ").filter(Boolean);
+    const costSaid = parts.length ? /* @__PURE__ */ React2.createElement("span", { className: "dvH-cost" }, /* @__PURE__ */ React2.createElement("span", { className: "dvH-nb" }, /* @__PURE__ */ React2.createElement("b", null, "Cost"), " · " + parts[0]), parts.slice(1).map((c, i) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: i }, " · ", /* @__PURE__ */ React2.createElement("span", { className: "dvH-nb" }, c)))) : null;
+    const said2 = dlMoveSaid(r);
+    const act = /* @__PURE__ */ React2.createElement("span", { className: "dvH-lab" }, /* @__PURE__ */ React2.createElement("span", { className: "dvH-who" }, /* @__PURE__ */ React2.createElement("b", null, "You"), said2.map((t, i) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: i }, " · ", /* @__PURE__ */ React2.createElement("span", { className: r.use || r.fight ? "dvH-nb" : void 0 }, t)))), costSaid);
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(DlHeldHead, { r, x }), /* @__PURE__ */ React2.createElement("div", { className: "dvC-row" + (f ? "" : " is-lone") }, /* @__PURE__ */ React2.createElement(DelveRollBreakdown, { id: "dvH-" + r.t, label: act, atk: r.use ? null : dlAtkSum(r), dmg: r.use || !r.dmg ? null : dlDmgSum(r), lone: !f, still: r.use, body: r.use ? /* @__PURE__ */ React2.createElement(DelveUseEffect, { r }) : null }), f && /* @__PURE__ */ React2.createElement(DelveRollBreakdown, { foe: true, id: "dvH-" + r.t + "f", label: /* @__PURE__ */ React2.createElement("b", null, "Foe"), atk: dlFoeAtkSum(f), dmg: f.hit && f.dmg > 0 ? dlFoeDmgSum(f) : null })), mt && /* @__PURE__ */ React2.createElement("div", { className: "dvH-fm" }, /* @__PURE__ */ React2.createElement(DelveFoeMeter, { mt })));
+  };
+  const DelveHeldRoll = ({ m, act }) => {
+    const r = act ? m.turns[act - 1] : null;
+    if (!r) return null;
+    return /* @__PURE__ */ React2.createElement("div", { className: "dv3-live", "aria-live": "polite" }, /* @__PURE__ */ React2.createElement("div", { className: "dvH-box" }, /* @__PURE__ */ React2.createElement(DlHeldRoll, { key: r.t, r, x: m.mom[r.t] })));
+  };
+  const DlBackArrow = () => /* @__PURE__ */ React2.createElement("svg", { className: "dv2-back", viewBox: "0 0 12 12", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ React2.createElement("path", { d: "M4.5 10.5 1.5 7.5l3-3M1.5 7.5h6a3 3 0 0 0 0-6H5", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }));
+  const dlNone = (st) => !(st.turns && st.turns.some((r) => !r.lost));
+  const dlNum = (st, extra = "") => "dv2-num" + (st.back ? " is-back" : "") + (dlNone(st) ? " is-none" : "") + extra;
+  const DL_MAP_COL = 44;
+  const DL_MAP_GAP = 6;
+  const DL_MAP_GAP_MAX = 76;
+  const DL_MAP_INSET = 8;
+  const DL_MAP_FEW = 4;
+  const DL_MAP_GAP_FEW = 32;
+  const dlMapOf = (n) => (el) => {
+    const w = el.clientWidth;
+    const per = Math.max(1, Math.floor((w + DL_MAP_GAP) / (DL_MAP_COL + DL_MAP_GAP)));
+    const rows = Math.ceil(n / per);
+    const cols = Math.ceil(n / rows);
+    const room = (w - cols * DL_MAP_COL) / Math.max(1, cols - 1);
+    const gap = cols < 2 ? DL_MAP_GAP : n <= DL_MAP_FEW ? Math.max(DL_MAP_GAP, Math.min(DL_MAP_GAP_FEW, room)) : rows === 1 ? Math.max(DL_MAP_GAP, room) : Math.min(DL_MAP_GAP_MAX, Math.max(DL_MAP_GAP, room));
+    return cols + ":" + gap.toFixed(1);
+  };
+  const useDlMap = (n) => {
+    const ref = React2.useRef(null);
+    const measure = React2.useMemo(() => dlMapOf(n), [n]);
+    const v = useDlWidth(ref, measure, n + ":6");
+    const [cols, gap] = v.split(":").map(Number);
+    return [ref, cols, gap];
+  };
+  const DL_SPARK = "M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8Z";
+  const dlRows = (items, most) => {
+    const rows = Math.ceil(items.length / Math.max(1, most));
+    const base = Math.floor(items.length / rows);
+    const longer = items.length % rows;
+    let at = 0;
+    return Array.from({ length: rows }, (_, i) => {
+      const n = i < longer ? base + 1 : base;
+      const row = items.slice(at, at + n);
+      at += n;
+      return row;
+    });
+  };
+  const DL_PIP_ROW = 4;
+  const DL_PIP_ROW_PHONE = 3;
+  const DL_PIP_PHONE_W = 480;
+  const DL_KEY_ROW = 2;
+  const DlMapMark = ({ m, r }) => r.lost ? /* @__PURE__ */ React2.createElement(DlDie, { r, size: 20 }) : m.mom[r.t] ? /* @__PURE__ */ React2.createElement(DlDie, { r, size: 20, even: true, num: DL_MAP_NUM }) : r.use ? /* @__PURE__ */ React2.createElement("svg", { className: "dvG-spark", viewBox: "0 0 10 10", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ React2.createElement("path", { d: DL_SPARK })) : /* @__PURE__ */ React2.createElement(DelveDie, { mini: true, kind: r.tier || "miss", size: 8 });
+  const DlMapMarks = ({ m, st, phone }) => {
+    if (!st.turns.length) return null;
+    const keys = st.turns.filter((r) => r.lost || m.mom[r.t]);
+    const pips = st.turns.filter((r) => !r.lost && !m.mom[r.t]);
+    const rows = [...dlRows(pips, phone ? DL_PIP_ROW_PHONE : DL_PIP_ROW), ...dlRows(keys, DL_KEY_ROW)];
+    return /* @__PURE__ */ React2.createElement("span", { className: "dvG-marks" }, rows.map((row, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "dvG-mrow" }, row.map((r) => /* @__PURE__ */ React2.createElement(DlMapMark, { key: r.t, m, r })))));
+  };
+  const DelveMap = ({ m, stops, open, onOpen, far, phone }) => {
+    const [ref, cols, gap] = useDlMap(stops.length);
+    return /* @__PURE__ */ React2.createElement("div", { className: "dvG-mapw" }, /* @__PURE__ */ React2.createElement("div", { ref, className: "dvG-map" + (stops.length <= DL_MAP_FEW ? " is-few" : ""), style: { "--cols": cols, "--gap": gap + "px" }, "aria-label": "The way you went" }, stops.map((st, i) => {
+      const has = st.turns && st.turns.some((r) => !r.lost);
+      const label = st.back ? "Back to " + dlMid(st.name) : "Room " + st.num + ", " + st.name;
+      const box = /* @__PURE__ */ React2.createElement("span", { className: dlNum(st) }, st.back && /* @__PURE__ */ React2.createElement(DlBackArrow, null), st.num);
+      const cls = "dvG-stop" + (i % cols === 0 ? " is-rs" : "") + (i % cols === cols - 1 || i === stops.length - 1 ? " is-re" : "") + (open === st.i ? " is-on" : "") + (far && far(st) ? " is-far" : "");
+      return has ? /* @__PURE__ */ React2.createElement("button", { key: st.i, type: "button", className: cls, title: st.name, "aria-label": label, "aria-pressed": open === st.i, onClick: () => onOpen(st) }, box, /* @__PURE__ */ React2.createElement(DlMapMarks, { m, st, phone })) : /* @__PURE__ */ React2.createElement("span", { key: st.i, className: cls, title: st.name, role: "img", "aria-label": label + (st.turns && st.turns.length ? "" : ", no rolls") }, box, m && /* @__PURE__ */ React2.createElement(DlMapMarks, { m, st, phone }));
+    })));
+  };
+  const DelveOpenRoom = ({ m, st, act, lit, on }) => /* @__PURE__ */ React2.createElement("div", { className: "dvG-open" }, /* @__PURE__ */ React2.createElement("div", { className: "dvG-room" }, /* @__PURE__ */ React2.createElement("p", { className: "dvG-th" }, /* @__PURE__ */ React2.createElement("span", { className: dlNum(st, " is-on"), "aria-hidden": "true" }, st.back && /* @__PURE__ */ React2.createElement(DlBackArrow, null), st.num), /* @__PURE__ */ React2.createElement("span", { className: "dvG-name" }, st.name)), /* @__PURE__ */ React2.createElement("div", { className: "dvG-dice" }, st.turns.filter((r) => !r.lost).map((r) => /* @__PURE__ */ React2.createElement(DlDieBtn, { key: r.t, r, act, lit, on, size: m.mom[r.t] ? 44 : 30, even: !!m.mom[r.t], num: DL_ROOM_NUM })))), act && m.turns[act - 1].stop === st.i ? /* @__PURE__ */ React2.createElement("div", { className: "dvG-held" }, /* @__PURE__ */ React2.createElement(DelveHeldRoll, { m, act })) : null);
+  const DlGlance = ({ m, act, setSel, phone }) => {
+    const [open, setOpen] = React2.useState(() => act ? m.turns[act - 1].stop : m.stops.length - 1);
+    const [lit, setLit] = React2.useState(null);
+    const on = React2.useMemo(() => ({ sel: setSel, hov: (t) => {
+      if (t == null || window.matchMedia("(hover: hover)").matches) setLit(t);
+    } }), [setSel]);
+    const onOpen = (st2) => {
+      setOpen(st2.i);
+      const ok = st2.turns.filter((r) => !r.lost);
+      const k = ok.find((r) => m.mom[r.t]) || ok[ok.length - 1];
+      if (k) setSel(k.t);
+    };
+    const st = m.stops.find((x) => x.i === open) || m.stops[m.stops.length - 1];
+    return /* @__PURE__ */ React2.createElement("div", { className: "dvG" }, /* @__PURE__ */ React2.createElement(DelveMap, { m, stops: m.stops, open: st.i, onOpen, phone }), /* @__PURE__ */ React2.createElement(DelveOpenRoom, { m, st, act, lit, on }));
+  };
+  const useDlWidth = (ref, measure, initial) => {
+    const [value, setValue] = React2.useState(initial);
+    React2.useLayoutEffect(() => {
+      const el = ref.current;
+      if (!el) return void 0;
+      const read = () => setValue(measure(el));
+      read();
+      const ro = new ResizeObserver(read);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }, [ref, measure]);
+    return value;
+  };
+  const dlEmptyStops = (n) => Array.from({ length: n }, (_, i) => ({ i, num: i + 1, back: false, name: "Room " + (i + 1) }));
+  const DelveEmptyMap = () => /* @__PURE__ */ React2.createElement("div", { className: "dvG" }, /* @__PURE__ */ React2.createElement(DelveMap, { stops: dlEmptyStops(1).map((st) => ({ ...st, name: "First room", turns: [] })), open: -1 }));
+  const DelveRunCard = ({ s, m, roll, turn, phone }) => {
+    const [sel, setSel] = React2.useState(() => turn && m.turns[turn - 1] ? turn : roll && m.rolls[roll - 1] ? m.rolls[roll - 1].t : m.turns.length && !m.lost ? m.turns.length : null);
+    const act = sel;
+    if (!m.turns.length && m.stops.length <= 1 && !m.lost) {
+      return /* @__PURE__ */ React2.createElement("section", { className: "dv2 dv7r is-3", "aria-label": "How the run went" }, /* @__PURE__ */ React2.createElement(DelveResult, { s, m }), /* @__PURE__ */ React2.createElement(DelveEmptyMap, null));
+    }
+    return /* @__PURE__ */ React2.createElement("section", { className: "dv2 dv7r is-3", "aria-label": "How the run went" }, /* @__PURE__ */ React2.createElement(DelveResult, { s, m }), /* @__PURE__ */ React2.createElement(DlGlance, { m, act, setSel, phone }));
+  };
+  const DL_STATE = { worn: "Worn", held: "Held", used: "Used" };
+  const STAT_ORDER = ["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"];
+  const dlSheet = (s, m) => {
+    const h = DL_HEROES[s.hero] || DL_HEROES["Wren the Rogue"];
+    const sh = s.sheet || {};
+    const used = sh.used || {};
+    const gear = h.gear.map((g) => ({ ...g, state: g.kind === "armour" ? "worn" : "held" }));
+    const find = (name) => {
+      const n = dlCap(name.replace(/^(a|an|the)\s+/i, ""));
+      let g = gear.find((x) => x.name === n);
+      if (!g) {
+        g = { name: n, kind: /key/i.test(n) ? "key" : "once", does: DL_GEAR_DOES[n] || "", state: "held" };
+        gear.push(g);
+      }
+      return g;
+    };
+    (s.lines || []).forEach((l) => {
+      if (l[0] === "Gear") {
+        const t = String(l[1]);
+        if (/^Took /.test(t)) find(t.replace(/^Took /, ""));
+        else if (/^Used /.test(t)) find(t.replace(/^Used /, "")).state = "used";
+      }
+      if (l[0] === "Weakness") {
+        const g = find(String(l[1]));
+        if (g.kind !== "key") g.state = "used";
+      }
+      if (l[0] === "Lock") {
+        const w = /^Opened (.+) with (.+)$/.exec(String(l[1]));
+        if (w) find(w[2]).note = "Opened " + w[1];
+      }
+    });
+    gear.forEach((g) => {
+      g.label = g.note || DL_STATE[g.state];
+    });
+    return {
+      name: h.name,
+      cls: h.cls,
+      fightClass: h.fightClass,
+      hp: m.hp,
+      hpMax: s.hpMax,
+      threat: s.threat,
+      threatMax: s.threatMax,
+      lightName: s.lightName,
+      light: s.light,
+      lightMax: s.lightMax,
+      carry: DL_CARRY,
+      gear,
+      abilities: h.abilities.map((a) => ({ ...a, left: Math.max(0, a.of - (used[a.name] || 0)) })),
+      insp: !!sh.insp,
+      fight: h.fight || null,
+      adv: { streak: m.run, longest: m.longest },
+      // a trained skill's total is its stat's bonus plus the +2 training adds; only trained skills are listed (4 to 7), in the stats' order.
+      skills: STAT_ORDER.flatMap((st) => (h.skills || []).filter((k) => k[1] === st).map((k) => ({ name: k[0], say: dlSigned(h.stats[st] + 2) + Math.abs(h.stats[st] + 2) }))),
+      stats: Object.entries(h.stats).map(([k, n]) => ({ k, ab: k.slice(0, 3).toUpperCase(), say: (n < 0 ? "−" : "+") + Math.abs(n) }))
+    };
+  };
+  const DL_G = { armour: "M5 4h14v8l-7 8-7-8z", once: "M9 3h6M10 3v6l-5 11h14l-5-11V3", key: "M3 9h7v6H3zM10 12h11M17 12v4M20 12v3" };
+  const DlBox = ({ k, state }) => /* @__PURE__ */ React2.createElement("span", { className: "dv4-g" + (state === "used" ? " is-used" : "") + (!k ? " is-empty" : "") }, k && /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 24 24", width: "20", height: "20", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "square", strokeLinejoin: "miter", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("path", { d: DL_G[k] })));
+  const DlUses = ({ left, of }) => /* @__PURE__ */ React2.createElement("span", { className: "dv4-uses", role: "img", "aria-label": left + " of " + of + " left" }, Array.from({ length: of }, (_, i) => /* @__PURE__ */ React2.createElement("i", { key: i, className: i < left ? "is-on" : "" })));
+  const DlInsp = ({ on }) => /* @__PURE__ */ React2.createElement("span", { className: "dv5-insw", role: "img", "aria-label": "Inspiration, " + (on ? "ready" : "spent") }, /* @__PURE__ */ React2.createElement("svg", { className: "dv4-insp" + (on ? " is-on" : ""), viewBox: "-5 -5 46 50", width: "28", height: "30", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: DL_HEX }), on && /* @__PURE__ */ React2.createElement("polygon", { className: "rim", points: DL_RIM })));
+  const DlHex = ({ x }) => /* @__PURE__ */ React2.createElement("svg", { className: "dv4-sx", viewBox: "-5 -5 46 50", width: "32", height: "35", role: "img", "aria-label": x.say }, /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: DL_HEX }), /* @__PURE__ */ React2.createElement("text", { x: "18", y: "20.5" }, x.say));
+  const DlCell = ({ label, used, title, children }) => /* @__PURE__ */ React2.createElement("div", { className: "dv7-cell" + (used ? " is-used" : ""), title }, /* @__PURE__ */ React2.createElement("span", { className: "dv7-fig" }, children), /* @__PURE__ */ React2.createElement("span", { className: "dv7-lb" }, label));
+  const DlMeter = ({ label, n, of }) => /* @__PURE__ */ React2.createElement("div", { className: "dv6-bar" }, /* @__PURE__ */ React2.createElement("span", null, label), /* @__PURE__ */ React2.createElement(ProgressBar, { label, value: n, max: of, showValue: false }), /* @__PURE__ */ React2.createElement("small", null, n + "/" + of));
+  const DL_GUTTER = 16;
+  const DL_ONE_ROW = 796;
+  const dlOneRowOf = (el) => {
+    const cs = getComputedStyle(el);
+    const edge = ["borderLeftWidth", "borderRightWidth"].reduce((n, k) => n + parseFloat(cs[k]), 0);
+    return el.getBoundingClientRect().width - edge - 2 * DL_GUTTER >= DL_ONE_ROW;
+  };
+  const useDlOneRow = (ref) => useDlWidth(ref, dlOneRowOf, false);
+  const DelveStats = ({ c }) => c.stats.map((x) => /* @__PURE__ */ React2.createElement(DlCell, { key: x.k, label: x.ab, title: x.k }, /* @__PURE__ */ React2.createElement(DlHex, { x })));
+  const DelveAdvantage = ({ c }) => /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(DlCell, { label: "Inspiration", used: !c.insp, title: c.insp ? "Ready" : "Spent" }, /* @__PURE__ */ React2.createElement(DlInsp, { on: c.insp })), /* @__PURE__ */ React2.createElement(DlCell, { label: "Streak" }, /* @__PURE__ */ React2.createElement("span", { className: "dv8-num" }, c.adv.streak)), /* @__PURE__ */ React2.createElement(DlCell, { label: "Longest streak" }, /* @__PURE__ */ React2.createElement("span", { className: "dv8-num" }, c.adv.longest)));
+  const DL_CHIP_MIN = 100;
+  const DL_CHIP_GAP = 8;
+  const dlSkillsPerRow = (n) => (el) => {
+    const most = Math.max(1, Math.min(n, Math.floor((el.clientWidth + DL_CHIP_GAP) / (DL_CHIP_MIN + DL_CHIP_GAP))));
+    return Math.ceil(n / Math.ceil(n / most));
+  };
+  const DelveSkills = ({ c }) => {
+    const n = c.skills.length;
+    const ref = React2.useRef(null);
+    const per = useDlWidth(ref, React2.useMemo(() => dlSkillsPerRow(n), [n]), n);
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("div", { className: "dv9-rule" }), /* @__PURE__ */ React2.createElement("div", { ref, className: "dv9-skills", style: { "--per": per, "--gap": DL_CHIP_GAP + "px" } }, c.skills.map((k) => /* @__PURE__ */ React2.createElement("div", { key: k.name, className: "dv9-sk" }, /* @__PURE__ */ React2.createElement("span", { className: "dv9-nm" }, k.name), /* @__PURE__ */ React2.createElement("span", { className: "dv9-tot" }, k.say)))));
+  };
+  const dlLightLabel = (name) => name.charAt(0).toUpperCase() + name.slice(1);
+  const DelveMeters = ({ c }) => /* @__PURE__ */ React2.createElement("div", { className: "dv7-grp dv8-meters" }, /* @__PURE__ */ React2.createElement("div", { className: "dv8-mgrid" }, /* @__PURE__ */ React2.createElement(DlMeter, { label: "Hit points", n: c.hp, of: c.hpMax }), /* @__PURE__ */ React2.createElement(DlMeter, { label: "Threat", n: c.threat, of: c.threatMax }), c.lightName && /* @__PURE__ */ React2.createElement(DlMeter, { label: dlLightLabel(c.lightName), n: c.light, of: c.lightMax })));
+  const dlFight = (c) => {
+    const f = c.fight;
+    if (!f) return [];
+    const gear = f.acGear || 0;
+    const h = f.heavy;
+    const modifier = h.modifier + h.bonus;
+    return [
+      { key: "ac", label: "Armour class", kind: f.protection, num: f.defence, text: [(c.fightClass || c.cls) + " " + (f.defence - gear), ...gear ? ["Armour +" + gear] : []].join(", ") },
+      { key: "heavy", label: h.name, kind: "Heavy attack", num: h.die + (modifier > 0 ? "+" + modifier : modifier < 0 ? modifier : ""), text: "+" + h.bonus + " heavy damage" }
+    ];
+  };
+  const dlSlots = (c) => Array.from({ length: Math.max(c.carry, c.gear.filter((g) => g.state !== "used").length) }, (_, i) => c.gear[i] || null);
+  const dlTabGroups = (c, slots) => {
+    const carried = c.gear.filter((g) => g.state !== "used").length;
+    const free = slots.length - carried;
+    const left = c.abilities.reduce((n, a) => n + a.left, 0);
+    const of = c.abilities.reduce((n, a) => n + a.of, 0);
+    return [
+      { key: "stats", head: "Stats", icon: "stats", cells: /* @__PURE__ */ React2.createElement(DelveStats, { c }), after: /* @__PURE__ */ React2.createElement(DelveSkills, { c }), cls: "dv8-stats" },
+      { key: "advantage", head: "Advantage", icon: "advantage", cells: /* @__PURE__ */ React2.createElement(DelveAdvantage, { c }), cls: "dv8-adv" },
+      {
+        key: "pack",
+        head: "Pack",
+        icon: "pack",
+        say: carried + " of " + slots.length + " carried",
+        rows: [
+          ...c.gear.map((g) => ({ key: g.name, fig: /* @__PURE__ */ React2.createElement(DlBox, { k: g.kind, state: g.state }), name: g.name, tag: g.label, text: g.does })),
+          ...free > 0 ? [{ key: "free", fig: /* @__PURE__ */ React2.createElement(DlBox, { k: null }), name: free + " Free" }] : []
+        ]
+      },
+      {
+        key: "abilities",
+        head: "Ability",
+        icon: "ability",
+        say: left + " of " + of + " uses left",
+        rows: c.abilities.map((a) => ({ key: a.name, fig: /* @__PURE__ */ React2.createElement(DlUses, { left: a.left, of: a.of }), name: a.name, tag: a.ult ? "Ultimate" : null, text: a.does }))
+      },
+      ...c.fight ? [{
+        key: "fight",
+        head: "Fight",
+        icon: "fight",
+        say: "armour class " + c.fight.defence,
+        rows: dlFight(c).map((f) => ({ key: f.key, fig: /* @__PURE__ */ React2.createElement("span", { className: "dv8-num" }, f.num), name: f.label, tag: f.kind || f.tip, text: f.text }))
+      }] : []
+    ];
+  };
+  const DlTapRow = ({ fig, name, tag, text }) => /* @__PURE__ */ React2.createElement("div", { className: "dvp-row" }, /* @__PURE__ */ React2.createElement("span", { className: "dvp-fig" }, fig), /* @__PURE__ */ React2.createElement("div", { className: "dvp-tx" }, /* @__PURE__ */ React2.createElement("p", { className: "dvp-nm" }, /* @__PURE__ */ React2.createElement("b", null, name), tag && /* @__PURE__ */ React2.createElement("span", null, tag)), text && /* @__PURE__ */ React2.createElement("p", { className: "dvp-does" }, text)));
+  const DelveSheetTabs = ({ groups, card, setCard }) => /* @__PURE__ */ React2.createElement("div", { className: "esx-cards dl-tabs", style: { "--dl-tabs": groups.length } }, groups.map((g) => /* @__PURE__ */ React2.createElement("button", { key: g.key, type: "button", className: "esx-card dl-tab" + (card === g.key ? " is-open" : ""), "aria-expanded": card === g.key, "aria-label": g.say ? g.head + ", " + g.say : g.head, onClick: () => setCard(card === g.key ? null : g.key) }, /* @__PURE__ */ React2.createElement(Icon, { name: g.icon, size: 24 }), /* @__PURE__ */ React2.createElement("span", { className: "dl-tab-w" }, g.head))));
+  const DelveSheetPanel = ({ groups, card }) => {
+    const grp = groups.find((g) => g.key === card);
+    return /* @__PURE__ */ React2.createElement(SheetFold, { open: !!grp }, grp && (grp.rows ? /* @__PURE__ */ React2.createElement("div", { key: grp.key, className: "dvp-rows dl-panel esx-in", role: "group", "aria-label": grp.head }, grp.rows.map((r) => /* @__PURE__ */ React2.createElement(DlTapRow, { key: r.key, ...r }))) : /* @__PURE__ */ React2.createElement("div", { key: grp.key, className: "dl-panel dl-cellpanel esx-in " + grp.cls, role: "group", "aria-label": grp.head }, /* @__PURE__ */ React2.createElement("div", { className: "dv7-cells" }, grp.cells), grp.after)));
+  };
+  const DelveSheetHead = ({ c, folded, fold }) => /* @__PURE__ */ React2.createElement("div", { className: "dl-head is-fold" }, /* @__PURE__ */ React2.createElement("div", { className: "dv7-grp is-hero" }, /* @__PURE__ */ React2.createElement("p", { className: "dv7-hero" }, /* @__PURE__ */ React2.createElement("b", null, c.name), /* @__PURE__ */ React2.createElement("span", null, c.cls))), /* @__PURE__ */ React2.createElement(DelveMeters, { c }), /* @__PURE__ */ React2.createElement("button", { type: "button", className: "dl-fold", "aria-expanded": !folded, "aria-controls": "dl-sheet-tabs", "aria-label": "Character sheet details", onClick: fold }, /* @__PURE__ */ React2.createElement(Icon, { name: "next", size: 20 })));
+  const DelveSheet = ({ c }) => {
+    const ref = React2.useRef(null);
+    const one = useDlOneRow(ref);
+    const [card, setCard] = React2.useState(null);
+    const [folded, setFolded] = React2.useState(true);
+    const [seen, setSeen] = React2.useState(one);
+    const [tap, setTap] = React2.useState(null);
+    const groups = dlTabGroups(c, dlSlots(c));
+    if (seen !== one) {
+      setSeen(one);
+      if (card !== null) setFolded(false);
+      setTap(null);
+    }
+    React2.useEffect(() => {
+      if (!tap) return void 0;
+      const t = setTimeout(() => setTap(null), 600);
+      return () => clearTimeout(t);
+    }, [tap]);
+    const fold = () => {
+      setTap({});
+      setFolded(!folded);
+      setCard(null);
+    };
+    const pick2 = (k) => {
+      setTap({});
+      setCard(k);
+    };
+    return /* @__PURE__ */ React2.createElement("section", { ref, className: "dv4 dv5 is-tight dv7 is-band dv8 is-3b" + (tap ? " is-tap" : "") + (folded ? "" : " is-unfolded"), "aria-label": "Character sheet" }, /* @__PURE__ */ React2.createElement("div", { className: "dv8-rows" }, /* @__PURE__ */ React2.createElement("div", { className: "dv7-band" }, /* @__PURE__ */ React2.createElement("div", { className: "dv8-r1" }, /* @__PURE__ */ React2.createElement(DelveSheetHead, { c, folded, fold }), /* @__PURE__ */ React2.createElement("div", { id: "dl-sheet-tabs", className: "dl-tabwrap" }, /* @__PURE__ */ React2.createElement("div", { className: "esx-fold" + (folded ? "" : " is-open") }, /* @__PURE__ */ React2.createElement("div", null, /* @__PURE__ */ React2.createElement("div", { className: "dv7-grp dl-tabgrp" }, /* @__PURE__ */ React2.createElement(DelveSheetTabs, { groups, card, setCard: pick2 })))))), /* @__PURE__ */ React2.createElement(DelveSheetPanel, { groups, card }))));
+  };
+  const DelveSession = ({ s, roll, turn, phone }) => {
+    const m = React2.useMemo(() => dlBuild(s), [s]);
+    const c = React2.useMemo(() => dlSheet(s, m), [s, m]);
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("div", { className: "dv4-lay" }, /* @__PURE__ */ React2.createElement(DelveSheet, { c }), /* @__PURE__ */ React2.createElement(DelveRunCard, { s, m, roll, turn, phone })), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+  };
+  DelveSession.read = dlBuild;
+  DelveSession.sheet = dlSheet;
+  DelveSession.phoneWidth = DL_PIP_PHONE_W;
+  DelveSession.record = dlRecord;
+  DelveSession.recorder = dlRecorder;
+  DelveSession.figures = dlFigures;
+  DelveSession.shareRow = dlShareRow;
+  DelveSession.word = dlWord;
+  DelveSession.say = dlSay;
+  DelveSession.title = dlTitle;
+  DelveSession.ends = DL_END;
+  DelveSession.emptyStops = dlEmptyStops;
+  DelveSession.num = dlNum;
+  DelveSession.useWidth = useDlWidth;
+  DelveSession.map = { col: DL_MAP_COL, gap: DL_MAP_GAP, inset: DL_MAP_INSET, few: DL_MAP_FEW };
+  DelveSession.Die = DlDie;
+  DelveSession.BackArrow = DlBackArrow;
+  const DL_SAMPLE_TURNCOAT = "As the sentries come at you, a scrawny goblin chained to the wall behind them wrenches at his rusted staple, his back striped from the whip. It gives, and he scrambles free and turns on his masters with murder in his eyes.";
+  const DL_SAMPLE_STEPS = [
+    ["chk", "Wisdom", "Search the lock-keeper's niche", "Perception", 17, 15],
+    ["room", "the chime run"],
+    ["chk", "Strength", null, null, 1, 10, { harm: 2 }],
+    ["chk", "Strength", null, null, 16, 18],
+    ["chk", "Dexterity", "Gather up the fallen bones", null, 11, 15, { harm: 1 }],
+    ["room", "the warren"],
+    ["raw", ["Turn", "The turncoat joins", DL_SAMPLE_TURNCOAT]],
+    ["atk", 7, { faces: [3], foe: { roll: 15, faces: [2] } }],
+    ["atk", 13, { faces: [3] }],
+    ["chk", "Strength", "Search the sentries", null, 17, 18, { threat: 1 }],
+    ["chk", "Dexterity", "Rifle the stolen sacks", null, 20, 18],
+    ["room", "Snaggle's den"],
+    ["use", "Gear", "a healing draught", { heal: 10, foe: { roll: 15, faces: [2] } }],
+    ["atk", 15, { faces: [2], foe: { roll: 4, faces: [1] } }],
+    ["atk", 15, { faces: [3], foe: { roll: 3, faces: [1] } }],
+    ["atk", 18, { faces: [4], foe: { roll: 5, faces: [1] } }],
+    ["atk", 15, { faces: [3], foe: { roll: 6, faces: [1] } }],
+    ["atk", 14, { faces: [1] }],
+    ["raw", ["Gear", "Took the iron key"]],
+    ["room", "the flooded cellar"],
+    ["chk", "Dexterity", "Cross the flooded cellar", null, 15, 14],
+    ["room", "the armoury"],
+    ["chk", "Strength", "Pry the weapon locker", "Athletics", 6, 15],
+    ["room", "the well shaft"],
+    ["chk", "Strength", "Climb the well shaft", "Athletics", 12, 12],
+    ["room", "the barracks"],
+    ["chk", "Wisdom", "Listen at the barracks door", "Perception", 8, 12],
+    ["room", "the chapel"],
+    ["chk", "Intelligence", "Read the psalm board", null, 13, 12],
+    ["room", "the crypt"],
+    ["chk", "Strength", "Shift the crypt lid", "Athletics", 7, 15],
+    ["back", "the warren"],
+    ["raw", ["Lock", "Opened the bone gate with the iron key"]],
+    ["room", "the shrine cavern"],
+    ["atk", 19, { faces: [3], foe: { roll: 5, faces: [1] } }],
+    ["use", "Ability", "shield bash", { dmg: 8, foe: { roll: 7, faces: [1] } }],
+    ["weak", "A flask of lamp oil", 8],
+    ["atk", 17, { faces: [3], foe: { roll: 7, faces: [1] } }],
+    ["atk", 14, { faces: [4], foe: { roll: 7, faces: [1] } }],
+    ["atk", 15, { faces: [2], foe: { roll: 7, faces: [1] } }],
+    ["atk", 15, { faces: [1] }]
+  ];
+  const DL_SAMPLE_REC = dlRecord("Bryn the Fighter", 24, DL_SAMPLE_STEPS, { name: "delve" });
+  DelveSession.sample = {
+    kind: "delve",
+    gid: "delve",
+    game: "Delve",
+    art: "delve",
+    result: "Elsie rescued",
+    date: "Monday 5 October",
+    figures: dlFigures(DL_SAMPLE_REC, 24),
+    tracks: { progress: 12, threat: DL_SAMPLE_REC.threat, threatMax: 12 },
+    lines: DL_SAMPLE_REC.lines,
+    detail: DL_SAMPLE_REC.detail,
+    endings: ["Elsie rescued", "Too late: the chant was completed", "Fell in the warren"],
+    reached: "Elsie rescued",
+    setting: "The Goblin Warren",
+    end: "won",
+    hero: "Bryn the Fighter",
+    hpMax: 24,
+    threat: DL_SAMPLE_REC.threat,
+    threatMax: 12,
+    lightName: "the torch",
+    light: 1,
+    lightMax: 6,
+    sheet: { used: { "Shield bash": 1 }, insp: true },
+    share: "Elsie rescued",
+    foeMax: { "snaggle's den": 27, "the shrine cavern": 44 },
+    shareLines: ["The Goblin Warren", "Bryn the Fighter · ✅ Elsie rescued · " + DL_SAMPLE_REC.rolls + " rolls", dlShareRow(DL_SAMPLE_REC)]
+  };
   const wdScore = (word, answer) => {
     const w = word.split("");
     const a = answer.split("");
@@ -1987,6 +2901,24 @@
   ns.CommonRow = CommonRow;
   ns.CommonScore = CommonScore;
   ns.CommonSession = CommonSession;
+  ns.DelveResult = DelveResult;
+  ns.DelveFoeMeter = DelveFoeMeter;
+  ns.DelveRollBreakdown = DelveRollBreakdown;
+  ns.DelveUseEffect = DelveUseEffect;
+  ns.DelveHeldRoll = DelveHeldRoll;
+  ns.DelveMap = DelveMap;
+  ns.DelveOpenRoom = DelveOpenRoom;
+  ns.DelveEmptyMap = DelveEmptyMap;
+  ns.DelveRunCard = DelveRunCard;
+  ns.DelveStats = DelveStats;
+  ns.DelveAdvantage = DelveAdvantage;
+  ns.DelveSkills = DelveSkills;
+  ns.DelveMeters = DelveMeters;
+  ns.DelveSheetTabs = DelveSheetTabs;
+  ns.DelveSheetPanel = DelveSheetPanel;
+  ns.DelveSheetHead = DelveSheetHead;
+  ns.DelveSheet = DelveSheet;
+  ns.DelveSession = DelveSession;
   ns.GuessRow = GuessRow;
   ns.GuessHint = GuessHint;
   ns.GuessBoard = GuessBoard;

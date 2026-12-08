@@ -1,5 +1,5 @@
 /* Escape's character sheet (app/gs-escape-sheet.jsx): three stat cards and the latest slot, their chips and the reader.
-   The card is the sheet surface (.dv4, the design system's session/accuse.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g is in gs-delve.css. */
+   The card is the sheet surface (.dv4, the design system's session/accuse.css) and its chips, reader and marks are the design system's too; Delve's .dv4-g and the tap card (.esx-card) are in its session/delve.css. */
 
 
 /* ---- Marks. Every mark (square, slip, door, pouch) shows as a 14px box in a 16px cell, in the cards, the chips and the reader alike, so no group's mark is bigger than another's. ---- */
@@ -37,29 +37,14 @@
   .esx-l2 { display: none; }
 }
 
-/* a card is 120x120 on a desktop sheet and a third of the row by 80px on a phone; the group's mark and name sit top left; the numeral is centred in the space below; no item marks. */
-.esx-card { background: var(--card); border: 1px solid var(--control-edge); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; font-variant-numeric: tabular-nums;
-  position: relative; display: grid; grid-template-rows: auto 1fr auto; justify-items: start; height: 120px; box-sizing: border-box; padding: 12px;
-  transition: background var(--time-swap) var(--ease), border-color var(--time-swap) var(--ease), transform var(--time-press) var(--ease); }
-.esx-card:active { transform: scale(var(--press-scale)); }
-@media (hover: hover) { .esx-card:hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } }
-.esx-card.is-open { border-color: var(--off-white); background: color-mix(in srgb, var(--text) 6%, var(--card)); }
-.esx-card:disabled { border-color: var(--line); background: var(--card); cursor: default; transform: none; }
-.esx-cards { display: grid; grid-template-columns: repeat(3, 120px); gap: 8px; flex: none; }
+/* a card (.esx-card, the design system's tap card in session/delve.css) is 120x120 on a desktop sheet and a third of the row by 80px on a phone; the group's mark and name sit top left; the numeral is centred in the space below; no item marks. */
 .esx-hole { position: absolute; top: 8px; right: 8px; width: 6px; height: 6px; box-sizing: border-box; border: 1.5px solid var(--control-edge); border-radius: 50%; }
 .esx-cl1 { display: flex; align-items: center; gap: 6px; height: 16px; font: 600 var(--size-2xs)/16px var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 @container dv4 (max-width: 560px) {
-  .esx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .esx-card { height: 80px; padding: 8px; }
   .esx-num { font-size: 24px; line-height: 24px; height: 24px; }
 }
 /* in a sheet card 240px wide or less (a 280px window) the three tiles tighten their padding, label gap and letter-spacing so POCKETS ends inside the tile and the row inside the card. */
 @container dv4 (max-width: 240px) {
-  .esx-card { padding: 8px 6px; }
   .esx-cl1 { gap: 4px; letter-spacing: .02em; }
-  .esx-cards { gap: 6px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .esx-card { transition: none; }
-}

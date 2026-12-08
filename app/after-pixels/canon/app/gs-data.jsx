@@ -3,9 +3,10 @@
 // DS is the bound design system's namespace (loaded by _ds_bundle.js).
 // ============================================================================
 import React from 'react';
-import { dlRecord, dlFigures, dlShareRow } from './gs-delve-record.jsx';
 
 export const DS = window.MCPGameStoreDesignSystem_ef1abd;
+// Delve's sample-run recorder is the design system's (DelveSession.record and its kin): canon's Delve plays are written as dice and turned into their records with it.
+export const { record: dlRecord, recorder: dlRecorder, figures: dlFigures, shareRow: dlShareRow } = DS.DelveSession;
 export const GsCtx = React.createContext(null);
 export const useGs = () => React.useContext(GsCtx);
 
@@ -140,7 +141,7 @@ const gsDvName = (n) => n.replace(/^The /, 'the ');
 
 // ---- Delve run 1, The Goblin Warren: two sample plays. ----
 export const GS_DV_TURNCOAT = 'As the sentries come at you, a scrawny goblin chained to the wall behind them wrenches at his rusted staple, his back striped from the whip. It gives, and he scrambles free and turns on his masters with murder in his eyes.';
-// ---- Delve's two seeded plays, written as the dice of a play and turned into their records by app/gs-delve-record.jsx (the arithmetic is the recorder's, never typed). ----
+// ---- Delve's two seeded plays, written as the dice of a play and turned into their records by the design system's recorder (DelveSession.record) (the arithmetic is the recorder's, never typed). ----
 // Run 1 won, Bryn the Fighter in the Goblin Warren: the chime run's obstacle, the sentries, Snaggle, then Grizzletooth (the ultimate and the weakness blow among the attacks).
 // SAMPLE: the dice, the damage faces and the foes' rolls back.
 const GS_DV_WON_STEPS = [
@@ -286,7 +287,7 @@ export const GS_SESSIONS = {
     tracks: { progress: 12, threat: GS_DV_WON.threat, threatMax: 12 },
     lines: GS_DV_WON.lines, detail: GS_DV_WON.detail,
     endings: GS_DV_ENDINGS, reached: 'Elsie rescued',
-    // What the session page's sheet and run card read (app/gs-delve.jsx): the setting, the hero, the tracks' ends, abilities used, inspiration.
+    // What the session page's sheet and run card read (the design system's DelveSession): the setting, the hero, the tracks' ends, abilities used, inspiration.
     setting: 'The Goblin Warren', end: 'won', hero: 'Bryn the Fighter', hpMax: 24, threat: GS_DV_WON.threat, threatMax: 12, lightName: 'the torch', light: 1, lightMax: 6, sheet: { used: { 'Shield bash': 1 }, insp: true },
     share: 'Elsie rescued', foeMax: { "snaggle's den": 27, 'the shrine cavern': 44 },
     shareLines: ['The Goblin Warren', 'Bryn the Fighter · ✅ Elsie rescued · ' + GS_DV_WON.rolls + ' rolls', dlShareRow(GS_DV_WON)],
