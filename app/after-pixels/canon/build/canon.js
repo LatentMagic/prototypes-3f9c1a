@@ -1000,6 +1000,224 @@
         }
       }
     };
+    const chnRead = (s) => {
+      const P = s.play;
+      const last = P.w.length - 1;
+      const w = P.w.map((word, i) => {
+        const end = i === 0 || i === last;
+        return { i, word, state: end ? "end" : "hidden", shown: end ? word.length : 1 };
+      });
+      const g = P.p.map(([guess, k, near], j) => {
+        const x = w[k];
+        let res;
+        if (guess === x.word) {
+          res = "right";
+          x.state = "found";
+        } else {
+          x.shown += 1;
+          res = x.shown >= x.word.length ? "given" : near ? "near" : "wrong";
+          if (res === "given") {
+            x.state = "given";
+            x.shown = x.word.length;
+          }
+        }
+        return { n: j + 1, res };
+      });
+      const r = s.live ? { tone: "live", word: "In progress" } : w.some((x) => x.state === "given") ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
+      return { w, g, r, long: Math.max(...w.map((x) => x.state === "hidden" ? x.shown + 1 : x.word.length)) };
+    };
+    const ChainTiles = ({ x }) => x.state === "hidden" ? /* @__PURE__ */ React2.createElement("div", { className: "chn-row", role: "img", "aria-label": "Starts " + x.word.slice(0, x.shown) }, x.word.slice(0, x.shown).split("").map((ch, j) => /* @__PURE__ */ React2.createElement("span", { key: j, className: "wd-t chn-t is-shown", "aria-hidden": "true" }, ch)), /* @__PURE__ */ React2.createElement("span", { className: "wd-t chn-t is-more", "aria-hidden": "true" })) : /* @__PURE__ */ React2.createElement("div", { className: "chn-row", role: "img", "aria-label": x.word + (x.state === "given" ? ", given away" : "") }, x.word.split("").map((ch, j) => /* @__PURE__ */ React2.createElement(
+      "span",
+      {
+        key: j,
+        "aria-hidden": "true",
+        className: "wd-t chn-t is-" + (x.state === "end" ? "end" : x.state === "given" ? "given" : j < x.shown ? "shown" : "found")
+      },
+      ch
+    )));
+    const ChainJoint = () => /* @__PURE__ */ React2.createElement("div", { className: "chn-joint", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("svg", { width: "16", height: "22", viewBox: "0 0 16 22" }, /* @__PURE__ */ React2.createElement("rect", { x: "1.5", y: "1.5", width: "8", height: "12", rx: "4" }), /* @__PURE__ */ React2.createElement("rect", { x: "6.5", y: "8.5", width: "8", height: "12", rx: "4" })));
+    const CHN_W = 16;
+    const CHN_H = 30;
+    const CHN_STEP = CHN_H + 8;
+    const CHN_P = 2 * (CHN_H - CHN_W) + Math.PI * CHN_W;
+    const CHN_GAP = { wrong: 14, near: 6, given: 8 };
+    const chnDash = (res) => res === "right" ? void 0 : res === "given" ? CHN_P / 2 - CHN_GAP.given + " " + CHN_GAP.given : CHN_P - CHN_GAP[res] + " " + CHN_GAP[res];
+    const chnOffset = (res, across) => res === "right" ? void 0 : CHN_P - CHN_GAP[res] / 2 - (across ? (CHN_H - CHN_W) / 2 : Math.PI * CHN_W / 4 + (CHN_H - CHN_W) / 2);
+    const ChnLoop = ({ res, x, y, across }) => /* @__PURE__ */ React2.createElement(
+      "rect",
+      {
+        x,
+        y,
+        width: across ? CHN_H : CHN_W,
+        height: across ? CHN_W : CHN_H,
+        rx: CHN_W / 2,
+        className: "chn-loop is-" + res,
+        strokeDasharray: chnDash(res),
+        strokeDashoffset: chnOffset(res, across)
+      }
+    );
+    const ChainLink = ({ g, across }) => {
+      const len = 8 + (g.length - 1) * CHN_STEP + CHN_H;
+      return across ? /* @__PURE__ */ React2.createElement("svg", { className: "chn-chain is-across", width: len, height: "46", viewBox: "0 0 " + len + " 46", style: { "--cw": len, "--ch": 46 }, "aria-hidden": "true" }, g.slice(1).map((t, i) => /* @__PURE__ */ React2.createElement("line", { key: "b" + i, className: "chn-bar", x1: 4 + i * CHN_STEP + CHN_H, y1: 4 + CHN_W / 2, x2: 4 + (i + 1) * CHN_STEP, y2: 4 + CHN_W / 2 })), g.map((t, i) => /* @__PURE__ */ React2.createElement(ChnLoop, { key: i, res: t.res, across: true, x: 4 + i * CHN_STEP, y: 4 })), g.map((t, i) => /* @__PURE__ */ React2.createElement("text", { key: "n" + i, x: 4 + i * CHN_STEP + CHN_H / 2, y: "42", textAnchor: "middle" }, t.n))) : /* @__PURE__ */ React2.createElement("svg", { className: "chn-chain is-down", width: "56", height: len, viewBox: "0 0 56 " + len, style: { "--cw": 56, "--ch": len }, "aria-hidden": "true" }, g.slice(1).map((t, i) => /* @__PURE__ */ React2.createElement("line", { key: "b" + i, className: "chn-bar", x1: 32 + CHN_W / 2, y1: 4 + i * CHN_STEP + CHN_H, x2: 32 + CHN_W / 2, y2: 4 + (i + 1) * CHN_STEP })), g.map((t, i) => /* @__PURE__ */ React2.createElement(ChnLoop, { key: i, res: t.res, x: 32, y: 4 + i * CHN_STEP })), g.map((t, i) => /* @__PURE__ */ React2.createElement("text", { key: "n" + i, x: "20", y: 4 + i * CHN_STEP + CHN_H / 2 + 4, textAnchor: "end" }, t.n)));
+    };
+    const CHN_KINDS = [["right", "Right"], ["wrong", "Wrong"], ["near", "Near miss"], ["given", "Given away"]];
+    const ChainGuesses = ({ g }) => {
+      const kinds = CHN_KINDS.map(([k, label]) => [k, label, g.filter((t) => t.res === k).length]).filter((x) => x[2] > 0);
+      return /* @__PURE__ */ React2.createElement("div", { className: "chn-guesses", role: "img", "aria-label": g.length + (g.length === 1 ? " guess: " : " guesses: ") + kinds.map((x) => x[2] + " " + x[1].toLowerCase()).join(", ") }, /* @__PURE__ */ React2.createElement(ChainLink, { g, across: true }), /* @__PURE__ */ React2.createElement(ChainLink, { g }), /* @__PURE__ */ React2.createElement("ul", { className: "chn-key", "aria-hidden": "true" }, kinds.map(([k, label, n]) => /* @__PURE__ */ React2.createElement("li", { key: k }, /* @__PURE__ */ React2.createElement("svg", { width: "12", height: "20", viewBox: "0 0 20 34" }, /* @__PURE__ */ React2.createElement(ChnLoop, { res: k, x: 2, y: 2 })), label, " ", /* @__PURE__ */ React2.createElement("b", null, n)))));
+    };
+    const ChainSession = ({ s }) => {
+      if (!s.play) return s.lines.length ? /* @__PURE__ */ React2.createElement(SessionMoves, { s }) : null;
+      const p = chnRead(s);
+      return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+        SessionCard,
+        {
+          r: p.r,
+          className: "chn-card",
+          style: { "--chn-n": p.long, "--chn-rows": p.w.length },
+          board: /* @__PURE__ */ React2.createElement("div", { className: "chn-board" }, p.w.map((x, i) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: i }, /* @__PURE__ */ React2.createElement(ChainTiles, { x }), i < p.w.length - 1 && /* @__PURE__ */ React2.createElement(ChainJoint, null)))),
+          rows: [["Guesses", /* @__PURE__ */ React2.createElement(ChainGuesses, { g: p.g })]]
+        }
+      ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+    };
+    ChainSession.read = chnRead;
+    ChainSession.sample = {
+      kind: "puzzle",
+      gid: "chain",
+      game: "Chain",
+      art: "chain",
+      number: 21,
+      date: "Tuesday 6 October",
+      play: { w: ["SNOW", "BALL", "ROOM", "SERVICE", "STATION", "WAGON"], p: [["BALL", 1], ["RACE", 2], ["ROOM", 2], ["STATION", 4], ["SUITE", 3], ["SERVICE", 3]] },
+      result: "Solved, 2 wrong guesses",
+      figures: ["6 words", "2 wrong guesses"],
+      share: "Solved, 2 wrong guesses",
+      shareLines: ["Chain No. 21 · solved · 2 wrong guesses", "●—●—◐—◐—●—●"],
+      lines: [
+        ["Ends", "SNOW to WAGON", "Six words in all"],
+        ["Guess 1", "BALL", "Word 2", "Right"],
+        ["Guess 2", "RACE", "Word 3", "Wrong", "Now shows RO"],
+        ["Guess 3", "ROOM", "Word 3", "Right"],
+        ["Guess 4", "STATION", "Word 5", "Right"],
+        ["Guess 5", "SUITE", "Word 4", "Wrong", "Now shows SE"],
+        ["Guess 6", "SERVICE", "Word 4", "Right"]
+      ]
+    };
+    const CM_PTS = [5, 3, 2, 1];
+    const cmCount = (n) => n + (n === 1 ? " point" : " points");
+    const CM_HOW = { found: "Found", passed: "Passed", lost: "Out of guesses" };
+    const cmPlay2 = ({ c, m }, live) => {
+      const t = c.map((x, k) => ({ k, items: x.items, link: x.link, shown: 0, state: "waiting", pts: 0, at: 0 }));
+      const pool = [];
+      const lines = [];
+      const open = (k) => {
+        if (!t[k]) return;
+        t[k].state = "open";
+        t[k].shown = 1;
+        lines.push(["Thread " + (k + 1)], ["Item 1", c[k].items[0]]);
+      };
+      const close = (x, how, pts) => {
+        if (x.state === "waiting") lines.push(["Thread " + (x.k + 1)]);
+        x.state = how;
+        x.pts = pts;
+        lines.push(["Connection", c[x.k].link], ["How it fits", c[x.k].fits], [CM_HOW[how], cmCount(pts)]);
+      };
+      const runOut = () => t.forEach((x) => {
+        if (x.state === "open" || x.state === "waiting") close(x, "lost", 0);
+      });
+      open(0);
+      m.forEach(([k, a, right]) => {
+        const x = t[k];
+        if (a === "more") {
+          x.shown += 1;
+          lines.push(["Item " + x.shown, c[k].items[x.shown - 1]]);
+          return;
+        }
+        if (a === "pass") {
+          close(x, "passed", 0);
+          open(k + 1);
+          return;
+        }
+        pool.push({ k, right });
+        const last = pool.length === 5;
+        lines.push(["Guess", a, right ? "Right" : "Wrong"]);
+        if (right) {
+          x.at = x.shown;
+          close(x, "found", CM_PTS[x.shown - 1]);
+          if (last) runOut();
+          else open(k + 1);
+          return;
+        }
+        if (last) {
+          runOut();
+          return;
+        }
+        if (x.shown < 4) {
+          x.shown += 1;
+          lines.push(["Item " + x.shown, c[k].items[x.shown - 1]]);
+        }
+      });
+      const day = t.map((x) => [x.shown, x.pts, ...x.state === "found" ? [] : [x.state]]);
+      return { t, pool, lines, day, live: !!live };
+    };
+    const cmClosed = (x) => x.state === "found" || x.state === "passed" || x.state === "lost";
+    const cmItem = (x, i) => i < x.shown ? "seen" : cmClosed(x) ? "unseen" : "hidden";
+    const cmTotal = (p) => p.t.reduce((a, x) => a + x.pts, 0);
+    const cmPoolLabel = (p) => p.pool.length + " of 5 guesses used" + (p.pool.length ? ": " + p.pool.map((g) => "thread " + (g.k + 1) + (g.right ? " right" : " wrong")).join(", ") : "");
+    const CommonPool = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "cm-pool", role: "img", "aria-label": cmPoolLabel(p) }, [0, 1, 2, 3, 4].map((j) => {
+      const g = p.pool[j];
+      return /* @__PURE__ */ React2.createElement("span", { key: j, "aria-hidden": "true", className: "cm-q " + (g ? g.right ? "is-right th-" + g.k : "is-wrong" : "is-spare") }, g ? g.right ? "✓" : "×" : "");
+    }));
+    const CommonRow = ({ x }) => /* @__PURE__ */ React2.createElement("div", { className: "cm-row is-" + x.state + " th-" + x.k }, /* @__PURE__ */ React2.createElement("div", { className: "cm-tiles" }, [0, 1, 2, 3].map((i) => {
+      const st = cmItem(x, i);
+      return /* @__PURE__ */ React2.createElement("span", { key: i, className: "cm-t is-" + st }, st === "hidden" ? "" : x.items[i]);
+    })), /* @__PURE__ */ React2.createElement("span", { className: "cm-pts" }, cmClosed(x) ? x.pts : ""), cmClosed(x) && /* @__PURE__ */ React2.createElement("p", { className: "cm-conn" }, /* @__PURE__ */ React2.createElement("b", null, x.link)));
+    const CommonScore = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "cm-score", role: "img", "aria-label": cmTotal(p) + " of 15 points" }, /* @__PURE__ */ React2.createElement("b", { "aria-hidden": "true" }, cmTotal(p)), /* @__PURE__ */ React2.createElement("span", { "aria-hidden": "true" }, "/ 15"));
+    const CommonSession = ({ s }) => {
+      if (!s.play) return s.lines.length ? /* @__PURE__ */ React2.createElement(SessionMoves, { s }) : null;
+      const p = cmPlay2(s.play, s.live);
+      return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+        SessionCard,
+        {
+          r: s.live ? { tone: "live", word: "In progress" } : { tone: "ok", word: "Completed" },
+          className: "cm-card",
+          board: /* @__PURE__ */ React2.createElement("div", { className: "cm-board" }, p.t.map((x) => /* @__PURE__ */ React2.createElement(CommonRow, { key: x.k, x }))),
+          rows: [["Score", /* @__PURE__ */ React2.createElement(CommonScore, { p })], ["Guesses", /* @__PURE__ */ React2.createElement(CommonPool, { p })]]
+        }
+      ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+    };
+    CommonSession.read = (s) => cmPlay2(s.play, s.live);
+    CommonSession.closed = cmClosed;
+    CommonSession.item = cmItem;
+    CommonSession.total = cmTotal;
+    const CM_SAMPLE_C = [
+      { items: ["EGG", "TORTOISE", "PEANUT", "HERMIT CRAB"], link: "Shell", fits: "An egg, a tortoise, a peanut and a hermit crab all have one." },
+      { items: ["A PRINTER", "A ZIP", "A DOOR", "A RADIO SIGNAL"], link: "Jam", fits: "A printer, a zip, a door and a radio signal can all jam." },
+      { items: ["A DRUM", "THE TRAFFIC", "A DUSTY RUG", "THE OTHER TEAM"], link: "Beat", fits: "You can beat a drum, the traffic, a dusty rug and the other team." }
+    ];
+    const CM_SAMPLE_PLAY = { c: CM_SAMPLE_C, m: [
+      [0, "more"],
+      [0, "Things that are slow.", false],
+      [0, "They all have a shell.", true],
+      [1, "A jam.", true],
+      [2, "more"],
+      [2, "more"],
+      [2, "more"],
+      [2, "Beat.", true]
+    ] };
+    CommonSession.sample = {
+      kind: "puzzle",
+      gid: "common",
+      game: "Common",
+      art: "common",
+      number: 7,
+      date: "Tuesday 6 October",
+      play: CM_SAMPLE_PLAY,
+      result: "Completed · 8 of 15",
+      figures: ["8 of 15", "3 of 3 connections found"],
+      share: "Completed · 8 of 15",
+      shareLines: ["Common No. 7 · 8/15", "🟧🟧🟧⬛  2", "🟦⬛⬛⬛  5", "🟪🟪🟪🟪  1"],
+      lines: cmPlay2(CM_SAMPLE_PLAY, false).lines
+    };
     const wdScore = (word, answer) => {
       const w = word.split("");
       const a = answer.split("");
@@ -1097,6 +1315,174 @@
         ["Hint", "Letter 2 is T."],
         ["Guess 3", "STILL", "Every letter is in place"]
       ]
+    };
+    const srOr = (v) => v == null ? /* @__PURE__ */ React2.createElement("span", { className: "sr-gap", title: "Not decided yet" }, "—") : v;
+    const SessionResult = ({ s, title }) => /* @__PURE__ */ React2.createElement("section", { className: "sr-stack" }, /* @__PURE__ */ React2.createElement("h2", { className: "mcp-t-sec" }, srOr(s.result)), (s.figures || []).filter((f) => f !== title).length > 0 && /* @__PURE__ */ React2.createElement("div", { className: "sr-figs" }, s.figures.filter((f) => f !== title).map((f, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "sr-fig" }, srOr(f)))));
+    const SLV_COLS = "ABCDEFGH";
+    const SLV_N8 = [1, 2, 3, 4, 5, 6, 7, 8];
+    const SLV_WRECKS2 = [["A5", "B5", "C5", "D5"], ["E3", "F3", "G3"], ["F6", "G6", "H6"], ["G8", "H8"], ["C1", "C2"]];
+    const SLV_SHOWN = { row: [3, 5, 6, 7], col: ["C", "E", "F", "H"] };
+    const SLV_DIVES2 = 20;
+    const SLV_TOOLS = { sonar: "Sonar", detector: "Metal detector", net: "Dragnet" };
+    const SLV_ALL2 = Object.keys(SLV_TOOLS);
+    const slvColOf = (sq) => SLV_COLS.indexOf(sq[0]);
+    const slvRowOf = (sq) => +sq.slice(1) - 1;
+    const slvAt = (c, r) => SLV_COLS[c] + (r + 1);
+    const slvWreckOf = (sq) => SLV_WRECKS2.findIndex((w) => w.includes(sq));
+    const slvLineSquares = ({ axis, name }, from) => {
+      const sq = SLV_N8.map((_, i) => axis === "row" ? slvAt(i, +name - 1) : slvAt(SLV_COLS.indexOf(name), i));
+      return from === "right" || from === "bottom" ? sq.reverse() : sq;
+    };
+    const slvLineCount = (line) => slvLineSquares(line).filter((s) => slvWreckOf(s) > -1).length;
+    const slvLineWords = ({ axis, name }) => (axis === "row" ? "Row " : "Column ") + name;
+    const slvIsShown = ({ axis, name }) => SLV_SHOWN[axis].includes(name);
+    const slvCountWords = (n) => n === 0 ? "no wreck squares." : n + (n === 1 ? " wreck square" : " wreck squares") + ", found or not.";
+    const slvPatch = (sq) => {
+      const c = slvColOf(sq), r = slvRowOf(sq);
+      const out = [];
+      for (let y = Math.max(0, r - 1); y <= Math.min(7, r + 1); y++) for (let x = Math.max(0, c - 1); x <= Math.min(7, c + 1); x++) out.push(slvAt(x, y));
+      return out;
+    };
+    const slvRunPlay = (moves) => {
+      const hit = /* @__PURE__ */ new Set();
+      const raised = /* @__PURE__ */ new Set();
+      const lines = [];
+      const tools = {};
+      const miss = [];
+      const marks = [];
+      let dives = 0;
+      const strike = (sq) => {
+        hit.add(sq);
+        const w = slvWreckOf(sq);
+        if (SLV_WRECKS2[w].every((s) => hit.has(s)) && !raised.has(w)) {
+          raised.add(w);
+          return SLV_WRECKS2[w].length;
+        }
+        return 0;
+      };
+      moves.forEach((m) => {
+        if (m.dive) {
+          if (hit.has(m.dive)) return;
+          dives += 1;
+          const w = slvWreckOf(m.dive);
+          let res = "miss";
+          if (w < 0) miss.push(m.dive);
+          else {
+            const sunk = strike(m.dive);
+            res = sunk ? "raised: the wreck of " + sunk : "hit";
+          }
+          marks.push(res === "miss" ? "○" : res === "hit" ? "✕" : "■");
+          lines.push(["Dive " + dives, m.dive, res]);
+        } else if (m.sonar) {
+          const count2 = slvLineCount(m.sonar);
+          tools.sonar = { line: m.sonar, squares: slvLineSquares(m.sonar) };
+          marks.push("📡");
+          lines.push(["Hint", slvLineWords(m.sonar) + ": " + slvCountWords(count2)]);
+        } else if (m.detector) {
+          const sq = slvPatch(m.detector);
+          const count2 = sq.filter((s) => slvWreckOf(s) > -1).length;
+          tools.detector = { squares: sq };
+          marks.push("🧲");
+          lines.push(["Metal detector", m.detector + " and around it: " + slvCountWords(count2)]);
+        } else if (m.net) {
+          const run = slvLineSquares(m.net, m.net.from);
+          const i = run.findIndex((s) => slvWreckOf(s) > -1);
+          const snag = i < 0 ? null : run[i];
+          const head = slvLineWords(m.net) + " from the " + m.net.from;
+          let say = head + ": no wreck squares.";
+          if (snag && hit.has(snag)) say = head + ": the dragnet snags at " + snag + ", already found.";
+          else if (snag) {
+            const sunk = strike(snag);
+            say = head + ": the dragnet snags at " + snag + (sunk ? " and raises the wreck of " + sunk + "." : ", a hit.");
+          }
+          tools.net = { squares: snag ? run.slice(0, i + 1) : run };
+          marks.push("🕸️");
+          lines.push(["Dragnet", say]);
+        }
+      });
+      const state = raised.size === 5 ? "won" : dives >= SLV_DIVES2 ? "lost" : "live";
+      if (state === "lost") SLV_WRECKS2.forEach((w) => lines.push(["Wreck", "The wreck of " + w.length + ": " + w[0] + " to " + w[w.length - 1]]));
+      return { state, dives, hit, raised, miss, tools, lines, marks, sweep: tools.sonar ? tools.sonar.line : null };
+    };
+    const slvShareLinesOf2 = (p) => {
+      const wrecks = p.raised.size === 5 ? "all 5 wrecks" : p.raised.size + " of 5 wrecks";
+      const rows = [];
+      for (let i = 0; i < p.marks.length; i += 10) rows.push(p.marks.slice(i, i + 10).join(" "));
+      return ["Salvage No. 21 · " + wrecks + " · " + p.dives + " of " + SLV_DIVES2 + " dives", "", ...rows];
+    };
+    const SLV_RESULT2 = { won: { tone: "ok", word: "Completed" }, lost: { tone: "bad", word: "Failed" }, live: { tone: "live", word: "In progress" } };
+    const slvGc = (i) => i + 2;
+    const slvGr = (i) => i + 3;
+    const cell = (s) => ({ gridColumn: slvGc(slvColOf(s)), gridRow: slvGr(slvRowOf(s)) });
+    const SalvageClue = ({ v, swept, style }) => v === void 0 ? null : /* @__PURE__ */ React2.createElement("span", { className: "slv-chip" + (swept ? " is-swept" : ""), style, "aria-hidden": "true" }, v);
+    const SalvageSea = ({ p }) => {
+      const sw = p.sweep;
+      const isSw = (axis, name) => !!sw && sw.axis === axis && sw.name === name;
+      const clue = (axis, name) => slvIsShown({ axis, name }) || isSw(axis, name) ? slvLineCount({ axis, name }) : void 0;
+      const dots = [...p.hit];
+      return /* @__PURE__ */ React2.createElement("div", { className: "slv-sea", role: "img", "aria-label": "The sea: " + p.raised.size + " of 5 wrecks raised, " + p.dives + " of " + SLV_DIVES2 + " dives" }, SLV_COLS.split("").map((c, i) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: c }, /* @__PURE__ */ React2.createElement(SalvageClue, { v: clue("col", c), swept: isSw("col", c), style: { gridColumn: slvGc(i), gridRow: 1 } }), /* @__PURE__ */ React2.createElement("span", { className: "slv-ml", style: { gridColumn: slvGc(i), gridRow: 2 }, "aria-hidden": "true" }, c))), SLV_N8.map((r) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: r }, /* @__PURE__ */ React2.createElement("span", { className: "slv-ml", style: { gridColumn: 1, gridRow: slvGr(r - 1) }, "aria-hidden": "true" }, r), /* @__PURE__ */ React2.createElement(SalvageClue, { v: clue("row", r), swept: isSw("row", r), style: { gridColumn: 10, gridRow: slvGr(r - 1) } }))), SLV_COLS.split("").flatMap((c, i) => SLV_N8.map((r) => /* @__PURE__ */ React2.createElement("span", { key: c + r, className: "slv-sq", style: { gridColumn: slvGc(i), gridRow: slvGr(r - 1) } }))), SLV_ALL2.filter((k) => p.tools[k]).flatMap((k) => p.tools[k].squares.map((s) => /* @__PURE__ */ React2.createElement("i", { key: k + s, className: "slv-cv t-" + k, style: cell(s) }))), p.miss.map((s) => /* @__PURE__ */ React2.createElement("span", { key: s, className: "slv-mk", style: cell(s) }, /* @__PURE__ */ React2.createElement("i", { className: "slv-dot is-miss" }))), dots.map((s) => /* @__PURE__ */ React2.createElement("span", { key: s, className: "slv-mk is-hit", style: cell(s) }, /* @__PURE__ */ React2.createElement("i", { className: "slv-dot is-hit" + (p.state === "lost" && !p.raised.has(slvWreckOf(s)) ? " is-lost" : "") }))), SLV_WRECKS2.map((w, i) => {
+        const up = p.raised.has(i);
+        if (!up && p.state !== "lost") return null;
+        const across = slvRowOf(w[0]) === slvRowOf(w[w.length - 1]);
+        const L = 9 * w.length - 2, vw = across ? L : 7, vh = across ? 7 : L;
+        return /* @__PURE__ */ React2.createElement(
+          "span",
+          {
+            key: w[0],
+            className: "slv-hull " + (up ? "is-raised" : "is-unfound"),
+            style: { gridColumn: slvGc(slvColOf(w[0])) + " / span " + (across ? w.length : 1), gridRow: slvGr(slvRowOf(w[0])) + " / span " + (across ? 1 : w.length) }
+          },
+          up ? null : /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 " + vw + " " + vh, width: "100%", height: "100%", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("rect", { x: ".3", y: ".3", width: vw - 0.6, height: vh - 0.6, rx: 3.2, fill: "none", stroke: "currentColor", strokeWidth: ".5", strokeDasharray: "1.1 .9" }))
+        );
+      }));
+    };
+    const SalvageHaul = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "slv-haul" }, /* @__PURE__ */ React2.createElement(CountFigure, { n: p.dives, of: SLV_DIVES2, cap: "dives" }), /* @__PURE__ */ React2.createElement(CountFigure, { n: p.raised.size, of: 5, cap: "wrecks" }));
+    const SLV_ST = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "square", strokeLinejoin: "miter" };
+    const ICON = {
+      sonar: /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("circle", { cx: "5", cy: "12", r: "1.6", fill: "currentColor" }), /* @__PURE__ */ React2.createElement("path", { d: "M9 8.5a5 5 0 0 1 0 7M12.5 5.5a9.5 9.5 0 0 1 0 13M16 3a13 13 0 0 1 0 18" })),
+      detector: /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("path", { d: "M5 3l7 12" }), /* @__PURE__ */ React2.createElement("ellipse", { cx: "15", cy: "18", rx: "6", ry: "3" })),
+      net: /* @__PURE__ */ React2.createElement("path", { d: "M3 4h18l-3 16H6z M8 4l1.5 16 M16 4l-1.5 16 M4 10h16 M5 15h14" })
+    };
+    const slvToolIcon = (k, size) => /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 24 24", width: size, height: size, "aria-hidden": "true", ...SLV_ST }, ICON[k]);
+    const SalvageKit = ({ p }) => /* @__PURE__ */ React2.createElement("ul", { className: "slv-kit" }, SLV_ALL2.map((k) => {
+      const u = !!p.tools[k];
+      return /* @__PURE__ */ React2.createElement("li", { key: k, className: "slv-tool t-" + k + (u ? " is-used" : "") }, /* @__PURE__ */ React2.createElement("span", { className: "slv-bx" }, slvToolIcon(k, 22)), /* @__PURE__ */ React2.createElement("span", { className: "slv-nm" }, SLV_TOOLS[k], /* @__PURE__ */ React2.createElement("span", { className: "slv-sr" }, u ? ", used" : ", not used")));
+    }));
+    const SalvageSession = ({ s, play }) => {
+      if (!play) return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(SessionResult, { s }), s.lines.length > 0 && /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+      return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(SessionCard, { r: SLV_RESULT2[play.state], className: "slv-card", board: /* @__PURE__ */ React2.createElement(SalvageSea, { p: play }), rows: [["Haul", /* @__PURE__ */ React2.createElement(SalvageHaul, { p: play })], ["Kit", /* @__PURE__ */ React2.createElement(SalvageKit, { p: play })]] }), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+    };
+    SalvageSession.read = (src) => slvRunPlay(Array.isArray(src) ? src : src.moves);
+    SalvageSession.rules = { wrecks: SLV_WRECKS2, dives: SLV_DIVES2, tools: SLV_ALL2 };
+    SalvageSession.result = SLV_RESULT2;
+    SalvageSession.shareLines = slvShareLinesOf2;
+    SalvageSession.toolIcon = (k) => slvToolIcon(k);
+    const slvDive2 = (s) => s.split(" ").map((d) => ({ dive: d }));
+    const SLV_SAMPLE_MOVES = [
+      { sonar: { axis: "col", name: "G" } },
+      ...slvDive2("A5 B5 C5 D5"),
+      { detector: "F4" },
+      ...slvDive2("D3 E3 F3 G3"),
+      { net: { axis: "row", name: 6, from: "left" } },
+      ...slvDive2("G6 H6 G7 G8 H8"),
+      ...slvDive2("C3 C2 C1")
+    ];
+    const slvSamplePlay = slvRunPlay(SLV_SAMPLE_MOVES);
+    SalvageSession.sample = {
+      kind: "puzzle",
+      gid: "salvage",
+      game: "Salvage",
+      art: "salvage",
+      number: 21,
+      hints: 1,
+      date: "Tuesday 6 October",
+      loss: false,
+      result: "All 5 wrecks in 16 of 20 dives",
+      figures: ["5 of 5 wrecks", "16 of 20 dives"],
+      share: "All 5 wrecks in 16 of 20 dives",
+      shareLines: slvShareLinesOf2(slvSamplePlay),
+      moves: SLV_SAMPLE_MOVES,
+      lines: slvSamplePlay.lines
     };
     const whKm = (km) => km.toLocaleString("en-GB") + " km";
     const whDist = (km) => km === null ? "Found" : km === 0 ? "Border" : whKm(km);
@@ -1592,6 +1978,15 @@
     ns.AccuseCulprit = AccuseCulprit;
     ns.AccuseHints = AccuseHints;
     ns.AccuseSession = AccuseSession;
+    ns.ChainTiles = ChainTiles;
+    ns.ChainJoint = ChainJoint;
+    ns.ChainLink = ChainLink;
+    ns.ChainGuesses = ChainGuesses;
+    ns.ChainSession = ChainSession;
+    ns.CommonPool = CommonPool;
+    ns.CommonRow = CommonRow;
+    ns.CommonScore = CommonScore;
+    ns.CommonSession = CommonSession;
     ns.GuessRow = GuessRow;
     ns.GuessHint = GuessHint;
     ns.GuessBoard = GuessBoard;
@@ -1599,9 +1994,15 @@
     ns.GuessPlaces = GuessPlaces;
     ns.GuessAnswer = GuessAnswer;
     ns.GuessSession = GuessSession;
+    ns.SalvageClue = SalvageClue;
+    ns.SalvageSea = SalvageSea;
+    ns.SalvageHaul = SalvageHaul;
+    ns.SalvageKit = SalvageKit;
+    ns.SalvageSession = SalvageSession;
     ns.CountFigure = CountFigure;
     ns.SessionCard = SessionCard;
     ns.SessionMoves = SessionMoves;
+    ns.SessionResult = SessionResult;
     ns.SheetFold = SheetFold;
     ns.WhereLog = WhereLog;
     ns.WhereGlobe = WhereGlobe;
@@ -4674,92 +5075,11 @@
     const p = cnRead(s.play, !done);
     return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "chain", title, result: p.r, open: () => gs.go("session", { id: sid }), next: c.next, className: "cn" }, /* @__PURE__ */ React$1.createElement(CnPic, { p }));
   };
-  const SLV_COLS = "ABCDEFGH";
-  const SLV_N8 = [1, 2, 3, 4, 5, 6, 7, 8];
-  const SLV_WRECKS = [["A5", "B5", "C5", "D5"], ["E3", "F3", "G3"], ["F6", "G6", "H6"], ["G8", "H8"], ["C1", "C2"]];
-  const SLV_SHOWN = { row: [3, 5, 6, 7], col: ["C", "E", "F", "H"] };
-  const SLV_DIVES = 20;
-  const SLV_TOOLS = { sonar: "Sonar", detector: "Metal detector", net: "Dragnet" };
-  const SLV_ALL = Object.keys(SLV_TOOLS);
-  const slvColOf = (sq) => SLV_COLS.indexOf(sq[0]);
-  const slvRowOf = (sq) => +sq.slice(1) - 1;
-  const slvAt = (c, r) => SLV_COLS[c] + (r + 1);
-  const slvWreckOf = (sq) => SLV_WRECKS.findIndex((w) => w.includes(sq));
-  const slvLineSquares = ({ axis, name }, from) => {
-    const sq = SLV_N8.map((_, i) => axis === "row" ? slvAt(i, +name - 1) : slvAt(SLV_COLS.indexOf(name), i));
-    return from === "right" || from === "bottom" ? sq.reverse() : sq;
-  };
-  const slvLineCount = (line) => slvLineSquares(line).filter((s) => slvWreckOf(s) > -1).length;
-  const slvLineWords = ({ axis, name }) => (axis === "row" ? "Row " : "Column ") + name;
-  const slvIsShown = ({ axis, name }) => SLV_SHOWN[axis].includes(name);
-  const slvCountWords = (n) => n === 0 ? "no wreck squares." : n + (n === 1 ? " wreck square" : " wreck squares") + ", found or not.";
-  const slvPatch = (sq) => {
-    const c = slvColOf(sq), r = slvRowOf(sq);
-    const out = [];
-    for (let y = Math.max(0, r - 1); y <= Math.min(7, r + 1); y++) for (let x = Math.max(0, c - 1); x <= Math.min(7, c + 1); x++) out.push(slvAt(x, y));
-    return out;
-  };
-  const slvRunPlay = (moves) => {
-    const hit = /* @__PURE__ */ new Set();
-    const raised = /* @__PURE__ */ new Set();
-    const lines = [];
-    const tools = {};
-    const miss = [];
-    const marks = [];
-    let dives = 0;
-    const strike = (sq) => {
-      hit.add(sq);
-      const w = slvWreckOf(sq);
-      if (SLV_WRECKS[w].every((s) => hit.has(s)) && !raised.has(w)) {
-        raised.add(w);
-        return SLV_WRECKS[w].length;
-      }
-      return 0;
-    };
-    moves.forEach((m) => {
-      if (m.dive) {
-        if (hit.has(m.dive)) return;
-        dives += 1;
-        const w = slvWreckOf(m.dive);
-        let res = "miss";
-        if (w < 0) miss.push(m.dive);
-        else {
-          const sunk = strike(m.dive);
-          res = sunk ? "raised: the wreck of " + sunk : "hit";
-        }
-        marks.push(res === "miss" ? "○" : res === "hit" ? "✕" : "■");
-        lines.push(["Dive " + dives, m.dive, res]);
-      } else if (m.sonar) {
-        const count = slvLineCount(m.sonar);
-        tools.sonar = { line: m.sonar, squares: slvLineSquares(m.sonar) };
-        marks.push("📡");
-        lines.push(["Hint", slvLineWords(m.sonar) + ": " + slvCountWords(count)]);
-      } else if (m.detector) {
-        const sq = slvPatch(m.detector);
-        const count = sq.filter((s) => slvWreckOf(s) > -1).length;
-        tools.detector = { squares: sq };
-        marks.push("🧲");
-        lines.push(["Metal detector", m.detector + " and around it: " + slvCountWords(count)]);
-      } else if (m.net) {
-        const run = slvLineSquares(m.net, m.net.from);
-        const i = run.findIndex((s) => slvWreckOf(s) > -1);
-        const snag = i < 0 ? null : run[i];
-        const head = slvLineWords(m.net) + " from the " + m.net.from;
-        let say = head + ": no wreck squares.";
-        if (snag && hit.has(snag)) say = head + ": the dragnet snags at " + snag + ", already found.";
-        else if (snag) {
-          const sunk = strike(snag);
-          say = head + ": the dragnet snags at " + snag + (sunk ? " and raises the wreck of " + sunk + "." : ", a hit.");
-        }
-        tools.net = { squares: snag ? run.slice(0, i + 1) : run };
-        marks.push("🕸️");
-        lines.push(["Dragnet", say]);
-      }
-    });
-    const state = raised.size === 5 ? "won" : dives >= SLV_DIVES ? "lost" : "live";
-    if (state === "lost") SLV_WRECKS.forEach((w) => lines.push(["Wreck", "The wreck of " + w.length + ": " + w[0] + " to " + w[w.length - 1]]));
-    return { state, dives, hit, raised, miss, tools, lines, marks, sweep: tools.sonar ? tools.sonar.line : null };
-  };
+  const SLV_WRECKS = DS.SalvageSession.rules.wrecks;
+  const SLV_DIVES = DS.SalvageSession.rules.dives;
+  const SLV_ALL = DS.SalvageSession.rules.tools;
+  const SLV_RESULT = DS.SalvageSession.result;
+  const slvShareLinesOf = DS.SalvageSession.shareLines;
   const slvDive = (s) => s.split(" ").map((d) => ({ dive: d }));
   const SLV_WON_HEAD = [
     { sonar: { axis: "col", name: "G" } },
@@ -4778,55 +5098,8 @@
     // In progress: 9 dives, sonar and detector used, a hit on the wreck in column C.
     live: [{ sonar: { axis: "col", name: "A" } }, ...slvDive("A5 B5 C5 D5"), { detector: "E4" }, ...slvDive("D3 E3 F3 G3 C1")]
   };
-  const SLV_PLAYS = Object.fromEntries(Object.entries(SLV_MOVES).map(([fx, moves]) => [fx, slvRunPlay(moves)]));
-  const slvShareLinesOf = (p) => {
-    const wrecks = p.raised.size === 5 ? "all 5 wrecks" : p.raised.size + " of 5 wrecks";
-    const rows = [];
-    for (let i = 0; i < p.marks.length; i += 10) rows.push(p.marks.slice(i, i + 10).join(" "));
-    return ["Salvage No. 21 · " + wrecks + " · " + p.dives + " of " + SLV_DIVES + " dives", "", ...rows];
-  };
-  const SLV_RESULT = { won: { tone: "ok", word: "Completed" }, lost: { tone: "bad", word: "Failed" }, live: { tone: "live", word: "In progress" } };
-  const slvGc = (i) => i + 2;
-  const slvGr = (i) => i + 3;
-  const cell = (s) => ({ gridColumn: slvGc(slvColOf(s)), gridRow: slvGr(slvRowOf(s)) });
-  const SlvClue = ({ v, swept, style }) => v === void 0 ? null : /* @__PURE__ */ React$1.createElement("span", { className: "slv-chip" + (swept ? " is-swept" : ""), style, "aria-hidden": "true" }, v);
-  const SlvSea = ({ p }) => {
-    const sw = p.sweep;
-    const isSw = (axis, name) => !!sw && sw.axis === axis && sw.name === name;
-    const clue = (axis, name) => slvIsShown({ axis, name }) || isSw(axis, name) ? slvLineCount({ axis, name }) : void 0;
-    const dots = [...p.hit];
-    return /* @__PURE__ */ React$1.createElement("div", { className: "slv-sea", role: "img", "aria-label": "The sea: " + p.raised.size + " of 5 wrecks raised, " + p.dives + " of " + SLV_DIVES + " dives" }, SLV_COLS.split("").map((c, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: c }, /* @__PURE__ */ React$1.createElement(SlvClue, { v: clue("col", c), swept: isSw("col", c), style: { gridColumn: slvGc(i), gridRow: 1 } }), /* @__PURE__ */ React$1.createElement("span", { className: "slv-ml", style: { gridColumn: slvGc(i), gridRow: 2 }, "aria-hidden": "true" }, c))), SLV_N8.map((r) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: r }, /* @__PURE__ */ React$1.createElement("span", { className: "slv-ml", style: { gridColumn: 1, gridRow: slvGr(r - 1) }, "aria-hidden": "true" }, r), /* @__PURE__ */ React$1.createElement(SlvClue, { v: clue("row", r), swept: isSw("row", r), style: { gridColumn: 10, gridRow: slvGr(r - 1) } }))), SLV_COLS.split("").flatMap((c, i) => SLV_N8.map((r) => /* @__PURE__ */ React$1.createElement("span", { key: c + r, className: "slv-sq", style: { gridColumn: slvGc(i), gridRow: slvGr(r - 1) } }))), SLV_ALL.filter((k) => p.tools[k]).flatMap((k) => p.tools[k].squares.map((s) => /* @__PURE__ */ React$1.createElement("i", { key: k + s, className: "slv-cv t-" + k, style: cell(s) }))), p.miss.map((s) => /* @__PURE__ */ React$1.createElement("span", { key: s, className: "slv-mk", style: cell(s) }, /* @__PURE__ */ React$1.createElement("i", { className: "slv-dot is-miss" }))), dots.map((s) => /* @__PURE__ */ React$1.createElement("span", { key: s, className: "slv-mk is-hit", style: cell(s) }, /* @__PURE__ */ React$1.createElement("i", { className: "slv-dot is-hit" + (p.state === "lost" && !p.raised.has(slvWreckOf(s)) ? " is-lost" : "") }))), SLV_WRECKS.map((w, i) => {
-      const up = p.raised.has(i);
-      if (!up && p.state !== "lost") return null;
-      const across = slvRowOf(w[0]) === slvRowOf(w[w.length - 1]);
-      const L = 9 * w.length - 2, vw = across ? L : 7, vh = across ? 7 : L;
-      return /* @__PURE__ */ React$1.createElement(
-        "span",
-        {
-          key: w[0],
-          className: "slv-hull " + (up ? "is-raised" : "is-unfound"),
-          style: { gridColumn: slvGc(slvColOf(w[0])) + " / span " + (across ? w.length : 1), gridRow: slvGr(slvRowOf(w[0])) + " / span " + (across ? 1 : w.length) }
-        },
-        up ? null : /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 " + vw + " " + vh, width: "100%", height: "100%", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("rect", { x: ".3", y: ".3", width: vw - 0.6, height: vh - 0.6, rx: 3.2, fill: "none", stroke: "currentColor", strokeWidth: ".5", strokeDasharray: "1.1 .9" }))
-      );
-    }));
-  };
-  const SlvHaul = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "slv-haul" }, /* @__PURE__ */ React$1.createElement(DS.CountFigure, { n: p.dives, of: SLV_DIVES, cap: "dives" }), /* @__PURE__ */ React$1.createElement(DS.CountFigure, { n: p.raised.size, of: 5, cap: "wrecks" }));
-  const SLV_ST = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "square", strokeLinejoin: "miter" };
-  const ICON = {
-    sonar: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("circle", { cx: "5", cy: "12", r: "1.6", fill: "currentColor" }), /* @__PURE__ */ React$1.createElement("path", { d: "M9 8.5a5 5 0 0 1 0 7M12.5 5.5a9.5 9.5 0 0 1 0 13M16 3a13 13 0 0 1 0 18" })),
-    detector: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("path", { d: "M5 3l7 12" }), /* @__PURE__ */ React$1.createElement("ellipse", { cx: "15", cy: "18", rx: "6", ry: "3" })),
-    net: /* @__PURE__ */ React$1.createElement("path", { d: "M3 4h18l-3 16H6z M8 4l1.5 16 M16 4l-1.5 16 M4 10h16 M5 15h14" })
-  };
-  const SlvKit = ({ p }) => /* @__PURE__ */ React$1.createElement("ul", { className: "slv-kit" }, SLV_ALL.map((k) => {
-    const u = !!p.tools[k];
-    return /* @__PURE__ */ React$1.createElement("li", { key: k, className: "slv-tool t-" + k + (u ? " is-used" : "") }, /* @__PURE__ */ React$1.createElement("span", { className: "slv-bx" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", ...SLV_ST }, ICON[k])), /* @__PURE__ */ React$1.createElement("span", { className: "slv-nm" }, SLV_TOOLS[k], /* @__PURE__ */ React$1.createElement("span", { className: "slv-sr" }, u ? ", used" : ", not used")));
-  }));
-  const SlvSessBody = ({ s }) => {
-    const p = SLV_PLAYS[s.fx];
-    if (!p) return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsSessResult, { s }), s.lines.length > 0 && /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(DS.SessionCard, { r: SLV_RESULT[p.state], className: "slv-card", board: /* @__PURE__ */ React$1.createElement(SlvSea, { p }), rows: [["Haul", /* @__PURE__ */ React$1.createElement(SlvHaul, { p })], ["Kit", /* @__PURE__ */ React$1.createElement(SlvKit, { p })]] }), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
-  };
+  const SLV_PLAYS = Object.fromEntries(Object.entries(SLV_MOVES).map(([fx, moves]) => [fx, DS.SalvageSession.read(moves)]));
+  const SlvSessBody = ({ s }) => /* @__PURE__ */ React$1.createElement(DS.SalvageSession, { s, play: SLV_PLAYS[s.fx] });
   const initGsSalvage = () => {
     GS_SESSION_BODY.salvage = SlvSessBody;
   };
@@ -4841,7 +5114,7 @@
       return /* @__PURE__ */ React$1.createElement("circle", { key: s, cx: g + SVN_R + i * (g + 2 * SVN_R), cy: SVN_H / 2, r: SVN_R });
     })) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("rect", { className: "svn-dash", x: ".3", y: ".3", width: L - 0.6, height: SVN_H - 0.6, rx: SVN_H / 2 - 0.3, strokeDasharray: "1.1 .9" }), p.state === "live" ? null : w.filter((s) => p.hit.has(s)).map((s, i) => /* @__PURE__ */ React$1.createElement("circle", { key: s, cx: 9 * i + SVN_H / 2, cy: SVN_H / 2, r: SVN_R }))));
   };
-  const SvnTools = ({ p }) => /* @__PURE__ */ React$1.createElement("ul", { className: "svn-tools", "aria-hidden": "true" }, SLV_ALL.map((k) => /* @__PURE__ */ React$1.createElement("li", { key: k, className: "slv-tool t-" + k + (p.tools[k] ? " is-used" : "") }, /* @__PURE__ */ React$1.createElement("span", { className: "slv-bx" }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", ...SLV_ST }, ICON[k])))));
+  const SvnTools = ({ p }) => /* @__PURE__ */ React$1.createElement("ul", { className: "svn-tools", "aria-hidden": "true" }, SLV_ALL.map((k) => /* @__PURE__ */ React$1.createElement("li", { key: k, className: "slv-tool t-" + k + (p.tools[k] ? " is-used" : "") }, /* @__PURE__ */ React$1.createElement("span", { className: "slv-bx" }, DS.SalvageSession.toolIcon(k)))));
   const SvnPic = ({ p }) => {
     const raised = SLV_WRECKS.filter((w) => w.every((s) => p.hit.has(s))).length;
     const used = SLV_ALL.filter((k) => p.tools[k]).length;
@@ -5663,23 +5936,23 @@
     const open = ([x, y]) => x >= 0 && y >= 0 && x < 8 && y < 8 && !tried.has(x + "," + y) && !clear.has(x + "," + y);
     const around = ([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]];
     while (log.length < SLV_DIVES && sunk < 5) {
-      let cell2 = null;
-      while (queue.length && !cell2) {
+      let cell = null;
+      while (queue.length && !cell) {
         const q = queue.shift();
-        if (open(q)) cell2 = q;
+        if (open(q)) cell = q;
       }
-      if (!cell2) cell2 = hunt.find(open);
-      const k = cell2[0] + "," + cell2[1];
+      if (!cell) cell = hunt.find(open);
+      const k = cell[0] + "," + cell[1];
       tried.add(k);
       const si = at[k];
       if (si == null) {
-        log.push([cell2, "miss"]);
+        log.push([cell, "miss"]);
         continue;
       }
-      hits[si].push(cell2);
+      hits[si].push(cell);
       if (hits[si].length === ships[si].length) {
         sunk += 1;
-        log.push([cell2, "sunk", ships[si].length]);
+        log.push([cell, "sunk", ships[si].length]);
         queue = [];
         ships[si].forEach(([x, y]) => {
           for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) clear.add(x + dx + "," + (y + dy));
@@ -5688,13 +5961,13 @@
           if (j !== si && h.length && h.length < ships[j].length) h.forEach((c) => queue.push(...around(c)));
         });
       } else {
-        log.push([cell2, "hit"]);
+        log.push([cell, "hit"]);
         const h = hits[si];
         if (h.length >= 2) {
           const xs = h.map((c) => c[0]);
           const ys = h.map((c) => c[1]);
           queue = (h[0][1] === h[1][1] ? [[Math.min(...xs) - 1, h[0][1]], [Math.max(...xs) + 1, h[0][1]]] : [[h[0][0], Math.min(...ys) - 1], [h[0][0], Math.max(...ys) + 1]]).concat(queue);
-        } else queue = around(cell2).concat(queue);
+        } else queue = around(cell).concat(queue);
       }
     }
     return log;
@@ -5704,63 +5977,7 @@
   let dpChT;
   let dpCmToday;
   let dpChL;
-  const CM_PTS = [5, 3, 2, 1];
-  const cmCount = (n) => n + (n === 1 ? " point" : " points");
-  const CM_HOW = { found: "Found", passed: "Passed", lost: "Out of guesses" };
-  const cmPlay = ({ c, m }, live) => {
-    const t = c.map((x, k) => ({ k, items: x.items, link: x.link, shown: 0, state: "waiting", pts: 0, at: 0 }));
-    const pool = [];
-    const lines = [];
-    const open = (k) => {
-      if (!t[k]) return;
-      t[k].state = "open";
-      t[k].shown = 1;
-      lines.push(["Thread " + (k + 1)], ["Item 1", c[k].items[0]]);
-    };
-    const close = (x, how, pts) => {
-      if (x.state === "waiting") lines.push(["Thread " + (x.k + 1)]);
-      x.state = how;
-      x.pts = pts;
-      lines.push(["Connection", c[x.k].link], ["How it fits", c[x.k].fits], [CM_HOW[how], cmCount(pts)]);
-    };
-    const runOut = () => t.forEach((x) => {
-      if (x.state === "open" || x.state === "waiting") close(x, "lost", 0);
-    });
-    open(0);
-    m.forEach(([k, a, right]) => {
-      const x = t[k];
-      if (a === "more") {
-        x.shown += 1;
-        lines.push(["Item " + x.shown, c[k].items[x.shown - 1]]);
-        return;
-      }
-      if (a === "pass") {
-        close(x, "passed", 0);
-        open(k + 1);
-        return;
-      }
-      pool.push({ k, right });
-      const last = pool.length === 5;
-      lines.push(["Guess", a, right ? "Right" : "Wrong"]);
-      if (right) {
-        x.at = x.shown;
-        close(x, "found", CM_PTS[x.shown - 1]);
-        if (last) runOut();
-        else open(k + 1);
-        return;
-      }
-      if (last) {
-        runOut();
-        return;
-      }
-      if (x.shown < 4) {
-        x.shown += 1;
-        lines.push(["Item " + x.shown, c[k].items[x.shown - 1]]);
-      }
-    });
-    const day = t.map((x) => [x.shown, x.pts, ...x.state === "found" ? [] : [x.state]]);
-    return { t, pool, lines, day, live: !!live };
-  };
+  const cmPlay = (play, live) => DS.CommonSession.read({ play, live });
   const CM_SQ = ["🟧", "🟦", "🟪"];
   const cmMarks = (t, k) => (t[2] ? "⬜" : CM_SQ[k]).repeat(t[0]) + "⬛".repeat(4 - t[0]);
   const cmScore = (day) => day.reduce((a, t) => a + t[1], 0);
@@ -8749,7 +8966,6 @@
   const gsHeadDay = (d) => typeof d === "string" ? gsShortDay(d.split(",")[0]).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*/, "$1") : d;
   const gsHeadTitle = (s, ed) => ed ? ed.title || "No. " + ed.n : s.title || (s.number != null ? "No. " + s.number : null);
   const GsSessHead = ({ art, label, title, actions, replay }) => /* @__PURE__ */ React$1.createElement("section", { className: "gs-sess-head" }, /* @__PURE__ */ React$1.createElement(GsCover, { art, fill: true }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-sess-text" }, replay ? /* @__PURE__ */ React$1.createElement("div", { className: "gs-sess-labelrow" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, label), /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "daily" }, "Replay")) : /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, label), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1 gs-sess-title" }, title), actions && /* @__PURE__ */ React$1.createElement("div", { className: "gs-sess-acts" }, actions)));
-  const GsSessResult = ({ s, title }) => /* @__PURE__ */ React$1.createElement("section", { className: "gs-stack-md", style: { justifyItems: "start" } }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec" }, gsOr(s.result)), (s.figures || []).filter((f) => f !== title).length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "gs-figs" }, s.figures.filter((f) => f !== title).map((f, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "gs-fig" }, gsOr(f)))));
   const gsEdMine = (gid) => {
     const c = PZ[gid];
     const ids = (GS_ED_SIDS || {})[gid] || {};
@@ -8807,7 +9023,7 @@
     const title = gsHeadTitle(s, ed);
     const label = gsHeadGame(s) + " · " + gsHeadDay(gsSessDate(s));
     const art = s.art;
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, back, /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(GsSessHead, { art, label, title, replay: !!s.replay, actions: kept ? /* @__PURE__ */ React$1.createElement(GsNeedsPass, { gid: s.gid, text: "This session is kept. Carrying it on comes with the Pass." }) : s.live ? /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.play(s.game, sid) }, "Play") : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, again, text && /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => setShare(true) }, "Share")) }), !Body && /* @__PURE__ */ React$1.createElement(GsSessResult, { s, title }), body, s.credit && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted", style: { overflowWrap: "anywhere", maxWidth: "72ch" } }, GS_BARROW_CREDIT), /* @__PURE__ */ React$1.createElement(GsSharePopup, { open: share, onClose: closeShare, lines: text, linkOnly })));
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, back, /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(GsSessHead, { art, label, title, replay: !!s.replay, actions: kept ? /* @__PURE__ */ React$1.createElement(GsNeedsPass, { gid: s.gid, text: "This session is kept. Carrying it on comes with the Pass." }) : s.live ? /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.play(s.game, sid) }, "Play") : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, again, text && /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => setShare(true) }, "Share")) }), !Body && /* @__PURE__ */ React$1.createElement(DS.SessionResult, { s, title }), body, s.credit && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted", style: { overflowWrap: "anywhere", maxWidth: "72ch" } }, GS_BARROW_CREDIT), /* @__PURE__ */ React$1.createElement(GsSharePopup, { open: share, onClose: closeShare, lines: text, linkOnly })));
   };
   const GsSessionGone = ({ gid }) => {
     const gs = useGs();
@@ -13135,117 +13351,12 @@ How it works
     GS_SESSION_BODY.where = DS.WhereSession;
     GS_NOW.where = WhNow;
   };
-  const chnRead = (s) => {
-    const P = s.play;
-    const last = P.w.length - 1;
-    const w = P.w.map((word, i) => {
-      const end = i === 0 || i === last;
-      return { i, word, state: end ? "end" : "hidden", shown: end ? word.length : 1 };
-    });
-    const g = P.p.map(([guess, k, near], j) => {
-      const x = w[k];
-      let res;
-      if (guess === x.word) {
-        res = "right";
-        x.state = "found";
-      } else {
-        x.shown += 1;
-        res = x.shown >= x.word.length ? "given" : near ? "near" : "wrong";
-        if (res === "given") {
-          x.state = "given";
-          x.shown = x.word.length;
-        }
-      }
-      return { n: j + 1, res };
-    });
-    const r = s.live ? { tone: "live", word: "In progress" } : w.some((x) => x.state === "given") ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
-    return { w, g, r, long: Math.max(...w.map((x) => x.state === "hidden" ? x.shown + 1 : x.word.length)) };
-  };
-  const ChnTiles = ({ x }) => x.state === "hidden" ? /* @__PURE__ */ React$1.createElement("div", { className: "chn-row", role: "img", "aria-label": "Starts " + x.word.slice(0, x.shown) }, x.word.slice(0, x.shown).split("").map((ch, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "wd-t chn-t is-shown", "aria-hidden": "true" }, ch)), /* @__PURE__ */ React$1.createElement("span", { className: "wd-t chn-t is-more", "aria-hidden": "true" })) : /* @__PURE__ */ React$1.createElement("div", { className: "chn-row", role: "img", "aria-label": x.word + (x.state === "given" ? ", given away" : "") }, x.word.split("").map((ch, j) => /* @__PURE__ */ React$1.createElement(
-    "span",
-    {
-      key: j,
-      "aria-hidden": "true",
-      className: "wd-t chn-t is-" + (x.state === "end" ? "end" : x.state === "given" ? "given" : j < x.shown ? "shown" : "found")
-    },
-    ch
-  )));
-  const ChnJoint = () => /* @__PURE__ */ React$1.createElement("div", { className: "chn-joint", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("svg", { width: "16", height: "22", viewBox: "0 0 16 22" }, /* @__PURE__ */ React$1.createElement("rect", { x: "1.5", y: "1.5", width: "8", height: "12", rx: "4" }), /* @__PURE__ */ React$1.createElement("rect", { x: "6.5", y: "8.5", width: "8", height: "12", rx: "4" })));
-  const CHN_W = 16;
-  const CHN_H = 30;
-  const CHN_STEP = CHN_H + 8;
-  const CHN_P = 2 * (CHN_H - CHN_W) + Math.PI * CHN_W;
-  const CHN_GAP = { wrong: 14, near: 6, given: 8 };
-  const chnDash = (res) => res === "right" ? void 0 : res === "given" ? CHN_P / 2 - CHN_GAP.given + " " + CHN_GAP.given : CHN_P - CHN_GAP[res] + " " + CHN_GAP[res];
-  const chnOffset = (res, across) => res === "right" ? void 0 : CHN_P - CHN_GAP[res] / 2 - (across ? (CHN_H - CHN_W) / 2 : Math.PI * CHN_W / 4 + (CHN_H - CHN_W) / 2);
-  const ChnLoop = ({ res, x, y, across }) => /* @__PURE__ */ React$1.createElement(
-    "rect",
-    {
-      x,
-      y,
-      width: across ? CHN_H : CHN_W,
-      height: across ? CHN_W : CHN_H,
-      rx: CHN_W / 2,
-      className: "chn-loop is-" + res,
-      strokeDasharray: chnDash(res),
-      strokeDashoffset: chnOffset(res, across)
-    }
-  );
-  const ChnChain = ({ g, across }) => {
-    const len = 8 + (g.length - 1) * CHN_STEP + CHN_H;
-    return across ? /* @__PURE__ */ React$1.createElement("svg", { className: "chn-chain is-across", width: len, height: "46", viewBox: "0 0 " + len + " 46", style: { "--cw": len, "--ch": 46 }, "aria-hidden": "true" }, g.slice(1).map((t, i) => /* @__PURE__ */ React$1.createElement("line", { key: "b" + i, className: "chn-bar", x1: 4 + i * CHN_STEP + CHN_H, y1: 4 + CHN_W / 2, x2: 4 + (i + 1) * CHN_STEP, y2: 4 + CHN_W / 2 })), g.map((t, i) => /* @__PURE__ */ React$1.createElement(ChnLoop, { key: i, res: t.res, across: true, x: 4 + i * CHN_STEP, y: 4 })), g.map((t, i) => /* @__PURE__ */ React$1.createElement("text", { key: "n" + i, x: 4 + i * CHN_STEP + CHN_H / 2, y: "42", textAnchor: "middle" }, t.n))) : /* @__PURE__ */ React$1.createElement("svg", { className: "chn-chain is-down", width: "56", height: len, viewBox: "0 0 56 " + len, style: { "--cw": 56, "--ch": len }, "aria-hidden": "true" }, g.slice(1).map((t, i) => /* @__PURE__ */ React$1.createElement("line", { key: "b" + i, className: "chn-bar", x1: 32 + CHN_W / 2, y1: 4 + i * CHN_STEP + CHN_H, x2: 32 + CHN_W / 2, y2: 4 + (i + 1) * CHN_STEP })), g.map((t, i) => /* @__PURE__ */ React$1.createElement(ChnLoop, { key: i, res: t.res, x: 32, y: 4 + i * CHN_STEP })), g.map((t, i) => /* @__PURE__ */ React$1.createElement("text", { key: "n" + i, x: "20", y: 4 + i * CHN_STEP + CHN_H / 2 + 4, textAnchor: "end" }, t.n)));
-  };
-  const CHN_KINDS = [["right", "Right"], ["wrong", "Wrong"], ["near", "Near miss"], ["given", "Given away"]];
-  const ChnGuesses = ({ g }) => {
-    const kinds = CHN_KINDS.map(([k, label]) => [k, label, g.filter((t) => t.res === k).length]).filter((x) => x[2] > 0);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "chn-guesses", role: "img", "aria-label": g.length + (g.length === 1 ? " guess: " : " guesses: ") + kinds.map((x) => x[2] + " " + x[1].toLowerCase()).join(", ") }, /* @__PURE__ */ React$1.createElement(ChnChain, { g, across: true }), /* @__PURE__ */ React$1.createElement(ChnChain, { g }), /* @__PURE__ */ React$1.createElement("ul", { className: "chn-key", "aria-hidden": "true" }, kinds.map(([k, label, n]) => /* @__PURE__ */ React$1.createElement("li", { key: k }, /* @__PURE__ */ React$1.createElement("svg", { width: "12", height: "20", viewBox: "0 0 20 34" }, /* @__PURE__ */ React$1.createElement(ChnLoop, { res: k, x: 2, y: 2 })), label, " ", /* @__PURE__ */ React$1.createElement("b", null, n)))));
-  };
-  const ChnSessBody = ({ s }) => {
-    if (!s.play) return s.lines.length ? /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }) : null;
-    const p = chnRead(s);
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      DS.SessionCard,
-      {
-        r: p.r,
-        className: "chn-card",
-        style: { "--chn-n": p.long, "--chn-rows": p.w.length },
-        board: /* @__PURE__ */ React$1.createElement("div", { className: "chn-board" }, p.w.map((x, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: i }, /* @__PURE__ */ React$1.createElement(ChnTiles, { x }), i < p.w.length - 1 && /* @__PURE__ */ React$1.createElement(ChnJoint, null)))),
-        rows: [["Guesses", /* @__PURE__ */ React$1.createElement(ChnGuesses, { g: p.g })]]
-      }
-    ), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
-  };
   const initGsChain = () => {
-    GS_SESSION_BODY.chain = ChnSessBody;
+    GS_SESSION_BODY.chain = DS.ChainSession;
   };
-  const cmClosed = (x) => x.state === "found" || x.state === "passed" || x.state === "lost";
-  const cmItem = (x, i) => i < x.shown ? "seen" : cmClosed(x) ? "unseen" : "hidden";
-  const cmTotal = (p) => p.t.reduce((a, x) => a + x.pts, 0);
-  const cmPoolLabel = (p) => p.pool.length + " of 5 guesses used" + (p.pool.length ? ": " + p.pool.map((g) => "thread " + (g.k + 1) + (g.right ? " right" : " wrong")).join(", ") : "");
-  const CmPool = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "cm-pool", role: "img", "aria-label": cmPoolLabel(p) }, [0, 1, 2, 3, 4].map((j) => {
-    const g = p.pool[j];
-    return /* @__PURE__ */ React$1.createElement("span", { key: j, "aria-hidden": "true", className: "cm-q " + (g ? g.right ? "is-right th-" + g.k : "is-wrong" : "is-spare") }, g ? g.right ? "✓" : "×" : "");
-  }));
-  const CmRow = ({ x }) => /* @__PURE__ */ React$1.createElement("div", { className: "cm-row is-" + x.state + " th-" + x.k }, /* @__PURE__ */ React$1.createElement("div", { className: "cm-tiles" }, [0, 1, 2, 3].map((i) => {
-    const st = cmItem(x, i);
-    return /* @__PURE__ */ React$1.createElement("span", { key: i, className: "cm-t is-" + st }, st === "hidden" ? "" : x.items[i]);
-  })), /* @__PURE__ */ React$1.createElement("span", { className: "cm-pts" }, cmClosed(x) ? x.pts : ""), cmClosed(x) && /* @__PURE__ */ React$1.createElement("p", { className: "cm-conn" }, /* @__PURE__ */ React$1.createElement("b", null, x.link)));
-  const CmScore = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "cm-score", role: "img", "aria-label": cmTotal(p) + " of 15 points" }, /* @__PURE__ */ React$1.createElement("b", { "aria-hidden": "true" }, cmTotal(p)), /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, "/ 15"));
-  const CmSessBody = ({ s }) => {
-    if (!s.play) return s.lines.length ? /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }) : null;
-    const p = cmPlay(s.play, s.live);
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(
-      DS.SessionCard,
-      {
-        r: s.live ? { tone: "live", word: "In progress" } : { tone: "ok", word: "Completed" },
-        className: "cm-card",
-        board: /* @__PURE__ */ React$1.createElement("div", { className: "cm-board" }, p.t.map((x) => /* @__PURE__ */ React$1.createElement(CmRow, { key: x.k, x }))),
-        rows: [["Score", /* @__PURE__ */ React$1.createElement(CmScore, { p })], ["Guesses", /* @__PURE__ */ React$1.createElement(CmPool, { p })]]
-      }
-    ), /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }));
-  };
-  const CmMini = ({ x }) => /* @__PURE__ */ React$1.createElement("div", { className: "cmn-row is-" + x.state + " th-" + x.k, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("span", { className: "cmn-tiles" }, [0, 1, 2, 3].map((i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "cmn-t is-" + cmItem(x, i) }))), /* @__PURE__ */ React$1.createElement("span", { className: "cmn-pts" }, cmClosed(x) ? x.pts : ""));
+  const CmMini = ({ x }) => /* @__PURE__ */ React$1.createElement("div", { className: "cmn-row is-" + x.state + " th-" + x.k, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("span", { className: "cmn-tiles" }, [0, 1, 2, 3].map((i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "cmn-t is-" + DS.CommonSession.item(x, i) }))), /* @__PURE__ */ React$1.createElement("span", { className: "cmn-pts" }, DS.CommonSession.closed(x) ? x.pts : ""));
   const cmBoardLabel = (p) => p.t.map((x) => "thread " + (x.k + 1) + ": " + (x.state === "found" ? "named, " + x.pts + (x.pts === 1 ? " point" : " points") : x.state === "passed" ? "passed" : x.state === "lost" ? "out of guesses" : x.state === "open" ? "open" : "not reached")).join("; ");
-  const CmNowPic = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "cmn-pic" }, /* @__PURE__ */ React$1.createElement("div", { className: "cmn-board", role: "img", "aria-label": cmBoardLabel(p) }, p.t.map((x) => /* @__PURE__ */ React$1.createElement(CmMini, { key: x.k, x }))), /* @__PURE__ */ React$1.createElement("div", { className: "cmn-sum" }, /* @__PURE__ */ React$1.createElement("div", { className: "cmn-score", role: "img", "aria-label": cmTotal(p) + " of 15 points" }, /* @__PURE__ */ React$1.createElement("b", { "aria-hidden": "true" }, cmTotal(p)), /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, "/ 15")), /* @__PURE__ */ React$1.createElement(CmPool, { p })));
+  const CmNowPic = ({ p }) => /* @__PURE__ */ React$1.createElement("div", { className: "cmn-pic" }, /* @__PURE__ */ React$1.createElement("div", { className: "cmn-board", role: "img", "aria-label": cmBoardLabel(p) }, p.t.map((x) => /* @__PURE__ */ React$1.createElement(CmMini, { key: x.k, x }))), /* @__PURE__ */ React$1.createElement("div", { className: "cmn-sum" }, /* @__PURE__ */ React$1.createElement("div", { className: "cmn-score", role: "img", "aria-label": DS.CommonSession.total(p) + " of 15 points" }, /* @__PURE__ */ React$1.createElement("b", { "aria-hidden": "true" }, DS.CommonSession.total(p)), /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, "/ 15")), /* @__PURE__ */ React$1.createElement(DS.CommonPool, { p })));
   const cmFresh = (play) => {
     const p = cmPlay({ c: play.c, m: [] }, true);
     return { ...p, t: p.t.map((x) => ({ ...x, shown: 0, state: "waiting" })) };
@@ -13263,7 +13374,7 @@ How it works
     return /* @__PURE__ */ React$1.createElement(LbNowCard, { gid: "common", title, result: CM_NOW_RESULT[done ? "done" : "live"], open: () => gs.go("session", { id: sid }), next: c.next, className: "cmn" }, /* @__PURE__ */ React$1.createElement(CmNowPic, { p: cmPlay(s.play, !done) }));
   };
   const initGsCommon = () => {
-    GS_SESSION_BODY.common = CmSessBody;
+    GS_SESSION_BODY.common = DS.CommonSession;
     GS_NOW.common = CmNow;
   };
   const { useState, useEffect, useRef } = React$1;

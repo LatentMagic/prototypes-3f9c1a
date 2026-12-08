@@ -1,0 +1,6 @@
+/* SessionResult (session-result.jsx): the result and its figures. Moved from canon's gs-session-history.css (.gs-figs, .gs-fig), gs-shell.css
+   (.gs-stack-md, as the part set it) and gs-game.css (.gs-gap), renamed with the part. */
+.sr-stack { display: grid; gap: 16px; align-content: start; justify-items: start; }
+.sr-gap { color: var(--muted); font-weight: 400; }
+.sr-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); width: 100%; max-width: 400px; }
+.sr-fig { display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; min-height: 32px; padding: 4px 12px; font-size: 14px; line-height: 1.3; border: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"AccuseNotebook","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseBoard","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseCulprit","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseHints","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseSession","sourcePath":"components/session/accuse.jsx"},{"name":"GuessRow","sourcePath":"components/session/guess.jsx"},{"name":"GuessHint","sourcePath":"components/session/guess.jsx"},{"name":"GuessBoard","sourcePath":"components/session/guess.jsx"},{"name":"GuessRing","sourcePath":"components/session/guess.jsx"},{"name":"GuessPlaces","sourcePath":"components/session/guess.jsx"},{"name":"GuessAnswer","sourcePath":"components/session/guess.jsx"},{"name":"GuessSession","sourcePath":"components/session/guess.jsx"},{"name":"CountFigure","sourcePath":"components/session/shared/count-figure.jsx"},{"name":"SessionCard","sourcePath":"components/session/shared/session-card.jsx"},{"name":"SessionMoves","sourcePath":"components/session/shared/session-moves.jsx"},{"name":"SheetFold","sourcePath":"components/session/shared/sheet-fold.jsx"},{"name":"WhereLog","sourcePath":"components/session/where.jsx"},{"name":"WhereGlobe","sourcePath":"components/session/where.jsx"},{"name":"WhereChart","sourcePath":"components/session/where.jsx"},{"name":"WhereSession","sourcePath":"components/session/where.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/session/accuse.jsx":"156f39dd9b6e","components/session/guess.jsx":"040bf7a621b8","components/session/shared/count-figure.jsx":"677d02dab80c","components/session/shared/session-card.jsx":"04b0974bf414","components/session/shared/session-moves.jsx":"4c1ba2b3a7f0","components/session/shared/sheet-fold.jsx":"34325d756cb5","components/session/where.jsx":"34619f72fe7c","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"MCPGameStoreDesignSystem_ef1abd","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"ButtonPair","sourcePath":"components/actions/Button.jsx"},{"name":"TextLink","sourcePath":"components/actions/TextLink.jsx"},{"name":"ChoiceButtons","sourcePath":"components/chat/ChoiceButtons.jsx"},{"name":"ClueCards","sourcePath":"components/chat/ClueCards.jsx"},{"name":"ConfirmCard","sourcePath":"components/chat/ConfirmCard.jsx"},{"name":"EntityCards","sourcePath":"components/chat/EntityCards.jsx"},{"name":"FactRows","sourcePath":"components/chat/FactRows.jsx"},{"name":"MenuRows","sourcePath":"components/chat/MenuRows.jsx"},{"name":"NavButtons","sourcePath":"components/chat/NavButtons.jsx"},{"name":"Picture","sourcePath":"components/chat/Picture.jsx"},{"name":"ResultCard","sourcePath":"components/chat/ResultCard.jsx"},{"name":"RollLine","sourcePath":"components/chat/RollLine.jsx"},{"name":"StatRow","sourcePath":"components/chat/StatRow.jsx"},{"name":"StatusTag","sourcePath":"components/chat/StatusTag.jsx"},{"name":"TileGrid","sourcePath":"components/chat/TileGrid.jsx"},{"name":"Track","sourcePath":"components/chat/Track.jsx"},{"name":"WordBoard","sourcePath":"components/chat/WordBoard.jsx"},{"name":"DelveDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveUseDie","sourcePath":"components/delve/DelveDie.jsx"},{"name":"DelveFoeDie","sourcePath":"components/delve/DelveFoeDie.jsx"},{"name":"Loader","sourcePath":"components/feedback/Loader.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"StatusMessage","sourcePath":"components/feedback/StatusMessage.jsx"},{"name":"TIME_CHIPS","sourcePath":"components/feedback/Tag.jsx"},{"name":"Tag","sourcePath":"components/feedback/Tag.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"TextField","sourcePath":"components/forms/TextField.jsx"},{"name":"SearchField","sourcePath":"components/forms/TextField.jsx"},{"name":"ToolCall","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatPicture","sourcePath":"components/media/ChatPicture.jsx"},{"name":"ChatSide","sourcePath":"components/media/ChatSide.jsx"},{"name":"Cover","sourcePath":"components/media/Cover.jsx"},{"name":"GameArt","sourcePath":"components/media/GameArt.jsx"},{"name":"ICON_NAMES","sourcePath":"components/media/Icon.jsx"},{"name":"Icon","sourcePath":"components/media/Icon.jsx"},{"name":"ChatPlayback","sourcePath":"components/media/playback/ChatPlayback.jsx"},{"name":"SpeechBubble","sourcePath":"components/media/SpeechBubble.jsx"},{"name":"AccuseNotebook","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseBoard","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseCulprit","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseHints","sourcePath":"components/session/accuse.jsx"},{"name":"AccuseSession","sourcePath":"components/session/accuse.jsx"},{"name":"ChainTiles","sourcePath":"components/session/chain.jsx"},{"name":"ChainJoint","sourcePath":"components/session/chain.jsx"},{"name":"ChainLink","sourcePath":"components/session/chain.jsx"},{"name":"ChainGuesses","sourcePath":"components/session/chain.jsx"},{"name":"ChainSession","sourcePath":"components/session/chain.jsx"},{"name":"CommonPool","sourcePath":"components/session/common.jsx"},{"name":"CommonRow","sourcePath":"components/session/common.jsx"},{"name":"CommonScore","sourcePath":"components/session/common.jsx"},{"name":"CommonSession","sourcePath":"components/session/common.jsx"},{"name":"GuessRow","sourcePath":"components/session/guess.jsx"},{"name":"GuessHint","sourcePath":"components/session/guess.jsx"},{"name":"GuessBoard","sourcePath":"components/session/guess.jsx"},{"name":"GuessRing","sourcePath":"components/session/guess.jsx"},{"name":"GuessPlaces","sourcePath":"components/session/guess.jsx"},{"name":"GuessAnswer","sourcePath":"components/session/guess.jsx"},{"name":"GuessSession","sourcePath":"components/session/guess.jsx"},{"name":"SalvageClue","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageSea","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageHaul","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageKit","sourcePath":"components/session/salvage.jsx"},{"name":"SalvageSession","sourcePath":"components/session/salvage.jsx"},{"name":"CountFigure","sourcePath":"components/session/shared/count-figure.jsx"},{"name":"SessionCard","sourcePath":"components/session/shared/session-card.jsx"},{"name":"SessionMoves","sourcePath":"components/session/shared/session-moves.jsx"},{"name":"SessionResult","sourcePath":"components/session/shared/session-result.jsx"},{"name":"SheetFold","sourcePath":"components/session/shared/sheet-fold.jsx"},{"name":"WhereLog","sourcePath":"components/session/where.jsx"},{"name":"WhereGlobe","sourcePath":"components/session/where.jsx"},{"name":"WhereChart","sourcePath":"components/session/where.jsx"},{"name":"WhereSession","sourcePath":"components/session/where.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Heading","sourcePath":"components/surfaces/Card.jsx"},{"name":"CardRow","sourcePath":"components/surfaces/CardRow.jsx"},{"name":"Disclosure","sourcePath":"components/surfaces/Disclosure.jsx"},{"name":"FormCard","sourcePath":"components/surfaces/FormCard.jsx"},{"name":"GameCard","sourcePath":"components/surfaces/GameCard.jsx"},{"name":"GamePick","sourcePath":"components/surfaces/GamePick.jsx"},{"name":"GameTile","sourcePath":"components/surfaces/GameTile.jsx"},{"name":"RowList","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"ListRow","sourcePath":"components/surfaces/ListRow.jsx"},{"name":"Menu","sourcePath":"components/surfaces/Menu.jsx"},{"name":"MoveList","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"MoveRow","sourcePath":"components/surfaces/MoveRow.jsx"},{"name":"NeedsPass","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"NotchPicker","sourcePath":"components/surfaces/NotchPicker.jsx"},{"name":"PageGrid","sourcePath":"components/surfaces/PageGrid.jsx"},{"name":"Popup","sourcePath":"components/surfaces/Popup.jsx"},{"name":"SoonCard","sourcePath":"components/surfaces/SoonCard.jsx"},{"name":"StepCard","sourcePath":"components/surfaces/StepCard.jsx"},{"name":"StepCards","sourcePath":"components/surfaces/StepCard.jsx"}],"sourceHashes":{"components/actions/Button.jsx":"afd1c61a7153","components/actions/TextLink.jsx":"c27d39f10f18","components/chat/chat-press.js":"90ce6ed8e95a","components/chat/ChoiceButtons.jsx":"ef1432be3495","components/chat/ClueCards.jsx":"e7815cacb6fc","components/chat/ConfirmCard.jsx":"ed2c0356d5eb","components/chat/EntityCards.jsx":"c1dac12da45d","components/chat/FactRows.jsx":"9407326d8b7e","components/chat/MenuRows.jsx":"38eb18d06fe3","components/chat/NavButtons.jsx":"805ce76faf8d","components/chat/Picture.jsx":"31afa04b168f","components/chat/ResultCard.jsx":"a466c8c49d2f","components/chat/RollLine.jsx":"6729394a122f","components/chat/StatRow.jsx":"0486006e5409","components/chat/StatusTag.jsx":"24ff23fd885b","components/chat/TileGrid.jsx":"efa644681b48","components/chat/Track.jsx":"52e742e598c4","components/chat/WordBoard.jsx":"ba79db7b917b","components/delve/DelveDie.jsx":"a250c1d0235f","components/delve/DelveFoeDie.jsx":"0d3c5d72af5f","components/feedback/Loader.jsx":"c73ab4148abc","components/feedback/ProgressBar.jsx":"4c208225b868","components/feedback/StatusMessage.jsx":"d26f3a1fef7e","components/feedback/Tag.jsx":"777e144e3413","components/forms/Checkbox.jsx":"855feb3266b9","components/forms/TextField.jsx":"b114099835d3","components/media/ChatPicture.jsx":"491393547d3c","components/media/ChatSide.jsx":"fd8bf1c7b6a6","components/media/Cover.jsx":"b407bbdd73fb","components/media/GameArt.jsx":"80ec58299013","components/media/Icon.jsx":"e68d83fa9c6e","components/media/playback/ChatPlayback.jsx":"ad562df31714","components/media/SpeechBubble.jsx":"a60ec8a69f64","components/press.js":"4f94d27dbfac","components/session/accuse.jsx":"156f39dd9b6e","components/session/chain.jsx":"bbc7045b7f45","components/session/common.jsx":"a2e6f4239e01","components/session/guess.jsx":"040bf7a621b8","components/session/salvage.jsx":"580bc3ddeac2","components/session/shared/count-figure.jsx":"677d02dab80c","components/session/shared/session-card.jsx":"04b0974bf414","components/session/shared/session-moves.jsx":"4c1ba2b3a7f0","components/session/shared/session-result.jsx":"47a6f1cb0223","components/session/shared/sheet-fold.jsx":"34325d756cb5","components/session/where.jsx":"34619f72fe7c","components/surfaces/Card.jsx":"5866138b458a","components/surfaces/CardRow.jsx":"24ef2b94c3fb","components/surfaces/Disclosure.jsx":"e56f91fb306d","components/surfaces/FormCard.jsx":"8e545dcfdcb5","components/surfaces/game-mark.jsx":"c8c47394b3b0","components/surfaces/GameCard.jsx":"e81a49b9177d","components/surfaces/GamePick.jsx":"cf90bfffa50e","components/surfaces/GameTile.jsx":"43daa3a9d3c2","components/surfaces/ListRow.jsx":"481caf68f13a","components/surfaces/Menu.jsx":"79e87747cff5","components/surfaces/MoveRow.jsx":"e4381c4a915a","components/surfaces/NeedsPass.jsx":"2f0af79b834e","components/surfaces/NotchPicker.jsx":"ce095ab251f1","components/surfaces/PageGrid.jsx":"276b99e364b1","components/surfaces/Popup.jsx":"3bbc1c076279","components/surfaces/SoonCard.jsx":"f4eebe3c025b","components/surfaces/StepCard.jsx":"5eb80b340a2d"},"inlinedExternals":[],"unexposedExports":[{"name":"cbFold","sourcePath":"components/chat/chat-press.js"},{"name":"cbPress","sourcePath":"components/chat/chat-press.js"},{"name":"cbRich","sourcePath":"components/chat/chat-press.js"},{"name":"chatParas","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPart","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatPlain","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatReply","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRich","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRichWords","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatRuns","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatShell","sourcePath":"components/media/ChatPicture.jsx"},{"name":"chatTurn","sourcePath":"components/media/ChatPicture.jsx"},{"name":"gameMark","sourcePath":"components/surfaces/game-mark.jsx"},{"name":"needsPassCopy","sourcePath":"components/surfaces/NeedsPass.jsx"},{"name":"useChatScroll","sourcePath":"components/media/ChatPicture.jsx"},{"name":"usePress","sourcePath":"components/press.js"}]} */
 (function(React2) {
   "use strict";
   function usePress() {
@@ -1000,6 +1000,224 @@
       }
     }
   };
+  const chnRead = (s) => {
+    const P = s.play;
+    const last = P.w.length - 1;
+    const w = P.w.map((word, i) => {
+      const end = i === 0 || i === last;
+      return { i, word, state: end ? "end" : "hidden", shown: end ? word.length : 1 };
+    });
+    const g = P.p.map(([guess, k, near], j) => {
+      const x = w[k];
+      let res;
+      if (guess === x.word) {
+        res = "right";
+        x.state = "found";
+      } else {
+        x.shown += 1;
+        res = x.shown >= x.word.length ? "given" : near ? "near" : "wrong";
+        if (res === "given") {
+          x.state = "given";
+          x.shown = x.word.length;
+        }
+      }
+      return { n: j + 1, res };
+    });
+    const r = s.live ? { tone: "live", word: "In progress" } : w.some((x) => x.state === "given") ? { tone: "bad", word: "Failed" } : { tone: "ok", word: "Solved" };
+    return { w, g, r, long: Math.max(...w.map((x) => x.state === "hidden" ? x.shown + 1 : x.word.length)) };
+  };
+  const ChainTiles = ({ x }) => x.state === "hidden" ? /* @__PURE__ */ React2.createElement("div", { className: "chn-row", role: "img", "aria-label": "Starts " + x.word.slice(0, x.shown) }, x.word.slice(0, x.shown).split("").map((ch, j) => /* @__PURE__ */ React2.createElement("span", { key: j, className: "wd-t chn-t is-shown", "aria-hidden": "true" }, ch)), /* @__PURE__ */ React2.createElement("span", { className: "wd-t chn-t is-more", "aria-hidden": "true" })) : /* @__PURE__ */ React2.createElement("div", { className: "chn-row", role: "img", "aria-label": x.word + (x.state === "given" ? ", given away" : "") }, x.word.split("").map((ch, j) => /* @__PURE__ */ React2.createElement(
+    "span",
+    {
+      key: j,
+      "aria-hidden": "true",
+      className: "wd-t chn-t is-" + (x.state === "end" ? "end" : x.state === "given" ? "given" : j < x.shown ? "shown" : "found")
+    },
+    ch
+  )));
+  const ChainJoint = () => /* @__PURE__ */ React2.createElement("div", { className: "chn-joint", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("svg", { width: "16", height: "22", viewBox: "0 0 16 22" }, /* @__PURE__ */ React2.createElement("rect", { x: "1.5", y: "1.5", width: "8", height: "12", rx: "4" }), /* @__PURE__ */ React2.createElement("rect", { x: "6.5", y: "8.5", width: "8", height: "12", rx: "4" })));
+  const CHN_W = 16;
+  const CHN_H = 30;
+  const CHN_STEP = CHN_H + 8;
+  const CHN_P = 2 * (CHN_H - CHN_W) + Math.PI * CHN_W;
+  const CHN_GAP = { wrong: 14, near: 6, given: 8 };
+  const chnDash = (res) => res === "right" ? void 0 : res === "given" ? CHN_P / 2 - CHN_GAP.given + " " + CHN_GAP.given : CHN_P - CHN_GAP[res] + " " + CHN_GAP[res];
+  const chnOffset = (res, across) => res === "right" ? void 0 : CHN_P - CHN_GAP[res] / 2 - (across ? (CHN_H - CHN_W) / 2 : Math.PI * CHN_W / 4 + (CHN_H - CHN_W) / 2);
+  const ChnLoop = ({ res, x, y, across }) => /* @__PURE__ */ React2.createElement(
+    "rect",
+    {
+      x,
+      y,
+      width: across ? CHN_H : CHN_W,
+      height: across ? CHN_W : CHN_H,
+      rx: CHN_W / 2,
+      className: "chn-loop is-" + res,
+      strokeDasharray: chnDash(res),
+      strokeDashoffset: chnOffset(res, across)
+    }
+  );
+  const ChainLink = ({ g, across }) => {
+    const len = 8 + (g.length - 1) * CHN_STEP + CHN_H;
+    return across ? /* @__PURE__ */ React2.createElement("svg", { className: "chn-chain is-across", width: len, height: "46", viewBox: "0 0 " + len + " 46", style: { "--cw": len, "--ch": 46 }, "aria-hidden": "true" }, g.slice(1).map((t, i) => /* @__PURE__ */ React2.createElement("line", { key: "b" + i, className: "chn-bar", x1: 4 + i * CHN_STEP + CHN_H, y1: 4 + CHN_W / 2, x2: 4 + (i + 1) * CHN_STEP, y2: 4 + CHN_W / 2 })), g.map((t, i) => /* @__PURE__ */ React2.createElement(ChnLoop, { key: i, res: t.res, across: true, x: 4 + i * CHN_STEP, y: 4 })), g.map((t, i) => /* @__PURE__ */ React2.createElement("text", { key: "n" + i, x: 4 + i * CHN_STEP + CHN_H / 2, y: "42", textAnchor: "middle" }, t.n))) : /* @__PURE__ */ React2.createElement("svg", { className: "chn-chain is-down", width: "56", height: len, viewBox: "0 0 56 " + len, style: { "--cw": 56, "--ch": len }, "aria-hidden": "true" }, g.slice(1).map((t, i) => /* @__PURE__ */ React2.createElement("line", { key: "b" + i, className: "chn-bar", x1: 32 + CHN_W / 2, y1: 4 + i * CHN_STEP + CHN_H, x2: 32 + CHN_W / 2, y2: 4 + (i + 1) * CHN_STEP })), g.map((t, i) => /* @__PURE__ */ React2.createElement(ChnLoop, { key: i, res: t.res, x: 32, y: 4 + i * CHN_STEP })), g.map((t, i) => /* @__PURE__ */ React2.createElement("text", { key: "n" + i, x: "20", y: 4 + i * CHN_STEP + CHN_H / 2 + 4, textAnchor: "end" }, t.n)));
+  };
+  const CHN_KINDS = [["right", "Right"], ["wrong", "Wrong"], ["near", "Near miss"], ["given", "Given away"]];
+  const ChainGuesses = ({ g }) => {
+    const kinds = CHN_KINDS.map(([k, label]) => [k, label, g.filter((t) => t.res === k).length]).filter((x) => x[2] > 0);
+    return /* @__PURE__ */ React2.createElement("div", { className: "chn-guesses", role: "img", "aria-label": g.length + (g.length === 1 ? " guess: " : " guesses: ") + kinds.map((x) => x[2] + " " + x[1].toLowerCase()).join(", ") }, /* @__PURE__ */ React2.createElement(ChainLink, { g, across: true }), /* @__PURE__ */ React2.createElement(ChainLink, { g }), /* @__PURE__ */ React2.createElement("ul", { className: "chn-key", "aria-hidden": "true" }, kinds.map(([k, label, n]) => /* @__PURE__ */ React2.createElement("li", { key: k }, /* @__PURE__ */ React2.createElement("svg", { width: "12", height: "20", viewBox: "0 0 20 34" }, /* @__PURE__ */ React2.createElement(ChnLoop, { res: k, x: 2, y: 2 })), label, " ", /* @__PURE__ */ React2.createElement("b", null, n)))));
+  };
+  const ChainSession = ({ s }) => {
+    if (!s.play) return s.lines.length ? /* @__PURE__ */ React2.createElement(SessionMoves, { s }) : null;
+    const p = chnRead(s);
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+      SessionCard,
+      {
+        r: p.r,
+        className: "chn-card",
+        style: { "--chn-n": p.long, "--chn-rows": p.w.length },
+        board: /* @__PURE__ */ React2.createElement("div", { className: "chn-board" }, p.w.map((x, i) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: i }, /* @__PURE__ */ React2.createElement(ChainTiles, { x }), i < p.w.length - 1 && /* @__PURE__ */ React2.createElement(ChainJoint, null)))),
+        rows: [["Guesses", /* @__PURE__ */ React2.createElement(ChainGuesses, { g: p.g })]]
+      }
+    ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+  };
+  ChainSession.read = chnRead;
+  ChainSession.sample = {
+    kind: "puzzle",
+    gid: "chain",
+    game: "Chain",
+    art: "chain",
+    number: 21,
+    date: "Tuesday 6 October",
+    play: { w: ["SNOW", "BALL", "ROOM", "SERVICE", "STATION", "WAGON"], p: [["BALL", 1], ["RACE", 2], ["ROOM", 2], ["STATION", 4], ["SUITE", 3], ["SERVICE", 3]] },
+    result: "Solved, 2 wrong guesses",
+    figures: ["6 words", "2 wrong guesses"],
+    share: "Solved, 2 wrong guesses",
+    shareLines: ["Chain No. 21 · solved · 2 wrong guesses", "●—●—◐—◐—●—●"],
+    lines: [
+      ["Ends", "SNOW to WAGON", "Six words in all"],
+      ["Guess 1", "BALL", "Word 2", "Right"],
+      ["Guess 2", "RACE", "Word 3", "Wrong", "Now shows RO"],
+      ["Guess 3", "ROOM", "Word 3", "Right"],
+      ["Guess 4", "STATION", "Word 5", "Right"],
+      ["Guess 5", "SUITE", "Word 4", "Wrong", "Now shows SE"],
+      ["Guess 6", "SERVICE", "Word 4", "Right"]
+    ]
+  };
+  const CM_PTS = [5, 3, 2, 1];
+  const cmCount = (n) => n + (n === 1 ? " point" : " points");
+  const CM_HOW = { found: "Found", passed: "Passed", lost: "Out of guesses" };
+  const cmPlay = ({ c, m }, live) => {
+    const t = c.map((x, k) => ({ k, items: x.items, link: x.link, shown: 0, state: "waiting", pts: 0, at: 0 }));
+    const pool = [];
+    const lines = [];
+    const open = (k) => {
+      if (!t[k]) return;
+      t[k].state = "open";
+      t[k].shown = 1;
+      lines.push(["Thread " + (k + 1)], ["Item 1", c[k].items[0]]);
+    };
+    const close = (x, how, pts) => {
+      if (x.state === "waiting") lines.push(["Thread " + (x.k + 1)]);
+      x.state = how;
+      x.pts = pts;
+      lines.push(["Connection", c[x.k].link], ["How it fits", c[x.k].fits], [CM_HOW[how], cmCount(pts)]);
+    };
+    const runOut = () => t.forEach((x) => {
+      if (x.state === "open" || x.state === "waiting") close(x, "lost", 0);
+    });
+    open(0);
+    m.forEach(([k, a, right]) => {
+      const x = t[k];
+      if (a === "more") {
+        x.shown += 1;
+        lines.push(["Item " + x.shown, c[k].items[x.shown - 1]]);
+        return;
+      }
+      if (a === "pass") {
+        close(x, "passed", 0);
+        open(k + 1);
+        return;
+      }
+      pool.push({ k, right });
+      const last = pool.length === 5;
+      lines.push(["Guess", a, right ? "Right" : "Wrong"]);
+      if (right) {
+        x.at = x.shown;
+        close(x, "found", CM_PTS[x.shown - 1]);
+        if (last) runOut();
+        else open(k + 1);
+        return;
+      }
+      if (last) {
+        runOut();
+        return;
+      }
+      if (x.shown < 4) {
+        x.shown += 1;
+        lines.push(["Item " + x.shown, c[k].items[x.shown - 1]]);
+      }
+    });
+    const day = t.map((x) => [x.shown, x.pts, ...x.state === "found" ? [] : [x.state]]);
+    return { t, pool, lines, day, live: !!live };
+  };
+  const cmClosed = (x) => x.state === "found" || x.state === "passed" || x.state === "lost";
+  const cmItem = (x, i) => i < x.shown ? "seen" : cmClosed(x) ? "unseen" : "hidden";
+  const cmTotal = (p) => p.t.reduce((a, x) => a + x.pts, 0);
+  const cmPoolLabel = (p) => p.pool.length + " of 5 guesses used" + (p.pool.length ? ": " + p.pool.map((g) => "thread " + (g.k + 1) + (g.right ? " right" : " wrong")).join(", ") : "");
+  const CommonPool = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "cm-pool", role: "img", "aria-label": cmPoolLabel(p) }, [0, 1, 2, 3, 4].map((j) => {
+    const g = p.pool[j];
+    return /* @__PURE__ */ React2.createElement("span", { key: j, "aria-hidden": "true", className: "cm-q " + (g ? g.right ? "is-right th-" + g.k : "is-wrong" : "is-spare") }, g ? g.right ? "✓" : "×" : "");
+  }));
+  const CommonRow = ({ x }) => /* @__PURE__ */ React2.createElement("div", { className: "cm-row is-" + x.state + " th-" + x.k }, /* @__PURE__ */ React2.createElement("div", { className: "cm-tiles" }, [0, 1, 2, 3].map((i) => {
+    const st = cmItem(x, i);
+    return /* @__PURE__ */ React2.createElement("span", { key: i, className: "cm-t is-" + st }, st === "hidden" ? "" : x.items[i]);
+  })), /* @__PURE__ */ React2.createElement("span", { className: "cm-pts" }, cmClosed(x) ? x.pts : ""), cmClosed(x) && /* @__PURE__ */ React2.createElement("p", { className: "cm-conn" }, /* @__PURE__ */ React2.createElement("b", null, x.link)));
+  const CommonScore = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "cm-score", role: "img", "aria-label": cmTotal(p) + " of 15 points" }, /* @__PURE__ */ React2.createElement("b", { "aria-hidden": "true" }, cmTotal(p)), /* @__PURE__ */ React2.createElement("span", { "aria-hidden": "true" }, "/ 15"));
+  const CommonSession = ({ s }) => {
+    if (!s.play) return s.lines.length ? /* @__PURE__ */ React2.createElement(SessionMoves, { s }) : null;
+    const p = cmPlay(s.play, s.live);
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(
+      SessionCard,
+      {
+        r: s.live ? { tone: "live", word: "In progress" } : { tone: "ok", word: "Completed" },
+        className: "cm-card",
+        board: /* @__PURE__ */ React2.createElement("div", { className: "cm-board" }, p.t.map((x) => /* @__PURE__ */ React2.createElement(CommonRow, { key: x.k, x }))),
+        rows: [["Score", /* @__PURE__ */ React2.createElement(CommonScore, { p })], ["Guesses", /* @__PURE__ */ React2.createElement(CommonPool, { p })]]
+      }
+    ), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+  };
+  CommonSession.read = (s) => cmPlay(s.play, s.live);
+  CommonSession.closed = cmClosed;
+  CommonSession.item = cmItem;
+  CommonSession.total = cmTotal;
+  const CM_SAMPLE_C = [
+    { items: ["EGG", "TORTOISE", "PEANUT", "HERMIT CRAB"], link: "Shell", fits: "An egg, a tortoise, a peanut and a hermit crab all have one." },
+    { items: ["A PRINTER", "A ZIP", "A DOOR", "A RADIO SIGNAL"], link: "Jam", fits: "A printer, a zip, a door and a radio signal can all jam." },
+    { items: ["A DRUM", "THE TRAFFIC", "A DUSTY RUG", "THE OTHER TEAM"], link: "Beat", fits: "You can beat a drum, the traffic, a dusty rug and the other team." }
+  ];
+  const CM_SAMPLE_PLAY = { c: CM_SAMPLE_C, m: [
+    [0, "more"],
+    [0, "Things that are slow.", false],
+    [0, "They all have a shell.", true],
+    [1, "A jam.", true],
+    [2, "more"],
+    [2, "more"],
+    [2, "more"],
+    [2, "Beat.", true]
+  ] };
+  CommonSession.sample = {
+    kind: "puzzle",
+    gid: "common",
+    game: "Common",
+    art: "common",
+    number: 7,
+    date: "Tuesday 6 October",
+    play: CM_SAMPLE_PLAY,
+    result: "Completed · 8 of 15",
+    figures: ["8 of 15", "3 of 3 connections found"],
+    share: "Completed · 8 of 15",
+    shareLines: ["Common No. 7 · 8/15", "🟧🟧🟧⬛  2", "🟦⬛⬛⬛  5", "🟪🟪🟪🟪  1"],
+    lines: cmPlay(CM_SAMPLE_PLAY, false).lines
+  };
   const wdScore = (word, answer) => {
     const w = word.split("");
     const a = answer.split("");
@@ -1097,6 +1315,174 @@
       ["Hint", "Letter 2 is T."],
       ["Guess 3", "STILL", "Every letter is in place"]
     ]
+  };
+  const srOr = (v) => v == null ? /* @__PURE__ */ React2.createElement("span", { className: "sr-gap", title: "Not decided yet" }, "—") : v;
+  const SessionResult = ({ s, title }) => /* @__PURE__ */ React2.createElement("section", { className: "sr-stack" }, /* @__PURE__ */ React2.createElement("h2", { className: "mcp-t-sec" }, srOr(s.result)), (s.figures || []).filter((f) => f !== title).length > 0 && /* @__PURE__ */ React2.createElement("div", { className: "sr-figs" }, s.figures.filter((f) => f !== title).map((f, i) => /* @__PURE__ */ React2.createElement("span", { key: i, className: "sr-fig" }, srOr(f)))));
+  const SLV_COLS = "ABCDEFGH";
+  const SLV_N8 = [1, 2, 3, 4, 5, 6, 7, 8];
+  const SLV_WRECKS = [["A5", "B5", "C5", "D5"], ["E3", "F3", "G3"], ["F6", "G6", "H6"], ["G8", "H8"], ["C1", "C2"]];
+  const SLV_SHOWN = { row: [3, 5, 6, 7], col: ["C", "E", "F", "H"] };
+  const SLV_DIVES = 20;
+  const SLV_TOOLS = { sonar: "Sonar", detector: "Metal detector", net: "Dragnet" };
+  const SLV_ALL = Object.keys(SLV_TOOLS);
+  const slvColOf = (sq) => SLV_COLS.indexOf(sq[0]);
+  const slvRowOf = (sq) => +sq.slice(1) - 1;
+  const slvAt = (c, r) => SLV_COLS[c] + (r + 1);
+  const slvWreckOf = (sq) => SLV_WRECKS.findIndex((w) => w.includes(sq));
+  const slvLineSquares = ({ axis, name }, from) => {
+    const sq = SLV_N8.map((_, i) => axis === "row" ? slvAt(i, +name - 1) : slvAt(SLV_COLS.indexOf(name), i));
+    return from === "right" || from === "bottom" ? sq.reverse() : sq;
+  };
+  const slvLineCount = (line) => slvLineSquares(line).filter((s) => slvWreckOf(s) > -1).length;
+  const slvLineWords = ({ axis, name }) => (axis === "row" ? "Row " : "Column ") + name;
+  const slvIsShown = ({ axis, name }) => SLV_SHOWN[axis].includes(name);
+  const slvCountWords = (n) => n === 0 ? "no wreck squares." : n + (n === 1 ? " wreck square" : " wreck squares") + ", found or not.";
+  const slvPatch = (sq) => {
+    const c = slvColOf(sq), r = slvRowOf(sq);
+    const out = [];
+    for (let y = Math.max(0, r - 1); y <= Math.min(7, r + 1); y++) for (let x = Math.max(0, c - 1); x <= Math.min(7, c + 1); x++) out.push(slvAt(x, y));
+    return out;
+  };
+  const slvRunPlay = (moves) => {
+    const hit = /* @__PURE__ */ new Set();
+    const raised = /* @__PURE__ */ new Set();
+    const lines = [];
+    const tools = {};
+    const miss = [];
+    const marks = [];
+    let dives = 0;
+    const strike = (sq) => {
+      hit.add(sq);
+      const w = slvWreckOf(sq);
+      if (SLV_WRECKS[w].every((s) => hit.has(s)) && !raised.has(w)) {
+        raised.add(w);
+        return SLV_WRECKS[w].length;
+      }
+      return 0;
+    };
+    moves.forEach((m) => {
+      if (m.dive) {
+        if (hit.has(m.dive)) return;
+        dives += 1;
+        const w = slvWreckOf(m.dive);
+        let res = "miss";
+        if (w < 0) miss.push(m.dive);
+        else {
+          const sunk = strike(m.dive);
+          res = sunk ? "raised: the wreck of " + sunk : "hit";
+        }
+        marks.push(res === "miss" ? "○" : res === "hit" ? "✕" : "■");
+        lines.push(["Dive " + dives, m.dive, res]);
+      } else if (m.sonar) {
+        const count2 = slvLineCount(m.sonar);
+        tools.sonar = { line: m.sonar, squares: slvLineSquares(m.sonar) };
+        marks.push("📡");
+        lines.push(["Hint", slvLineWords(m.sonar) + ": " + slvCountWords(count2)]);
+      } else if (m.detector) {
+        const sq = slvPatch(m.detector);
+        const count2 = sq.filter((s) => slvWreckOf(s) > -1).length;
+        tools.detector = { squares: sq };
+        marks.push("🧲");
+        lines.push(["Metal detector", m.detector + " and around it: " + slvCountWords(count2)]);
+      } else if (m.net) {
+        const run = slvLineSquares(m.net, m.net.from);
+        const i = run.findIndex((s) => slvWreckOf(s) > -1);
+        const snag = i < 0 ? null : run[i];
+        const head = slvLineWords(m.net) + " from the " + m.net.from;
+        let say = head + ": no wreck squares.";
+        if (snag && hit.has(snag)) say = head + ": the dragnet snags at " + snag + ", already found.";
+        else if (snag) {
+          const sunk = strike(snag);
+          say = head + ": the dragnet snags at " + snag + (sunk ? " and raises the wreck of " + sunk + "." : ", a hit.");
+        }
+        tools.net = { squares: snag ? run.slice(0, i + 1) : run };
+        marks.push("🕸️");
+        lines.push(["Dragnet", say]);
+      }
+    });
+    const state = raised.size === 5 ? "won" : dives >= SLV_DIVES ? "lost" : "live";
+    if (state === "lost") SLV_WRECKS.forEach((w) => lines.push(["Wreck", "The wreck of " + w.length + ": " + w[0] + " to " + w[w.length - 1]]));
+    return { state, dives, hit, raised, miss, tools, lines, marks, sweep: tools.sonar ? tools.sonar.line : null };
+  };
+  const slvShareLinesOf = (p) => {
+    const wrecks = p.raised.size === 5 ? "all 5 wrecks" : p.raised.size + " of 5 wrecks";
+    const rows = [];
+    for (let i = 0; i < p.marks.length; i += 10) rows.push(p.marks.slice(i, i + 10).join(" "));
+    return ["Salvage No. 21 · " + wrecks + " · " + p.dives + " of " + SLV_DIVES + " dives", "", ...rows];
+  };
+  const SLV_RESULT = { won: { tone: "ok", word: "Completed" }, lost: { tone: "bad", word: "Failed" }, live: { tone: "live", word: "In progress" } };
+  const slvGc = (i) => i + 2;
+  const slvGr = (i) => i + 3;
+  const cell = (s) => ({ gridColumn: slvGc(slvColOf(s)), gridRow: slvGr(slvRowOf(s)) });
+  const SalvageClue = ({ v, swept, style }) => v === void 0 ? null : /* @__PURE__ */ React2.createElement("span", { className: "slv-chip" + (swept ? " is-swept" : ""), style, "aria-hidden": "true" }, v);
+  const SalvageSea = ({ p }) => {
+    const sw = p.sweep;
+    const isSw = (axis, name) => !!sw && sw.axis === axis && sw.name === name;
+    const clue = (axis, name) => slvIsShown({ axis, name }) || isSw(axis, name) ? slvLineCount({ axis, name }) : void 0;
+    const dots = [...p.hit];
+    return /* @__PURE__ */ React2.createElement("div", { className: "slv-sea", role: "img", "aria-label": "The sea: " + p.raised.size + " of 5 wrecks raised, " + p.dives + " of " + SLV_DIVES + " dives" }, SLV_COLS.split("").map((c, i) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: c }, /* @__PURE__ */ React2.createElement(SalvageClue, { v: clue("col", c), swept: isSw("col", c), style: { gridColumn: slvGc(i), gridRow: 1 } }), /* @__PURE__ */ React2.createElement("span", { className: "slv-ml", style: { gridColumn: slvGc(i), gridRow: 2 }, "aria-hidden": "true" }, c))), SLV_N8.map((r) => /* @__PURE__ */ React2.createElement(React2.Fragment, { key: r }, /* @__PURE__ */ React2.createElement("span", { className: "slv-ml", style: { gridColumn: 1, gridRow: slvGr(r - 1) }, "aria-hidden": "true" }, r), /* @__PURE__ */ React2.createElement(SalvageClue, { v: clue("row", r), swept: isSw("row", r), style: { gridColumn: 10, gridRow: slvGr(r - 1) } }))), SLV_COLS.split("").flatMap((c, i) => SLV_N8.map((r) => /* @__PURE__ */ React2.createElement("span", { key: c + r, className: "slv-sq", style: { gridColumn: slvGc(i), gridRow: slvGr(r - 1) } }))), SLV_ALL.filter((k) => p.tools[k]).flatMap((k) => p.tools[k].squares.map((s) => /* @__PURE__ */ React2.createElement("i", { key: k + s, className: "slv-cv t-" + k, style: cell(s) }))), p.miss.map((s) => /* @__PURE__ */ React2.createElement("span", { key: s, className: "slv-mk", style: cell(s) }, /* @__PURE__ */ React2.createElement("i", { className: "slv-dot is-miss" }))), dots.map((s) => /* @__PURE__ */ React2.createElement("span", { key: s, className: "slv-mk is-hit", style: cell(s) }, /* @__PURE__ */ React2.createElement("i", { className: "slv-dot is-hit" + (p.state === "lost" && !p.raised.has(slvWreckOf(s)) ? " is-lost" : "") }))), SLV_WRECKS.map((w, i) => {
+      const up = p.raised.has(i);
+      if (!up && p.state !== "lost") return null;
+      const across = slvRowOf(w[0]) === slvRowOf(w[w.length - 1]);
+      const L = 9 * w.length - 2, vw = across ? L : 7, vh = across ? 7 : L;
+      return /* @__PURE__ */ React2.createElement(
+        "span",
+        {
+          key: w[0],
+          className: "slv-hull " + (up ? "is-raised" : "is-unfound"),
+          style: { gridColumn: slvGc(slvColOf(w[0])) + " / span " + (across ? w.length : 1), gridRow: slvGr(slvRowOf(w[0])) + " / span " + (across ? 1 : w.length) }
+        },
+        up ? null : /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 " + vw + " " + vh, width: "100%", height: "100%", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("rect", { x: ".3", y: ".3", width: vw - 0.6, height: vh - 0.6, rx: 3.2, fill: "none", stroke: "currentColor", strokeWidth: ".5", strokeDasharray: "1.1 .9" }))
+      );
+    }));
+  };
+  const SalvageHaul = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "slv-haul" }, /* @__PURE__ */ React2.createElement(CountFigure, { n: p.dives, of: SLV_DIVES, cap: "dives" }), /* @__PURE__ */ React2.createElement(CountFigure, { n: p.raised.size, of: 5, cap: "wrecks" }));
+  const SLV_ST = { fill: "none", stroke: "currentColor", strokeWidth: 1.75, strokeLinecap: "square", strokeLinejoin: "miter" };
+  const ICON = {
+    sonar: /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("circle", { cx: "5", cy: "12", r: "1.6", fill: "currentColor" }), /* @__PURE__ */ React2.createElement("path", { d: "M9 8.5a5 5 0 0 1 0 7M12.5 5.5a9.5 9.5 0 0 1 0 13M16 3a13 13 0 0 1 0 18" })),
+    detector: /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("path", { d: "M5 3l7 12" }), /* @__PURE__ */ React2.createElement("ellipse", { cx: "15", cy: "18", rx: "6", ry: "3" })),
+    net: /* @__PURE__ */ React2.createElement("path", { d: "M3 4h18l-3 16H6z M8 4l1.5 16 M16 4l-1.5 16 M4 10h16 M5 15h14" })
+  };
+  const slvToolIcon = (k, size) => /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 24 24", width: size, height: size, "aria-hidden": "true", ...SLV_ST }, ICON[k]);
+  const SalvageKit = ({ p }) => /* @__PURE__ */ React2.createElement("ul", { className: "slv-kit" }, SLV_ALL.map((k) => {
+    const u = !!p.tools[k];
+    return /* @__PURE__ */ React2.createElement("li", { key: k, className: "slv-tool t-" + k + (u ? " is-used" : "") }, /* @__PURE__ */ React2.createElement("span", { className: "slv-bx" }, slvToolIcon(k, 22)), /* @__PURE__ */ React2.createElement("span", { className: "slv-nm" }, SLV_TOOLS[k], /* @__PURE__ */ React2.createElement("span", { className: "slv-sr" }, u ? ", used" : ", not used")));
+  }));
+  const SalvageSession = ({ s, play }) => {
+    if (!play) return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(SessionResult, { s }), s.lines.length > 0 && /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+    return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(SessionCard, { r: SLV_RESULT[play.state], className: "slv-card", board: /* @__PURE__ */ React2.createElement(SalvageSea, { p: play }), rows: [["Haul", /* @__PURE__ */ React2.createElement(SalvageHaul, { p: play })], ["Kit", /* @__PURE__ */ React2.createElement(SalvageKit, { p: play })]] }), /* @__PURE__ */ React2.createElement(SessionMoves, { s }));
+  };
+  SalvageSession.read = (src) => slvRunPlay(Array.isArray(src) ? src : src.moves);
+  SalvageSession.rules = { wrecks: SLV_WRECKS, dives: SLV_DIVES, tools: SLV_ALL };
+  SalvageSession.result = SLV_RESULT;
+  SalvageSession.shareLines = slvShareLinesOf;
+  SalvageSession.toolIcon = (k) => slvToolIcon(k);
+  const slvDive = (s) => s.split(" ").map((d) => ({ dive: d }));
+  const SLV_SAMPLE_MOVES = [
+    { sonar: { axis: "col", name: "G" } },
+    ...slvDive("A5 B5 C5 D5"),
+    { detector: "F4" },
+    ...slvDive("D3 E3 F3 G3"),
+    { net: { axis: "row", name: 6, from: "left" } },
+    ...slvDive("G6 H6 G7 G8 H8"),
+    ...slvDive("C3 C2 C1")
+  ];
+  const slvSamplePlay = slvRunPlay(SLV_SAMPLE_MOVES);
+  SalvageSession.sample = {
+    kind: "puzzle",
+    gid: "salvage",
+    game: "Salvage",
+    art: "salvage",
+    number: 21,
+    hints: 1,
+    date: "Tuesday 6 October",
+    loss: false,
+    result: "All 5 wrecks in 16 of 20 dives",
+    figures: ["5 of 5 wrecks", "16 of 20 dives"],
+    share: "All 5 wrecks in 16 of 20 dives",
+    shareLines: slvShareLinesOf(slvSamplePlay),
+    moves: SLV_SAMPLE_MOVES,
+    lines: slvSamplePlay.lines
   };
   const whKm = (km) => km.toLocaleString("en-GB") + " km";
   const whDist = (km) => km === null ? "Found" : km === 0 ? "Border" : whKm(km);
@@ -1592,6 +1978,15 @@
   ns.AccuseCulprit = AccuseCulprit;
   ns.AccuseHints = AccuseHints;
   ns.AccuseSession = AccuseSession;
+  ns.ChainTiles = ChainTiles;
+  ns.ChainJoint = ChainJoint;
+  ns.ChainLink = ChainLink;
+  ns.ChainGuesses = ChainGuesses;
+  ns.ChainSession = ChainSession;
+  ns.CommonPool = CommonPool;
+  ns.CommonRow = CommonRow;
+  ns.CommonScore = CommonScore;
+  ns.CommonSession = CommonSession;
   ns.GuessRow = GuessRow;
   ns.GuessHint = GuessHint;
   ns.GuessBoard = GuessBoard;
@@ -1599,9 +1994,15 @@
   ns.GuessPlaces = GuessPlaces;
   ns.GuessAnswer = GuessAnswer;
   ns.GuessSession = GuessSession;
+  ns.SalvageClue = SalvageClue;
+  ns.SalvageSea = SalvageSea;
+  ns.SalvageHaul = SalvageHaul;
+  ns.SalvageKit = SalvageKit;
+  ns.SalvageSession = SalvageSession;
   ns.CountFigure = CountFigure;
   ns.SessionCard = SessionCard;
   ns.SessionMoves = SessionMoves;
+  ns.SessionResult = SessionResult;
   ns.SheetFold = SheetFold;
   ns.WhereLog = WhereLog;
   ns.WhereGlobe = WhereGlobe;

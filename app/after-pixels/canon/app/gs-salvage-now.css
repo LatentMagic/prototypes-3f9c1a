@@ -1,5 +1,5 @@
 /* Salvage's now card on its library game page (app/gs-salvage-now.jsx): the five hulls in a row, the dives and the three tools on
-   one line under them. Hulls and tools are the session page's (gs-salvage.css .slv-bx, .slv-tool). */
+   one line under them. Hulls and tools are the session page's (the design system's session/salvage.css .slv-bx, .slv-tool). */
 .svn { container: svn / inline-size; position: relative; }
 .svn .t-sonar { --tc: var(--tool-sonar); } .svn .t-detector { --tc: var(--tool-detector); } .svn .t-net { --tc: var(--tool-dragnet); }
 .svn > .lb-now-in { flex: 1 1 auto; grid-template-rows: auto 1fr; }

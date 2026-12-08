@@ -13,7 +13,7 @@ import React from 'react';
 import { useGs, GS_GAMES, DS, gsLink, GS_SESSIONS, GS_ED_SIDS, gsEdPick, gsStartsOver, gsSessDate, gsFresh, GS_BARROW_CREDIT, gsLiveSid, gsBegunId } from './gs-data.jsx';
 import { GsNotFound } from './gs-site.jsx';
 import { GsCover } from './gs-parts.jsx';
-import { GsGap, gsOr } from './gs-game.jsx';
+import { GsGap } from './gs-game.jsx';
 import { lbCopy, LbBackTo } from './gs-library.jsx';
 import { PZ } from './gs-puzzles-library.jsx';
 import { gsSessEd } from './gs-connect.jsx';
@@ -108,13 +108,7 @@ const GsSessHead = ({ art, label, title, actions, replay }) => (
     </div>
   </section>
 );
-// The result and figures a head does not carry: a game with no body of its own tells them here, under the head.
-export const GsSessResult = ({ s, title }) => (
-  <section className="gs-stack-md" style={{ justifyItems: 'start' }}>
-    <h2 className="mcp-t-sec">{gsOr(s.result)}</h2>
-    {(s.figures || []).filter((f) => f !== title).length > 0 && <div className="gs-figs">{s.figures.filter((f) => f !== title).map((f, i) => <span key={i} className="gs-fig">{gsOr(f)}</span>)}</div>}
-  </section>
-);
+// The result and figures a head does not carry: a game with no body of its own tells them here, under the head (the design system's SessionResult).
 
 // This edition's session ids for a game: the seeded finished play, the ones Config → This edition picks (GS_ED_SIDS), Escape's own finished plays, and the in-progress one.
 const gsEdMine = (gid) => {
@@ -190,7 +184,7 @@ const GsSessionRecord = () => {
           : s.live ? <DS.Button onClick={() => gs.play(s.game, sid)}>Play</DS.Button>
           : <>{again}{text && <DS.Button onClick={() => setShare(true)}>Share</DS.Button>}</>
       } />
-      {!Body && <GsSessResult s={s} title={title} />}
+      {!Body && <DS.SessionResult s={s} title={title} />}
 
       {body}
 

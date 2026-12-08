@@ -6,7 +6,7 @@
 // Each game is played through text in the player's own AI: the chats carry text and a plain text board, never a picture.
 // ============================================================================
 import React from 'react';
-import { GS_NAME, GS_GAMES, gsAccess, GS_GAME_ORDER, GS_ART, GS_SVG, GS_RESULT, GS_SESSIONS, GS, GS_TODAY_PLAYED, GS_ED_SIDS, gsLiveSid } from './gs-data.jsx';
+import { DS, GS_NAME, GS_GAMES, gsAccess, GS_GAME_ORDER, GS_ART, GS_SVG, GS_RESULT, GS_SESSIONS, GS, GS_TODAY_PLAYED, GS_ED_SIDS, gsLiveSid } from './gs-data.jsx';
 import { GS_ART_LOCAL, I } from './gs-parts.jsx';
 import { GS_CHATS, gscU, gscAi } from './gs-chats.jsx';
 import { GS_PAGES, GS_STEP_CONNECT } from './gs-game.jsx';
@@ -165,35 +165,10 @@ let dpChL;
 // guesses) at 0; when the guesses run out, the threads left close lost, and a thread never opened shows no item. The day is out of 15, and every
 // finished day is completed, whatever the score.
 // A play is a day's content (per thread its four items, the connection and how each item fits) and its moves, in order: [thread index, 'more'],
-// [thread index, 'pass'] or [thread index, guess, right]. cmPlay replays it into the threads, the guesses and the record's lines; the session
-// page (gs-common.jsx) draws from the same replay. ----
-const CM_PTS = [5, 3, 2, 1];
-const cmCount = (n) => n + (n === 1 ? ' point' : ' points');
-const CM_HOW = { found: 'Found', passed: 'Passed', lost: 'Out of guesses' };
-// Lines follow the platform's record: a thread opens with Item 1, a wrong guess is followed by the item it shows, and a closed thread reads
-// Connection, How it fits, then its points. A thread the run out closes before it opens gets its heading and closing lines, no item.
-export const cmPlay = ({ c, m }, live) => {
-  const t = c.map((x, k) => ({ k, items: x.items, link: x.link, shown: 0, state: 'waiting', pts: 0, at: 0 }));
-  const pool = []; const lines = [];
-  const open = (k) => { if (!t[k]) return; t[k].state = 'open'; t[k].shown = 1; lines.push(['Thread ' + (k + 1)], ['Item 1', c[k].items[0]]); };
-  const close = (x, how, pts) => { if (x.state === 'waiting') lines.push(['Thread ' + (x.k + 1)]);
-    x.state = how; x.pts = pts; lines.push(['Connection', c[x.k].link], ['How it fits', c[x.k].fits], [CM_HOW[how], cmCount(pts)]); };
-  const runOut = () => t.forEach((x) => { if (x.state === 'open' || x.state === 'waiting') close(x, 'lost', 0); });
-  open(0);
-  m.forEach(([k, a, right]) => {
-    const x = t[k];
-    if (a === 'more') { x.shown += 1; lines.push(['Item ' + x.shown, c[k].items[x.shown - 1]]); return; }
-    if (a === 'pass') { close(x, 'passed', 0); open(k + 1); return; }
-    pool.push({ k, right }); const last = pool.length === 5;
-    lines.push(['Guess', a, right ? 'Right' : 'Wrong']);
-    if (right) { x.at = x.shown; close(x, 'found', CM_PTS[x.shown - 1]); if (last) runOut(); else open(k + 1); return; }
-    if (last) { runOut(); return; }
-    if (x.shown < 4) { x.shown += 1; lines.push(['Item ' + x.shown, c[k].items[x.shown - 1]]); }
-  });
-  // A thread as the share card and figures read it: [items showing when it closed, points, how it closed when not found].
-  const day = t.map((x) => [x.shown, x.pts, ...(x.state === 'found' ? [] : [x.state])]);
-  return { t, pool, lines, day, live: !!live };
-};
+// [thread index, 'pass'] or [thread index, guess, right]. ----
+// cmPlay replays a day's play into the threads, the guesses and the record's lines: the design system's CommonSession.read. The session page
+// (the design system's CommonSession) draws from the same replay.
+export const cmPlay = (play, live) => DS.CommonSession.read({ play, live });
 // Squares: a seen item takes its thread's cover colour (orange, teal, lilac) once the link is named, else white; an unseen item is black.
 const CM_SQ = ['🟧', '🟦', '🟪'];
 const cmMarks = (t, k) => (t[2] ? '⬜' : CM_SQ[k]).repeat(t[0]) + '⬛'.repeat(4 - t[0]);

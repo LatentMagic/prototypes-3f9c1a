@@ -870,6 +870,12 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
   .esx-fold { transition: none; }
   .esx-in { animation: none; }
 }
+/* SessionResult (session-result.jsx): the result and its figures. Moved from canon's gs-session-history.css (.gs-figs, .gs-fig), gs-shell.css
+   (.gs-stack-md, as the part set it) and gs-game.css (.gs-gap), renamed with the part. */
+.sr-stack { display: grid; gap: 16px; align-content: start; justify-items: start; }
+.sr-gap { color: var(--muted); font-weight: 400; }
+.sr-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); width: 100%; max-width: 400px; }
+.sr-fig { display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; min-height: 32px; padding: 4px 12px; font-size: 14px; line-height: 1.3; border: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
 /* Guess's session parts (guess.jsx): the board, its tiles and hint row, and the ring, places and answer in the session card's
    panel (shared/session-card.css, imported before this file). Canon's now card and Chain's tiles reuse .wd-t and --wd-dash.
    Moved from canon's gs-word.css as it was. */
@@ -1171,6 +1177,200 @@ div.slv-big b { font: 700 36px/1 var(--font-heading); color: var(--text); }
   .wh-card .gs-sc-board { grid-template-columns: minmax(0, 400px); width: auto; justify-self: stretch; justify-content: center; }
   .wh-card .wh-log { width: 100%; }
   .wh-card .gs-sc-panel { grid-template-columns: auto auto; column-gap: 40px; row-gap: 24px; }
+}
+/* Chain's session parts (chain.jsx): the board of word rows and the guesses as a chain of links. Built on the shared session card
+   (session-card.css) and Guess's tiles (guess.css: .wd-t, --wd-dash), so it is imported after both. Moved from canon's gs-chain.css as it was. */
+
+/* the tile is 40px on a phone and 44px from 760px, shrunk only when the longest row (--chn-n tiles) would not fit the card
+   (--wcap); the joint between rows is 20px; one chain unit --lu is 1.3px (1.5px from 760px), so a link stands about one tile tall;
+   the key's type is 14px (15px from 760px). The board shows every word, so it is always five to seven rows high, and these sizes
+   keep the guesses in proportion to it. */
+.chn-card { --wcap: calc((100cqi - (var(--chn-n) - 1) * var(--g)) / var(--chn-n)); --ct: min(var(--wcap), 40px); --jh: 20px; --lu: 1.3px; --kf: 14px;
+  --bh: calc(var(--chn-rows) * var(--ct) + (var(--chn-rows) - 1) * var(--jh)); }
+@container gs (min-width: 760px) { .chn-card { --ct: min(var(--wcap), 44px); --lu: 1.5px; --kf: 15px; } }
+.chn-board { --tc: var(--ct); display: grid; justify-items: center; }
+.chn-row { display: flex; justify-content: center; gap: var(--g); }
+.chn-t { width: var(--tc); height: var(--tc); font-size: calc(var(--tc) * .5); }
+.chn-t.is-end { background: var(--off-white); color: var(--page); }
+.chn-t.is-shown { background: #918B80; color: var(--page); }
+.chn-t.is-found { border: 2px solid #4CC38A; color: var(--text); }
+.chn-t.is-given { border: 2px solid #E5A63B; color: #E5A63B; }
+.chn-t.is-more { background: var(--wd-dash); }
+.chn-joint { display: grid; place-items: center; height: var(--jh); }
+.chn-joint svg { display: block; height: max(16px, calc(var(--jh) - 4px)); width: auto; aspect-ratio: 16 / 22; }
+.chn-joint rect { fill: none; stroke: #918B80; stroke-width: 2; }
+
+/* The guesses: one prow, full width on a phone (Guess's panel splits in two for its ring and hint). */
+.chn-card .gs-sc-panel { grid-template-columns: 1fr; }
+.chn-guesses { display: grid; justify-items: center; gap: 16px; }
+.chn-chain { display: block; overflow: visible; width: min(calc(var(--cw) * var(--lu)), 100%); height: auto; aspect-ratio: var(--cw) / var(--ch); }
+/* under 760px the guesses take the card's full width; from 760px the chain down never runs longer than the board (--bh);
+   from 1100px the key stands beside the chain, so the board sets the card's height (between, a tablet has no room beside). */
+@container gs (max-width: 759.98px) { .chn-guesses { grid-template-columns: minmax(0, 1fr); width: 100%; } }
+@container gs (min-width: 760px) { .chn-chain.is-down { width: auto; height: min(calc(var(--ch) * var(--lu)), var(--bh)); } }
+@container gs (min-width: 1100px) { .chn-guesses { grid-auto-flow: column; align-items: center; gap: 24px; } }
+.chn-chain text { font: 600 12px/1 var(--font-text); fill: var(--muted); }
+.chn-chain.is-down { display: none; }
+@container dv2 (min-width: 672px) {
+  .chn-chain.is-down { display: block; }
+  .chn-chain.is-across { display: none; }
+}
+.chn-loop { fill: none; stroke-width: 3.5; }
+.chn-bar { stroke: #918B80; stroke-width: 2; }
+.chn-loop.is-right { stroke: #4CC38A; }
+.chn-loop.is-wrong { stroke: #918B80; }
+.chn-loop.is-near { stroke: var(--off-white); }
+.chn-loop.is-given { stroke: #E5A63B; }
+.chn-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+@container dv2 (min-width: 672px) { .chn-key { flex-direction: column; align-items: flex-start; } }
+.chn-key li { display: flex; align-items: center; gap: 6px; font: 600 var(--kf)/1.2 var(--font-text); color: var(--muted); }
+.chn-key b { color: var(--text); font-variant-numeric: tabular-nums; }
+.chn-key svg { flex: none; width: calc(var(--kf) * .9); height: auto; }
+/* Common's session parts (common.jsx), on the shared session card (session-card.css). Moved from canon's gs-common.css as it was; the threads' colours and the guesses
+   (.cm-pool, .cm-q) are also drawn by canon's now card (.cmn, gs-common.css), which reads them from here. */
+
+/* the bold rules (p.cm-conn b, div.cm-score b) are scoped by their element so they keep their weight over a host page's own b rule loaded after this file (canon's .gs-root b). */
+/* Each thread's own colour, from Common's cover: orange, teal (lifted 20% toward cream so dark text reads on it), lilac. */
+:is(.cm-card, .cmn) .th-0 { --th: var(--cover-orange); }
+:is(.cm-card, .cmn) .th-1 { --th: color-mix(in srgb, var(--cover-teal) 80%, var(--cover-cream)); }
+:is(.cm-card, .cmn) .th-2 { --th: var(--cover-lilac); }
+:is(.cm-card, .cmn) { --cm-grey: color-mix(in srgb, var(--text) 18%, var(--card)); }
+
+/* ---- The guesses: five squares, --q wide. ---- */
+.cm-pool { display: grid; grid-template-columns: repeat(5, var(--q)); gap: 6px; justify-content: center; }
+.cm-q { box-sizing: border-box; display: grid; place-items: center; width: var(--q); height: var(--q); font: 700 max(12px, calc(var(--q) * .45))/1 var(--font-heading); }
+.cm-q.is-right { background: var(--th); color: var(--page); }
+.cm-q.is-wrong { background: var(--cm-grey); color: var(--muted); }
+.cm-q.is-spare { border: 2px solid var(--control-edge); }
+
+/* ---- Session page. The board fills its column; from a 672px card it takes a fixed width left of the panel. ---- */
+.cm-card .gs-sc-board { width: 100%; justify-items: stretch; }
+@container dv2 (min-width: 672px) { .cm-card .gs-sc-board { width: 560px; } }
+@container dv2 (min-width: 960px) { .cm-card .gs-sc-board { width: 640px; } }
+
+/* A thread's row. Phone: the tiles across the card, the connection and points on the line under them. From a 520px card: tiles and
+   points on one line, the connection under the tiles. */
+.cm-board { display: grid; }
+.cm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "b b" "c p"; column-gap: 8px; row-gap: 8px;
+  align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.cm-row:first-child { border-top: 0; padding-top: 0; }
+.cm-row:last-child { padding-bottom: 0; }
+@container dv2 (min-width: 520px) { .cm-row { grid-template-columns: minmax(0, 1fr) 48px; grid-template-areas: "b p" "c ."; column-gap: 12px; } }
+
+/* four tiles across from a 520px card, two by two under it; a tile is at least 48px tall under a 520px card and 64px from it and grows if
+   its words need more, so the tiles of a row end level. A long item wraps inside its tile (balanced) and never widens it. Items show
+   as stored, in capitals. */
+.cm-tiles { --g: 6px; grid-area: b; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }
+@container dv2 (min-width: 520px) { .cm-tiles { --g: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cm-t { box-sizing: border-box; display: grid; place-items: center; min-height: 72px; padding: 4px 8px; text-align: center;
+  font: 700 12px/15px var(--font-text); overflow-wrap: break-word; text-wrap: balance; }
+@container dv2 (min-width: 520px) { .cm-t { min-height: 64px; padding: 4px 2px; font-size: 13px; line-height: 16px; } }
+@container dv2 (max-width: 519.98px) { .cm-t { min-height: 48px; } }
+
+/* Grey until named: every item shown is filled alike, the ones never shown outlined. Named: every shown tile takes the
+   thread's colour, and its never-shown tiles a thin outline in it. */
+.cm-t.is-seen { background: var(--cm-grey); color: var(--text); }
+.cm-t.is-unseen, .cm-t.is-hidden { border: 2px solid var(--line); color: var(--muted); }
+.cm-row.is-found .cm-t.is-seen { background: var(--th); color: var(--page); }
+.cm-row.is-found .cm-t.is-unseen { border: 1px solid var(--th); color: var(--text); }
+
+/* Points in the thread's colour; a thread not named keeps a grey 0. Connection in the text colour; not named, grey. Green is for the
+   result statement alone. */
+.cm-pts { grid-area: p; min-width: 24px; font: 700 22px/1 var(--font-heading); text-align: center; font-variant-numeric: tabular-nums; }
+@container dv2 (min-width: 520px) { .cm-pts { font-size: 28px; } }
+.cm-row.is-found .cm-pts { color: var(--th); }
+.cm-conn { grid-area: c; margin: 0; font: 600 14px/1.3 var(--font-text); color: var(--muted); }
+p.cm-conn b { font: 700 16px/1.3 var(--font-heading); color: var(--text); }
+:is(.cm-row.is-passed, .cm-row.is-lost) :is(p.cm-conn b, .cm-pts) { color: var(--muted); }
+.cm-say { font: 600 12px/1.3 var(--font-text); letter-spacing: .04em; text-transform: uppercase; }
+
+.cm-score { display: flex; align-items: baseline; gap: 6px; }
+div.cm-score b { font: 700 48px/1 var(--font-heading); font-variant-numeric: tabular-nums; }
+.cm-score span { font: 600 16px/1 var(--font-text); color: var(--muted); }
+.cm-card { --q: 36px; }
+/* the panel sits beside the board only from an 840px card. The shared card puts it beside from 672px, but the board (560px) and
+   the panel with its five 36px guesses need about 830px; narrower, the panel's figures were cut off. Between 672px and 840px it goes
+   under the board, as on a phone. */
+@container dv2 (min-width: 672px) and (max-width: 839.98px) {
+  .cm-card .gs-sc-duo { grid-template-columns: none; justify-content: normal; align-items: normal; column-gap: 24px; }
+  .cm-card .gs-sc-panel { align-self: auto; align-content: normal; width: 100%; margin-top: 0; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+/* under the board (card under 840px), score and guesses are one centred pair, not two half-width columns, so the wider guess row
+   never pulls the pair off centre; the squares shrink with the card (24px to 36px) and centre on the 48px score figure. */
+@container dv2 (max-width: 839.98px) {
+  .cm-card .gs-sc-panel { grid-template-columns: auto auto; justify-content: center; column-gap: clamp(32px, 10cqi, 72px); }
+  .cm-card .gs-sc-duo { --q: clamp(24px, 7cqi, 36px); }
+  .cm-card .cm-pool { align-self: start; margin-top: calc((48px - var(--q)) / 2); }
+}
+/* Salvage's session parts (salvage.jsx). The card is the shared one (session-card.css, from a 672px card the Sea left and the panel ruled off
+   beside it), and this file is imported after it. Moved from canon's gs-salvage.css as it was; canon's now card (gs-salvage-now.css) reuses .slv-tool and .slv-bx. */
+
+/* each tool keeps one colour wherever it shows (its corner on the sea, its icon in the kit): the design system's --tool-* tokens. The ink is the icon on a tool's solid ground. */
+.slv-card .t-sonar { --tc: var(--tool-sonar); } .slv-card .t-detector { --tc: var(--tool-detector); } .slv-card .t-net { --tc: var(--tool-dragnet); }
+
+/* ---- The sea. The square is one size, --c: 36px at the most on a phone and 44px from a 672px card, shrinking with the card
+   to 26px (24px just past the breakpoint) so the sea never scrolls sideways. ---- */
+.slv-sea { --c: clamp(26px, calc((100cqi - 16px - 24px) / 8), 36px); position: relative; display: grid;
+  grid-template-columns: 16px repeat(8, var(--c)) 24px; grid-template-rows: 20px 14px repeat(8, var(--c)); }
+.slv-ml { display: grid; place-items: center; font: 600 var(--size-2xs)/1 var(--font-text); color: var(--muted); }
+.slv-sq { background: color-mix(in srgb, var(--text) 5%, var(--card)); box-shadow: inset 0 0 0 1px var(--line); }
+/* A clue number is a round chip; the sonar's swept line's chip is filled in the sonar's colour. */
+.slv-chip { place-self: center; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; text-align: center;
+  background: var(--tag-neutral-bg); color: var(--muted); font: 600 var(--size-2xs)/18px var(--font-text); font-variant-numeric: tabular-nums; }
+.slv-chip.is-swept { background: var(--tool-sonar); color: var(--tool-ink); }
+/* Coverage: a tool's corner of each square it reached, a 40% triangle (sonar top left, metal detector top right, dragnet bottom left). */
+.slv-cv { pointer-events: none; background: var(--tc); }
+.slv-cv.t-sonar { clip-path: polygon(0 0, 40% 0, 0 40%); }
+.slv-cv.t-detector { clip-path: polygon(100% 0, 60% 0, 100% 40%); }
+.slv-cv.t-net { clip-path: polygon(0 100%, 0 60%, 40% 100%); }
+.slv-mk { display: grid; place-items: center; pointer-events: none; }
+.slv-dot { display: block; border-radius: 50%; }
+.slv-dot.is-miss { width: 7px; height: 7px; background: var(--muted); opacity: .7; }
+.slv-dot.is-hit { width: calc(var(--c) * .42); height: calc(var(--c) * .42); background: var(--off-white); }
+/* A raised wreck is a faint pill outlined in off-white across its squares, its hit dots showing inside; a wreck not found (a lost play)
+   is the same pill, dashed (SVG, in salvage.jsx). */
+/* a raised or unfound wreck sits above the tool-coverage corners; the corners use clip-path, which paints them above unpositioned siblings, so the hull needs its own layer. */
+.slv-hull { pointer-events: none; margin: calc(var(--c) / 9); position: relative; z-index: 1; }
+.slv-hull.is-raised { border-radius: 999px; background: color-mix(in srgb, var(--off-white) 15%, transparent); box-shadow: inset 0 0 0 1.5px var(--off-white); }
+/* hit dots sit above the hull, so a raised wreck shows its dots, not a tint over them. */
+.slv-mk.is-hit { position: relative; z-index: 2; }
+/* A lost play's unfound wrecks, and the hits on them, take the Failed colour, as on the now card (gs-salvage-now.css). */
+.slv-hull.is-unfound { color: var(--warning); }
+.slv-dot.is-hit.is-lost { background: var(--warning); }
+.slv-hull.is-unfound svg { display: block; }
+
+/* ---- Haul: the number as large as Guess's guesses figure in its ring (36px, 44px from a 672px card: the design system's session/guess.css .wd-ring-n b). ---- */
+.slv-haul { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 28px; }
+
+/* ---- Kit: the icons on one row, the names under them; a name that wraps never moves an icon. ---- */
+.slv-kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 76px); justify-content: center; gap: 8px 12px; }
+.slv-tool { display: grid; grid-template-rows: 40px auto; justify-items: center; gap: 8px; }
+.slv-bx { position: relative; width: 40px; height: 40px; display: grid; place-items: center; background: var(--tc); color: var(--tool-ink); }
+.slv-nm { font: var(--type-small); color: var(--text); text-align: center; text-wrap: balance; }
+/* Used: the square fades to a tint with a coloured icon, and a line runs corner to corner, bottom left to top right (a gradient from
+   top left to bottom right draws its 50% band along that diagonal). The name stays readable; no word says Used. */
+.slv-tool.is-used .slv-bx { opacity: .6; background: color-mix(in srgb, var(--tc) 16%, transparent); color: var(--tc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 50%, transparent); }
+.slv-tool.is-used .slv-bx::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom right, transparent calc(50% - 1.25px), var(--off-white) calc(50% - 1.25px), var(--off-white) calc(50% + 1.25px), transparent calc(50% + 1.25px)); }
+.slv-tool.is-used .slv-nm { color: var(--muted); }
+.slv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* under a 252px card (a 280px or 300px window) the whole board and kit shrink with the card, so nothing runs past its edge: the
+   square down to 20px (22px in a 216px card), the label columns to 14px and 22px, the kit's three columns to a third each with 8px gaps. */
+@container dv2 (max-width: 251.98px) {
+  .slv-sea { --c: clamp(20px, calc((100cqi - 14px - 22px) / 8), 36px); grid-template-columns: 14px repeat(8, var(--c)) 22px; }
+  .slv-chip { min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; line-height: 16px; }
+  .slv-kit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+
+/* ---- Arrangement. Phone: Result, Sea, Haul, Kit, stacked, each centred. The panel's two rows stack on a phone (the shared
+   card puts them side by side, and the kit needs the full width). From 672px: the shared card's rule (session-card.css). ---- */
+.slv-card .gs-sc-panel { grid-template-columns: minmax(0, 1fr); }
+@container dv2 (min-width: 672px) {
+  .slv-sea { --c: clamp(24px, calc((100cqi - 16px - 24px - 129px - 252px) / 8), 44px); }
+  /* the divider runs the card's full height, as on Guess (the shared rule rises past the Result row), while Haul and Kit
+     centre on the Sea: the panel's top padding takes back that rise (29px Result row + 24px gap). */
+  .slv-card .gs-sc-panel { padding-top: calc(29px + 24px); }
 }
 
 /* The product's stylesheets, in the order index.html used to link them: a later file wins a tie, so this order is the cascade. */
@@ -2522,8 +2722,6 @@ button.lb-tile:focus-visible { outline-offset: -2px; }
 
 /* session + history */
 .gs-note { padding: 12px; border: 1px solid var(--control-edge); background: var(--card); }
-.gs-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); width: 100%; max-width: 400px; }
-.gs-fig { display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; min-height: 32px; padding: 4px 12px; font-size: 14px; line-height: 1.3; border: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
 .gs-fig-quiet { font-weight: 400; color: var(--muted); padding-inline: 8px; }
 .gs-pairwrap { width: 100%; max-width: 400px; }
 .gs-share-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; background: var(--card); border: 1px solid var(--line); }
@@ -3514,56 +3712,8 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .pg-config-label { font: 600 13px/1.2 var(--font-text); color: var(--muted); margin-bottom: 8px; }
 .pg-config-opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .pg-config-opt { text-align: left; }
-/* Chain's session page body (app/gs-chain.jsx): the board of word rows and the guesses as a chain of links. Built on the shared
-   session card (the design system's session-card.css) and Guess's tiles (the design system's session/guess.css: .wd-t, --wd-dash), so it is imported after both. */
-
-/* the tile is 40px on a phone and 44px from 760px, shrunk only when the longest row (--chn-n tiles) would not fit the card
-   (--wcap); the joint between rows is 20px; one chain unit --lu is 1.3px (1.5px from 760px), so a link stands about one tile tall;
-   the key's type is 14px (15px from 760px). The board shows every word, so it is always five to seven rows high, and these sizes
-   keep the guesses in proportion to it. */
-.chn-card { --wcap: calc((100cqi - (var(--chn-n) - 1) * var(--g)) / var(--chn-n)); --ct: min(var(--wcap), 40px); --jh: 20px; --lu: 1.3px; --kf: 14px;
-  --bh: calc(var(--chn-rows) * var(--ct) + (var(--chn-rows) - 1) * var(--jh)); }
-@container gs (min-width: 760px) { .chn-card { --ct: min(var(--wcap), 44px); --lu: 1.5px; --kf: 15px; } }
-.chn-board { --tc: var(--ct); display: grid; justify-items: center; }
-.chn-row { display: flex; justify-content: center; gap: var(--g); }
-.chn-t { width: var(--tc); height: var(--tc); font-size: calc(var(--tc) * .5); }
-.chn-t.is-end { background: var(--off-white); color: var(--page); }
-.chn-t.is-shown { background: #918B80; color: var(--page); }
-.chn-t.is-found { border: 2px solid #4CC38A; color: var(--text); }
-.chn-t.is-given { border: 2px solid #E5A63B; color: #E5A63B; }
-.chn-t.is-more { background: var(--wd-dash); }
-.chn-joint { display: grid; place-items: center; height: var(--jh); }
-.chn-joint svg { display: block; height: max(16px, calc(var(--jh) - 4px)); width: auto; aspect-ratio: 16 / 22; }
-.chn-joint rect { fill: none; stroke: #918B80; stroke-width: 2; }
-
-/* The guesses: one prow, full width on a phone (Guess's panel splits in two for its ring and hint). */
-.chn-card .gs-sc-panel { grid-template-columns: 1fr; }
-.chn-guesses { display: grid; justify-items: center; gap: 16px; }
-.chn-chain { display: block; overflow: visible; width: min(calc(var(--cw) * var(--lu)), 100%); height: auto; aspect-ratio: var(--cw) / var(--ch); }
-/* under 760px the guesses take the card's full width; from 760px the chain down never runs longer than the board (--bh);
-   from 1100px the key stands beside the chain, so the board sets the card's height (between, a tablet has no room beside). */
-@container gs (max-width: 759.98px) { .chn-guesses { grid-template-columns: minmax(0, 1fr); width: 100%; } }
-@container gs (min-width: 760px) { .chn-chain.is-down { width: auto; height: min(calc(var(--ch) * var(--lu)), var(--bh)); } }
-@container gs (min-width: 1100px) { .chn-guesses { grid-auto-flow: column; align-items: center; gap: 24px; } }
-.chn-chain text { font: 600 12px/1 var(--font-text); fill: var(--muted); }
-.chn-chain.is-down { display: none; }
-@container dv2 (min-width: 672px) {
-  .chn-chain.is-down { display: block; }
-  .chn-chain.is-across { display: none; }
-}
-.chn-loop { fill: none; stroke-width: 3.5; }
-.chn-bar { stroke: #918B80; stroke-width: 2; }
-.chn-loop.is-right { stroke: #4CC38A; }
-.chn-loop.is-wrong { stroke: #918B80; }
-.chn-loop.is-near { stroke: var(--off-white); }
-.chn-loop.is-given { stroke: #E5A63B; }
-.chn-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
-@container dv2 (min-width: 672px) { .chn-key { flex-direction: column; align-items: flex-start; } }
-.chn-key li { display: flex; align-items: center; gap: 6px; font: 600 var(--kf)/1.2 var(--font-text); color: var(--muted); }
-.chn-key b { color: var(--text); font-variant-numeric: tabular-nums; }
-.chn-key svg { flex: none; width: calc(var(--kf) * .9); height: auto; }
 /* Chain's now card on its library game page (app/gs-chain-now.jsx): Today's link, in the session page's tiles, joints and links
-   (gs-chain.css) and on Guess's tiles (the design system's session/guess.css: .wd-t, --wd-dash). */
+   (the design system's session/chain.css) and on Guess's tiles (the design system's session/guess.css: .wd-t, --wd-dash). */
 
 /* The card: the body takes the spare height above the pinned action row, and the picture centres in it, full width, in its own
    band under the head; nothing stretches the card. */
@@ -3611,80 +3761,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .cn .is-ends { flex-direction: column; gap: 8px; --t: 36px; }
   .cn-under { flex-direction: column; gap: 16px; }
 }
-/* Common's session page body and now card (app/gs-common.jsx), on the shared session card (the design system's session-card.css) and the now card frame. */
-
-/* Each thread's own colour, from Common's cover: orange, teal (lifted 20% toward cream so dark text reads on it), lilac. */
-:is(.cm-card, .cmn) .th-0 { --th: var(--cover-orange); }
-:is(.cm-card, .cmn) .th-1 { --th: color-mix(in srgb, var(--cover-teal) 80%, var(--cover-cream)); }
-:is(.cm-card, .cmn) .th-2 { --th: var(--cover-lilac); }
-:is(.cm-card, .cmn) { --cm-grey: color-mix(in srgb, var(--text) 18%, var(--card)); }
-
-/* ---- The guesses: five squares, --q wide. ---- */
-.cm-pool { display: grid; grid-template-columns: repeat(5, var(--q)); gap: 6px; justify-content: center; }
-.cm-q { box-sizing: border-box; display: grid; place-items: center; width: var(--q); height: var(--q); font: 700 max(12px, calc(var(--q) * .45))/1 var(--font-heading); }
-.cm-q.is-right { background: var(--th); color: var(--page); }
-.cm-q.is-wrong { background: var(--cm-grey); color: var(--muted); }
-.cm-q.is-spare { border: 2px solid var(--control-edge); }
-
-/* ---- Session page. The board fills its column; from a 672px card it takes a fixed width left of the panel. ---- */
-.cm-card .gs-sc-board { width: 100%; justify-items: stretch; }
-@container dv2 (min-width: 672px) { .cm-card .gs-sc-board { width: 560px; } }
-@container dv2 (min-width: 960px) { .cm-card .gs-sc-board { width: 640px; } }
-
-/* A thread's row. Phone: the tiles across the card, the connection and points on the line under them. From a 520px card: tiles and
-   points on one line, the connection under the tiles. */
-.cm-board { display: grid; }
-.cm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "b b" "c p"; column-gap: 8px; row-gap: 8px;
-  align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
-.cm-row:first-child { border-top: 0; padding-top: 0; }
-.cm-row:last-child { padding-bottom: 0; }
-@container dv2 (min-width: 520px) { .cm-row { grid-template-columns: minmax(0, 1fr) 48px; grid-template-areas: "b p" "c ."; column-gap: 12px; } }
-
-/* four tiles across from a 520px card, two by two under it; a tile is at least 48px tall under a 520px card and 64px from it and grows if
-   its words need more, so the tiles of a row end level. A long item wraps inside its tile (balanced) and never widens it. Items show
-   as stored, in capitals. */
-.cm-tiles { --g: 6px; grid-area: b; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }
-@container dv2 (min-width: 520px) { .cm-tiles { --g: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.cm-t { box-sizing: border-box; display: grid; place-items: center; min-height: 72px; padding: 4px 8px; text-align: center;
-  font: 700 12px/15px var(--font-text); overflow-wrap: break-word; text-wrap: balance; }
-@container dv2 (min-width: 520px) { .cm-t { min-height: 64px; padding: 4px 2px; font-size: 13px; line-height: 16px; } }
-@container dv2 (max-width: 519.98px) { .cm-t { min-height: 48px; } }
-
-/* Grey until named: every item shown is filled alike, the ones never shown outlined. Named: every shown tile takes the
-   thread's colour, and its never-shown tiles a thin outline in it. */
-.cm-t.is-seen { background: var(--cm-grey); color: var(--text); }
-.cm-t.is-unseen, .cm-t.is-hidden { border: 2px solid var(--line); color: var(--muted); }
-.cm-row.is-found .cm-t.is-seen { background: var(--th); color: var(--page); }
-.cm-row.is-found .cm-t.is-unseen { border: 1px solid var(--th); color: var(--text); }
-
-/* Points in the thread's colour; a thread not named keeps a grey 0. Connection in the text colour; not named, grey. Green is for the
-   result statement alone. */
-.cm-pts { grid-area: p; min-width: 24px; font: 700 22px/1 var(--font-heading); text-align: center; font-variant-numeric: tabular-nums; }
-@container dv2 (min-width: 520px) { .cm-pts { font-size: 28px; } }
-.cm-row.is-found .cm-pts { color: var(--th); }
-.cm-conn { grid-area: c; margin: 0; font: 600 14px/1.3 var(--font-text); color: var(--muted); }
-.cm-conn b { font: 700 16px/1.3 var(--font-heading); color: var(--text); }
-:is(.cm-row.is-passed, .cm-row.is-lost) :is(.cm-conn b, .cm-pts) { color: var(--muted); }
-.cm-say { font: 600 12px/1.3 var(--font-text); letter-spacing: .04em; text-transform: uppercase; }
-
-.cm-score { display: flex; align-items: baseline; gap: 6px; }
-.cm-score b { font: 700 48px/1 var(--font-heading); font-variant-numeric: tabular-nums; }
-.cm-score span { font: 600 16px/1 var(--font-text); color: var(--muted); }
-.cm-card { --q: 36px; }
-/* the panel sits beside the board only from an 840px card. The shared card puts it beside from 672px, but the board (560px) and
-   the panel with its five 36px guesses need about 830px; narrower, the panel's figures were cut off. Between 672px and 840px it goes
-   under the board, as on a phone. */
-@container dv2 (min-width: 672px) and (max-width: 839.98px) {
-  .cm-card .gs-sc-duo { grid-template-columns: none; justify-content: normal; align-items: normal; column-gap: 24px; }
-  .cm-card .gs-sc-panel { align-self: auto; align-content: normal; width: 100%; margin-top: 0; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-}
-/* under the board (card under 840px), score and guesses are one centred pair, not two half-width columns, so the wider guess row
-   never pulls the pair off centre; the squares shrink with the card (24px to 36px) and centre on the 48px score figure. */
-@container dv2 (max-width: 839.98px) {
-  .cm-card .gs-sc-panel { grid-template-columns: auto auto; justify-content: center; column-gap: clamp(32px, 10cqi, 72px); }
-  .cm-card .gs-sc-duo { --q: clamp(24px, 7cqi, 36px); }
-  .cm-card .cm-pool { align-self: start; margin-top: calc((48px - var(--q)) / 2); }
-}
+/* Common's now card (app/gs-common.jsx). The threads' colours, --cm-grey and the guesses (.cm-pool, .cm-q) are the design system's (session/common.css), which the card reads. */
 
 /* ---- Now card. The body takes the spare height above the action row and the picture centres in it; nothing stretches the card. ---- */
 .cmn { container: cmn / inline-size; }
@@ -3711,78 +3788,8 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
   .cmn-sum { grid-auto-flow: column; align-items: center; gap: 28px; --q: 22px; }
   .cmn-score b { font-size: 40px; }
 }
-/* Salvage's session card (app/gs-salvage.jsx). The card is the shared one (the design system's session-card.css, from a 672px card the Sea left and
-   the panel ruled off beside it), and this file is imported after it. */
-
-/* each tool keeps one colour wherever it shows (its corner on the sea, its icon in the kit): the design system's --tool-* tokens. The ink is the icon on a tool's solid ground. */
-.slv-card .t-sonar { --tc: var(--tool-sonar); } .slv-card .t-detector { --tc: var(--tool-detector); } .slv-card .t-net { --tc: var(--tool-dragnet); }
-
-/* ---- The sea. The square is one size, --c: 36px at the most on a phone and 44px from a 672px card, shrinking with the card
-   to 26px (24px just past the breakpoint) so the sea never scrolls sideways. ---- */
-.slv-sea { --c: clamp(26px, calc((100cqi - 16px - 24px) / 8), 36px); position: relative; display: grid;
-  grid-template-columns: 16px repeat(8, var(--c)) 24px; grid-template-rows: 20px 14px repeat(8, var(--c)); }
-.slv-ml { display: grid; place-items: center; font: 600 var(--size-2xs)/1 var(--font-text); color: var(--muted); }
-.slv-sq { background: color-mix(in srgb, var(--text) 5%, var(--card)); box-shadow: inset 0 0 0 1px var(--line); }
-/* A clue number is a round chip; the sonar's swept line's chip is filled in the sonar's colour. */
-.slv-chip { place-self: center; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; text-align: center;
-  background: var(--tag-neutral-bg); color: var(--muted); font: 600 var(--size-2xs)/18px var(--font-text); font-variant-numeric: tabular-nums; }
-.slv-chip.is-swept { background: var(--tool-sonar); color: var(--tool-ink); }
-/* Coverage: a tool's corner of each square it reached, a 40% triangle (sonar top left, metal detector top right, dragnet bottom left). */
-.slv-cv { pointer-events: none; background: var(--tc); }
-.slv-cv.t-sonar { clip-path: polygon(0 0, 40% 0, 0 40%); }
-.slv-cv.t-detector { clip-path: polygon(100% 0, 60% 0, 100% 40%); }
-.slv-cv.t-net { clip-path: polygon(0 100%, 0 60%, 40% 100%); }
-.slv-mk { display: grid; place-items: center; pointer-events: none; }
-.slv-dot { display: block; border-radius: 50%; }
-.slv-dot.is-miss { width: 7px; height: 7px; background: var(--muted); opacity: .7; }
-.slv-dot.is-hit { width: calc(var(--c) * .42); height: calc(var(--c) * .42); background: var(--off-white); }
-/* A raised wreck is a faint pill outlined in off-white across its squares, its hit dots showing inside; a wreck not found (a lost play)
-   is the same pill, dashed (SVG, in gs-salvage.jsx). */
-/* a raised or unfound wreck sits above the tool-coverage corners; the corners use clip-path, which paints them above unpositioned siblings, so the hull needs its own layer. */
-.slv-hull { pointer-events: none; margin: calc(var(--c) / 9); position: relative; z-index: 1; }
-.slv-hull.is-raised { border-radius: 999px; background: color-mix(in srgb, var(--off-white) 15%, transparent); box-shadow: inset 0 0 0 1.5px var(--off-white); }
-/* hit dots sit above the hull, so a raised wreck shows its dots, not a tint over them. */
-.slv-mk.is-hit { position: relative; z-index: 2; }
-/* A lost play's unfound wrecks, and the hits on them, take the Failed colour, as on the now card (gs-salvage-now.css). */
-.slv-hull.is-unfound { color: var(--warning); }
-.slv-dot.is-hit.is-lost { background: var(--warning); }
-.slv-hull.is-unfound svg { display: block; }
-
-/* ---- Haul: the number as large as Guess's guesses figure in its ring (36px, 44px from a 672px card: the design system's session/guess.css .wd-ring-n b). ---- */
-.slv-haul { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 28px; }
-
-/* ---- Kit: the icons on one row, the names under them; a name that wraps never moves an icon. ---- */
-.slv-kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 76px); justify-content: center; gap: 8px 12px; }
-.slv-tool { display: grid; grid-template-rows: 40px auto; justify-items: center; gap: 8px; }
-.slv-bx { position: relative; width: 40px; height: 40px; display: grid; place-items: center; background: var(--tc); color: var(--tool-ink); }
-.slv-nm { font: var(--type-small); color: var(--text); text-align: center; text-wrap: balance; }
-/* Used: the square fades to a tint with a coloured icon, and a line runs corner to corner, bottom left to top right (a gradient from
-   top left to bottom right draws its 50% band along that diagonal). The name stays readable; no word says Used. */
-.slv-tool.is-used .slv-bx { opacity: .6; background: color-mix(in srgb, var(--tc) 16%, transparent); color: var(--tc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 50%, transparent); }
-.slv-tool.is-used .slv-bx::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to bottom right, transparent calc(50% - 1.25px), var(--off-white) calc(50% - 1.25px), var(--off-white) calc(50% + 1.25px), transparent calc(50% + 1.25px)); }
-.slv-tool.is-used .slv-nm { color: var(--muted); }
-.slv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* under a 252px card (a 280px or 300px window) the whole board and kit shrink with the card, so nothing runs past its edge: the
-   square down to 20px (22px in a 216px card), the label columns to 14px and 22px, the kit's three columns to a third each with 8px gaps. */
-@container dv2 (max-width: 251.98px) {
-  .slv-sea { --c: clamp(20px, calc((100cqi - 14px - 22px) / 8), 36px); grid-template-columns: 14px repeat(8, var(--c)) 22px; }
-  .slv-chip { min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; line-height: 16px; }
-  .slv-kit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-}
-
-/* ---- Arrangement. Phone: Result, Sea, Haul, Kit, stacked, each centred. The panel's two rows stack on a phone (the shared
-   card puts them side by side, and the kit needs the full width). From 672px: the shared card's rule (the design system's session-card.css). ---- */
-.slv-card .gs-sc-panel { grid-template-columns: minmax(0, 1fr); }
-@container dv2 (min-width: 672px) {
-  .slv-sea { --c: clamp(24px, calc((100cqi - 16px - 24px - 129px - 252px) / 8), 44px); }
-  /* the divider runs the card's full height, as on Guess (the shared rule rises past the Result row), while Haul and Kit
-     centre on the Sea: the panel's top padding takes back that rise (29px Result row + 24px gap). */
-  .slv-card .gs-sc-panel { padding-top: calc(29px + 24px); }
-}
 /* Salvage's now card on its library game page (app/gs-salvage-now.jsx): the five hulls in a row, the dives and the three tools on
-   one line under them. Hulls and tools are the session page's (gs-salvage.css .slv-bx, .slv-tool). */
+   one line under them. Hulls and tools are the session page's (the design system's session/salvage.css .slv-bx, .slv-tool). */
 .svn { container: svn / inline-size; position: relative; }
 .svn .t-sonar { --tc: var(--tool-sonar); } .svn .t-detector { --tc: var(--tool-detector); } .svn .t-net { --tc: var(--tool-dragnet); }
 .svn > .lb-now-in { flex: 1 1 auto; grid-template-rows: auto 1fr; }
