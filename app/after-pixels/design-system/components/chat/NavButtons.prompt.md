@@ -5,6 +5,6 @@ NavButtons take the player somewhere: Show games, Back to games, Play again, Ope
 ```
 
 - Never a game move. If it plays, it is ChoiceButtons.
-- A button that leaves the chat is `out`: it shows the arrow and says where it opens.
-- Always give an icon: it is what tells going somewhere from a move. The rows stack, one per line.
+- A button that leaves the chat is `out`: it says where it opens on a second line, and leads with the outward arrow (no icon needed) unless the item gives its own icon. Never a symbol on the right.
+- Always give an icon, except on `out` (the arrow is its icon): it is what tells going somewhere from a move. The rows stack, one per line.
 - Icons: `list` for the games list, `back` for going back, `play` for playing again, `share` for sharing.
