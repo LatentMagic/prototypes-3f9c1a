@@ -1,7 +1,7 @@
 NavButtons take the player somewhere: Show games, Back to games, Play again, Open in browser. Block type `nav`, usually in a turn's `after`.
 
 ```jsx
-<NavButtons items={[{label:'Back to games',icon:'back'},{label:'Open games.harnessintent.com',out:true}]}/>
+<NavButtons items={[{label:'Back to games',icon:'back'},{label:'Open game page',out:true,note:'See your result in the browser'},{label:'Share result',icon:'share'}]}/>
 ```
 
 - Never a game move. If it plays, it is ChoiceButtons.
