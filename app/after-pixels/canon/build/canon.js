@@ -181,7 +181,7 @@
     function NavButtons2({ items = [], stack = false, onGo, label, className = "" }) {
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-nav" + (stack ? " is-stack" : "") + " " + className).trim(), role: "group", "aria-label": label || "Go to" }, items.map((it, i) => {
         const cls = "mcp-cb-go" + (it.out ? " is-out" : "");
-        const body = /* @__PURE__ */ React2.createElement(React2.Fragment, null, it.icon && /* @__PURE__ */ React2.createElement(Icon2, { name: it.icon, size: 16 }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React2.createElement("small", null, it.note || "Opens in your browser")), it.out && /* @__PURE__ */ React2.createElement(Icon2, { name: "out", size: 16, className: "mcp-cb-go-out" }));
+        const body = /* @__PURE__ */ React2.createElement(React2.Fragment, null, (it.icon || it.out) && /* @__PURE__ */ React2.createElement(Icon2, { name: it.icon || "out", size: 16 }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React2.createElement("small", null, it.note || "Opens in your browser")));
         if (it.href) return /* @__PURE__ */ React2.createElement("a", { key: i, className: cls, href: it.href, target: it.out ? "_blank" : void 0, rel: it.out ? "noopener" : void 0 }, body);
         return cbPress2(onGo && (() => onGo(it, i)), { key: i, className: cls }, body);
       }));
@@ -8535,7 +8535,7 @@
   function NavButtons({ items = [], stack = false, onGo, label, className = "" }) {
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-nav" + (stack ? " is-stack" : "") + " " + className).trim(), role: "group", "aria-label": label || "Go to" }, items.map((it, i) => {
       const cls = "mcp-cb-go" + (it.out ? " is-out" : "");
-      const body = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, it.icon && /* @__PURE__ */ React$1.createElement(Icon, { name: it.icon, size: 16 }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React$1.createElement("small", null, it.note || "Opens in your browser")), it.out && /* @__PURE__ */ React$1.createElement(Icon, { name: "out", size: 16, className: "mcp-cb-go-out" }));
+      const body = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, (it.icon || it.out) && /* @__PURE__ */ React$1.createElement(Icon, { name: it.icon || "out", size: 16 }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React$1.createElement("small", null, it.note || "Opens in your browser")));
       if (it.href) return /* @__PURE__ */ React$1.createElement("a", { key: i, className: cls, href: it.href, target: it.out ? "_blank" : void 0, rel: it.out ? "noopener" : void 0 }, body);
       return cbPress(onGo && (() => onGo(it, i)), { key: i, className: cls }, body);
     }));

@@ -445,7 +445,6 @@ button.mcp-cb-chip{cursor:pointer;transition:transform var(--time-press) var(--e
 .mcp-cb-choice.is-main,.mcp-cb-choice.is-picked{background:var(--cb-ink);border-color:var(--cb-ink);color:var(--cb-panel)}
 .mcp-cb-choice.is-spent{background:transparent;border-color:var(--cb-edge);color:var(--cb-ink2)}
 .mcp-cb-go-t{display:grid;gap:2px;min-width:0}.mcp-cb-go-t small{font:400 12.5px/1.25 var(--font-text);color:var(--cb-ink2)}
-.mcp-cb-go-out{margin-left:auto;flex:none;color:var(--cb-ink2)}
 .mcp-cb-go .mcp-ico,.mcp-cb-choice .mcp-ico{flex:none}
 :is(button,a):is(.mcp-cb-choice,.mcp-cb-go){cursor:pointer}
 :is(button,a):is(.mcp-cb-choice,.mcp-cb-go):active{background:var(--cb-tone);transform:scale(.985)}button.mcp-cb-choice.is-main:active{background:var(--cb-soft)}
