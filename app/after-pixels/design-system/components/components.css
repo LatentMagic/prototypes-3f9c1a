@@ -528,9 +528,28 @@ button.mcp-cb-ent{cursor:pointer}
 /* RollLine */
 .mcp-cb-roll{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative}
 .mcp-cb-roll-in{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-variant-numeric:tabular-nums}
-.mcp-cb-roll-in>b{font-weight:600}.mcp-cb-die{font-size:12px;font-weight:600;color:var(--cb-ink2)}
-.mcp-cb-pip{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border:1.5px solid var(--cb-ink);font-weight:700}
+.mcp-cb-roll-in>b{font-weight:600}
+.mcp-cb-roll-eq{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+/* The total is the roll's result: a rounded box the die's height, its number in the die's face and size, so die, bonus and total read as one line. */
+.mcp-cb-roll-sum>b{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 6px;margin-left:2px;border:1px solid var(--cb-ink);border-radius:5px;font:700 13px/1 var(--font-heading)}
 .mcp-cb-roll-vs{color:var(--cb-ink2)}
+/* The session page's dice, drawn for the light chat: the chat's own ground shows through an empty die, a thin dark line edges every die, and the chat's dark ink takes the place of the session page's grey. */
+.mcp-cb-roll-die{display:inline-flex;align-items:center;line-height:0}
+.mcp-cb-roll .mcp-dl-die,.mcp-cb-roll .mcp-dl-foe{--dl-fill:transparent}
+.mcp-cb-roll .mcp-dl-die .hx,.mcp-cb-roll .mcp-dl-foe .fx{stroke:var(--cb-ink);stroke-width:1px}
+.mcp-cb-roll .mcp-dl-die:is(.is-strong,.is-weak,.is-won) .hx,.mcp-cb-roll .mcp-dl-foe.is-hit .fx{stroke:var(--cb-ink);stroke-width:1px}
+.mcp-cb-roll .mcp-dl-die .gh,.mcp-cb-roll .mcp-dl-foe .gf,.mcp-cb-roll .mcp-dl-die .tw polygon{stroke:var(--cb-ink)}
+.mcp-cb-roll .mcp-dl-die .nm,.mcp-cb-roll .mcp-dl-foe .nm,.mcp-cb-roll .mcp-dl-die .gl{fill:var(--cb-ink)}
+.mcp-cb-roll .mcp-dl-die.is-strong .nm{fill:var(--success-on)}.mcp-cb-roll .mcp-dl-die.is-weak .nm{fill:var(--warning-on)}.mcp-cb-roll .mcp-dl-foe.is-hit .nm{fill:var(--error-on)}
+/* the diamond's number is drawn in its own box, so it is set larger to read at the hexagon's number size */
+.mcp-cb-roll .mcp-dl-foe .nm{font-size:16.5px}
+/* a natural 20 keeps its rim, in the dark ink; a foe's natural 20 is drawn as a plain hit */
+.mcp-cb-roll .mcp-dl-die .rim{stroke:var(--cb-ink)}
+/* a natural 1, yours or the foe's, is a miss with a heavier red edge and a dark number */
+.mcp-cb-roll .mcp-dl-die.is-fumble .hx,.mcp-cb-roll .mcp-dl-foe.is-nat1 .fx{stroke:var(--error);stroke-width:2.5px}
+.mcp-cb-roll .mcp-dl-die.is-fumble .nm,.mcp-cb-roll .mcp-dl-foe.is-nat1 .nm{fill:var(--cb-ink)}
+/* the session page drops a foe die with a second diamond behind it so its neighbours clear; on the chat's line that would sit low */
+.mcp-cb-roll .mcp-dl-foe.has-other{margin:0 0 0 3px}
 /* MenuRows */
 .mcp-cb-menu{display:grid;width:100%}
 .mcp-cb-menu ul{list-style:none;padding:0}

@@ -196,13 +196,85 @@
       const st = typeof status === "string" ? { label: status, tone: "won" } : status;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-result " + className).trim(), role: "group", "aria-label": title || "Result" }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-cb-result-head" }, title && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-title" }, title), st && /* @__PURE__ */ React2.createElement(StatusTag2, { tone: st.tone || "won" }, st.label)), line && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-note" }, line), stats.length > 0 && /* @__PURE__ */ React2.createElement(StatRow2, { items: stats, grid: true }), actions.length > 0 && /* @__PURE__ */ React2.createElement(NavButtons2, { items: actions, onGo, stack: true }));
     }
-    const TONE2 = { hit: "won", weak: "warn", miss: "lost" };
-    const WORD2 = { hit: "Hit", weak: "Weak hit", miss: "Miss" };
-    function RollLine2({ label, die = "d20", roll, mod = 0, total, target, result = "hit", outcome, className = "" }) {
+    const HEX2 = "18,0 36,10 36,30 18,40 0,30 0,10";
+    const RIM2 = "18,-3.5 39,8 39,32 18,43.5 -3,32 -3,8";
+    const SPARKLE2 = "M18 13 Q19 19 25 20 Q19 21 18 27 Q17 21 11 20 Q17 19 18 13Z";
+    const HP2 = HEX2.split(" ").map((p) => p.split(",").map(Number));
+    const CEN2 = [18, 20];
+    const REF2 = 44;
+    const RIM_W2 = 1.75;
+    const RING_W2 = 1.5;
+    const rimPx2 = (size) => Math.max(1, RIM_W2 * size / REF2);
+    const sideNormals2 = (d) => HP2.map((a, i) => {
+      const b = HP2[(i + 1) % 6];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const n = Math.hypot(dx, dy);
+      let nx = dy / n;
+      let ny = -dx / n;
+      if (nx * (a[0] - CEN2[0]) + ny * (a[1] - CEN2[1]) < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
+      return [nx, ny, nx * a[0] + ny * a[1] + d];
+    });
+    const offHex2 = (d) => {
+      const L = sideNormals2(d);
+      return HP2.map((_, i) => {
+        const p = L[(i + 5) % 6];
+        const q = L[i];
+        const det = p[0] * q[1] - p[1] * q[0];
+        return [(p[2] * q[1] - p[1] * q[2]) / det, (p[0] * q[2] - p[2] * q[0]) / det];
+      });
+    };
+    const sideDist2 = (P) => {
+      const L = sideNormals2(0);
+      const m = HP2.map((_, i) => [P[i], P[(i + 1) % 6]].map((q) => q[0] * L[i][0] + q[1] * L[i][1]).reduce((x, y) => x + y) / 2 - L[i][2]);
+      return (Math.min(...m) + Math.max(...m)) / 2;
+    };
+    const RIM_PTS2 = RIM2.split(" ").map((p) => p.split(",").map(Number));
+    const biggestRing2 = (size) => {
+      const k = size / 46;
+      const gap = sideDist2(RIM_PTS2) * k - rimPx2(size) / 2;
+      const band = -sideDist2(HP2.map(([x, y]) => [CEN2[0] + (x - CEN2[0]) * 0.8, CEN2[1] + (y - CEN2[1]) * 0.8])) * k - RING_W2 * size / REF2 / 2;
+      return { points: offHex2(-(band + gap / 2) / k).map((p) => p[0].toFixed(3) + "," + p[1].toFixed(3)).join(" "), width: gap };
+    };
+    const GROW2 = 1.167;
+    const grownHex2 = () => HP2.map(([x, y]) => (CEN2[0] + (x - CEN2[0]) * GROW2).toFixed(3) + "," + (CEN2[1] + (y - CEN2[1]) * GROW2).toFixed(3)).join(" ");
+    function DelveDie2({ kind = "miss", value, other, crit = false, fumble = false, biggest = false, won = false, behind = false, selected = false, surface = "card", size: asked = 36, even = false, mini = false, num, className = "" }) {
+      const size = mini ? asked * 46 / 36 : asked;
+      const big = size >= 64;
+      const ringed = biggest && kind === "strong";
+      const grown = even && !crit && !mini;
+      const ring = ringed ? biggestRing2(crit ? size : size * GROW2) : null;
+      const adv = other != null && behind && !big && !selected;
+      const away = -2.5 * 46 / size;
+      const cls = ["mcp-dl-die", "is-" + kind, crit && "is-crit", ringed && "is-biggest", fumble && "is-fumble", won && kind === "use" && "is-won", selected && "is-sel", mini && "is-mini", surface === "popup" && "is-popup", className].filter(Boolean).join(" ");
+      return /* @__PURE__ */ React2.createElement("svg", { className: cls, viewBox: "-5 -5 46 50", width: size, height: Math.round(size * 50 / 46), "aria-hidden": "true" }, adv && /* @__PURE__ */ React2.createElement("polygon", { className: "gh", points: crit ? RIM2 : grown ? grownHex2() : HEX2, transform: "translate(" + away.toFixed(3) + " " + away.toFixed(3) + ")" }), grown ? /* @__PURE__ */ React2.createElement("g", { transform: "translate(18 20) scale(" + GROW2 + ") translate(-18 -20)" }, /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: HEX2 }), ringed && /* @__PURE__ */ React2.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } })) : ringed && !crit ? /* @__PURE__ */ React2.createElement("g", { transform: "translate(18 20) scale(" + GROW2 + ") translate(-18 -20)" }, /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: HEX2 }), /* @__PURE__ */ React2.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } })) : /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: HEX2 }), crit && /* @__PURE__ */ React2.createElement("polygon", { className: "rim", points: RIM2, style: { strokeWidth: rimPx2(size) + "px" } }), ringed && crit && /* @__PURE__ */ React2.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } }), mini ? null : kind === "use" ? /* @__PURE__ */ React2.createElement("path", { className: "gl", d: SPARKLE2 }) : /* @__PURE__ */ React2.createElement("text", { className: "nm", x: "18", y: "20.5", style: num ? { fontSize: (num * 46 / size).toFixed(3) + "px" } : void 0 }, value), other != null && big && /* @__PURE__ */ React2.createElement("g", { className: "tw", transform: "translate(25 28) scale(.42)" }, /* @__PURE__ */ React2.createElement("polygon", { points: HEX2 }), /* @__PURE__ */ React2.createElement("text", { x: "18", y: "21" }, other)), /* @__PURE__ */ React2.createElement("polygon", { className: "sl", points: RIM2 }));
+    }
+    function DelveUseDie2({ won = false, behind = false, selected = false, surface = "card", size = 36, className = "" }) {
+      return /* @__PURE__ */ React2.createElement(DelveDie2, { kind: "use", won, selected, surface, size, className });
+    }
+    function DelveFoeDie2({ value, other, hit = false, surface = "card", size = 34, className = "" }) {
+      const cls = ["mcp-dl-foe", other != null && "has-other", hit && "is-hit", surface === "popup" && "is-popup", className].filter(Boolean).join(" ");
+      return /* @__PURE__ */ React2.createElement("svg", { className: cls, viewBox: "-2 -2 40 44", width: size, height: Math.round(size * 44 / 40), "aria-hidden": "true" }, other != null && /* @__PURE__ */ React2.createElement("polygon", { className: "gf", points: "18,0 36,20 18,40 0,20", transform: "translate(-3.5 -4.5)" }), /* @__PURE__ */ React2.createElement("polygon", { className: "fx", points: "18,0 36,20 18,40 0,20" }), /* @__PURE__ */ React2.createElement("text", { className: "nm", x: "18", y: "20.5" }, value));
+    }
+    const KIND2 = { hit: "strong", weak: "weak", miss: "miss" };
+    const WORD2 = { hit: "Hit", weak: "Weak hit", miss: "Miss", use: "Used" };
+    const TONE2 = { hit: "won", weak: "warn", miss: "lost", use: "idle" };
+    const FOE_TONE2 = { hit: "lost", miss: "won" };
+    const DIE2 = 34;
+    const FOE2 = Math.round(DIE2 * 40 / 46);
+    function RollLine2({ label, die = "d20", roll, other, mod = 0, total, target, result = "hit", by = "you", outcome, className = "" }) {
+      const foe = by === "foe";
+      const use = result === "use";
       const sum = total ?? roll + mod;
       const text = outcome || WORD2[result] || "";
-      const say = (label ? label + ": " : "") + die + " rolled " + roll + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
-      return /* @__PURE__ */ React2.createElement("p", { className: ("mcp-cb mcp-cb-roll " + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-sr" }, say), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-in", "aria-hidden": "true" }, label && /* @__PURE__ */ React2.createElement("b", null, label), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-die" }, die), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-pip" }, roll), mod !== 0 && /* @__PURE__ */ React2.createElement("span", null, mod > 0 ? "+ " + mod : "− " + Math.abs(mod)), /* @__PURE__ */ React2.createElement("span", null, "= ", /* @__PURE__ */ React2.createElement("b", null, sum)), target != null && /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-vs" }, "vs ", target)), /* @__PURE__ */ React2.createElement(StatusTag2, { tone: TONE2[result] || "idle", className: "mcp-cb-roll-out" }, text));
+      const say = use ? (label ? label + ": " : "") + text + "." : (label ? label + ": " : "") + (foe ? "the foe rolled " : "") + die + " rolled " + roll + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
+      const nat20 = die === "d20" && roll === 20;
+      const nat1 = die === "d20" && roll === 1;
+      const face2 = use ? /* @__PURE__ */ React2.createElement(DelveUseDie2, { size: DIE2 }) : foe ? /* @__PURE__ */ React2.createElement(DelveFoeDie2, { value: roll, other, hit: result === "hit", size: FOE2, className: nat1 ? "is-nat1" : "" }) : /* @__PURE__ */ React2.createElement(DelveDie2, { kind: KIND2[result] || "miss", value: roll, other, behind: other != null, crit: nat20, fumble: nat1, size: DIE2, num: 13 });
+      return /* @__PURE__ */ React2.createElement("p", { className: ("mcp-cb mcp-cb-roll " + (foe ? "is-foe " : "") + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-sr" }, say), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-in", "aria-hidden": "true" }, label && /* @__PURE__ */ React2.createElement("b", null, label), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-eq" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-die" }, face2), !use && mod !== 0 && /* @__PURE__ */ React2.createElement("span", null, mod > 0 ? "+ " + mod : "− " + Math.abs(mod)), !use && /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-sum" }, "= ", /* @__PURE__ */ React2.createElement("b", null, sum)), !use && target != null && /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-vs" }, "vs ", target))), /* @__PURE__ */ React2.createElement(StatusTag2, { tone: (foe ? FOE_TONE2[result] : TONE2[result]) || "idle", className: "mcp-cb-roll-out" }, text));
     }
     const MARK$12 = { h: "hit", n: "near", x: "miss" };
     const SAY2 = { hit: "right place", near: "in it, wrong place", miss: "not in it", filled: "" };
@@ -233,69 +305,6 @@
         const p = on.has(w.toUpperCase());
         return cbPress2(onPick && (() => onPick(w)), { key: w, className: "mcp-cb-chip" + (p ? " is-picked" : ""), "aria-pressed": p }, w);
       })));
-    }
-    const HEX = "18,0 36,10 36,30 18,40 0,30 0,10";
-    const RIM = "18,-3.5 39,8 39,32 18,43.5 -3,32 -3,8";
-    const SPARKLE = "M18 13 Q19 19 25 20 Q19 21 18 27 Q17 21 11 20 Q17 19 18 13Z";
-    const HP = HEX.split(" ").map((p) => p.split(",").map(Number));
-    const CEN = [18, 20];
-    const REF = 44;
-    const RIM_W = 1.75;
-    const RING_W = 1.5;
-    const rimPx = (size) => Math.max(1, RIM_W * size / REF);
-    const sideNormals = (d) => HP.map((a, i) => {
-      const b = HP[(i + 1) % 6];
-      const dx = b[0] - a[0];
-      const dy = b[1] - a[1];
-      const n = Math.hypot(dx, dy);
-      let nx = dy / n;
-      let ny = -dx / n;
-      if (nx * (a[0] - CEN[0]) + ny * (a[1] - CEN[1]) < 0) {
-        nx = -nx;
-        ny = -ny;
-      }
-      return [nx, ny, nx * a[0] + ny * a[1] + d];
-    });
-    const offHex = (d) => {
-      const L = sideNormals(d);
-      return HP.map((_, i) => {
-        const p = L[(i + 5) % 6];
-        const q = L[i];
-        const det = p[0] * q[1] - p[1] * q[0];
-        return [(p[2] * q[1] - p[1] * q[2]) / det, (p[0] * q[2] - p[2] * q[0]) / det];
-      });
-    };
-    const sideDist = (P) => {
-      const L = sideNormals(0);
-      const m = HP.map((_, i) => [P[i], P[(i + 1) % 6]].map((q) => q[0] * L[i][0] + q[1] * L[i][1]).reduce((x, y) => x + y) / 2 - L[i][2]);
-      return (Math.min(...m) + Math.max(...m)) / 2;
-    };
-    const RIM_PTS = RIM.split(" ").map((p) => p.split(",").map(Number));
-    const biggestRing = (size) => {
-      const k = size / 46;
-      const gap = sideDist(RIM_PTS) * k - rimPx(size) / 2;
-      const band = -sideDist(HP.map(([x, y]) => [CEN[0] + (x - CEN[0]) * 0.8, CEN[1] + (y - CEN[1]) * 0.8])) * k - RING_W * size / REF / 2;
-      return { points: offHex(-(band + gap / 2) / k).map((p) => p[0].toFixed(3) + "," + p[1].toFixed(3)).join(" "), width: gap };
-    };
-    const GROW = 1.167;
-    const grownHex = () => HP.map(([x, y]) => (CEN[0] + (x - CEN[0]) * GROW).toFixed(3) + "," + (CEN[1] + (y - CEN[1]) * GROW).toFixed(3)).join(" ");
-    function DelveDie({ kind = "miss", value, other, crit = false, fumble = false, biggest = false, won = false, behind = false, selected = false, surface = "card", size: asked = 36, even = false, mini = false, num, className = "" }) {
-      const size = mini ? asked * 46 / 36 : asked;
-      const big = size >= 64;
-      const ringed = biggest && kind === "strong";
-      const grown = even && !crit && !mini;
-      const ring = ringed ? biggestRing(crit ? size : size * GROW) : null;
-      const adv = other != null && behind && !big && !selected;
-      const away = -2.5 * 46 / size;
-      const cls = ["mcp-dl-die", "is-" + kind, crit && "is-crit", ringed && "is-biggest", fumble && "is-fumble", won && kind === "use" && "is-won", selected && "is-sel", mini && "is-mini", surface === "popup" && "is-popup", className].filter(Boolean).join(" ");
-      return /* @__PURE__ */ React2.createElement("svg", { className: cls, viewBox: "-5 -5 46 50", width: size, height: Math.round(size * 50 / 46), "aria-hidden": "true" }, adv && /* @__PURE__ */ React2.createElement("polygon", { className: "gh", points: crit ? RIM : grown ? grownHex() : HEX, transform: "translate(" + away.toFixed(3) + " " + away.toFixed(3) + ")" }), grown ? /* @__PURE__ */ React2.createElement("g", { transform: "translate(18 20) scale(" + GROW + ") translate(-18 -20)" }, /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: HEX }), ringed && /* @__PURE__ */ React2.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } })) : ringed && !crit ? /* @__PURE__ */ React2.createElement("g", { transform: "translate(18 20) scale(" + GROW + ") translate(-18 -20)" }, /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: HEX }), /* @__PURE__ */ React2.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } })) : /* @__PURE__ */ React2.createElement("polygon", { className: "hx", points: HEX }), crit && /* @__PURE__ */ React2.createElement("polygon", { className: "rim", points: RIM, style: { strokeWidth: rimPx(size) + "px" } }), ringed && crit && /* @__PURE__ */ React2.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } }), mini ? null : kind === "use" ? /* @__PURE__ */ React2.createElement("path", { className: "gl", d: SPARKLE }) : /* @__PURE__ */ React2.createElement("text", { className: "nm", x: "18", y: "20.5", style: num ? { fontSize: (num * 46 / size).toFixed(3) + "px" } : void 0 }, value), other != null && big && /* @__PURE__ */ React2.createElement("g", { className: "tw", transform: "translate(25 28) scale(.42)" }, /* @__PURE__ */ React2.createElement("polygon", { points: HEX }), /* @__PURE__ */ React2.createElement("text", { x: "18", y: "21" }, other)), /* @__PURE__ */ React2.createElement("polygon", { className: "sl", points: RIM }));
-    }
-    function DelveUseDie({ won = false, behind = false, selected = false, surface = "card", size = 36, className = "" }) {
-      return /* @__PURE__ */ React2.createElement(DelveDie, { kind: "use", won, selected, surface, size, className });
-    }
-    function DelveFoeDie({ value, other, hit = false, surface = "card", size = 34, className = "" }) {
-      const cls = ["mcp-dl-foe", other != null && "has-other", hit && "is-hit", surface === "popup" && "is-popup", className].filter(Boolean).join(" ");
-      return /* @__PURE__ */ React2.createElement("svg", { className: cls, viewBox: "-2 -2 40 44", width: size, height: Math.round(size * 44 / 40), "aria-hidden": "true" }, other != null && /* @__PURE__ */ React2.createElement("polygon", { className: "gf", points: "18,0 36,20 18,40 0,20", transform: "translate(-3.5 -4.5)" }), /* @__PURE__ */ React2.createElement("polygon", { className: "fx", points: "18,0 36,20 18,40 0,20" }), /* @__PURE__ */ React2.createElement("text", { className: "nm", x: "18", y: "20.5" }, value));
     }
     function Loader({ size = 64, label = "Loading" }) {
       return /* @__PURE__ */ React2.createElement("span", { className: "mcp-loader", role: "status", "aria-label": label, style: { width: size, height: size } }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-loader-m", style: { zoom: size / 120 } }, /* @__PURE__ */ React2.createElement("i", { className: "tl" }), /* @__PURE__ */ React2.createElement("i", { className: "tr" }), /* @__PURE__ */ React2.createElement("i", { className: "br" }), /* @__PURE__ */ React2.createElement("i", { className: "bl" })));
@@ -1705,7 +1714,7 @@
     const dlSay = (r, foe = true) => r.lost && r.over ? "The threat filled in " + dlMid(r.room) + ": " + r.name : r.lost ? "Fell in " + dlMid(r.room) + ": " + r.name + ", " + r.harm + " damage, 0 hit points left" : r.use ? dlKindSay(r.what) + " used, " + r.room + ": " + r.name + (foe && r.foe ? r.foe.hit ? ", the foe hit back" : ", the foe missed back" : "") + (r.downed ? ", " + r.downed.name + " beaten" : "") : "Roll " + r.n + ", " + r.room + ": " + (r.action ? r.action + ", " : "") + r.stat + " " + r.total + " against " + r.dc + ", " + dlGrade(r).toLowerCase() + (r.crit ? ", natural 20" : r.fumble ? ", natural 1" : "") + (r.two ? ", two dice, the higher kept" : "") + (foe && r.foe ? r.foe.hit ? ", the foe hit back" : ", the foe missed back" : "") + (r.downed ? ", " + r.downed.name + " beaten" : "") + (r.passed ? ", " + r.passed + " passed" : "");
     const DL_HEX = "18,0 36,10 36,30 18,40 0,30 0,10";
     const DL_RIM = "18,-3.5 39,8 39,32 18,43.5 -3,32 -3,8";
-    const DlDie = ({ r, size = 36, sel, behind = false, surface, even = false, num }) => r.lost ? /* @__PURE__ */ React2.createElement("svg", { className: "dl-cross", viewBox: "0 0 12 12", width: Math.round(size * 0.45), height: Math.round(size * 0.45), "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ React2.createElement("path", { d: "M2 2l8 8M10 2l-8 8" })) : r.use ? /* @__PURE__ */ React2.createElement(DelveUseDie, { selected: sel, surface, size, won: !!r.won }) : /* @__PURE__ */ React2.createElement(DelveDie, { even, num, kind: r.tier, value: r.kept, other: r.two ? r.other : void 0, behind, crit: r.crit, biggest: !!r.big && r.tier === "strong", fumble: r.fumble, selected: sel, surface, size });
+    const DlDie = ({ r, size = 36, sel, behind = false, surface, even = false, num }) => r.lost ? /* @__PURE__ */ React2.createElement("svg", { className: "dl-cross", viewBox: "0 0 12 12", width: Math.round(size * 0.45), height: Math.round(size * 0.45), "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ React2.createElement("path", { d: "M2 2l8 8M10 2l-8 8" })) : r.use ? /* @__PURE__ */ React2.createElement(DelveUseDie2, { selected: sel, surface, size, won: !!r.won }) : /* @__PURE__ */ React2.createElement(DelveDie2, { even, num, kind: r.tier, value: r.kept, other: r.two ? r.other : void 0, behind, crit: r.crit, biggest: !!r.big && r.tier === "strong", fumble: r.fumble, selected: sel, surface, size });
     const DlDieBtn = ({ r, size, act, on, lit, even, num }) => r.lost ? /* @__PURE__ */ React2.createElement("span", { className: "dv2-lost", role: "img", "aria-label": dlSay(r), style: { width: size, height: Math.round(size * 40 / 36) } }, /* @__PURE__ */ React2.createElement(DlDie, { r, size })) : /* @__PURE__ */ React2.createElement("button", { type: "button", className: "dv2-dbtn", "aria-pressed": act === r.t, "aria-label": dlSay(r), "data-t": r.t, onClick: () => on.sel(r.t), onMouseEnter: () => on.hov(r.t), onMouseLeave: () => on.hov(null) }, /* @__PURE__ */ React2.createElement(DlDie, { r, size, even, num, sel: act === r.t || lit === r.t }));
     const dlWord = (m) => ({ live: "In progress", fallen: "Fallen", won: "Triumphed", overrun: "Overwhelmed" })[m.end];
     const dlTone = (m) => m.end === "won" ? "ok" : m.end === "live" ? "live" : "bad";
@@ -1713,7 +1722,7 @@
       const line = m.end === "live" ? null : s.result;
       return /* @__PURE__ */ React2.createElement("div", { className: "dv7r-band" }, /* @__PURE__ */ React2.createElement("h2", { className: "dv7r-word is-" + dlTone(m) }, dlWord(m)), line && /* @__PURE__ */ React2.createElement("p", { className: "dv7r-line" }, line));
     };
-    const DlFoeDie = ({ f, size = 34 }) => /* @__PURE__ */ React2.createElement(DelveFoeDie, { value: f.roll, other: f.other != null ? f.other : void 0, hit: f.hit, surface: "popup", size });
+    const DlFoeDie = ({ f, size = 34 }) => /* @__PURE__ */ React2.createElement(DelveFoeDie2, { value: f.roll, other: f.other != null ? f.other : void 0, hit: f.hit, surface: "popup", size });
     const dlMeterOf = (r) => {
       const x = r.foe ? r.foe : r.meter ? r.meter : r.downed ? { name: r.downed.name, health: 0, max: r.downed.max, members: r.downed.members, standing: 0 } : null;
       return x && { name: x.name, n: x.health, of: x.max, members: x.members, standing: x.standing };
@@ -1812,7 +1821,7 @@
     const DL_PIP_ROW_PHONE = 3;
     const DL_PIP_PHONE_W = 480;
     const DL_KEY_ROW = 2;
-    const DlMapMark = ({ m, r }) => r.lost ? /* @__PURE__ */ React2.createElement(DlDie, { r, size: 20 }) : m.mom[r.t] ? /* @__PURE__ */ React2.createElement(DlDie, { r, size: 20, even: true, num: DL_MAP_NUM }) : r.use ? /* @__PURE__ */ React2.createElement("svg", { className: "dvG-spark", viewBox: "0 0 10 10", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ React2.createElement("path", { d: DL_SPARK })) : /* @__PURE__ */ React2.createElement(DelveDie, { mini: true, kind: r.tier || "miss", size: 8 });
+    const DlMapMark = ({ m, r }) => r.lost ? /* @__PURE__ */ React2.createElement(DlDie, { r, size: 20 }) : m.mom[r.t] ? /* @__PURE__ */ React2.createElement(DlDie, { r, size: 20, even: true, num: DL_MAP_NUM }) : r.use ? /* @__PURE__ */ React2.createElement("svg", { className: "dvG-spark", viewBox: "0 0 10 10", "aria-hidden": "true", focusable: "false" }, /* @__PURE__ */ React2.createElement("path", { d: DL_SPARK })) : /* @__PURE__ */ React2.createElement(DelveDie2, { mini: true, kind: r.tier || "miss", size: 8 });
     const DlMapMarks = ({ m, st, phone }) => {
       if (!st.turns.length) return null;
       const keys = st.turns.filter((r) => r.lost || m.mom[r.t]);
@@ -2872,9 +2881,9 @@
     ns.TileGrid = TileGrid2;
     ns.Track = Track2;
     ns.WordBoard = WordBoard2;
-    ns.DelveDie = DelveDie;
-    ns.DelveUseDie = DelveUseDie;
-    ns.DelveFoeDie = DelveFoeDie;
+    ns.DelveDie = DelveDie2;
+    ns.DelveUseDie = DelveUseDie2;
+    ns.DelveFoeDie = DelveFoeDie2;
     ns.Loader = Loader;
     ns.ProgressBar = ProgressBar;
     ns.StatusMessage = StatusMessage;
@@ -8552,13 +8561,85 @@
       return /* @__PURE__ */ React$1.createElement("div", { key: i, className: "mcp-cb-track-row is-" + (t.tone || "progress"), role: "meter", "aria-label": t.label, "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": v, "aria-valuetext": v + " of " + max }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-track-l" }, t.label), steps ? /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-steps", "aria-hidden": "true" }, Array.from({ length: max }, (_, k) => /* @__PURE__ */ React$1.createElement("i", { key: k, className: k < v ? "is-on" : void 0 }))) : /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-bar", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", { style: { width: v / max * 100 + "%" } })), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-track-n" }, v, " of ", max));
     }));
   }
-  const TONE = { hit: "won", weak: "warn", miss: "lost" };
-  const WORD = { hit: "Hit", weak: "Weak hit", miss: "Miss" };
-  function RollLine({ label, die = "d20", roll, mod = 0, total, target, result = "hit", outcome, className = "" }) {
+  const HEX = "18,0 36,10 36,30 18,40 0,30 0,10";
+  const RIM = "18,-3.5 39,8 39,32 18,43.5 -3,32 -3,8";
+  const SPARKLE = "M18 13 Q19 19 25 20 Q19 21 18 27 Q17 21 11 20 Q17 19 18 13Z";
+  const HP = HEX.split(" ").map((p) => p.split(",").map(Number));
+  const CEN = [18, 20];
+  const REF = 44;
+  const RIM_W = 1.75;
+  const RING_W = 1.5;
+  const rimPx = (size) => Math.max(1, RIM_W * size / REF);
+  const sideNormals = (d) => HP.map((a, i) => {
+    const b = HP[(i + 1) % 6];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const n = Math.hypot(dx, dy);
+    let nx = dy / n;
+    let ny = -dx / n;
+    if (nx * (a[0] - CEN[0]) + ny * (a[1] - CEN[1]) < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    return [nx, ny, nx * a[0] + ny * a[1] + d];
+  });
+  const offHex = (d) => {
+    const L = sideNormals(d);
+    return HP.map((_, i) => {
+      const p = L[(i + 5) % 6];
+      const q = L[i];
+      const det = p[0] * q[1] - p[1] * q[0];
+      return [(p[2] * q[1] - p[1] * q[2]) / det, (p[0] * q[2] - p[2] * q[0]) / det];
+    });
+  };
+  const sideDist = (P) => {
+    const L = sideNormals(0);
+    const m = HP.map((_, i) => [P[i], P[(i + 1) % 6]].map((q) => q[0] * L[i][0] + q[1] * L[i][1]).reduce((x, y) => x + y) / 2 - L[i][2]);
+    return (Math.min(...m) + Math.max(...m)) / 2;
+  };
+  const RIM_PTS = RIM.split(" ").map((p) => p.split(",").map(Number));
+  const biggestRing = (size) => {
+    const k = size / 46;
+    const gap = sideDist(RIM_PTS) * k - rimPx(size) / 2;
+    const band = -sideDist(HP.map(([x, y]) => [CEN[0] + (x - CEN[0]) * 0.8, CEN[1] + (y - CEN[1]) * 0.8])) * k - RING_W * size / REF / 2;
+    return { points: offHex(-(band + gap / 2) / k).map((p) => p[0].toFixed(3) + "," + p[1].toFixed(3)).join(" "), width: gap };
+  };
+  const GROW = 1.167;
+  const grownHex = () => HP.map(([x, y]) => (CEN[0] + (x - CEN[0]) * GROW).toFixed(3) + "," + (CEN[1] + (y - CEN[1]) * GROW).toFixed(3)).join(" ");
+  function DelveDie({ kind = "miss", value, other, crit = false, fumble = false, biggest = false, won = false, behind = false, selected = false, surface = "card", size: asked = 36, even = false, mini = false, num, className = "" }) {
+    const size = mini ? asked * 46 / 36 : asked;
+    const big = size >= 64;
+    const ringed = biggest && kind === "strong";
+    const grown = even && !crit && !mini;
+    const ring = ringed ? biggestRing(crit ? size : size * GROW) : null;
+    const adv = other != null && behind && !big && !selected;
+    const away = -2.5 * 46 / size;
+    const cls = ["mcp-dl-die", "is-" + kind, crit && "is-crit", ringed && "is-biggest", fumble && "is-fumble", won && kind === "use" && "is-won", selected && "is-sel", mini && "is-mini", surface === "popup" && "is-popup", className].filter(Boolean).join(" ");
+    return /* @__PURE__ */ React$1.createElement("svg", { className: cls, viewBox: "-5 -5 46 50", width: size, height: Math.round(size * 50 / 46), "aria-hidden": "true" }, adv && /* @__PURE__ */ React$1.createElement("polygon", { className: "gh", points: crit ? RIM : grown ? grownHex() : HEX, transform: "translate(" + away.toFixed(3) + " " + away.toFixed(3) + ")" }), grown ? /* @__PURE__ */ React$1.createElement("g", { transform: "translate(18 20) scale(" + GROW + ") translate(-18 -20)" }, /* @__PURE__ */ React$1.createElement("polygon", { className: "hx", points: HEX }), ringed && /* @__PURE__ */ React$1.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } })) : ringed && !crit ? /* @__PURE__ */ React$1.createElement("g", { transform: "translate(18 20) scale(" + GROW + ") translate(-18 -20)" }, /* @__PURE__ */ React$1.createElement("polygon", { className: "hx", points: HEX }), /* @__PURE__ */ React$1.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } })) : /* @__PURE__ */ React$1.createElement("polygon", { className: "hx", points: HEX }), crit && /* @__PURE__ */ React$1.createElement("polygon", { className: "rim", points: RIM, style: { strokeWidth: rimPx(size) + "px" } }), ringed && crit && /* @__PURE__ */ React$1.createElement("polygon", { className: "cut", points: ring.points, style: { strokeWidth: ring.width + "px" } }), mini ? null : kind === "use" ? /* @__PURE__ */ React$1.createElement("path", { className: "gl", d: SPARKLE }) : /* @__PURE__ */ React$1.createElement("text", { className: "nm", x: "18", y: "20.5", style: num ? { fontSize: (num * 46 / size).toFixed(3) + "px" } : void 0 }, value), other != null && big && /* @__PURE__ */ React$1.createElement("g", { className: "tw", transform: "translate(25 28) scale(.42)" }, /* @__PURE__ */ React$1.createElement("polygon", { points: HEX }), /* @__PURE__ */ React$1.createElement("text", { x: "18", y: "21" }, other)), /* @__PURE__ */ React$1.createElement("polygon", { className: "sl", points: RIM }));
+  }
+  function DelveUseDie({ won = false, behind = false, selected = false, surface = "card", size = 36, className = "" }) {
+    return /* @__PURE__ */ React$1.createElement(DelveDie, { kind: "use", won, selected, surface, size, className });
+  }
+  function DelveFoeDie({ value, other, hit = false, surface = "card", size = 34, className = "" }) {
+    const cls = ["mcp-dl-foe", other != null && "has-other", hit && "is-hit", surface === "popup" && "is-popup", className].filter(Boolean).join(" ");
+    return /* @__PURE__ */ React$1.createElement("svg", { className: cls, viewBox: "-2 -2 40 44", width: size, height: Math.round(size * 44 / 40), "aria-hidden": "true" }, other != null && /* @__PURE__ */ React$1.createElement("polygon", { className: "gf", points: "18,0 36,20 18,40 0,20", transform: "translate(-3.5 -4.5)" }), /* @__PURE__ */ React$1.createElement("polygon", { className: "fx", points: "18,0 36,20 18,40 0,20" }), /* @__PURE__ */ React$1.createElement("text", { className: "nm", x: "18", y: "20.5" }, value));
+  }
+  const KIND = { hit: "strong", weak: "weak", miss: "miss" };
+  const WORD = { hit: "Hit", weak: "Weak hit", miss: "Miss", use: "Used" };
+  const TONE = { hit: "won", weak: "warn", miss: "lost", use: "idle" };
+  const FOE_TONE = { hit: "lost", miss: "won" };
+  const DIE = 34;
+  const FOE = Math.round(DIE * 40 / 46);
+  function RollLine({ label, die = "d20", roll, other, mod = 0, total, target, result = "hit", by = "you", outcome, className = "" }) {
+    const foe = by === "foe";
+    const use = result === "use";
     const sum = total ?? roll + mod;
     const text = outcome || WORD[result] || "";
-    const say = (label ? label + ": " : "") + die + " rolled " + roll + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
-    return /* @__PURE__ */ React$1.createElement("p", { className: ("mcp-cb mcp-cb-roll " + className).trim() }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-sr" }, say), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-in", "aria-hidden": "true" }, label && /* @__PURE__ */ React$1.createElement("b", null, label), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-die" }, die), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-pip" }, roll), mod !== 0 && /* @__PURE__ */ React$1.createElement("span", null, mod > 0 ? "+ " + mod : "− " + Math.abs(mod)), /* @__PURE__ */ React$1.createElement("span", null, "= ", /* @__PURE__ */ React$1.createElement("b", null, sum)), target != null && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-vs" }, "vs ", target)), /* @__PURE__ */ React$1.createElement(StatusTag, { tone: TONE[result] || "idle", className: "mcp-cb-roll-out" }, text));
+    const say = use ? (label ? label + ": " : "") + text + "." : (label ? label + ": " : "") + (foe ? "the foe rolled " : "") + die + " rolled " + roll + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
+    const nat20 = die === "d20" && roll === 20;
+    const nat1 = die === "d20" && roll === 1;
+    const face = use ? /* @__PURE__ */ React$1.createElement(DelveUseDie, { size: DIE }) : foe ? /* @__PURE__ */ React$1.createElement(DelveFoeDie, { value: roll, other, hit: result === "hit", size: FOE, className: nat1 ? "is-nat1" : "" }) : /* @__PURE__ */ React$1.createElement(DelveDie, { kind: KIND[result] || "miss", value: roll, other, behind: other != null, crit: nat20, fumble: nat1, size: DIE, num: 13 });
+    return /* @__PURE__ */ React$1.createElement("p", { className: ("mcp-cb mcp-cb-roll " + (foe ? "is-foe " : "") + className).trim() }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-sr" }, say), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-in", "aria-hidden": "true" }, label && /* @__PURE__ */ React$1.createElement("b", null, label), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-eq" }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-die" }, face), !use && mod !== 0 && /* @__PURE__ */ React$1.createElement("span", null, mod > 0 ? "+ " + mod : "− " + Math.abs(mod)), !use && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-sum" }, "= ", /* @__PURE__ */ React$1.createElement("b", null, sum)), !use && target != null && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-vs" }, "vs ", target))), /* @__PURE__ */ React$1.createElement(StatusTag, { tone: (foe ? FOE_TONE[result] : TONE[result]) || "idle", className: "mcp-cb-roll-out" }, text));
   }
   const Art = ({ art, icon }) => typeof art === "string" ? art.trim().startsWith("<svg") ? /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: art } }) : /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("img", { src: art, alt: "" })) : /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart" + (art ? "" : " is-icon"), "aria-hidden": "true" }, art || icon && /* @__PURE__ */ React$1.createElement(Icon, { name: icon, size: 18 }));
   function MenuRows({ items = [], search, onGo, onSearch, label, className = "" }) {
