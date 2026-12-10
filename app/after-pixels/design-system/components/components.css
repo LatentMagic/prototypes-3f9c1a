@@ -533,6 +533,8 @@ button.mcp-cb-ent{cursor:pointer}
 /* The total is the roll's result: a rounded box with its number in the die's face and size, so die, bonus and total read as one line. */
 .mcp-cb-roll-sum>b{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 6px;margin-left:2px;border:1px solid var(--cb-ink);border-radius:5px;font:700 13px/1 var(--font-heading)}
 .mcp-cb-roll-vs{color:var(--cb-ink2)}
+/* the outcome tag takes the dice's thin dark edge as its own border, so no colour shows outside it */
+.mcp-cb-roll .mcp-cb-roll-out{border:1px solid var(--cb-ink);padding:0 8.5px}
 /* The session page's dice, drawn for the light chat: the chat's own ground shows through an empty die, a thin dark line edges every die, and the chat's dark ink takes the place of the session page's grey. */
 .mcp-cb-roll-die{display:inline-flex;align-items:center;line-height:0}
 .mcp-cb-roll .mcp-dl-die,.mcp-cb-roll .mcp-dl-foe{--dl-fill:transparent}
