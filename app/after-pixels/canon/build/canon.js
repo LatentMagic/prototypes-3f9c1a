@@ -261,6 +261,7 @@
     }
     const KIND2 = { hit: "strong", weak: "weak", miss: "miss" };
     const WORD2 = { hit: "Hit", weak: "Weak hit", miss: "Miss", use: "Used" };
+    const FOE_WORD2 = { hit: "You’re hit", miss: "They miss" };
     const TONE2 = { hit: "won", weak: "warn", miss: "lost", use: "idle" };
     const FOE_TONE2 = { hit: "lost", miss: "won" };
     const DIE2 = 34;
@@ -269,11 +270,11 @@
       const foe = by === "foe";
       const use = result === "use";
       const sum = total ?? roll + mod;
-      const text = outcome || WORD2[result] || "";
-      const say = use ? (label ? label + ": " : "") + text + "." : (label ? label + ": " : "") + (foe ? "the foe rolled " : "") + die + " rolled " + roll + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
+      const text = outcome || (foe ? FOE_WORD2[result] : WORD2[result]) || "";
+      const say = use ? (label ? label + ": " : "") + text + "." : (label ? label + ": " : "") + (foe ? "The foe rolled " : "") + die + (foe ? " " : " rolled ") + roll + (other != null ? " and " + other + " with advantage" : "") + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
       const nat20 = die === "d20" && roll === 20;
       const nat1 = die === "d20" && roll === 1;
-      const face2 = use ? /* @__PURE__ */ React2.createElement(DelveUseDie2, { size: DIE2 }) : foe ? /* @__PURE__ */ React2.createElement(DelveFoeDie2, { value: roll, other, hit: result === "hit", size: FOE2, className: nat1 ? "is-nat1" : "" }) : /* @__PURE__ */ React2.createElement(DelveDie2, { kind: KIND2[result] || "miss", value: roll, other, behind: other != null, crit: nat20, fumble: nat1, size: DIE2, num: 13 });
+      const face2 = use ? /* @__PURE__ */ React2.createElement(DelveUseDie2, { size: DIE2 }) : foe ? /* @__PURE__ */ React2.createElement(DelveFoeDie2, { value: roll, other, hit: result === "hit", size: FOE2, className: nat1 ? "is-nat1" : "" }) : /* @__PURE__ */ React2.createElement(DelveDie2, { kind: KIND2[result] || "miss", value: roll, other, behind: other != null, crit: nat20 && result === "hit", fumble: nat1, size: DIE2, num: 13 });
       return /* @__PURE__ */ React2.createElement("p", { className: ("mcp-cb mcp-cb-roll " + (foe ? "is-foe " : "") + className).trim() }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-sr" }, say), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-in", "aria-hidden": "true" }, label && /* @__PURE__ */ React2.createElement("b", null, label), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-eq" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-die" }, face2), !use && mod !== 0 && /* @__PURE__ */ React2.createElement("span", null, mod > 0 ? "+ " + mod : "− " + Math.abs(mod)), !use && /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-sum" }, "= ", /* @__PURE__ */ React2.createElement("b", null, sum)), !use && target != null && /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-roll-vs" }, "vs ", target))), /* @__PURE__ */ React2.createElement(StatusTag2, { tone: (foe ? FOE_TONE2[result] : TONE2[result]) || "idle", className: "mcp-cb-roll-out" }, text));
     }
     const MARK$12 = { h: "hit", n: "near", x: "miss" };
@@ -8626,6 +8627,7 @@
   }
   const KIND = { hit: "strong", weak: "weak", miss: "miss" };
   const WORD = { hit: "Hit", weak: "Weak hit", miss: "Miss", use: "Used" };
+  const FOE_WORD = { hit: "You’re hit", miss: "They miss" };
   const TONE = { hit: "won", weak: "warn", miss: "lost", use: "idle" };
   const FOE_TONE = { hit: "lost", miss: "won" };
   const DIE = 34;
@@ -8634,11 +8636,11 @@
     const foe = by === "foe";
     const use = result === "use";
     const sum = total ?? roll + mod;
-    const text = outcome || WORD[result] || "";
-    const say = use ? (label ? label + ": " : "") + text + "." : (label ? label + ": " : "") + (foe ? "the foe rolled " : "") + die + " rolled " + roll + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
+    const text = outcome || (foe ? FOE_WORD[result] : WORD[result]) || "";
+    const say = use ? (label ? label + ": " : "") + text + "." : (label ? label + ": " : "") + (foe ? "The foe rolled " : "") + die + (foe ? " " : " rolled ") + roll + (other != null ? " and " + other + " with advantage" : "") + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
     const nat20 = die === "d20" && roll === 20;
     const nat1 = die === "d20" && roll === 1;
-    const face = use ? /* @__PURE__ */ React$1.createElement(DelveUseDie, { size: DIE }) : foe ? /* @__PURE__ */ React$1.createElement(DelveFoeDie, { value: roll, other, hit: result === "hit", size: FOE, className: nat1 ? "is-nat1" : "" }) : /* @__PURE__ */ React$1.createElement(DelveDie, { kind: KIND[result] || "miss", value: roll, other, behind: other != null, crit: nat20, fumble: nat1, size: DIE, num: 13 });
+    const face = use ? /* @__PURE__ */ React$1.createElement(DelveUseDie, { size: DIE }) : foe ? /* @__PURE__ */ React$1.createElement(DelveFoeDie, { value: roll, other, hit: result === "hit", size: FOE, className: nat1 ? "is-nat1" : "" }) : /* @__PURE__ */ React$1.createElement(DelveDie, { kind: KIND[result] || "miss", value: roll, other, behind: other != null, crit: nat20 && result === "hit", fumble: nat1, size: DIE, num: 13 });
     return /* @__PURE__ */ React$1.createElement("p", { className: ("mcp-cb mcp-cb-roll " + (foe ? "is-foe " : "") + className).trim() }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-sr" }, say), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-in", "aria-hidden": "true" }, label && /* @__PURE__ */ React$1.createElement("b", null, label), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-eq" }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-die" }, face), !use && mod !== 0 && /* @__PURE__ */ React$1.createElement("span", null, mod > 0 ? "+ " + mod : "− " + Math.abs(mod)), !use && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-sum" }, "= ", /* @__PURE__ */ React$1.createElement("b", null, sum)), !use && target != null && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-vs" }, "vs ", target))), /* @__PURE__ */ React$1.createElement(StatusTag, { tone: (foe ? FOE_TONE[result] : TONE[result]) || "idle", className: "mcp-cb-roll-out" }, text));
   }
   const Art = ({ art, icon }) => typeof art === "string" ? art.trim().startsWith("<svg") ? /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: art } }) : /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("img", { src: art, alt: "" })) : /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart" + (art ? "" : " is-icon"), "aria-hidden": "true" }, art || icon && /* @__PURE__ */ React$1.createElement(Icon, { name: icon, size: 18 }));

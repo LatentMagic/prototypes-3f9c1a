@@ -15,7 +15,7 @@ export interface RollLineProps{
   target?:number;
   /** 'use': an ability, the ultimate or gear, with no roll. */
   result?:'hit'|'weak'|'miss'|'use';
-  /** Whose roll: a foe's is a diamond, and its hit is tagged as bad news. Default 'you'. */
+  /** Whose roll: a foe's is a diamond, its result only 'hit' or 'miss', tagged from the player's side (You’re hit, They miss). Default 'you'. */
   by?:'you'|'foe';
   /** Outcome text. Default Hit, Weak hit, Miss, Used. */
   outcome?:string;
