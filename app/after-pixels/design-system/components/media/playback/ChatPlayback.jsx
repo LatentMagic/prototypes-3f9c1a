@@ -2,7 +2,7 @@ import React from 'react';
 import { Icon } from '../Icon.jsx';
 import { ChatPicture, chatTurn, chatShell, chatParas, chatPlain, chatRich, chatRichWords } from '../ChatPicture.jsx';
 // Default pacing, in ms at speed 1 (type is characters per second). Entering pieces use --time-popup (260ms) on --ease.
-const PACE={lead:500,type:32,typeMin:450,typeMax:1600,send:300,enter:260,think:700,call:450,word:55,wordIn:140,gap:300,user:450,read:1400,end:4000};
+const PACE={lead:500,type:32,typeMin:450,typeMax:1600,send:300,enter:260,think:700,call:450,word:55,wordIn:140,gap:300,tap:140,tapSend:240,user:450,read:1400,end:4000};
 // cubic-bezier(.16,1,.3,1): the system's --ease, solved here so a time gives the same value everywhere.
 function ease(x){
   const cx=.48,bx=3*(.3-.16)-cx,ax=1-cx-bx,cy=3,by=-3,ay=1;
@@ -17,9 +17,10 @@ function timeline(turns,pace,composer){
   let t=d(p.lead), last=0; const out=[];
   const put=(pieces,k,dur)=>{pieces[k]={at:t}; last=Math.max(last,t+d(p.enter)); t+=d(p.enter)+dur;};
   turns.forEach(tu=>{
-    const pieces={}; let type=null;
+    const pieces={}; let type=null, tap=null;
     if(tu.from==='user'){
-      if(composer){const text=chatParas(tu.text).map(chatPlain).join(' '); const dur=d(Math.min(p.typeMax,Math.max(p.typeMin,text.length/p.type*1000))); type={start:t,end:t+dur,text}; t+=dur+d(p.send);}
+      if(tu.tap){tap={down:t,up:t+d(p.tap)}; t+=d(p.tap)+d(p.tapSend);}
+      else if(composer){const text=chatParas(tu.text).map(chatPlain).join(' '); const dur=d(Math.min(p.typeMax,Math.max(p.typeMin,text.length/p.type*1000))); type={start:t,end:t+dur,text}; t+=dur+d(p.send);}
       put(pieces,'u',d(tu.hold??p.user));
     } else {
       t+=d(p.think);
@@ -29,7 +30,7 @@ function timeline(turns,pace,composer){
       (tu.after||[]).forEach((b,k)=>put(pieces,'a'+k,d(p.gap)));
       t+=d(tu.hold??p.read)-d(p.gap);
     }
-    out.push({pieces,type});
+    out.push({pieces,type,tap});
   });
   return {turns:out,total:last,end:d(p.end),enter:d(p.enter),wordIn:d(p.wordIn)};
 }
@@ -46,7 +47,9 @@ function frame(tl,T){
     words:(i,k,text)=>{
       const p=tl.turns[i]&&tl.turns[i].pieces[k]; if(!p||T>=p.at+Math.max(0,p.n-1)*p.word+tl.wordIn) return chatRich(text);
       return chatRichWords(text,(w,j)=>{const o=c01((T-(p.at+j*p.word))/tl.wordIn); return <span style={{opacity:+o.toFixed(4)}}>{w}</span>;});
-    }};
+    },
+    // A tap turn's button: null before the touch, 'pressed' while the finger is down, 'taken' from the release on.
+    tap:j=>{const k=tl.turns[j]&&tl.turns[j].tap; return !k||T<k.down?null:T<k.up?'pressed':'taken';}};
   let typed=null, sent=false;
   tl.turns.forEach(({type,pieces})=>{
     if(!type) return;
@@ -116,7 +119,7 @@ export function ChatPlayback({turns,time,autoplay=true,loop=false,speed=1,pace,t
   const press=()=>{if(playing) setPlaying(false); else{if(done){setOwn(0); rejoin();} setPlaying(true);}};
   const ctl=given?null:<button type="button" className="mcp-chat-pause" onClick={press} aria-label={playing?pauseLabel:done?replayLabel:playLabel}><Icon name={playing?'pause':'play'} size={16}/></button>;
   return chatShell({bodyRef:body,up,toStart,title,height,width,fill,label,more,className,extraClass:'is-playback',control:ctl,
-    body:turns.map((t,i)=>chatTurn(t,i,{mark,toolBy,fx})),
+    body:turns.map((t,i)=>chatTurn(t,i,{mark,toolBy,fx,next:turns[i+1]})),
     comp:composer&&<div className="mcp-chat-comp" aria-hidden="true">{typed?<span className="mcp-chat-typed">{typed.text}<span className="mcp-chat-caret" style={{opacity:typed.caret?1:0}}></span></span>:<span>{placeholder}</span>}<i className={sent?'is-sent':undefined}><Icon name="send" size={16}/></i></div>});
 }
 // How long the chat takes to play to its finished picture, in ms, for a recorder or a scrubber.

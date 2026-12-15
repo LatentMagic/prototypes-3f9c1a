@@ -550,6 +550,10 @@ button.mcp-cb-chip{cursor:pointer;transition:transform var(--time-press) var(--e
 .mcp-cb-go .mcp-ico,.mcp-cb-choice .mcp-ico{flex:none}
 :is(button,a):is(.mcp-cb-choice,.mcp-cb-go){cursor:pointer}
 :is(button,a):is(.mcp-cb-choice,.mcp-cb-go):active{background:var(--cb-tone);transform:scale(.985)}button.mcp-cb-choice.is-main:active{background:var(--cb-soft)}
+.mcp-cb-choice.is-pressed,.mcp-cb-go.is-pressed{background:var(--cb-tone);transform:scale(.985)}.mcp-cb-choice.is-main.is-pressed{background:var(--cb-soft)}
+.mcp-cb-go.is-picked{background:var(--cb-ink);border-color:var(--cb-ink);color:var(--cb-panel)}.mcp-cb-go.is-picked small{color:inherit}
+.mcp-cb-go.is-spent{background:transparent;border-color:var(--cb-edge);color:var(--cb-ink2)}
+.is-playback :is(.mcp-cb-choice,.mcp-cb-go){transition:none}
 @media (hover:hover){:is(button,a):is(.mcp-cb-choice:not(.is-main),.mcp-cb-go):hover{background:color-mix(in srgb,var(--cb-tone) 60%,var(--cb-panel))}}
 :is(.mcp-cb-choice,.mcp-cb-go,.mcp-cb-chip,.mcp-cb-ent):focus-visible{outline:2px solid var(--cb-ink);outline-offset:2px}
 /* ConfirmCard: Cancel and Confirm side by side; stacked with Confirm on top when the card is narrow */
@@ -669,7 +673,7 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-cb-search:focus-within{outline:2px solid var(--cb-ink);outline-offset:1px}
 .mcp-cb-search input{flex:1;min-width:0;border:0;background:transparent;font:400 16px/1.2 var(--font-text);color:var(--cb-ink);outline:none;padding:0}
 .mcp-cb-search input::placeholder{color:var(--cb-ink2)}
-@media (prefers-reduced-motion:reduce){.mcp-cb-choice,.mcp-cb-go,button.mcp-cb-chip{transition:none}:is(button,a):is(.mcp-cb-choice,.mcp-cb-go,.mcp-cb-chip):active{transform:none}}
+@media (prefers-reduced-motion:reduce){.mcp-cb-choice,.mcp-cb-go,button.mcp-cb-chip{transition:none}:is(button,a):is(.mcp-cb-choice,.mcp-cb-go,.mcp-cb-chip):active,.mcp-cb-choice.is-pressed,.mcp-cb-go.is-pressed{transform:none}}
 
 /* CardRow. Previous and Next move the cards, so they sit on the line just above them, on the right. With a sentence under the heading, they sit beside it, centred on it; the 44px buttons overhang a one-line (24px) sentence by 10px each way, so the row is no taller than the sentence. Without one, they sit on the heading line, centred on the title's first line (padding puts that line's centre 22px down, the arrows' centre). */
 .mcp-crow{container:mcp-crow/inline-size;display:grid;gap:var(--space-4);min-width:0}

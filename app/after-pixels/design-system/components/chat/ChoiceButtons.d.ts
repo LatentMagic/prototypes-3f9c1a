@@ -4,6 +4,8 @@ export interface ChoiceButtonsProps{
   items:(string|{label:string})[];
   /** The move the player took, by label or index. Set it on an earlier turn's row. */
   picked?:string|number;
+  /** A button shown with a finger on it (by label or index): the press feedback, for a recording of a tap. ChatPlayback sets it. */
+  pressed?:string|number;
   /** Makes the buttons live. Omit inside a picture. */
   onChoose?:(label:string,index:number)=>void;
   label?:string;

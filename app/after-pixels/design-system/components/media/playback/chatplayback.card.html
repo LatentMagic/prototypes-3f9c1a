@@ -19,13 +19,29 @@ u('Search the bar.'),
 ai('Casebook','The last drink on Maeve’s tab was poured at 9.40.',[{type:'clues',groups:[{kind:'Evidence',facts:[{text:'The bar ledger',new:true}]}]},{type:'stats',items:[{label:'Turn',value:'4 of 16'}]}]),
 u('Show Maeve the bar ledger.'),
 ai('Casebook','“Fine. I stepped out at quarter to ten. I went to the cliff stair, but he was already gone.”',[{type:'clues',groups:[{kind:'Evidence',facts:['The bar ledger']},{kind:'Statements',facts:[{text:'Maeve Doyle: lie exposed',new:true}]}]},{type:'stats',items:[{label:'Turn',value:'5 of 16'}]}])];
+// Both kinds of user turn in one chat: a game picked by tapping its row, a move made by tapping a button, a move typed.
+const tapTurns=[{from:'user',text:'Show me the games.'},
+{from:'ai',tool:'After Pixels',text:'Pick a game.',blocks:[{type:'menu',items:[{name:'Casebook',line:'Question the guests and find who lied.',icon:'search',action:'Play'},{name:'Delve',line:'Dive a dungeon one room at a time.',icon:'play',action:'Play'}]}]},
+{from:'user',text:'Play Delve on After Pixels',tap:{in:'blocks',block:0,item:'Delve'}},
+{from:'ai',tool:'Delve',text:'The stairs end at a fork. Two corridors, C1 and C2, both cold.',after:[{type:'choices',items:['Dive : C1','Dive : C2']}]},
+{from:'user',text:'Dive : C1',tap:{item:'Dive : C1'}},
+{from:'ai',tool:'Delve',text:'A locked door. A brass key hangs on the wall beside it.'},
+{from:'user',text:'Take the key and open the door.'},
+{from:'ai',tool:'Delve',text:'The door opens onto a small, dry room with a chest.'}];
 const end=ChatPlayback.duration(turns);
 const fmt=ms=>(ms/1000).toFixed(1)+'s';
 const Seek=()=>{const [t,setT]=React.useState(Math.round(end*.42));return <div style={{width:'min(100%,440px)'}}>
 <ChatPlayback turns={turns} time={t} width={440} height={380} mark={mark} toolBy="After Pixels" label="Casebook being played in a chat"/>
 <label className="seek"><input type="range" min="0" max={Math.ceil(end)} step="10" value={t} onChange={e=>setT(+e.target.value)} aria-label="Time"/><span>{fmt(t)} of {fmt(end)}</span></label>
 <p className="cap">SHOWN AT A GIVEN TIME, 440PX: DRAG TO SEEK</p></div>;};
+const tapEnd=ChatPlayback.duration(tapTurns);
+const TapSeek=()=>{const [t,setT]=React.useState(Math.round(tapEnd*.52));return <div style={{width:'min(100%,300px)'}}>
+<ChatPlayback turns={tapTurns} time={t} width={300} height={436} mark={mark} toolBy="After Pixels" label="Delve being played in a chat, by taps and by typing"/>
+<label className="seek"><input type="range" min="0" max={Math.ceil(tapEnd)} step="10" value={t} onChange={e=>setT(+e.target.value)} aria-label="Tap time"/><span>{fmt(t)} of {fmt(tapEnd)}</span></label>
+<p className="cap">TAPS AND TYPING: DRAG TO SEEK</p></div>;};
 ReactDOM.createRoot(document.getElementById('root')).render(<div className="wrap">
 <div style={{width:'min(100%,300px)'}}><ChatPlayback turns={turns} width={300} height={436} mark={mark} toolBy="After Pixels" label="Casebook being played in a chat"/><p className="cap">PLAYING, PHONE 300PX</p></div>
-<Seek/></div>);
+<Seek/>
+<div style={{width:'min(100%,300px)'}}><ChatPlayback turns={tapTurns} width={300} height={436} mark={mark} toolBy="After Pixels" label="Delve being played in a chat, by taps and by typing"/><p className="cap">TWO TAPS (A MENU ROW, A MOVE) AND A TYPED MOVE, PLAYING</p></div>
+<TapSeek/></div>);
 </script></body></html>
