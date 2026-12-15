@@ -9,10 +9,10 @@ ChatPlayback plays a chat out turn by turn: the same window, turns and blocks as
 
 ```jsx
 {from:'ai',tool:'Delve',text:'Where next?',after:[{type:'choices',items:['Dive : C1','Dive : C2']}]},
-{from:'user',text:'Dive : C1',tap:{item:0}}   // tap:{in:'after',block:0,item:0} is the same; item may be the label, or 'confirm'/'cancel' on a confirm card
+{from:'user',text:'Dive : C1',tap:{item:0}}   // tap:{in:'after',block:0,item:0} is the same; item may be the label, or 'confirm'/'cancel' (or 0 for Cancel, 1 for Confirm, the card's button order, though a narrow card stacks them the other way up) on a confirm card
 ```
 
-  The button is found in the turn just before: `in` ('blocks' or 'after', default 'after'), `block` (position in that list, default 0), `item` (position or label, default 0). Choices, nav buttons, menu rows (by `name`), result actions and confirm cards take a tap; the part must be one of those. Reduced motion and `time` follow the same rule as the rest: the finished picture, or the same picture for the same time.
+  The button is found in the turn just before: `in` ('blocks' or 'after', default 'after'), `block` (position in that list, default 0), `item` (position or label, default 0). Choices, nav buttons, menu rows (by `name`), result actions and confirm cards take a tap; the part must be one of those. A tap that finds no button (no such block, item or turn before it) is ignored: the bubble still lands, as an untyped line, and no press time is spent. Reduced motion and `time` follow the same rule as the rest: the finished picture, or the same picture for the same time.
 - **Pace.** Defaults suit reading at a glance. `speed` scales everything; `pace` overrides single timings (see the `.d.ts`); a turn's `hold` sets how long that turn is held after it lands.
 - **It stops** on the finished chat. The control then reads Play again. `loop` holds the finished chat (4s) and starts over; keep it for places nobody reads closely.
 - **Pause.** A 32px square with 8px rounded corners (so it follows the window's corner) in the top-left corner in the chat's send colours, 44px to press: Pause while playing, Play when paused, Play again when finished. Resuming carries on from the same moment. Don't hide it or build your own.

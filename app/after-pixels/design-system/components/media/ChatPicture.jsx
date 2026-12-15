@@ -88,13 +88,22 @@ export function useChatScroll(body,turns,start){
 export function ToolCall({tool,mark,toolBy,style}){
   return <span className="mcp-chat-call" style={style}>{mark&&<img src={mark} alt="" width="16" height="16"/>}<span className="mcp-chat-calltxt">{toolBy&&<><em>{toolBy} ·</em>{' '}</>}Called {tool}</span></span>;
 }
-// A user turn's `tap` names a button in the AI turn before it: {in:'after'|'blocks' (default 'after'), block:index (default 0), item:index or label (default 0; 'confirm'|'cancel' on a confirm card)}.
+// A user turn's `tap` names a button in the AI turn before it: {in:'after'|'blocks' (default 'after'), block:index (default 0), item:index or label (default 0; 'confirm'|'cancel' on a confirm card, or 0 for Cancel and 1 for Confirm)}.
+// chatTapTarget says whether a tap finds its button in the AI turn before it; a tap that does not is ignored.
+export function chatTapTarget(prev,tap){
+  if(!prev||prev.from!=='ai'||!tap) return false;
+  const b=((tap.in||'after')==='blocks'?prev.blocks:prev.after||[])?.[tap.block??0];
+  return !!b&&chatTapBlock(b,tap,'taken')!==b;
+}
 // chatTapBlock returns that block with the button shown pressed (state 'pressed') or taken (state 'taken'); any other block comes back as it was.
 const tapItems=b=>b.type==='choices'?(b.items||[]).map(x=>typeof x==='string'?x:x.label):b.type==='nav'?(b.items||[]).map(x=>x.label):b.type==='result'?(b.actions||[]).map(x=>x.label):b.type==='menu'?(b.items||[]).map(x=>x.name):null;
 export function chatTapBlock(b,tap,state){
   if(!tap||!state) return b;
   const item=tap.item??0;
-  if(b.type==='confirm') return state==='taken'?{...b,answer:item}:{...b,pressed:item};
+  if(b.type==='confirm'){
+    const k=typeof item==='number'?['cancel','confirm'][item]:item; // the card's button order: Cancel, Confirm
+    return k!=='confirm'&&k!=='cancel'?b:state==='taken'?{...b,answer:k}:{...b,pressed:k};
+  }
   const names=tapItems(b); if(!names) return b;
   const i=typeof item==='number'?item:names.indexOf(item);
   return i<0?b:state==='taken'?{...b,picked:i}:{...b,pressed:i};

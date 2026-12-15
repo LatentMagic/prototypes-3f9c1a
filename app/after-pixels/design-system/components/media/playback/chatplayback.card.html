@@ -27,7 +27,9 @@ const tapTurns=[{from:'user',text:'Show me the games.'},
 {from:'user',text:'Dive : C1',tap:{item:'Dive : C1'}},
 {from:'ai',tool:'Delve',text:'A locked door. A brass key hangs on the wall beside it.'},
 {from:'user',text:'Take the key and open the door.'},
-{from:'ai',tool:'Delve',text:'The door opens onto a small, dry room with a chest.'}];
+{from:'ai',tool:'Delve',text:'The door opens onto a small, dry room with a chest.',after:[{type:'confirm',title:'Open the chest',question:'The lid is rusted shut. **Force it?**',note:'It may break what is inside.',confirm:'Force it'}]},
+{from:'user',text:'Force it',tap:{item:'confirm'}},
+{from:'ai',tool:'Delve',text:'The lid gives. Inside, a coil of rope.'}];
 const end=ChatPlayback.duration(turns);
 const fmt=ms=>(ms/1000).toFixed(1)+'s';
 const Seek=()=>{const [t,setT]=React.useState(Math.round(end*.42));return <div style={{width:'min(100%,440px)'}}>

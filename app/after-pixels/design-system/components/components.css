@@ -452,7 +452,7 @@ button.mcp-cb-chip{cursor:pointer;transition:transform var(--time-press) var(--e
 .mcp-cb-go.is-picked{background:var(--cb-ink);border-color:var(--cb-ink);color:var(--cb-panel)}.mcp-cb-go.is-picked small{color:inherit}
 .mcp-cb-go.is-spent{background:transparent;border-color:var(--cb-edge);color:var(--cb-ink2)}
 .is-playback :is(.mcp-cb-choice,.mcp-cb-go){transition:none}
-@media (hover:hover){:is(button,a):is(.mcp-cb-choice:not(.is-main),.mcp-cb-go):hover{background:color-mix(in srgb,var(--cb-tone) 60%,var(--cb-panel))}}
+@media (hover:hover){:is(button,a):is(.mcp-cb-choice:not(.is-main),.mcp-cb-go):not(.is-picked,.is-spent):hover{background:color-mix(in srgb,var(--cb-tone) 60%,var(--cb-panel))}}
 :is(.mcp-cb-choice,.mcp-cb-go,.mcp-cb-chip,.mcp-cb-ent):focus-visible{outline:2px solid var(--cb-ink);outline-offset:2px}
 /* ConfirmCard: Cancel and Confirm side by side; stacked with Confirm on top when the card is narrow */
 .mcp-cb-confirm{container-type:inline-size}

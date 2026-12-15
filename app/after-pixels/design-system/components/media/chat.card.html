@@ -17,7 +17,9 @@ const tapTurns=[{from:'user',text:'Show me the games.'},
 {from:'user',text:'Dive : C1',tap:{item:'Dive : C1'}},
 {from:'ai',tool:'Delve',text:'A locked door. A brass key hangs on the wall beside it.'},
 {from:'user',text:'Take the key and open the door.'},
-{from:'ai',tool:'Delve',text:'The door opens onto a small, dry room with a chest.'}];
+{from:'ai',tool:'Delve',text:'The door opens onto a small, dry room with a chest.',after:[{type:'confirm',title:'Open the chest',question:'The lid is rusted shut. **Force it?**',note:'It may break what is inside.',confirm:'Force it'}]},
+{from:'user',text:'Force it',tap:{item:'confirm'}},
+{from:'ai',tool:'Delve',text:'The lid gives. Inside, a coil of rope.'}];
 const Up=()=>{const r=React.useRef(null);React.useEffect(()=>{const t=setTimeout(()=>{const b=r.current&&r.current.querySelector('.mcp-chat-body');if(b){b.dispatchEvent(new Event('wheel'));b.scrollTop=40;}},800);return()=>clearTimeout(t);},[]);return <div ref={r}><ChatPicture turns={word} mark={mark} toolBy="After Pixels"/></div>;};
 ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'flex',gap:24,flexWrap:'wrap',alignItems:'start'}}><div><ChatPicture turns={word} mark={mark} toolBy="After Pixels"/><p className="cap">OPENS ON THE LATEST TURN</p></div><div><Up/><p className="cap">SCROLLED UP: TOP FADES, PILL GOES BACK TO THE START</p></div><div><ChatPicture turns={word} mark={mark} toolBy="After Pixels" action={<Button onClick={()=>{}}>Start free</Button>}/><p className="cap">WITH A REAL REPLY ACTION: BLACK, TEXT ONLY, 44PX TO PRESS</p></div><div><ChatPicture turns={tapTurns} mark={mark} toolBy="After Pixels" height={436}/><p className="cap">TAPPED BUTTONS SHOWN TAKEN, THEN THE PLAYER’S LINE; THE LAST MOVE WAS TYPED</p></div></div>);
 </script></body></html>

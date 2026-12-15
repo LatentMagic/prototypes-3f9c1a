@@ -5,7 +5,7 @@ export interface MenuRowsProps{
   search?:string;
   /** The row whose action was tapped, by `name` or index, set on an earlier turn's menu: its action shows taken (ink fill, tick) and the other rows' are spent. */
   picked?:string|number;
-  /** A row's action shown with a finger on it (by `name` or index), for a recording of a tap. ChatPlayback sets it. */
+  /** A row's action drawn in its press look (the `:active` state), by `name` or index. ChatPlayback sets it. */
   pressed?:string|number;
   onSearch?:(text:string)=>void;
   onGo?:(item:any,index:number)=>void;

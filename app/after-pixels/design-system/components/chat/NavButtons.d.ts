@@ -4,7 +4,7 @@ export interface NavButtonsProps{
   stack?:boolean;
   /** The button that was tapped, by label or index, set on an earlier turn's row: it shows taken (ink fill, tick) and the rest are spent. */
   picked?:string|number;
-  /** A button shown with a finger on it (by label or index), for a recording of a tap. ChatPlayback sets it. */
+  /** A button drawn in its press look (the `:active` state), by label or index. ChatPlayback sets it. */
   pressed?:string|number;
   onGo?:(item:any,index:number)=>void;
   label?:string;

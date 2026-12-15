@@ -24,12 +24,12 @@ export interface ChatTap{
   in?:'blocks'|'after';
   /** Which block of that list holds it, by position. Default 0. */
   block?:number;
-  /** The button, by position or by label (a `choices`/`nav`/`result` button's label, a `menu` row's `name`); 'confirm' or 'cancel' on a `confirm` card. Default 0. */
+  /** The button, by position or by label (a `choices`/`nav`/`result` button's label, a `menu` row's `name`); On a `confirm` card: 'confirm' or 'cancel', or a position in the card's button order (0 Cancel, 1 Confirm; a narrow card stacks them the other way up). Default 0. */
   item?:number|string;
 }
 export interface ChatTurn{
   from:'user'|'ai';
-  /** User turns only. Set when the turn came from tapping a button in the AI turn before it (choices, nav, menu rows, confirm, result actions), with `text` the prompt that button sends. ChatPicture draws that button taken (as `picked`/`answer`) above the bubble; ChatPlayback presses it first, then the bubble lands without being typed. Without `tap` the turn is typed, as before. e.g. `{from:'user',text:'Dive : C1',tap:{item:'C1'}}` */
+  /** User turns only. Set when the turn came from tapping a button in the AI turn before it (choices, nav, menu rows, confirm, result actions), with `text` the prompt that button sends. ChatPicture draws that button taken (as `picked`/`answer`) above the bubble; ChatPlayback presses it first, then the bubble lands without being typed. Without `tap` the turn is typed, as before. A `tap` that finds no button in the turn before it is ignored: the line still shows as a bubble, with no typing. e.g. `{from:'user',text:'Dive : C1',tap:{item:'C1'}}` */
   tap?:ChatTap;
   /** One paragraph, or several. Inline markup: `**bold**`, `*italic*`, `__underline__`; they nest, and a marker with no partner stays as typed. */
   text?:string|string[];

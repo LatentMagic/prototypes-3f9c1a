@@ -442,11 +442,20 @@
     function ToolCall2({ tool, mark, toolBy, style }) {
       return /* @__PURE__ */ React2.createElement("span", { className: "mcp-chat-call", style }, mark && /* @__PURE__ */ React2.createElement("img", { src: mark, alt: "", width: "16", height: "16" }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-chat-calltxt" }, toolBy && /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("em", null, toolBy, " ·"), " "), "Called ", tool));
     }
+    function chatTapTarget(prev, tap) {
+      var _a;
+      if (!prev || prev.from !== "ai" || !tap) return false;
+      const b = (_a = (tap.in || "after") === "blocks" ? prev.blocks : prev.after || []) == null ? void 0 : _a[tap.block ?? 0];
+      return !!b && chatTapBlock2(b, tap, "taken") !== b;
+    }
     const tapItems2 = (b) => b.type === "choices" ? (b.items || []).map((x) => typeof x === "string" ? x : x.label) : b.type === "nav" ? (b.items || []).map((x) => x.label) : b.type === "result" ? (b.actions || []).map((x) => x.label) : b.type === "menu" ? (b.items || []).map((x) => x.name) : null;
     function chatTapBlock2(b, tap, state) {
       if (!tap || !state) return b;
       const item = tap.item ?? 0;
-      if (b.type === "confirm") return state === "taken" ? { ...b, answer: item } : { ...b, pressed: item };
+      if (b.type === "confirm") {
+        const k = typeof item === "number" ? ["cancel", "confirm"][item] : item;
+        return k !== "confirm" && k !== "cancel" ? b : state === "taken" ? { ...b, answer: k } : { ...b, pressed: k };
+      }
       const names = tapItems2(b);
       if (!names) return b;
       const i = typeof item === "number" ? item : names.indexOf(item);
@@ -563,14 +572,14 @@
         last = Math.max(last, t + d(p.enter));
         t += d(p.enter) + dur;
       };
-      turns.forEach((tu) => {
+      turns.forEach((tu, n) => {
         const pieces = {};
         let type = null, tap = null;
         if (tu.from === "user") {
-          if (tu.tap) {
+          if (tu.tap && chatTapTarget(turns[n - 1], tu.tap)) {
             tap = { down: t, up: t + d(p.tap) };
             t += d(p.tap) + d(p.tapSend);
-          } else if (composer) {
+          } else if (composer && !tu.tap) {
             const text = chatParas(tu.text).map(chatPlain).join(" ");
             const dur = d(Math.min(p.typeMax, Math.max(p.typeMin, text.length / p.type * 1e3)));
             type = { start: t, end: t + dur, text };
@@ -582,9 +591,9 @@
           if (tu.tool) put(pieces, "c", d(p.call));
           (tu.blocks || []).forEach((b, k) => put(pieces, "b" + k, d(p.gap)));
           chatParas(tu.text).forEach((s, k) => {
-            const n = nWords(s);
-            pieces["p" + k] = { at: t, n, word: d(p.word) };
-            const end = t + Math.max(0, n - 1) * d(p.word) + d(p.wordIn);
+            const n2 = nWords(s);
+            pieces["p" + k] = { at: t, n: n2, word: d(p.word) };
+            const end = t + Math.max(0, n2 - 1) * d(p.word) + d(p.wordIn);
             last = Math.max(last, end);
             t = end + d(p.gap);
           });
@@ -8784,7 +8793,10 @@
   function chatTapBlock(b, tap, state) {
     if (!tap || !state) return b;
     const item = tap.item ?? 0;
-    if (b.type === "confirm") return state === "taken" ? { ...b, answer: item } : { ...b, pressed: item };
+    if (b.type === "confirm") {
+      const k = typeof item === "number" ? ["cancel", "confirm"][item] : item;
+      return k !== "confirm" && k !== "cancel" ? b : state === "taken" ? { ...b, answer: k } : { ...b, pressed: k };
+    }
     const names = tapItems(b);
     if (!names) return b;
     const i = typeof item === "number" ? item : names.indexOf(item);

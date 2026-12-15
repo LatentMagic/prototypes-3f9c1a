@@ -1,6 +1,6 @@
 import React from 'react';
 import { Icon } from '../Icon.jsx';
-import { ChatPicture, chatTurn, chatShell, chatParas, chatPlain, chatRich, chatRichWords } from '../ChatPicture.jsx';
+import { ChatPicture, chatTapTarget, chatTurn, chatShell, chatParas, chatPlain, chatRich, chatRichWords } from '../ChatPicture.jsx';
 // Default pacing, in ms at speed 1 (type is characters per second). Entering pieces use --time-popup (260ms) on --ease.
 const PACE={lead:500,type:32,typeMin:450,typeMax:1600,send:300,enter:260,think:700,call:450,word:55,wordIn:140,gap:300,tap:140,tapSend:240,user:450,read:1400,end:4000};
 // cubic-bezier(.16,1,.3,1): the system's --ease, solved here so a time gives the same value everywhere.
@@ -16,11 +16,12 @@ function timeline(turns,pace,composer){
   const p={...PACE,...pace}; const sp=p.speed>0?p.speed:1; const d=x=>x/sp;
   let t=d(p.lead), last=0; const out=[];
   const put=(pieces,k,dur)=>{pieces[k]={at:t}; last=Math.max(last,t+d(p.enter)); t+=d(p.enter)+dur;};
-  turns.forEach(tu=>{
+  turns.forEach((tu,n)=>{
     const pieces={}; let type=null, tap=null;
     if(tu.from==='user'){
-      if(tu.tap){tap={down:t,up:t+d(p.tap)}; t+=d(p.tap)+d(p.tapSend);}
-      else if(composer){const text=chatParas(tu.text).map(chatPlain).join(' '); const dur=d(Math.min(p.typeMax,Math.max(p.typeMin,text.length/p.type*1000))); type={start:t,end:t+dur,text}; t+=dur+d(p.send);}
+      // A tap that finds no button is ignored: the line lands as it is, with neither the press nor the typing.
+      if(tu.tap&&chatTapTarget(turns[n-1],tu.tap)){tap={down:t,up:t+d(p.tap)}; t+=d(p.tap)+d(p.tapSend);}
+      else if(composer&&!tu.tap){const text=chatParas(tu.text).map(chatPlain).join(' '); const dur=d(Math.min(p.typeMax,Math.max(p.typeMin,text.length/p.type*1000))); type={start:t,end:t+dur,text}; t+=dur+d(p.send);}
       put(pieces,'u',d(tu.hold??p.user));
     } else {
       t+=d(p.think);
