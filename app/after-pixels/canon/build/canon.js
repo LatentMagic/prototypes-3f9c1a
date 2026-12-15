@@ -200,6 +200,13 @@
     function StatRow2({ items = [], grid = false, label, className = "" }) {
       return /* @__PURE__ */ React2.createElement("dl", { className: ("mcp-cb mcp-cb-stats" + (grid ? " is-grid" : "") + " " + className).trim(), "aria-label": label, style: grid ? { "--cols": items.length === 3 ? 3 : Math.min(items.length, 2) } : void 0 }, items.map((s, i) => /* @__PURE__ */ React2.createElement("div", { key: i, className: "mcp-cb-stat" }, /* @__PURE__ */ React2.createElement("dt", null, s.label), /* @__PURE__ */ React2.createElement("dd", null, s.value))));
     }
+    function PlayCard2({ kind, stats = [], items = [], actions = [], picked, pressed, onChoose, label, className = "" }) {
+      const live = onChoose && picked == null;
+      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-play " + className).trim(), role: "group", "aria-label": label || kind || "Turn" }, kind && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-kind" }, kind), stats.length > 0 && /* @__PURE__ */ React2.createElement(StatRow2, { items: stats }), items.length > 0 && /* @__PURE__ */ React2.createElement(FactRows2, { items, plain: true }), actions.length > 0 && /* @__PURE__ */ React2.createElement("div", { className: "mcp-cb-play-moves", role: "group", "aria-label": "Moves" }, actions.map((it, i) => {
+        const t = it.label, s = cbState2(i, t, picked, pressed), p = s === " is-picked";
+        return cbPress2(live && (() => onChoose(t, i)), { key: i, className: "mcp-cb-choice" + (it.main ? " is-main" : "") + s, "aria-pressed": p }, /* @__PURE__ */ React2.createElement(React2.Fragment, null, p && /* @__PURE__ */ React2.createElement(Icon2, { name: "check", size: 14 }), t));
+      })));
+    }
     function ResultCard2({ title, status, line, stats = [], actions = [], picked, pressed, onGo, className = "" }) {
       const st = typeof status === "string" ? { label: status, tone: "won" } : status;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-result " + className).trim(), role: "group", "aria-label": title || "Result" }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-cb-result-head" }, title && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-title" }, title), st && /* @__PURE__ */ React2.createElement(StatusTag2, { tone: st.tone || "won" }, st.label)), line && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-note" }, line), stats.length > 0 && /* @__PURE__ */ React2.createElement(StatRow2, { items: stats, grid: true }), actions.length > 0 && /* @__PURE__ */ React2.createElement(NavButtons2, { items: actions, picked, pressed, onGo, stack: true }));
@@ -346,7 +353,7 @@
       const fid = id || "mcp-" + auto;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-fld " + className).trim() }, label && /* @__PURE__ */ React2.createElement("label", { htmlFor: fid }, label), /* @__PURE__ */ React2.createElement("div", { className: "mcp-srch" }, /* @__PURE__ */ React2.createElement(Icon2, { name: "search" }), /* @__PURE__ */ React2.createElement("input", { className: "mcp-in", id: fid, type: "search", placeholder, value, onChange, "aria-label": label ? void 0 : placeholder, ...rest })));
     }
-    const PARTS2 = { tilegrid: TileGrid2, wordboard: WordBoard2, choices: ChoiceButtons2, confirm: ConfirmCard2, facts: FactRows2, stats: StatRow2, status: StatusTag2, entities: EntityCards2, clues: ClueCards2, result: ResultCard2, track: Track2, roll: RollLine2, nav: NavButtons2, menu: MenuRows2, picture: Picture2 };
+    const PARTS2 = { tilegrid: TileGrid2, wordboard: WordBoard2, choices: ChoiceButtons2, confirm: ConfirmCard2, facts: FactRows2, stats: StatRow2, status: StatusTag2, entities: EntityCards2, clues: ClueCards2, result: ResultCard2, track: Track2, roll: RollLine2, nav: NavButtons2, menu: MenuRows2, picture: Picture2, playcard: PlayCard2 };
     const WHO2 = { x: "not in the word", y: "in the word", g: "right spot" };
     function Tiles2({ rows }) {
       const label = rows.map((r) => r.word + ": " + r.marks.split("").map((m, i) => r.word[i] + " " + WHO2[m]).join(", ")).join(". ");
@@ -448,7 +455,7 @@
       const b = (_a = (tap.in || "after") === "blocks" ? prev.blocks : prev.after || []) == null ? void 0 : _a[tap.block ?? 0];
       return !!b && chatTapBlock2(b, tap, "taken") !== b;
     }
-    const tapItems2 = (b) => b.type === "choices" ? (b.items || []).map((x) => typeof x === "string" ? x : x.label) : b.type === "nav" ? (b.items || []).map((x) => x.label) : b.type === "result" ? (b.actions || []).map((x) => x.label) : b.type === "menu" ? (b.items || []).map((x) => x.name) : null;
+    const tapItems2 = (b) => b.type === "choices" ? (b.items || []).map((x) => typeof x === "string" ? x : x.label) : b.type === "nav" ? (b.items || []).map((x) => x.label) : b.type === "result" ? (b.actions || []).map((x) => x.label) : b.type === "menu" ? (b.items || []).map((x) => x.name) : b.type === "playcard" ? (b.actions || []).map((x) => x.label) : null;
     function chatTapBlock2(b, tap, state) {
       if (!tap || !state) return b;
       const item = tap.item ?? 0;
@@ -2912,6 +2919,7 @@
     ns.MenuRows = MenuRows2;
     ns.NavButtons = NavButtons2;
     ns.Picture = Picture2;
+    ns.PlayCard = PlayCard2;
     ns.ResultCard = ResultCard2;
     ns.RollLine = RollLine2;
     ns.StatRow = StatRow2;
@@ -8699,7 +8707,14 @@
   function Picture({ src, alt, className = "" }) {
     return /* @__PURE__ */ React$1.createElement("img", { className: ("mcp-cb mcp-chat-pic " + className).trim(), src, alt });
   }
-  const PARTS = { tilegrid: TileGrid, wordboard: WordBoard, choices: ChoiceButtons, confirm: ConfirmCard, facts: FactRows, stats: StatRow, status: StatusTag, entities: EntityCards, clues: ClueCards, result: ResultCard, track: Track, roll: RollLine, nav: NavButtons, menu: MenuRows, picture: Picture };
+  function PlayCard({ kind, stats = [], items = [], actions = [], picked, pressed, onChoose, label, className = "" }) {
+    const live = onChoose && picked == null;
+    return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-play " + className).trim(), role: "group", "aria-label": label || kind || "Turn" }, kind && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-kind" }, kind), stats.length > 0 && /* @__PURE__ */ React$1.createElement(StatRow, { items: stats }), items.length > 0 && /* @__PURE__ */ React$1.createElement(FactRows, { items, plain: true }), actions.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "mcp-cb-play-moves", role: "group", "aria-label": "Moves" }, actions.map((it, i) => {
+      const t = it.label, s = cbState(i, t, picked, pressed), p = s === " is-picked";
+      return cbPress(live && (() => onChoose(t, i)), { key: i, className: "mcp-cb-choice" + (it.main ? " is-main" : "") + s, "aria-pressed": p }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, p && /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }), t));
+    })));
+  }
+  const PARTS = { tilegrid: TileGrid, wordboard: WordBoard, choices: ChoiceButtons, confirm: ConfirmCard, facts: FactRows, stats: StatRow, status: StatusTag, entities: EntityCards, clues: ClueCards, result: ResultCard, track: Track, roll: RollLine, nav: NavButtons, menu: MenuRows, picture: Picture, playcard: PlayCard };
   const WHO = { x: "not in the word", y: "in the word", g: "right spot" };
   function Tiles({ rows }) {
     const label = rows.map((r) => r.word + ": " + r.marks.split("").map((m, i) => r.word[i] + " " + WHO[m]).join(", ")).join(". ");
@@ -8789,7 +8804,7 @@
   function ToolCall({ tool, mark, toolBy, style }) {
     return /* @__PURE__ */ React$1.createElement("span", { className: "mcp-chat-call", style }, mark && /* @__PURE__ */ React$1.createElement("img", { src: mark, alt: "", width: "16", height: "16" }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-chat-calltxt" }, toolBy && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("em", null, toolBy, " ·"), " "), "Called ", tool));
   }
-  const tapItems = (b) => b.type === "choices" ? (b.items || []).map((x) => typeof x === "string" ? x : x.label) : b.type === "nav" ? (b.items || []).map((x) => x.label) : b.type === "result" ? (b.actions || []).map((x) => x.label) : b.type === "menu" ? (b.items || []).map((x) => x.name) : null;
+  const tapItems = (b) => b.type === "choices" ? (b.items || []).map((x) => typeof x === "string" ? x : x.label) : b.type === "nav" ? (b.items || []).map((x) => x.label) : b.type === "result" ? (b.actions || []).map((x) => x.label) : b.type === "menu" ? (b.items || []).map((x) => x.name) : b.type === "playcard" ? (b.actions || []).map((x) => x.label) : null;
   function chatTapBlock(b, tap, state) {
     if (!tap || !state) return b;
     const item = tap.item ?? 0;

@@ -622,6 +622,16 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-cb-new{display:inline-flex;align-items:center;height:18px;padding:0 6px;background:var(--cb-ink);color:var(--cb-panel);font:600 11px/1 var(--font-text);align-self:center}
 /* ResultCard */
 .mcp-cb-result-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+/* PlayCard: a turn as one unit. Tighter than ResultCard so a card of four items and its moves fit a phone's chat; the moves sit side by side, a lone one takes the row, and they centre their words (a chat button's words sit left only when it is a full-width row of its own). The pressed look dips to the system's press scale so a tap reads at a glance. */
+.mcp-cb-play{gap:8px;padding:10px 12px 12px}
+.mcp-cb-play .mcp-cb-facts dd{font-size:15px;letter-spacing:.01em}
+.mcp-cb-play .mcp-cb-stats{gap:4px 18px}
+.mcp-cb-play-moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}
+.mcp-cb-play-moves>:only-child{grid-column:1/-1}
+.mcp-cb-play-moves>*{justify-content:center;text-align:center}
+.mcp-cb-play-moves .mcp-cb-choice.is-pressed,.mcp-cb-play-moves button.mcp-cb-choice:active{transform:scale(var(--press-scale))}
+.mcp-cb-play-moves .mcp-cb-choice:not(.is-main).is-pressed,.mcp-cb-play-moves button.mcp-cb-choice:not(.is-main):active{background:color-mix(in oklab,var(--cb-tone),var(--cb-ink) 8%)}
+@media (prefers-reduced-motion:reduce){.mcp-cb-play-moves .mcp-cb-choice.is-pressed,.mcp-cb-play-moves button.mcp-cb-choice:active{transform:none}}
 /* Track */
 .mcp-cb-track{display:grid;grid-template-columns:fit-content(7.5em) minmax(3em,1fr) auto;column-gap:10px;row-gap:6px;width:100%}
 /* Track rows share one label column (subgrid), so every bar starts at the same edge, and a label wraps to two lines at most, then clips. Both keep a long label from pushing the bars out of line. */
