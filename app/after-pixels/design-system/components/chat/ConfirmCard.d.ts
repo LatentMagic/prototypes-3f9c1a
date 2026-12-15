@@ -12,6 +12,8 @@ export interface ConfirmCardProps{
   cancel?:string;
   /** Which was pressed, on an earlier turn. */
   answer?:'confirm'|'cancel';
+  /** A button drawn in its press look (the `:active` state). ChatPlayback sets it. */
+  pressed?:'confirm'|'cancel';
   onConfirm?:()=>void;
   onCancel?:()=>void;
   className?:string;

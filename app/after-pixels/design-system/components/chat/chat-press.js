@@ -20,3 +20,10 @@ export function cbFold({title,count,closed,pad},children){
       React.createElement(Icon,{name:'down',size:16})),
     React.createElement('div',{className:'mcp-cb-fold-b'+(pad?' is-pad':'')},children));
 }
+// A button's state from the row's `picked` (taken) and `pressed` (a finger down now), each an index or the button's label. Gives the class suffix: ' is-picked', ' is-pressed', ' is-spent' (another was taken) or ''.
+export function cbState(i,label,picked,pressed){
+  const is=v=>v!=null&&(v===i||v===label);
+  if(is(picked)) return ' is-picked';
+  if(picked!=null) return ' is-spent';
+  return is(pressed)?' is-pressed':'';
+}

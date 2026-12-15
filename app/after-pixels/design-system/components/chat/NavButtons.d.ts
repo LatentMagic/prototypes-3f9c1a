@@ -2,6 +2,10 @@
 export interface NavButtonsProps{
   items:{label:string;icon?:import('../media/Icon').IconName;/** Leaves the chat. */out?:boolean;/** Second line for out. Default "Opens in your browser". */note?:string;/** Live link. */href?:string}[];
   stack?:boolean;
+  /** The button that was tapped, by label or index, set on an earlier turn's row: it shows taken (ink fill, tick) and the rest are spent. */
+  picked?:string|number;
+  /** A button drawn in its press look (the `:active` state), by label or index. ChatPlayback sets it. */
+  pressed?:string|number;
   onGo?:(item:any,index:number)=>void;
   label?:string;
   className?:string;

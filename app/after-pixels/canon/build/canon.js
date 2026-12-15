@@ -129,12 +129,18 @@
         React2.createElement("div", { className: "mcp-cb-fold-b" + (pad ? " is-pad" : "") }, children)
       );
     }
-    function ChoiceButtons2({ items = [], picked, onChoose, label, className = "" }) {
+    function cbState2(i, label, picked, pressed) {
+      const is = (v) => v != null && (v === i || v === label);
+      if (is(picked)) return " is-picked";
+      if (picked != null) return " is-spent";
+      return is(pressed) ? " is-pressed" : "";
+    }
+    function ChoiceButtons2({ items = [], picked, pressed, onChoose, label, className = "" }) {
       const done = picked != null;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-choices " + className).trim(), role: "group", "aria-label": label || "Moves" }, items.map((it, i) => {
         const t = typeof it === "string" ? it : it.label;
-        const p = done && (picked === i || picked === t);
-        return cbPress2(onChoose && !done && (() => onChoose(t, i)), { key: i, className: "mcp-cb-choice" + (p ? " is-picked" : done ? " is-spent" : ""), "aria-pressed": p }, /* @__PURE__ */ React2.createElement(React2.Fragment, null, p && /* @__PURE__ */ React2.createElement(Icon2, { name: "check", size: 14 }), t));
+        const s = cbState2(i, t, picked, pressed), p = s === " is-picked";
+        return cbPress2(onChoose && !done && (() => onChoose(t, i)), { key: i, className: "mcp-cb-choice" + s, "aria-pressed": p }, /* @__PURE__ */ React2.createElement(React2.Fragment, null, p && /* @__PURE__ */ React2.createElement(Icon2, { name: "check", size: 14 }), t));
       }));
     }
     function ClueCards2({ groups = [], newLabel = "New", title, fold, className = "" }) {
@@ -151,11 +157,11 @@
       if (!folded) return rows;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb" + (plain ? "" : " mcp-cb-fence") + " " + className).trim() }, cbFold2({ title: title || label || "Details", count: items.length, closed: fold === "closed", pad: true }, React2.cloneElement(rows, { className: "mcp-cb-facts" })));
     }
-    function ConfirmCard2({ title, question, facts, note, confirm = "Confirm", cancel = "Cancel", answer, onConfirm, onCancel, className = "" }) {
+    function ConfirmCard2({ title, question, facts, note, confirm = "Confirm", cancel = "Cancel", answer, pressed, onConfirm, onCancel, className = "" }) {
       const done = answer === "confirm" || answer === "cancel";
       const btn = (k, text, on, main) => {
         const p = answer === k;
-        return cbPress2(!done && on, { className: "mcp-cb-choice" + (main ? " is-main" : "") + (p ? " is-picked" : done ? " is-spent" : ""), "aria-pressed": p }, /* @__PURE__ */ React2.createElement(React2.Fragment, null, p && /* @__PURE__ */ React2.createElement(Icon2, { name: "check", size: 14 }), text));
+        return cbPress2(!done && on, { className: "mcp-cb-choice" + (main ? " is-main" : "") + (p ? " is-picked" : done ? " is-spent" : pressed === k ? " is-pressed" : ""), "aria-pressed": p }, /* @__PURE__ */ React2.createElement(React2.Fragment, null, p && /* @__PURE__ */ React2.createElement(Icon2, { name: "check", size: 14 }), text));
       };
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-confirm " + className).trim(), role: "group", "aria-label": title || "Confirm" }, title && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-title" }, title), question && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-q" }, cbRich2(question)), facts && facts.length > 0 && /* @__PURE__ */ React2.createElement(FactRows2, { items: facts, plain: true }), note && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-note" }, note), /* @__PURE__ */ React2.createElement("div", { className: "mcp-cb-pair" }, btn("cancel", cancel, onCancel, false), btn("confirm", confirm, onConfirm, true)));
     }
@@ -171,17 +177,19 @@
       return /* @__PURE__ */ React2.createElement("span", { className: ("mcp-cb mcp-cb-status is-" + tone + " " + className).trim() }, label ?? children);
     }
     const Art2 = ({ art, icon }) => typeof art === "string" ? art.trim().startsWith("<svg") ? /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: art } }) : /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("img", { src: art, alt: "" })) : /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-mart" + (art ? "" : " is-icon"), "aria-hidden": "true" }, art || icon && /* @__PURE__ */ React2.createElement(Icon2, { name: icon, size: 18 }));
-    function MenuRows2({ items = [], search, onGo, onSearch, label, className = "" }) {
+    function MenuRows2({ items = [], search, picked, pressed, onGo, onSearch, label, className = "" }) {
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-menu " + className).trim(), role: "group", "aria-label": label || "Menu" }, search && /* @__PURE__ */ React2.createElement("label", { className: "mcp-cb-search" }, /* @__PURE__ */ React2.createElement(Icon2, { name: "search", size: 16 }), /* @__PURE__ */ React2.createElement("input", { type: "search", placeholder: search, "aria-label": search, readOnly: !onSearch, tabIndex: onSearch ? void 0 : -1, onChange: onSearch ? ((e) => onSearch(e.target.value)) : void 0 })), /* @__PURE__ */ React2.createElement("ul", null, items.map((it, i) => {
         const act = typeof it.action === "string" ? { label: it.action } : it.action;
         const st = typeof it.status === "string" ? { label: it.status, tone: "idle" } : it.status;
-        return /* @__PURE__ */ React2.createElement("li", { key: i, className: "mcp-cb-mrow" }, /* @__PURE__ */ React2.createElement(Art2, { art: it.art, icon: it.icon }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-mtext" }, /* @__PURE__ */ React2.createElement("b", null, it.name), it.line && /* @__PURE__ */ React2.createElement("small", null, it.line), (st || it.meta) && /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-mmeta" }, st && /* @__PURE__ */ React2.createElement(StatusTag2, { tone: st.tone || "idle" }, st.label), it.meta && /* @__PURE__ */ React2.createElement("span", null, it.meta))), act && cbPress2(onGo && (() => onGo(it, i)), { className: "mcp-cb-go" }, /* @__PURE__ */ React2.createElement(React2.Fragment, null, act.icon && /* @__PURE__ */ React2.createElement(Icon2, { name: act.icon, size: 16 }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-go-t" }, act.label))));
+        const s = cbState2(i, it.name, picked, pressed);
+        return /* @__PURE__ */ React2.createElement("li", { key: i, className: "mcp-cb-mrow" }, /* @__PURE__ */ React2.createElement(Art2, { art: it.art, icon: it.icon }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-mtext" }, /* @__PURE__ */ React2.createElement("b", null, it.name), it.line && /* @__PURE__ */ React2.createElement("small", null, it.line), (st || it.meta) && /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-mmeta" }, st && /* @__PURE__ */ React2.createElement(StatusTag2, { tone: st.tone || "idle" }, st.label), it.meta && /* @__PURE__ */ React2.createElement("span", null, it.meta))), act && cbPress2(onGo && (() => onGo(it, i)), { className: "mcp-cb-go" + s }, /* @__PURE__ */ React2.createElement(React2.Fragment, null, s === " is-picked" ? /* @__PURE__ */ React2.createElement(Icon2, { name: "check", size: 14 }) : act.icon && /* @__PURE__ */ React2.createElement(Icon2, { name: act.icon, size: 16 }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-go-t" }, act.label))));
       })));
     }
-    function NavButtons2({ items = [], stack = false, onGo, label, className = "" }) {
+    function NavButtons2({ items = [], stack = false, picked, pressed, onGo, label, className = "" }) {
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-nav" + (stack ? " is-stack" : "") + " " + className).trim(), role: "group", "aria-label": label || "Go to" }, items.map((it, i) => {
-        const cls = "mcp-cb-go" + (it.out ? " is-out" : "");
-        const body = /* @__PURE__ */ React2.createElement(React2.Fragment, null, (it.icon || it.out) && /* @__PURE__ */ React2.createElement(Icon2, { name: it.icon || "out", size: 16 }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React2.createElement("small", null, it.note || "Opens in your browser")));
+        const s = cbState2(i, it.label, picked, pressed);
+        const cls = "mcp-cb-go" + (it.out ? " is-out" : "") + s;
+        const body = /* @__PURE__ */ React2.createElement(React2.Fragment, null, s === " is-picked" ? /* @__PURE__ */ React2.createElement(Icon2, { name: "check", size: 14 }) : (it.icon || it.out) && /* @__PURE__ */ React2.createElement(Icon2, { name: it.icon || "out", size: 16 }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React2.createElement("small", null, it.note || "Opens in your browser")));
         if (it.href) return /* @__PURE__ */ React2.createElement("a", { key: i, className: cls, href: it.href, target: it.out ? "_blank" : void 0, rel: it.out ? "noopener" : void 0 }, body);
         return cbPress2(onGo && (() => onGo(it, i)), { key: i, className: cls }, body);
       }));
@@ -192,9 +200,9 @@
     function StatRow2({ items = [], grid = false, label, className = "" }) {
       return /* @__PURE__ */ React2.createElement("dl", { className: ("mcp-cb mcp-cb-stats" + (grid ? " is-grid" : "") + " " + className).trim(), "aria-label": label, style: grid ? { "--cols": items.length === 3 ? 3 : Math.min(items.length, 2) } : void 0 }, items.map((s, i) => /* @__PURE__ */ React2.createElement("div", { key: i, className: "mcp-cb-stat" }, /* @__PURE__ */ React2.createElement("dt", null, s.label), /* @__PURE__ */ React2.createElement("dd", null, s.value))));
     }
-    function ResultCard2({ title, status, line, stats = [], actions = [], onGo, className = "" }) {
+    function ResultCard2({ title, status, line, stats = [], actions = [], picked, pressed, onGo, className = "" }) {
       const st = typeof status === "string" ? { label: status, tone: "won" } : status;
-      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-result " + className).trim(), role: "group", "aria-label": title || "Result" }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-cb-result-head" }, title && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-title" }, title), st && /* @__PURE__ */ React2.createElement(StatusTag2, { tone: st.tone || "won" }, st.label)), line && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-note" }, line), stats.length > 0 && /* @__PURE__ */ React2.createElement(StatRow2, { items: stats, grid: true }), actions.length > 0 && /* @__PURE__ */ React2.createElement(NavButtons2, { items: actions, onGo, stack: true }));
+      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-result " + className).trim(), role: "group", "aria-label": title || "Result" }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-cb-result-head" }, title && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-title" }, title), st && /* @__PURE__ */ React2.createElement(StatusTag2, { tone: st.tone || "won" }, st.label)), line && /* @__PURE__ */ React2.createElement("p", { className: "mcp-cb-note" }, line), stats.length > 0 && /* @__PURE__ */ React2.createElement(StatRow2, { items: stats, grid: true }), actions.length > 0 && /* @__PURE__ */ React2.createElement(NavButtons2, { items: actions, picked, pressed, onGo, stack: true }));
     }
     const HEX2 = "18,0 36,10 36,30 18,40 0,30 0,10";
     const RIM2 = "18,-3.5 39,8 39,32 18,43.5 -3,32 -3,8";
@@ -434,16 +442,37 @@
     function ToolCall2({ tool, mark, toolBy, style }) {
       return /* @__PURE__ */ React2.createElement("span", { className: "mcp-chat-call", style }, mark && /* @__PURE__ */ React2.createElement("img", { src: mark, alt: "", width: "16", height: "16" }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-chat-calltxt" }, toolBy && /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("em", null, toolBy, " ·"), " "), "Called ", tool));
     }
-    function chatTurn2(t, i, { mark, toolBy, fx }) {
+    function chatTapTarget(prev, tap) {
+      var _a;
+      if (!prev || prev.from !== "ai" || !tap) return false;
+      const b = (_a = (tap.in || "after") === "blocks" ? prev.blocks : prev.after || []) == null ? void 0 : _a[tap.block ?? 0];
+      return !!b && chatTapBlock2(b, tap, "taken") !== b;
+    }
+    const tapItems2 = (b) => b.type === "choices" ? (b.items || []).map((x) => typeof x === "string" ? x : x.label) : b.type === "nav" ? (b.items || []).map((x) => x.label) : b.type === "result" ? (b.actions || []).map((x) => x.label) : b.type === "menu" ? (b.items || []).map((x) => x.name) : null;
+    function chatTapBlock2(b, tap, state) {
+      if (!tap || !state) return b;
+      const item = tap.item ?? 0;
+      if (b.type === "confirm") {
+        const k = typeof item === "number" ? ["cancel", "confirm"][item] : item;
+        return k !== "confirm" && k !== "cancel" ? b : state === "taken" ? { ...b, answer: k } : { ...b, pressed: k };
+      }
+      const names = tapItems2(b);
+      if (!names) return b;
+      const i = typeof item === "number" ? item : names.indexOf(item);
+      return i < 0 ? b : state === "taken" ? { ...b, picked: i } : { ...b, pressed: i };
+    }
+    function chatTurn2(t, i, { mark, toolBy, fx, next }) {
       if (t.from === "user") {
         if (!fx) return /* @__PURE__ */ React2.createElement("p", { key: i, className: "mcp-chat-me" }, paras2(t.text).map(chatRich2));
         const st = fx.piece(i, "u");
         return st && /* @__PURE__ */ React2.createElement("p", { key: i, className: "mcp-chat-me", style: st }, paras2(t.text).map(chatRich2));
       }
-      if (!fx) return /* @__PURE__ */ React2.createElement("div", { key: i, className: "mcp-chat-ai" }, t.tool && /* @__PURE__ */ React2.createElement(ToolCall2, { tool: t.tool, mark, toolBy }), (t.blocks || []).map((b, k) => /* @__PURE__ */ React2.createElement(Part$12, { key: k, b })), paras2(t.text).map((p, k) => /* @__PURE__ */ React2.createElement("p", { key: k }, chatRich2(p))), (t.after || []).map((b, k) => /* @__PURE__ */ React2.createElement(Part$12, { key: "a" + k, b })));
+      const tap = next && next.from === "user" && next.tap || null, tapState = tap && (fx ? fx.tap(i + 1) : "taken");
+      const hit = (where, k, b) => tap && (tap.in || "after") === where && (tap.block ?? 0) === k ? chatTapBlock2(b, tap, tapState) : b;
+      if (!fx) return /* @__PURE__ */ React2.createElement("div", { key: i, className: "mcp-chat-ai" }, t.tool && /* @__PURE__ */ React2.createElement(ToolCall2, { tool: t.tool, mark, toolBy }), (t.blocks || []).map((b, k) => /* @__PURE__ */ React2.createElement(Part$12, { key: k, b: hit("blocks", k, b) })), paras2(t.text).map((p, k) => /* @__PURE__ */ React2.createElement("p", { key: k }, chatRich2(p))), (t.after || []).map((b, k) => /* @__PURE__ */ React2.createElement(Part$12, { key: "a" + k, b: hit("after", k, b) })));
       const blk = (list, pre) => (list || []).map((b, k) => {
         const st = fx.piece(i, pre + k);
-        return st && /* @__PURE__ */ React2.createElement("div", { key: pre + k, className: "mcp-chat-fx", style: st }, /* @__PURE__ */ React2.createElement(Part$12, { b }));
+        return st && /* @__PURE__ */ React2.createElement("div", { key: pre + k, className: "mcp-chat-fx", style: st }, /* @__PURE__ */ React2.createElement(Part$12, { b: hit(pre === "b" ? "blocks" : "after", k, b) }));
       });
       const call = t.tool && fx.piece(i, "c");
       const kids = [
@@ -481,7 +510,7 @@
         label,
         more,
         className,
-        body: turns.map((t, i) => chatTurn2(t, i, { mark, toolBy })),
+        body: turns.map((t, i) => chatTurn2(t, i, { mark, toolBy, next: turns[i + 1] })),
         comp: composer && action ? /* @__PURE__ */ React2.createElement(Reply2, { action, placeholder }) : composer && /* @__PURE__ */ React2.createElement("div", { className: "mcp-chat-comp", "aria-hidden": "true" }, /* @__PURE__ */ React2.createElement("span", null, placeholder), /* @__PURE__ */ React2.createElement("i", null, /* @__PURE__ */ React2.createElement(Icon2, { name: "send", size: 16 })))
       });
     }
@@ -519,7 +548,7 @@
       if (!p) return null;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-art " + RATIO[shape] + (p.bg ? " is-" + p.bg + " " : " ") + className).trim(), "aria-hidden": "true" }, p.body());
     }
-    const PACE = { lead: 500, type: 32, typeMin: 450, typeMax: 1600, send: 300, enter: 260, think: 700, call: 450, word: 55, wordIn: 140, gap: 300, user: 450, read: 1400, end: 4e3 };
+    const PACE = { lead: 500, type: 32, typeMin: 450, typeMax: 1600, send: 300, enter: 260, think: 700, call: 450, word: 55, wordIn: 140, gap: 300, tap: 140, tapSend: 240, user: 450, read: 1400, end: 4e3 };
     function ease(x) {
       const cx = 0.48, bx = 3 * (0.3 - 0.16) - cx, ax = 1 - cx - bx, cy = 3, by = -3, ay = 1;
       let t = x;
@@ -543,11 +572,14 @@
         last = Math.max(last, t + d(p.enter));
         t += d(p.enter) + dur;
       };
-      turns.forEach((tu) => {
+      turns.forEach((tu, n) => {
         const pieces = {};
-        let type = null;
+        let type = null, tap = null;
         if (tu.from === "user") {
-          if (composer) {
+          if (tu.tap && chatTapTarget(turns[n - 1], tu.tap)) {
+            tap = { down: t, up: t + d(p.tap) };
+            t += d(p.tap) + d(p.tapSend);
+          } else if (composer && !tu.tap) {
             const text = chatParas(tu.text).map(chatPlain).join(" ");
             const dur = d(Math.min(p.typeMax, Math.max(p.typeMin, text.length / p.type * 1e3)));
             type = { start: t, end: t + dur, text };
@@ -559,16 +591,16 @@
           if (tu.tool) put(pieces, "c", d(p.call));
           (tu.blocks || []).forEach((b, k) => put(pieces, "b" + k, d(p.gap)));
           chatParas(tu.text).forEach((s, k) => {
-            const n = nWords(s);
-            pieces["p" + k] = { at: t, n, word: d(p.word) };
-            const end = t + Math.max(0, n - 1) * d(p.word) + d(p.wordIn);
+            const n2 = nWords(s);
+            pieces["p" + k] = { at: t, n: n2, word: d(p.word) };
+            const end = t + Math.max(0, n2 - 1) * d(p.word) + d(p.wordIn);
             last = Math.max(last, end);
             t = end + d(p.gap);
           });
           (tu.after || []).forEach((b, k) => put(pieces, "a" + k, d(p.gap)));
           t += d(tu.hold ?? p.read) - d(p.gap);
         }
-        out.push({ pieces, type });
+        out.push({ pieces, type, tap });
       });
       return { turns: out, total: last, end: d(p.end), enter: d(p.enter), wordIn: d(p.wordIn) };
     }
@@ -591,6 +623,11 @@
             const o = c01((T - (p.at + j * p.word)) / tl.wordIn);
             return /* @__PURE__ */ React2.createElement("span", { style: { opacity: +o.toFixed(4) } }, w);
           });
+        },
+        // A tap turn's button: null before the touch, 'pressed' while the finger is down, 'taken' from the release on.
+        tap: (j) => {
+          const k = tl.turns[j] && tl.turns[j].tap;
+          return !k || T < k.down ? null : T < k.up ? "pressed" : "taken";
         }
       };
       let typed = null, sent = false;
@@ -725,7 +762,7 @@
         className,
         extraClass: "is-playback",
         control: ctl,
-        body: turns.map((t, i) => chatTurn2(t, i, { mark, toolBy, fx })),
+        body: turns.map((t, i) => chatTurn2(t, i, { mark, toolBy, fx, next: turns[i + 1] })),
         comp: composer && /* @__PURE__ */ React2.createElement("div", { className: "mcp-chat-comp", "aria-hidden": "true" }, typed ? /* @__PURE__ */ React2.createElement("span", { className: "mcp-chat-typed" }, typed.text, /* @__PURE__ */ React2.createElement("span", { className: "mcp-chat-caret", style: { opacity: typed.caret ? 1 : 0 } })) : /* @__PURE__ */ React2.createElement("span", null, placeholder), /* @__PURE__ */ React2.createElement("i", { className: sent ? "is-sent" : void 0 }, /* @__PURE__ */ React2.createElement(Icon2, { name: "send", size: 16 })))
       });
     }
@@ -8490,6 +8527,12 @@
       React$1.createElement("div", { className: "mcp-cb-fold-b" + (pad ? " is-pad" : "") }, children)
     );
   }
+  function cbState(i, label, picked, pressed) {
+    const is = (v) => v != null && (v === i || v === label);
+    if (is(picked)) return " is-picked";
+    if (picked != null) return " is-spent";
+    return is(pressed) ? " is-pressed" : "";
+  }
   const TONES = ["amber", "teal", "orange", "lilac"];
   function WordBoard({ words = [], solved = [], picked = [], cols = 4, onPick, label, className = "" }) {
     const on = new Set(picked.map((w) => String(w).toUpperCase()));
@@ -8498,12 +8541,12 @@
       return cbPress(onPick && (() => onPick(w)), { key: w, className: "mcp-cb-chip" + (p ? " is-picked" : ""), "aria-pressed": p }, w);
     })));
   }
-  function ChoiceButtons({ items = [], picked, onChoose, label, className = "" }) {
+  function ChoiceButtons({ items = [], picked, pressed, onChoose, label, className = "" }) {
     const done = picked != null;
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-choices " + className).trim(), role: "group", "aria-label": label || "Moves" }, items.map((it, i) => {
       const t = typeof it === "string" ? it : it.label;
-      const p = done && (picked === i || picked === t);
-      return cbPress(onChoose && !done && (() => onChoose(t, i)), { key: i, className: "mcp-cb-choice" + (p ? " is-picked" : done ? " is-spent" : ""), "aria-pressed": p }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, p && /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }), t));
+      const s = cbState(i, t, picked, pressed), p = s === " is-picked";
+      return cbPress(onChoose && !done && (() => onChoose(t, i)), { key: i, className: "mcp-cb-choice" + s, "aria-pressed": p }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, p && /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }), t));
     }));
   }
   function FactRows({ items = [], plain = false, label, title, fold, className = "" }) {
@@ -8512,11 +8555,11 @@
     if (!folded) return rows;
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb" + (plain ? "" : " mcp-cb-fence") + " " + className).trim() }, cbFold({ title: title || label || "Details", count: items.length, closed: fold === "closed", pad: true }, React$1.cloneElement(rows, { className: "mcp-cb-facts" })));
   }
-  function ConfirmCard({ title, question, facts, note, confirm = "Confirm", cancel = "Cancel", answer, onConfirm, onCancel, className = "" }) {
+  function ConfirmCard({ title, question, facts, note, confirm = "Confirm", cancel = "Cancel", answer, pressed, onConfirm, onCancel, className = "" }) {
     const done = answer === "confirm" || answer === "cancel";
     const btn = (k, text, on, main) => {
       const p = answer === k;
-      return cbPress(!done && on, { className: "mcp-cb-choice" + (main ? " is-main" : "") + (p ? " is-picked" : done ? " is-spent" : ""), "aria-pressed": p }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, p && /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }), text));
+      return cbPress(!done && on, { className: "mcp-cb-choice" + (main ? " is-main" : "") + (p ? " is-picked" : done ? " is-spent" : pressed === k ? " is-pressed" : ""), "aria-pressed": p }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, p && /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }), text));
     };
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-confirm " + className).trim(), role: "group", "aria-label": title || "Confirm" }, title && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-title" }, title), question && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-q" }, cbRich(question)), facts && facts.length > 0 && /* @__PURE__ */ React$1.createElement(FactRows, { items: facts, plain: true }), note && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-note" }, note), /* @__PURE__ */ React$1.createElement("div", { className: "mcp-cb-pair" }, btn("cancel", cancel, onCancel, false), btn("confirm", confirm, onConfirm, true)));
   }
@@ -8542,17 +8585,18 @@
     }))));
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-clues mcp-cb-fence " + className).trim() }, folded ? cbFold({ title: title || (solo ? groups[0].kind : "Clues"), count: groups.reduce((n, g) => n + g.facts.length, 0), closed: fold === "closed" }, sections) : sections);
   }
-  function NavButtons({ items = [], stack = false, onGo, label, className = "" }) {
+  function NavButtons({ items = [], stack = false, picked, pressed, onGo, label, className = "" }) {
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-nav" + (stack ? " is-stack" : "") + " " + className).trim(), role: "group", "aria-label": label || "Go to" }, items.map((it, i) => {
-      const cls = "mcp-cb-go" + (it.out ? " is-out" : "");
-      const body = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, (it.icon || it.out) && /* @__PURE__ */ React$1.createElement(Icon, { name: it.icon || "out", size: 16 }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React$1.createElement("small", null, it.note || "Opens in your browser")));
+      const s = cbState(i, it.label, picked, pressed);
+      const cls = "mcp-cb-go" + (it.out ? " is-out" : "") + s;
+      const body = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, s === " is-picked" ? /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }) : (it.icon || it.out) && /* @__PURE__ */ React$1.createElement(Icon, { name: it.icon || "out", size: 16 }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-go-t" }, it.label, it.out && /* @__PURE__ */ React$1.createElement("small", null, it.note || "Opens in your browser")));
       if (it.href) return /* @__PURE__ */ React$1.createElement("a", { key: i, className: cls, href: it.href, target: it.out ? "_blank" : void 0, rel: it.out ? "noopener" : void 0 }, body);
       return cbPress(onGo && (() => onGo(it, i)), { key: i, className: cls }, body);
     }));
   }
-  function ResultCard({ title, status, line, stats = [], actions = [], onGo, className = "" }) {
+  function ResultCard({ title, status, line, stats = [], actions = [], picked, pressed, onGo, className = "" }) {
     const st = typeof status === "string" ? { label: status, tone: "won" } : status;
-    return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-result " + className).trim(), role: "group", "aria-label": title || "Result" }, /* @__PURE__ */ React$1.createElement("div", { className: "mcp-cb-result-head" }, title && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-title" }, title), st && /* @__PURE__ */ React$1.createElement(StatusTag, { tone: st.tone || "won" }, st.label)), line && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-note" }, line), stats.length > 0 && /* @__PURE__ */ React$1.createElement(StatRow, { items: stats, grid: true }), actions.length > 0 && /* @__PURE__ */ React$1.createElement(NavButtons, { items: actions, onGo, stack: true }));
+    return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-card mcp-cb-result " + className).trim(), role: "group", "aria-label": title || "Result" }, /* @__PURE__ */ React$1.createElement("div", { className: "mcp-cb-result-head" }, title && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-title" }, title), st && /* @__PURE__ */ React$1.createElement(StatusTag, { tone: st.tone || "won" }, st.label)), line && /* @__PURE__ */ React$1.createElement("p", { className: "mcp-cb-note" }, line), stats.length > 0 && /* @__PURE__ */ React$1.createElement(StatRow, { items: stats, grid: true }), actions.length > 0 && /* @__PURE__ */ React$1.createElement(NavButtons, { items: actions, picked, pressed, onGo, stack: true }));
   }
   function Track({ items = [], className = "" }) {
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-track " + className).trim() }, items.map((t, i) => {
@@ -8644,11 +8688,12 @@
     return /* @__PURE__ */ React$1.createElement("p", { className: ("mcp-cb mcp-cb-roll " + (foe ? "is-foe " : "") + className).trim() }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-sr" }, say), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-in", "aria-hidden": "true" }, label && /* @__PURE__ */ React$1.createElement("b", null, label), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-eq" }, /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-die" }, face), !use && mod !== 0 && /* @__PURE__ */ React$1.createElement("span", null, mod > 0 ? "+ " + mod : "− " + Math.abs(mod)), !use && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-sum" }, "= ", /* @__PURE__ */ React$1.createElement("b", null, sum)), !use && target != null && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-roll-vs" }, "vs ", target))), /* @__PURE__ */ React$1.createElement(StatusTag, { tone: (foe ? FOE_TONE[result] : TONE[result]) || "idle", className: "mcp-cb-roll-out" }, text));
   }
   const Art = ({ art, icon }) => typeof art === "string" ? art.trim().startsWith("<svg") ? /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: art } }) : /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("img", { src: art, alt: "" })) : /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mart" + (art ? "" : " is-icon"), "aria-hidden": "true" }, art || icon && /* @__PURE__ */ React$1.createElement(Icon, { name: icon, size: 18 }));
-  function MenuRows({ items = [], search, onGo, onSearch, label, className = "" }) {
+  function MenuRows({ items = [], search, picked, pressed, onGo, onSearch, label, className = "" }) {
     return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb mcp-cb-fence mcp-cb-menu " + className).trim(), role: "group", "aria-label": label || "Menu" }, search && /* @__PURE__ */ React$1.createElement("label", { className: "mcp-cb-search" }, /* @__PURE__ */ React$1.createElement(Icon, { name: "search", size: 16 }), /* @__PURE__ */ React$1.createElement("input", { type: "search", placeholder: search, "aria-label": search, readOnly: !onSearch, tabIndex: onSearch ? void 0 : -1, onChange: onSearch ? ((e) => onSearch(e.target.value)) : void 0 })), /* @__PURE__ */ React$1.createElement("ul", null, items.map((it, i) => {
       const act = typeof it.action === "string" ? { label: it.action } : it.action;
       const st = typeof it.status === "string" ? { label: it.status, tone: "idle" } : it.status;
-      return /* @__PURE__ */ React$1.createElement("li", { key: i, className: "mcp-cb-mrow" }, /* @__PURE__ */ React$1.createElement(Art, { art: it.art, icon: it.icon }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mtext" }, /* @__PURE__ */ React$1.createElement("b", null, it.name), it.line && /* @__PURE__ */ React$1.createElement("small", null, it.line), (st || it.meta) && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mmeta" }, st && /* @__PURE__ */ React$1.createElement(StatusTag, { tone: st.tone || "idle" }, st.label), it.meta && /* @__PURE__ */ React$1.createElement("span", null, it.meta))), act && cbPress(onGo && (() => onGo(it, i)), { className: "mcp-cb-go" }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, act.icon && /* @__PURE__ */ React$1.createElement(Icon, { name: act.icon, size: 16 }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-go-t" }, act.label))));
+      const s = cbState(i, it.name, picked, pressed);
+      return /* @__PURE__ */ React$1.createElement("li", { key: i, className: "mcp-cb-mrow" }, /* @__PURE__ */ React$1.createElement(Art, { art: it.art, icon: it.icon }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mtext" }, /* @__PURE__ */ React$1.createElement("b", null, it.name), it.line && /* @__PURE__ */ React$1.createElement("small", null, it.line), (st || it.meta) && /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-mmeta" }, st && /* @__PURE__ */ React$1.createElement(StatusTag, { tone: st.tone || "idle" }, st.label), it.meta && /* @__PURE__ */ React$1.createElement("span", null, it.meta))), act && cbPress(onGo && (() => onGo(it, i)), { className: "mcp-cb-go" + s }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, s === " is-picked" ? /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }) : act.icon && /* @__PURE__ */ React$1.createElement(Icon, { name: act.icon, size: 16 }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-cb-go-t" }, act.label))));
     })));
   }
   function Picture({ src, alt, className = "" }) {
@@ -8744,16 +8789,31 @@
   function ToolCall({ tool, mark, toolBy, style }) {
     return /* @__PURE__ */ React$1.createElement("span", { className: "mcp-chat-call", style }, mark && /* @__PURE__ */ React$1.createElement("img", { src: mark, alt: "", width: "16", height: "16" }), /* @__PURE__ */ React$1.createElement("span", { className: "mcp-chat-calltxt" }, toolBy && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("em", null, toolBy, " ·"), " "), "Called ", tool));
   }
-  function chatTurn(t, i, { mark, toolBy, fx }) {
+  const tapItems = (b) => b.type === "choices" ? (b.items || []).map((x) => typeof x === "string" ? x : x.label) : b.type === "nav" ? (b.items || []).map((x) => x.label) : b.type === "result" ? (b.actions || []).map((x) => x.label) : b.type === "menu" ? (b.items || []).map((x) => x.name) : null;
+  function chatTapBlock(b, tap, state) {
+    if (!tap || !state) return b;
+    const item = tap.item ?? 0;
+    if (b.type === "confirm") {
+      const k = typeof item === "number" ? ["cancel", "confirm"][item] : item;
+      return k !== "confirm" && k !== "cancel" ? b : state === "taken" ? { ...b, answer: k } : { ...b, pressed: k };
+    }
+    const names = tapItems(b);
+    if (!names) return b;
+    const i = typeof item === "number" ? item : names.indexOf(item);
+    return i < 0 ? b : state === "taken" ? { ...b, picked: i } : { ...b, pressed: i };
+  }
+  function chatTurn(t, i, { mark, toolBy, fx, next }) {
     if (t.from === "user") {
       if (!fx) return /* @__PURE__ */ React$1.createElement("p", { key: i, className: "mcp-chat-me" }, paras(t.text).map(chatRich));
       const st = fx.piece(i, "u");
       return st && /* @__PURE__ */ React$1.createElement("p", { key: i, className: "mcp-chat-me", style: st }, paras(t.text).map(chatRich));
     }
-    if (!fx) return /* @__PURE__ */ React$1.createElement("div", { key: i, className: "mcp-chat-ai" }, t.tool && /* @__PURE__ */ React$1.createElement(ToolCall, { tool: t.tool, mark, toolBy }), (t.blocks || []).map((b, k) => /* @__PURE__ */ React$1.createElement(Part$1, { key: k, b })), paras(t.text).map((p, k) => /* @__PURE__ */ React$1.createElement("p", { key: k }, chatRich(p))), (t.after || []).map((b, k) => /* @__PURE__ */ React$1.createElement(Part$1, { key: "a" + k, b })));
+    const tap = next && next.from === "user" && next.tap || null, tapState = tap && (fx ? fx.tap(i + 1) : "taken");
+    const hit = (where, k, b) => tap && (tap.in || "after") === where && (tap.block ?? 0) === k ? chatTapBlock(b, tap, tapState) : b;
+    if (!fx) return /* @__PURE__ */ React$1.createElement("div", { key: i, className: "mcp-chat-ai" }, t.tool && /* @__PURE__ */ React$1.createElement(ToolCall, { tool: t.tool, mark, toolBy }), (t.blocks || []).map((b, k) => /* @__PURE__ */ React$1.createElement(Part$1, { key: k, b: hit("blocks", k, b) })), paras(t.text).map((p, k) => /* @__PURE__ */ React$1.createElement("p", { key: k }, chatRich(p))), (t.after || []).map((b, k) => /* @__PURE__ */ React$1.createElement(Part$1, { key: "a" + k, b: hit("after", k, b) })));
     const blk = (list, pre) => (list || []).map((b, k) => {
       const st = fx.piece(i, pre + k);
-      return st && /* @__PURE__ */ React$1.createElement("div", { key: pre + k, className: "mcp-chat-fx", style: st }, /* @__PURE__ */ React$1.createElement(Part$1, { b }));
+      return st && /* @__PURE__ */ React$1.createElement("div", { key: pre + k, className: "mcp-chat-fx", style: st }, /* @__PURE__ */ React$1.createElement(Part$1, { b: hit(pre === "b" ? "blocks" : "after", k, b) }));
     });
     const call = t.tool && fx.piece(i, "c");
     const kids = [

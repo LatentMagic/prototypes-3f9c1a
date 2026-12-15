@@ -88,21 +88,44 @@ export function useChatScroll(body,turns,start){
 export function ToolCall({tool,mark,toolBy,style}){
   return <span className="mcp-chat-call" style={style}>{mark&&<img src={mark} alt="" width="16" height="16"/>}<span className="mcp-chat-calltxt">{toolBy&&<><em>{toolBy} ·</em>{' '}</>}Called {tool}</span></span>;
 }
+// A user turn's `tap` names a button in the AI turn before it: {in:'after'|'blocks' (default 'after'), block:index (default 0), item:index or label (default 0; 'confirm'|'cancel' on a confirm card, or 0 for Cancel and 1 for Confirm)}.
+// chatTapTarget says whether a tap finds its button in the AI turn before it; a tap that does not is ignored.
+export function chatTapTarget(prev,tap){
+  if(!prev||prev.from!=='ai'||!tap) return false;
+  const b=((tap.in||'after')==='blocks'?prev.blocks:prev.after||[])?.[tap.block??0];
+  return !!b&&chatTapBlock(b,tap,'taken')!==b;
+}
+// chatTapBlock returns that block with the button shown pressed (state 'pressed') or taken (state 'taken'); any other block comes back as it was.
+const tapItems=b=>b.type==='choices'?(b.items||[]).map(x=>typeof x==='string'?x:x.label):b.type==='nav'?(b.items||[]).map(x=>x.label):b.type==='result'?(b.actions||[]).map(x=>x.label):b.type==='menu'?(b.items||[]).map(x=>x.name):null;
+export function chatTapBlock(b,tap,state){
+  if(!tap||!state) return b;
+  const item=tap.item??0;
+  if(b.type==='confirm'){
+    const k=typeof item==='number'?['cancel','confirm'][item]:item; // the card's button order: Cancel, Confirm
+    return k!=='confirm'&&k!=='cancel'?b:state==='taken'?{...b,answer:k}:{...b,pressed:k};
+  }
+  const names=tapItems(b); if(!names) return b;
+  const i=typeof item==='number'?item:names.indexOf(item);
+  return i<0?b:state==='taken'?{...b,picked:i}:{...b,pressed:i};
+}
 // Shared drawing for ChatPicture and ChatPlayback. Without fx a turn draws whole, exactly as ChatPicture always has.
 // With fx (ChatPlayback): fx.piece(turn, key) gives null (not drawn yet) or the piece's entering style; fx.words(turn, key, text) draws a paragraph's words.
 // Piece keys: 'u' user line; 'c' tool call; 'b0'.. blocks; 'p0'.. paragraphs; 'a0'.. blocks after the text.
-export function chatTurn(t,i,{mark,toolBy,fx}){
+// next: the turn after this one. When it is a user turn with a `tap`, this AI turn's button is drawn taken (ChatPicture), or as fx.tap(i+1) says (ChatPlayback: 'pressed', 'taken' or null).
+export function chatTurn(t,i,{mark,toolBy,fx,next}){
   if(t.from==='user'){
     if(!fx) return <p key={i} className="mcp-chat-me">{paras(t.text).map(chatRich)}</p>;
     const st=fx.piece(i,'u'); return st&&<p key={i} className="mcp-chat-me" style={st}>{paras(t.text).map(chatRich)}</p>;
   }
+  const tap=next&&next.from==='user'&&next.tap||null, tapState=tap&&(fx?fx.tap(i+1):'taken');
+  const hit=(where,k,b)=>tap&&(tap.in||'after')===where&&(tap.block??0)===k?chatTapBlock(b,tap,tapState):b;
   if(!fx) return <div key={i} className="mcp-chat-ai">
     {t.tool&&<ToolCall tool={t.tool} mark={mark} toolBy={toolBy}/>}
-    {(t.blocks||[]).map((b,k)=><Part key={k} b={b}/>)}
+    {(t.blocks||[]).map((b,k)=><Part key={k} b={hit('blocks',k,b)}/>)}
     {paras(t.text).map((p,k)=><p key={k}>{chatRich(p)}</p>)}
-    {(t.after||[]).map((b,k)=><Part key={'a'+k} b={b}/>)}
+    {(t.after||[]).map((b,k)=><Part key={'a'+k} b={hit('after',k,b)}/>)}
   </div>;
-  const blk=(list,pre)=>(list||[]).map((b,k)=>{const st=fx.piece(i,pre+k); return st&&<div key={pre+k} className="mcp-chat-fx" style={st}><Part b={b}/></div>;});
+  const blk=(list,pre)=>(list||[]).map((b,k)=>{const st=fx.piece(i,pre+k); return st&&<div key={pre+k} className="mcp-chat-fx" style={st}><Part b={hit(pre==='b'?'blocks':'after',k,b)}/></div>;});
   const call=t.tool&&fx.piece(i,'c');
   const kids=[
     call&&<ToolCall key="c" tool={t.tool} mark={mark} toolBy={toolBy} style={call}/>,
@@ -134,7 +157,7 @@ export function ChatPicture({turns,start,title,toolBy,mark,height=290,width=360,
   const body=React.useRef(null);
   const [up,toStart]=useChatScroll(body,turns,start);
   return chatShell({bodyRef:body,up,toStart,start,title,height,width,fill,label,more,className,
-    body:turns.map((t,i)=>chatTurn(t,i,{mark,toolBy})),
+    body:turns.map((t,i)=>chatTurn(t,i,{mark,toolBy,next:turns[i+1]})),
     comp:composer&&action?<Reply action={action} placeholder={placeholder}/>
       :composer&&<div className="mcp-chat-comp" aria-hidden="true"><span>{placeholder}</span><i><Icon name="send" size={16}/></i></div>});
 }

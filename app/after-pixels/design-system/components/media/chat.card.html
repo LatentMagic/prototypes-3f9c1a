@@ -9,6 +9,17 @@
 const {ChatPicture,Button}=window.MCPGameStoreDesignSystem_ef1abd;
 const mark='../../assets/logo.svg';
 const word=[{from:'user',text:'I want to play Daily Word.'},{from:'ai',tool:'Guess',text:['Today’s Daily Word (5 Oct 2026) is ready. You have six tries to find the hidden five-letter word.','What’s your first guess?']},{from:'user',text:'spain'},{from:'ai',tool:'Guess',blocks:[{type:'tiles',rows:[{word:'AMAZE',marks:'xxxxx'},{word:'SPAIN',marks:'xxxgx'}]}],text:'First green: I is in the fourth spot. 4 guesses left.'}];
+// Both kinds of user turn in one chat: a game picked by tapping its row, a move made by tapping a button, a move typed.
+const tapTurns=[{from:'user',text:'Show me the games.'},
+{from:'ai',tool:'After Pixels',text:'Pick a game.',blocks:[{type:'menu',items:[{name:'Casebook',line:'Question the guests and find who lied.',icon:'search',action:'Play'},{name:'Delve',line:'Dive a dungeon one room at a time.',icon:'play',action:'Play'}]}]},
+{from:'user',text:'Play Delve on After Pixels',tap:{in:'blocks',block:0,item:'Delve'}},
+{from:'ai',tool:'Delve',text:'The stairs end at a fork. Two corridors, C1 and C2, both cold.',after:[{type:'choices',items:['Dive : C1','Dive : C2']}]},
+{from:'user',text:'Dive : C1',tap:{item:'Dive : C1'}},
+{from:'ai',tool:'Delve',text:'A locked door. A brass key hangs on the wall beside it.'},
+{from:'user',text:'Take the key and open the door.'},
+{from:'ai',tool:'Delve',text:'The door opens onto a small, dry room with a chest.',after:[{type:'confirm',title:'Open the chest',question:'The lid is rusted shut. **Force it?**',note:'It may break what is inside.',confirm:'Force it'}]},
+{from:'user',text:'Force it',tap:{item:'confirm'}},
+{from:'ai',tool:'Delve',text:'The lid gives. Inside, a coil of rope.'}];
 const Up=()=>{const r=React.useRef(null);React.useEffect(()=>{const t=setTimeout(()=>{const b=r.current&&r.current.querySelector('.mcp-chat-body');if(b){b.dispatchEvent(new Event('wheel'));b.scrollTop=40;}},800);return()=>clearTimeout(t);},[]);return <div ref={r}><ChatPicture turns={word} mark={mark} toolBy="After Pixels"/></div>;};
-ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'flex',gap:24,flexWrap:'wrap',alignItems:'start'}}><div><ChatPicture turns={word} mark={mark} toolBy="After Pixels"/><p className="cap">OPENS ON THE LATEST TURN</p></div><div><Up/><p className="cap">SCROLLED UP: TOP FADES, PILL GOES BACK TO THE START</p></div><div><ChatPicture turns={word} mark={mark} toolBy="After Pixels" action={<Button onClick={()=>{}}>Start free</Button>}/><p className="cap">WITH A REAL REPLY ACTION: BLACK, TEXT ONLY, 44PX TO PRESS</p></div></div>);
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'flex',gap:24,flexWrap:'wrap',alignItems:'start'}}><div><ChatPicture turns={word} mark={mark} toolBy="After Pixels"/><p className="cap">OPENS ON THE LATEST TURN</p></div><div><Up/><p className="cap">SCROLLED UP: TOP FADES, PILL GOES BACK TO THE START</p></div><div><ChatPicture turns={word} mark={mark} toolBy="After Pixels" action={<Button onClick={()=>{}}>Start free</Button>}/><p className="cap">WITH A REAL REPLY ACTION: BLACK, TEXT ONLY, 44PX TO PRESS</p></div><div><ChatPicture turns={tapTurns} mark={mark} toolBy="After Pixels" height={436}/><p className="cap">TAPPED BUTTONS SHOWN TAKEN, THEN THE PLAYER’S LINE; THE LAST MOVE WAS TYPED</p></div></div>);
 </script></body></html>

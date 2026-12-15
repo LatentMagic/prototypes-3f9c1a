@@ -5,6 +5,14 @@ ChatPlayback plays a chat out turn by turn: the same window, turns and blocks as
 ```
 
 - **How a turn arrives.** The user's line is typed into the reply box, then sent: it leaves the box and appears as the bubble. An AI turn waits a beat, then its tool-call line, each block and each `after` block fade and rise in one at a time (4px, --time-popup, --ease). Its paragraphs fill in word by word, in place, so the turn never reflows as it writes. Without the reply box (`composer={false}`) the user's line simply fades in.
+- **A tap.** In the real AI apps a button in a game's UI sends its prompt as the user's message, and shows nothing else. A user turn with `tap` plays that way: the named button in the AI turn before it takes the press a phone gives on touch (the system's :active look, held `pace.tap` ms, 140 by default), lets go and reads as taken (as `picked` does), then the prompt lands as the bubble `pace.tapSend` ms later (240). Nothing is typed in the reply box; there is no cursor, finger or ripple. A turn without `tap` is typed as before. ChatPicture draws the finished state: the button taken, then the bubble. Mix both kinds in one chat.
+
+```jsx
+{from:'ai',tool:'Delve',text:'Where next?',after:[{type:'choices',items:['Dive : C1','Dive : C2']}]},
+{from:'user',text:'Dive : C1',tap:{item:0}}   // tap:{in:'after',block:0,item:0} is the same; item may be the label, or 'confirm'/'cancel' (or 0 for Cancel, 1 for Confirm, the card's button order, though a narrow card stacks them the other way up) on a confirm card
+```
+
+  The button is found in the turn just before: `in` ('blocks' or 'after', default 'after'), `block` (position in that list, default 0), `item` (position or label, default 0). Choices, nav buttons, menu rows (by `name`), result actions and confirm cards take a tap; the part must be one of those. A tap that finds no button (no such block, item or turn before it) is ignored: the bubble still lands, as an untyped line, and no press time is spent. Reduced motion and `time` follow the same rule as the rest: the finished picture, or the same picture for the same time.
 - **Pace.** Defaults suit reading at a glance. `speed` scales everything; `pace` overrides single timings (see the `.d.ts`); a turn's `hold` sets how long that turn is held after it lands.
 - **It stops** on the finished chat. The control then reads Play again. `loop` holds the finished chat (4s) and starts over; keep it for places nobody reads closely.
 - **Pause.** A 32px square with 8px rounded corners (so it follows the window's corner) in the top-left corner in the chat's send colours, 44px to press: Pause while playing, Play when paused, Play again when finished. Resuming carries on from the same moment. Don't hide it or build your own.

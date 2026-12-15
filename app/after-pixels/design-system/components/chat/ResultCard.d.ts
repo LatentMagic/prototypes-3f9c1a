@@ -7,6 +7,10 @@ export interface ResultCardProps{
   stats?:{label:string;value:string|number}[];
   /** NavButtons items, usually Share and Back to games. */
   actions?:{label:string;icon?:import('../media/Icon').IconName;out?:boolean;note?:string;href?:string}[];
+  /** The action that was tapped, by label or index; as on NavButtons. */
+  picked?:string|number;
+  /** An action drawn in its press look (the `:active` state); as on NavButtons. */
+  pressed?:string|number;
   onGo?:(item:any,index:number)=>void;
   className?:string;
 }

@@ -18,8 +18,19 @@ export type ChatBlock=
  |({type:'nav'}&import('../chat/NavButtons').NavButtonsProps)
  |({type:'menu'}&import('../chat/MenuRows').MenuRowsProps)
  |({type:'picture'}&import('../chat/Picture').PictureProps);
+/** A user turn that came from tapping a button in the AI turn right before it, instead of being typed. In the real AI apps a button inside a game's UI sends its prompt as the user's message, so the turn's `text` is that prompt. */
+export interface ChatTap{
+  /** Where the button is in that AI turn: its `blocks` or its `after`. Default 'after'. */
+  in?:'blocks'|'after';
+  /** Which block of that list holds it, by position. Default 0. */
+  block?:number;
+  /** The button, by position or by label (a `choices`/`nav`/`result` button's label, a `menu` row's `name`); On a `confirm` card: 'confirm' or 'cancel', or a position in the card's button order (0 Cancel, 1 Confirm; a narrow card stacks them the other way up). Default 0. */
+  item?:number|string;
+}
 export interface ChatTurn{
   from:'user'|'ai';
+  /** User turns only. Set when the turn came from tapping a button in the AI turn before it (choices, nav, menu rows, confirm, result actions), with `text` the prompt that button sends. ChatPicture draws that button taken (as `picked`/`answer`) above the bubble; ChatPlayback presses it first, then the bubble lands without being typed. Without `tap` the turn is typed, as before. A `tap` that finds no button in the turn before it is ignored: the line still shows as a bubble, with no typing. e.g. `{from:'user',text:'Dive : C1',tap:{item:'C1'}}` */
+  tap?:ChatTap;
   /** One paragraph, or several. Inline markup: `**bold**`, `*italic*`, `__underline__`; they nest, and a marker with no partner stays as typed. */
   text?:string|string[];
   /** AI turns only. Shows a "Called <tool>" line before the blocks. Pass the game's display name in full, whatever its length (for example `Delve` or `The Barrow of Hollowmere`), shown as "Called Delve". A long name wraps; it is never cut or shortened. */

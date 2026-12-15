@@ -21,6 +21,10 @@ export interface ChatPlaybackPace{
   wordIn?:number;
   /** Between pieces of one AI turn. Default 300. */
   gap?:number;
+  /** A tap turn: the button held pressed before it is let go. Default 140. */
+  tap?:number;
+  /** A tap turn: from the release to the user's bubble landing. Default 240. */
+  tapSend?:number;
   /** Held after a user turn. Default 450. A turn's own `hold` overrides it. */
   user?:number;
   /** Held after an AI turn, to read it. Default 1400. A turn's own `hold` overrides it. */
@@ -32,7 +36,7 @@ export interface ChatPlaybackPace{
  * Drawn from the turns and a time alone, so a given time always gives the same picture.
  */
 export interface ChatPlaybackProps{
-  /** The same turns ChatPicture takes. A turn's `hold` (ms) overrides how long it is held. */
+  /** The same turns ChatPicture takes. A turn's `hold` (ms) overrides how long it is held. A user turn with `tap` is played as a tap, not typed. */
   turns:(ChatTurn&{hold?:number})[];
   /** Show the chat at this time, in ms from the start. While set, no clock runs and there is no pause control: the caller owns the time (a recorder, a scrubber). Omit to play by itself. */
   time?:number;
