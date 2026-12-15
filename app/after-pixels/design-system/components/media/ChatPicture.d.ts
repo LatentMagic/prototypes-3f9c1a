@@ -17,14 +17,15 @@ export type ChatBlock=
  |({type:'roll'}&import('../chat/RollLine').RollLineProps)
  |({type:'nav'}&import('../chat/NavButtons').NavButtonsProps)
  |({type:'menu'}&import('../chat/MenuRows').MenuRowsProps)
- |({type:'picture'}&import('../chat/Picture').PictureProps);
+ |({type:'picture'}&import('../chat/Picture').PictureProps)
+ |({type:'playcard'}&import('../chat/PlayCard').PlayCardProps);
 /** A user turn that came from tapping a button in the AI turn right before it, instead of being typed. In the real AI apps a button inside a game's UI sends its prompt as the user's message, so the turn's `text` is that prompt. */
 export interface ChatTap{
   /** Where the button is in that AI turn: its `blocks` or its `after`. Default 'after'. */
   in?:'blocks'|'after';
   /** Which block of that list holds it, by position. Default 0. */
   block?:number;
-  /** The button, by position or by label (a `choices`/`nav`/`result` button's label, a `menu` row's `name`); On a `confirm` card: 'confirm' or 'cancel', or a position in the card's button order (0 Cancel, 1 Confirm; a narrow card stacks them the other way up). Default 0. */
+  /** The button, by position or by label (a `choices`/`nav`/`result`/`playcard` button's label, a `menu` row's `name`); On a `confirm` card: 'confirm' or 'cancel', or a position in the card's button order (0 Cancel, 1 Confirm; a narrow card stacks them the other way up). Default 0. */
   item?:number|string;
 }
 export interface ChatTurn{

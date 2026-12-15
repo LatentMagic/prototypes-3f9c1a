@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components · Chat" viewport="860x700" name="PlayCard" subtitle="A turn as one unit: counters, the items shown, Next clue and Pass" -->
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{padding:20px;background:var(--page);margin:0}.cap{font:400 13px/1.3 var(--font-text);color:var(--muted);margin:8px 0 0}.wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:start}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {ChatPicture,PlayCard}=window.MCPGameStoreDesignSystem_ef1abd;
+const stats=(n,v)=>[{label:'Guesses left',value:5},{label:'Now worth',value:v},{label:'Score',value:'0/15'}];
+const card=(items,v,actions)=>({type:'playcard',kind:'Thread 1 of 3',stats:stats(5,v),items,actions});
+const both=[{label:'Next clue',main:true},{label:'Pass'}];
+const turns=[
+ {from:'user',text:'Play Common on After Pixels.'},
+ {from:'ai',tool:'Common',text:'Name what they have in common.',blocks:[card([{label:'1',value:'**A PASSPORT**'}],5,both)]},
+ {from:'user',text:'Show another item',tap:{in:'blocks',item:'Next clue'}},
+ {from:'ai',tool:'Common',text:'What’s the connection?',blocks:[card([{label:'1',value:'**A PASSPORT**'},{label:'2',value:'**A RUNWAY**'}],3,both)]}];
+const Pic=({w,cap,t})=><div style={{width:w}}><ChatPicture turns={t||turns} width={w} height="auto" composer={false} mark="../../assets/logo.svg" toolBy="After Pixels" label="A chat part in an AI turn"/><p className="cap">{cap}</p></div>;
+const pressedTurns=[{from:'ai',tool:'Common',text:'What’s the connection?',blocks:[{...card([{label:'1',value:'**A PASSPORT**'},{label:'2',value:'**A RUNWAY**'}],3,both),pressed:'Next clue'}]}];
+const lone=[{from:'ai',tool:'Common',text:'Your final clue.',blocks:[card([{label:'1',value:'**A PASSPORT**'},{label:'2',value:'**A RUNWAY**'},{label:'3',value:'**A BOARDING PASS**'},{label:'4',value:'**A GATE**'}],1,[{label:'Pass'}])]}];
+ReactDOM.createRoot(document.getElementById('root')).render(<div className="wrap"><Pic w={340} cap="TAKEN: NEXT CLUE, THEN THE NEXT CARD"/><Pic w={340} t={pressedTurns} cap="PRESSED: A FINGER DOWN ON NEXT CLUE"/><Pic w={340} t={lone} cap="LAST CLUE: PASS ALONE"/></div>);
+</script></body></html>

@@ -47,6 +47,7 @@ What a game draws inside an AI turn. Each is a component in `components/chat/` a
 - `roll` · RollLine: one roll, the number needed and the outcome.
 - `nav` · NavButtons: buttons that go somewhere (Show games, Back, Play again, Open in browser), drawn apart from moves. One that leaves the chat says so.
 - `picture` · Picture: an image in the turn, such as a game's scene; it scrolls with the turns.
+- `playcard` · PlayCard: a turn as one fenced unit: a kind line, counters, the items shown so far, and the moves (Common's Next clue and Pass).
 - `menu` · MenuRows: one row per game with its art, line, status and action. The only part that may hold a text field.
 
 Moves and going somewhere share one button shape: full-width rows, stacked. A move is its words alone (ChoiceButtons, ConfirmCard); going somewhere leads with an icon (NavButtons, MenuRows, ResultCard). Keep that split: a player must tell “do this in the game” from “go somewhere”.

@@ -15,8 +15,9 @@ import { RollLine } from '../chat/RollLine.jsx';
 import { NavButtons } from '../chat/NavButtons.jsx';
 import { MenuRows } from '../chat/MenuRows.jsx';
 import { Picture } from '../chat/Picture.jsx';
+import { PlayCard } from '../chat/PlayCard.jsx';
 // Block type -> chat part. A block is the part's props plus its type, so a turn stays plain data.
-const PARTS={tilegrid:TileGrid,wordboard:WordBoard,choices:ChoiceButtons,confirm:ConfirmCard,facts:FactRows,stats:StatRow,status:StatusTag,entities:EntityCards,clues:ClueCards,result:ResultCard,track:Track,roll:RollLine,nav:NavButtons,menu:MenuRows,picture:Picture};
+const PARTS={tilegrid:TileGrid,wordboard:WordBoard,choices:ChoiceButtons,confirm:ConfirmCard,facts:FactRows,stats:StatRow,status:StatusTag,entities:EntityCards,clues:ClueCards,result:ResultCard,track:Track,roll:RollLine,nav:NavButtons,menu:MenuRows,picture:Picture,playcard:PlayCard};
 const WHO={x:'not in the word',y:'in the word',g:'right spot'};
 function Tiles({rows}){
   const label=rows.map(r=>r.word+': '+r.marks.split('').map((m,i)=>r.word[i]+' '+WHO[m]).join(', ')).join('. ');
@@ -96,7 +97,7 @@ export function chatTapTarget(prev,tap){
   return !!b&&chatTapBlock(b,tap,'taken')!==b;
 }
 // chatTapBlock returns that block with the button shown pressed (state 'pressed') or taken (state 'taken'); any other block comes back as it was.
-const tapItems=b=>b.type==='choices'?(b.items||[]).map(x=>typeof x==='string'?x:x.label):b.type==='nav'?(b.items||[]).map(x=>x.label):b.type==='result'?(b.actions||[]).map(x=>x.label):b.type==='menu'?(b.items||[]).map(x=>x.name):null;
+const tapItems=b=>b.type==='choices'?(b.items||[]).map(x=>typeof x==='string'?x:x.label):b.type==='nav'?(b.items||[]).map(x=>x.label):b.type==='result'?(b.actions||[]).map(x=>x.label):b.type==='menu'?(b.items||[]).map(x=>x.name):b.type==='playcard'?(b.actions||[]).map(x=>x.label):null;
 export function chatTapBlock(b,tap,state){
   if(!tap||!state) return b;
   const item=tap.item??0;
