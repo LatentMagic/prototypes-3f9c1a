@@ -2906,6 +2906,41 @@
     function StepCards({ label, children, className = "", style }) {
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-scards-wrap " + className).trim(), style }, /* @__PURE__ */ React2.createElement("ol", { className: "mcp-scards", "aria-label": label }, children));
     }
+    const DAY_MONTH = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+    const NARROW_CELLS = 6;
+    const MARK_READ = { "not-played": "not played", played: "failed", won: "completed" };
+    const plural = (n, word) => n === 1 ? word : word + "s";
+    const dayMonth = (iso) => DAY_MONTH.format(new Date(iso));
+    const shortMonth = (iso) => dayMonth(iso).split(" ")[1].slice(0, 3);
+    function cellsOf(recent) {
+      const cut = recent.length - NARROW_CELLS;
+      const won = (i) => {
+        var _a;
+        return ((_a = recent[i]) == null ? void 0 : _a.mark) === "won";
+      };
+      return recent.map((e, i) => {
+        const month = shortMonth(e.day);
+        const newMonth = i === 0 || shortMonth(recent[i - 1].day) !== month;
+        const early = i < cut;
+        return {
+          key: e.day,
+          day: Number(e.day.slice(8)),
+          early,
+          mark: e.mark,
+          now: !!e.now,
+          joinsNext: won(i) && won(i + 1),
+          joinsPrevious: won(i) && won(i - 1),
+          month: newMonth ? month : "",
+          narrowMonth: !early && (newMonth || i === cut) ? month : ""
+        };
+      });
+    }
+    function StreakCard({ streak, headingId = "streak-heading", className = "" }) {
+      const { play, unit = "day", recent = [] } = streak;
+      const cells = cellsOf(recent);
+      const label = "The last " + recent.length + " " + plural(recent.length, unit) + ", oldest first: " + recent.map((e) => dayMonth(e.day) + " " + MARK_READ[e.mark]).join(", ");
+      return /* @__PURE__ */ React2.createElement("section", { className: ("mcp-card mcp-streak " + className).trim(), "aria-labelledby": headingId }, /* @__PURE__ */ React2.createElement("h2", { className: "mcp-streak-head", id: headingId }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-streak-figure" }, play), " ", /* @__PURE__ */ React2.createElement("span", { className: "mcp-streak-label" }, plural(play, unit) + " in a row")), /* @__PURE__ */ React2.createElement("div", { className: "mcp-streak-body" }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-streak-run", role: "img", "aria-label": label }, cells.map((c) => /* @__PURE__ */ React2.createElement("span", { key: c.key, className: "mcp-streak-wk" + (c.early ? " is-early" : "") + (c.mark === "played" ? " is-fail" : "") + (c.joinsNext ? " is-join-next" : "") + (c.joinsPrevious ? " is-join-prev" : "") + (c.now ? " is-now" : "") + (c.mark === "won" ? " is-on" : "") }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-streak-month" }, /* @__PURE__ */ React2.createElement("b", { className: "is-wide" }, c.month), /* @__PURE__ */ React2.createElement("b", { className: "is-narrow" }, c.narrowMonth)), /* @__PURE__ */ React2.createElement("i", null, c.mark === "played" && /* @__PURE__ */ React2.createElement(Icon2, { name: "close", size: 14 })), /* @__PURE__ */ React2.createElement("span", { className: "mcp-streak-day" }, c.day)))), /* @__PURE__ */ React2.createElement("ul", { className: "mcp-streak-legend" }, /* @__PURE__ */ React2.createElement("li", null, /* @__PURE__ */ React2.createElement("i", { className: "is-on" }), "Completed"), /* @__PURE__ */ React2.createElement("li", null, /* @__PURE__ */ React2.createElement("i", { className: "is-fail" }, /* @__PURE__ */ React2.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 12 12" }, /* @__PURE__ */ React2.createElement("path", { d: "M0 0L12 12M12 0L0 12", stroke: "currentColor", strokeWidth: "1.5", fill: "none" }))), "Failed"), /* @__PURE__ */ React2.createElement("li", null, /* @__PURE__ */ React2.createElement("i", null), "Not played"))));
+    }
     const ns = window.MCPGameStoreDesignSystem_ef1abd = window.MCPGameStoreDesignSystem_ef1abd || {};
     ns.__errors = ns.__errors || [];
     ns.Button = Button;
@@ -3020,6 +3055,7 @@
     ns.SoonCard = SoonCard;
     ns.StepCard = StepCard;
     ns.StepCards = StepCards;
+    ns.StreakCard = StreakCard;
   })(React);
   const KIT_ICONS = {
     check: '<polyline points="20 6 9 17 4 12"></polyline>',
