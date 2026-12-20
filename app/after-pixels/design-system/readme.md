@@ -20,7 +20,7 @@ This design system is a working copy. The monorepo's `wiki/projects/mcp-games/DE
 - `components/actions/`: Button, ButtonPair, TextLink
 - `components/forms/`: TextField, SearchField, Checkbox
 - `components/feedback/`: Tag, StatusMessage, ProgressBar, Loader
-- `components/surfaces/`: Card, Heading, FormCard, Popup, Menu, Disclosure, NotchPicker, PageGrid, CardRow, GameCard, GamePick, GameTile, SoonCard, StepCard (a step as a card, never a game), Achievement and AchievementBadge (an achievement row of the game page, and its badge), NeedsPass, ListRow, RowList, MoveRow, MoveList
+- `components/surfaces/`: Card, Heading, FormCard, Popup, Menu, Disclosure, NotchPicker, PageGrid, CardRow, GameCard, GamePick, GameTile, SoonCard, StepCard (a step as a card, never a game), StreakCard (the game page's streak card: the figure, the recent editions and the legend), Achievement and AchievementBadge (an achievement row of the game page, and its badge), NeedsPass, ListRow, RowList, MoveRow, MoveList
 - `components/media/`: Cover, Icon, GameArt, ChatPicture (a game played in a generic chat, for product pages; the one light picture on the dark surface; it can carry a real reply action), ChatSide (the game beside a chat, with its edition label), ChatPlayback (the same chat played out turn by turn; can be shown at any given time), SpeechBubble (words the player types, inline as a sent message)
 - `components/chat/`: the parts a game draws inside a ChatPicture AI turn, each also a block type: TileGrid, WordBoard, ChoiceButtons, ConfirmCard, FactRows, StatRow, StatusTag, EntityCards, ClueCards, Picture, ResultCard, PlayCard, Track, RollLine, NavButtons, MenuRows
 - `components/delve/`: the dice Delve draws on its route and held roll: DelveDie, DelveUseDie, DelveFoeDie

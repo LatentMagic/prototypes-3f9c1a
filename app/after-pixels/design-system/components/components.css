@@ -731,6 +731,36 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-say.is-copy:active{background:color-mix(in srgb,var(--off-white) 74%,var(--page));transform:scale(.97)}
 .mcp-say.is-copy:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mcp-say.is-copy,.mcp-say-in>span{transition:none}.mcp-say-in .b{animation:none}}
+/* StreakCard: the game page's streak card, ported from the deployed streak-card.component. Values follow it; its tokens read --muted for muted-foreground. */
+.mcp-card.mcp-streak{display:flex;flex-direction:column;gap:16px;justify-items:stretch;min-width:0;color:var(--text);padding:var(--pad,16px)}
+@media (min-width:720px){.mcp-card.mcp-streak{--pad:24px}}
+.mcp-streak-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0;font:400 16px/1.4 var(--font-text)}
+.mcp-streak-figure{font:700 24px/1.15 var(--font-heading);letter-spacing:-.01em}
+.mcp-streak-label{font-weight:600}
+.mcp-streak-body{display:flex;flex:1 1 auto;flex-direction:column;gap:16px;max-height:132px}
+.mcp-streak-run{display:grid;flex:1 1 auto;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.mcp-streak-wk{display:grid;gap:6px;grid-template-rows:auto minmax(32px,1fr) auto;min-width:0}
+.mcp-streak-month{color:var(--muted);font:600 14px/1.2 var(--font-text);height:17px;padding-left:2px;white-space:nowrap}
+.mcp-streak-month>b{font:inherit}
+.mcp-streak-wk>i{box-shadow:inset 0 0 0 1.5px var(--control-edge);display:block;margin:0 2px}
+.mcp-streak-wk:first-child>i,.mcp-streak-wk.is-join-prev>i{margin-left:0}
+.mcp-streak-wk:last-child>i,.mcp-streak-wk.is-join-next>i{margin-right:0}
+.mcp-streak-wk:first-child>.mcp-streak-month,.mcp-streak-wk.is-join-prev>.mcp-streak-month{padding-left:0}
+.mcp-streak-wk.is-on>i{background:var(--off-white);box-shadow:none}
+.mcp-streak-wk.is-fail>i{color:var(--text)}
+.mcp-streak-wk>i:has(>svg){display:grid;place-items:center}
+.mcp-streak-day{color:var(--muted);font:400 14px/1.2 var(--font-text);font-variant-numeric:tabular-nums;text-align:center}
+.mcp-streak-wk.is-now>.mcp-streak-day{color:var(--text);font-weight:600}
+.mcp-streak .is-narrow{display:none}
+.mcp-streak-legend{color:var(--muted);display:flex;font:400 13px/1.4 var(--font-text);gap:8px;list-style:none;margin:0;padding:0;white-space:nowrap}
+.mcp-streak-legend li{align-items:center;display:inline-flex;gap:5px}
+.mcp-streak-legend i{box-shadow:inset 0 0 0 1.5px var(--control-edge);display:block;height:12px;width:12px}
+.mcp-streak-legend i.is-on{background:var(--off-white);box-shadow:none}
+.mcp-streak-legend i.is-fail{color:var(--control-edge)}
+.mcp-streak-legend i>svg{display:block;height:100%;width:100%}
+@media (max-width:359px){.mcp-streak-legend{flex-wrap:wrap;gap:4px 12px}}
+@media (max-width:899.98px){.mcp-streak-body{align-items:center;gap:12px;max-height:none;padding-block:8px}.mcp-streak-run{flex:0 0 auto;grid-auto-columns:32.6px}.mcp-streak-wk{grid-template-rows:17px 30.6px auto}.mcp-streak-legend{justify-content:center}}
+@media (max-width:479px){.mcp-streak-wk.is-early{display:none}.mcp-streak-wk.is-early+.mcp-streak-wk>i{margin-left:0}.mcp-streak-wk.is-early+.mcp-streak-wk>.mcp-streak-month{padding-left:0}.mcp-streak .is-wide{display:none}.mcp-streak .is-narrow{display:inline}}
 /* Achievement: a row of the game page's Achievements card, ported from the deployed library-game-layout (.ach-btn) and achievement-badge. Its tokens read --muted for muted-foreground. */
 .mcp-ach{align-items:start;color:var(--text);display:grid;gap:12px;grid-template-columns:40px minmax(0,1fr);min-height:64px;padding:8px var(--pad,16px)}
 .mcp-ach-badge{display:block;flex-shrink:0}
