@@ -2547,12 +2547,12 @@
       return /* @__PURE__ */ React2.createElement("span", { className: ("mcp-ach-badge" + (earned ? "" : " is-todo") + " " + className).trim(), style: { width: size, height: size } }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 48 48", "aria-hidden": "true", focusable: "false" }, earned && /* @__PURE__ */ React2.createElement("rect", { width: "48", height: "48", fill: GROUNDS[index % GROUNDS.length] }), shapes.map((s, i) => /* @__PURE__ */ React2.createElement("path", { key: i, d: s.d, fill: earned ? s.ink : "none", stroke: earned ? void 0 : TODO_STROKE, strokeWidth: earned ? void 0 : 1.5 }))));
     }
     function achievementStatus({ earnedAt = null, progress = null, target = null }) {
-      if (earnedAt) return "Earned " + DAY_MONTH.format(new Date(earnedAt));
+      if (earnedAt != null) return "Earned " + DAY_MONTH.format(new Date(earnedAt));
       if (target == null) return "Not earned yet";
       return Math.min(progress ?? 0, target) + " of " + target;
     }
     function Achievement({ name, line, index = 0, earnedAt = null, progress = null, target = null, className = "" }) {
-      const earned = !!earnedAt;
+      const earned = earnedAt != null;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-ach " + className).trim() }, /* @__PURE__ */ React2.createElement(AchievementBadge, { index, earned }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-text" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-name" }, name), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-line" }, line), !earned && /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-status" }, achievementStatus({ earnedAt, progress, target }))));
     }
     function Card({ title, action, children, className = "", style, href, onClick, label, chevron = true }) {

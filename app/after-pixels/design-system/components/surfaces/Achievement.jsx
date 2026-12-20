@@ -26,12 +26,12 @@ export function AchievementBadge({index=0,earned=false,size=40,className=''}){
 }
 // The status the pop-up shows; the list shows it only while the achievement is not earned.
 export function achievementStatus({earnedAt=null,progress=null,target=null}){
-  if(earnedAt)return 'Earned '+DAY_MONTH.format(new Date(earnedAt));
+  if(earnedAt!=null)return 'Earned '+DAY_MONTH.format(new Date(earnedAt));
   if(target==null)return 'Not earned yet';
   return Math.min(progress??0,target)+' of '+target;
 }
 export function Achievement({name,line,index=0,earnedAt=null,progress=null,target=null,className=''}){
-  const earned=!!earnedAt;
+  const earned=earnedAt!=null;
   return <div className={('mcp-ach '+className).trim()}>
     <AchievementBadge index={index} earned={earned}/>
     <span className="mcp-ach-text">
