@@ -732,7 +732,8 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-say.is-copy:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mcp-say.is-copy,.mcp-say-in>span{transition:none}.mcp-say-in .b{animation:none}}
 /* StreakCard: the game page's streak card, ported from the deployed streak-card.component. Values follow it; its tokens read --muted for muted-foreground. */
-.mcp-card.mcp-streak{display:flex;flex-direction:column;gap:16px;justify-items:stretch;min-width:0;color:var(--text)}
+.mcp-card.mcp-streak{display:flex;flex-direction:column;gap:16px;justify-items:stretch;min-width:0;color:var(--text);padding:var(--pad,16px)}
+@media (min-width:720px){.mcp-card.mcp-streak{--pad:24px}}
 .mcp-streak-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0;font:400 16px/1.4 var(--font-text)}
 .mcp-streak-figure{font:700 24px/1.15 var(--font-heading);letter-spacing:-.01em}
 .mcp-streak-label{font-weight:600}
