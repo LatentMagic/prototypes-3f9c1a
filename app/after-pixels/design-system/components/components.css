@@ -731,3 +731,12 @@ button.mcp-cb-ent{cursor:pointer}
 .mcp-say.is-copy:active{background:color-mix(in srgb,var(--off-white) 74%,var(--page));transform:scale(.97)}
 .mcp-say.is-copy:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mcp-say.is-copy,.mcp-say-in>span{transition:none}.mcp-say-in .b{animation:none}}
+/* Achievement: a row of the game page's Achievements card, ported from the deployed library-game-layout (.ach-btn) and achievement-badge. Its tokens read --muted for muted-foreground. */
+.mcp-ach{align-items:start;color:var(--text);display:grid;gap:12px;grid-template-columns:40px minmax(0,1fr);min-height:64px;padding:8px var(--pad,16px)}
+.mcp-ach-badge{display:block;flex-shrink:0}
+.mcp-ach-badge>svg{display:block;height:100%;width:100%}
+.mcp-ach-badge.is-todo{box-shadow:inset 0 0 0 1px var(--line)}
+.mcp-ach-text{display:grid;gap:2px;min-width:0}
+.mcp-ach-name{font:600 16px/1.3 var(--font-text);text-wrap:pretty}
+.mcp-ach-line{color:var(--muted);font:400 14px/1.4 var(--font-text);text-wrap:balance}
+.mcp-ach-status{color:var(--muted);font:var(--type-caption)}
