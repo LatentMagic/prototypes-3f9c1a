@@ -2529,6 +2529,32 @@
         ["Guess 3", "Hungary", "Found it"]
       ]
     };
+    const GROUNDS = ["#1D1B3A", "#421A28", "#163328"];
+    const INKS = ["#E5A63B", "#328A88", "#D66847", "#A390B2", "#4CC38A"];
+    const PAPER = "#F2EBE0";
+    const TODO_STROKE = "#918B80";
+    const circle = (cx, cy, r) => "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0Z";
+    const rect = (x, y, w, h) => "M" + x + " " + y + "h" + w + "v" + h + "h" + -w + "Z";
+    const SHAPES = [
+      (ink) => [{ d: rect(10, 10, 20, 20), ink }, { d: circle(34, 34, 7), ink: PAPER }],
+      (ink) => [{ d: "M8 40L24 10L40 40Z", ink }],
+      (ink) => [{ d: circle(24, 24, 13), ink }, { d: rect(8, 38, 32, 4), ink: PAPER }],
+      (ink) => [5, 15, 25, 35].map((x) => ({ d: rect(x, 14, 6, 20), ink }))
+    ];
+    const DAY_MONTH$1 = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+    function AchievementBadge({ index = 0, earned = false, size = 40, className = "" }) {
+      const shapes = SHAPES[index % SHAPES.length](INKS[index % INKS.length]);
+      return /* @__PURE__ */ React2.createElement("span", { className: ("mcp-ach-badge" + (earned ? "" : " is-todo") + " " + className).trim(), style: { width: size, height: size } }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 48 48", "aria-hidden": "true", focusable: "false" }, earned && /* @__PURE__ */ React2.createElement("rect", { width: "48", height: "48", fill: GROUNDS[index % GROUNDS.length] }), shapes.map((s, i) => /* @__PURE__ */ React2.createElement("path", { key: i, d: s.d, fill: earned ? s.ink : "none", stroke: earned ? void 0 : TODO_STROKE, strokeWidth: earned ? void 0 : 1.5 }))));
+    }
+    function achievementStatus({ earnedAt = null, progress = null, target = null }) {
+      if (earnedAt != null) return "Earned " + DAY_MONTH$1.format(new Date(earnedAt));
+      if (target == null) return "Not earned yet";
+      return Math.min(progress ?? 0, target) + " of " + target;
+    }
+    function Achievement({ name, line, index = 0, earnedAt = null, progress = null, target = null, className = "" }) {
+      const earned = earnedAt != null;
+      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-ach " + className).trim() }, /* @__PURE__ */ React2.createElement(AchievementBadge, { index, earned }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-text" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-name" }, name), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-line" }, line), !earned && /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-status" }, achievementStatus({ earnedAt, progress, target }))));
+    }
     function Card({ title, action, children, className = "", style, href, onClick, label, chevron = true }) {
       const { pressed, handlers } = usePress();
       const live = !!(href || onClick);
@@ -3035,6 +3061,8 @@
     ns.WhereGlobe = WhereGlobe;
     ns.WhereChart = WhereChart;
     ns.WhereSession = WhereSession;
+    ns.AchievementBadge = AchievementBadge;
+    ns.Achievement = Achievement;
     ns.Card = Card;
     ns.Heading = Heading;
     ns.CardRow = CardRow;
