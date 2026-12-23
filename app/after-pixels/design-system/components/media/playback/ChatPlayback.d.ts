@@ -49,7 +49,7 @@ export interface ChatPlaybackProps{
   pace?:ChatPlaybackPace;
   /** Same as ChatPicture. */
   title?:string; toolBy?:string; mark?:string;
-  height?:number|'auto'; width?:number; fill?:boolean;
+  height?:number|'auto'; width?:number; fill?:boolean; inverted?:boolean;
   composer?:boolean; placeholder?:string; label?:string; more?:string;
   /** Spoken names of the control. Defaults "Pause", "Play", "Play again". */
   pauseLabel?:string; playLabel?:string; replayLabel?:string;

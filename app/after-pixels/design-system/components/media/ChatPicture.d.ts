@@ -60,6 +60,8 @@ export interface ChatPictureProps{
   width?:number;
   /** Stretch to the box it sits in (width and height) instead of using `height` and `width`. The box must have a height. Default false. */
   fill?:boolean;
+  /** Draw the chat on the dark page ground instead of off-white. Colours only; the turns, parts and layout are the same. Default false. */
+  inverted?:boolean;
   /** Spoken name of the arrow pill that scrolls back to the first turn. Default "Back to the start", or "On to the latest" with start='top'. */
   more?:string;
   /** Show the reply box. Default true. */

@@ -9,4 +9,5 @@ ChatSide is the game drawn beside a chat on a wide page, with its edition label.
 - Put it in a box beside a ChatPicture (`fill`), and give that box a height. The two read as one stage.
 - Show it only where there is room; on a phone the same parts sit in the chat's turns instead, so the chat does not repeat what the side shows.
 - A tile row is 40px at most; clue cards are at most 360px wide; a picture is 2:1, at most 400px wide.
+- Give it `inverted` when the ChatPicture beside it is inverted.
 - Inert: nothing in it responds to a tap.

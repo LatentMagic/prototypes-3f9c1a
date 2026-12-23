@@ -6,4 +6,4 @@ StatusTag holds one game status: In progress, Solved, Escaped, Out of guesses. B
 ```
 
 - One or two words. The tone says how it went; the word says what happened.
-- It is the chat's version of Tag: Tag is for the dark shop surface, StatusTag for the light chat.
+- It is the chat's version of Tag: Tag is for the dark shop surface, StatusTag for the chat, on either ground.
