@@ -136,9 +136,9 @@ export function chatTurn(t,i,{mark,toolBy,fx,next}){
   return kids.length?<div key={i} className="mcp-chat-ai">{kids}</div>:null;
 }
 // The window around the turns: header, scrolling body, the back-to-the-start pill, the reply box, and an optional control (ChatPlayback's pause).
-export function chatShell({body,bodyRef,up,toStart,start,title,height,width,fill,label,more,className,comp,control,extraClass}){
+export function chatShell({body,bodyRef,up,toStart,start,title,height,width,fill,inverted,label,more,className,comp,control,extraClass}){
   const name=label||'A game being played in a chat';
-  return <div className={('mcp-chat'+(fill?' is-fill':'')+(start==='top'?' is-top':'')+(extraClass?' '+extraClass:'')+' '+className).trim()} style={fill?undefined:{width:'min(100%,'+width+'px)'}} role="group" aria-label={name}>
+  return <div className={('mcp-chat'+(fill?' is-fill':'')+(start==='top'?' is-top':'')+(inverted?' is-inverted':'')+(extraClass?' '+extraClass:'')+' '+className).trim()} style={fill?undefined:{width:'min(100%,'+width+'px)'}} role="group" aria-label={name}>
     {title&&<div className="mcp-chat-head">{title}</div>}
     <div ref={bodyRef} className={'mcp-chat-body'+(height==='auto'&&!fill?' is-auto':'')} style={fill||height==='auto'?undefined:{height}} tabIndex={0} role="region" aria-label={name+', scrolls'}>
       {body}
@@ -154,10 +154,10 @@ export function chatReply({action,placeholder='Reply'}){
   return <div className="mcp-chat-comp has-action" role="group" aria-label="Reply"><span>{placeholder}</span>{action}</div>;
 }
 const Reply=chatReply;
-export function ChatPicture({turns,start,title,toolBy,mark,height=290,width=360,fill=false,composer=true,action,placeholder='Reply',label,more=start==='top'?'On to the latest':'Back to the start',className=''}){
+export function ChatPicture({turns,start,title,toolBy,mark,height=290,width=360,fill=false,inverted=false,composer=true,action,placeholder='Reply',label,more=start==='top'?'On to the latest':'Back to the start',className=''}){
   const body=React.useRef(null);
   const [up,toStart]=useChatScroll(body,turns,start);
-  return chatShell({bodyRef:body,up,toStart,start,title,height,width,fill,label,more,className,
+  return chatShell({bodyRef:body,up,toStart,start,title,height,width,fill,inverted,label,more,className,
     body:turns.map((t,i)=>chatTurn(t,i,{mark,toolBy,next:turns[i+1]})),
     comp:composer&&action?<Reply action={action} placeholder={placeholder}/>
       :composer&&<div className="mcp-chat-comp" aria-hidden="true"><span>{placeholder}</span><i><Icon name="send" size={16}/></i></div>});

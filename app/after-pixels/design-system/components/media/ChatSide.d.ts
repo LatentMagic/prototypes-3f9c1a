@@ -7,6 +7,8 @@ export interface ChatSideProps{
   blocks:ChatBlock[];
   /** Spoken name of the group. Default "The game beside the chat". */
   name?:string;
+  /** Draw it on the dark page ground, to match a ChatPicture that is `inverted`. Default false. */
+  inverted?:boolean;
   className?:string;
 }
 export declare function ChatSide(props:ChatSideProps):JSX.Element;

@@ -92,7 +92,7 @@ function usePlaybackScroll(body,pinned){
   const rejoin=()=>{follow.current=true; touched.current=false;};
   return [up,toStart,rejoin];
 }
-export function ChatPlayback({turns,time,autoplay=true,loop=false,speed=1,pace,title,toolBy,mark,height=290,width=360,fill=false,composer=true,placeholder='Reply',label,more='Back to the start',pauseLabel='Pause',playLabel='Play',replayLabel='Play again',className=''}){
+export function ChatPlayback({turns,time,autoplay=true,loop=false,speed=1,pace,title,toolBy,mark,height=290,width=360,fill=false,inverted=false,composer=true,placeholder='Reply',label,more='Back to the start',pauseLabel='Pause',playLabel='Play',replayLabel='Play again',className=''}){
   const reduced=useReducedMotion();
   const tl=React.useMemo(()=>timeline(turns,{...pace,speed},composer),[turns,JSON.stringify(pace||{}),speed,composer]);
   const given=typeof time==='number'&&isFinite(time);
@@ -115,11 +115,11 @@ export function ChatPlayback({turns,time,autoplay=true,loop=false,speed=1,pace,t
   const T=given?(loop?((time%cycle)+cycle)%cycle:Math.max(0,Math.min(time,tl.total))):own;
   const done=!loop&&T>=tl.total;
   React.useEffect(()=>{if(!given&&done&&playing) setPlaying(false);},[done]);
-  if(reduced) return <ChatPicture turns={turns} title={title} toolBy={toolBy} mark={mark} height={height} width={width} fill={fill} composer={composer} placeholder={placeholder} label={label} more={more} className={className}/>;
+  if(reduced) return <ChatPicture turns={turns} title={title} toolBy={toolBy} mark={mark} height={height} width={width} fill={fill} inverted={inverted} composer={composer} placeholder={placeholder} label={label} more={more} className={className}/>;
   const {fx,typed,sent}=frame(tl,T);
   const press=()=>{if(playing) setPlaying(false); else{if(done){setOwn(0); rejoin();} setPlaying(true);}};
   const ctl=given?null:<button type="button" className="mcp-chat-pause" onClick={press} aria-label={playing?pauseLabel:done?replayLabel:playLabel}><Icon name={playing?'pause':'play'} size={16}/></button>;
-  return chatShell({bodyRef:body,up,toStart,title,height,width,fill,label,more,className,extraClass:'is-playback',control:ctl,
+  return chatShell({bodyRef:body,up,toStart,title,height,width,fill,inverted,label,more,className,extraClass:'is-playback',control:ctl,
     body:turns.map((t,i)=>chatTurn(t,i,{mark,toolBy,fx,next:turns[i+1]})),
     comp:composer&&<div className="mcp-chat-comp" aria-hidden="true">{typed?<span className="mcp-chat-typed">{typed.text}<span className="mcp-chat-caret" style={{opacity:typed.caret?1:0}}></span></span>:<span>{placeholder}</span>}<i className={sent?'is-sent':undefined}><Icon name="send" size={16}/></i></div>});
 }
