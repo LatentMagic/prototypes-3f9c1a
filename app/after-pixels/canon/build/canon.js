@@ -13572,6 +13572,9 @@ How it works
   }
   const PG = {};
   const PG_DESK = 1280;
+  const pgRegister = (id, def) => {
+    PG[id] = def;
+  };
   const pgQuery = () => new URLSearchParams(window.location.search);
   const pgActive = () => {
     const id = pgQuery().get("pg");
@@ -13587,6 +13590,17 @@ How it works
   const pgSubscribe = (f) => {
     pgSubs.add(f);
     return () => pgSubs.delete(f);
+  };
+  const usePgSetting = (key) => {
+    const [, bump] = React$1.useState(0);
+    React$1.useEffect(() => {
+      const f = () => bump((n) => n + 1);
+      pgSubs.add(f);
+      return () => pgSubs.delete(f);
+    }, []);
+    const def = pgActive();
+    const s = def && def.settings.find((x) => x.key === key);
+    return s ? pgValue(s) : null;
   };
   const pgOpen = (o, url, arriving) => {
     if (o.state) {
@@ -13672,6 +13686,72 @@ How it works
     const config = shown.filter((s) => s !== concept);
     return /* @__PURE__ */ React$1.createElement("header", { className: "gs-top pg-top", "aria-label": "Playground: " + def.title, ...framed ? { inert: "", "aria-hidden": "true" } : {} }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap pg-top-in" }, concept && /* @__PURE__ */ React$1.createElement(PgPick, { s: concept, v: pgValue(concept) }), /* @__PURE__ */ React$1.createElement("div", { className: "pg-tools" }, config.length > 0 && /* @__PURE__ */ React$1.createElement(PgConfig, { settings: config }), (narrow || fitted) && /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "pg-fit-btn", "aria-pressed": fitted, onClick: () => setFit(!fitted) }, "Fit"))));
   };
+  const DAILIES = ["where", "chain", "salvage", "common"];
+  const turnsOf = (id, from, to) => GS_CHATS[id].slice(from, to).flatMap((c) => c.turns);
+  const missedTurns = () => [gscU("Play the Accuse I missed on Friday"), ...GS_CHATS.mystery[0].turns.slice(1)];
+  const Price = ({ row }) => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "ppg-price" + (row ? " is-row" : "") }, /* @__PURE__ */ React$1.createElement("p", { className: "ppg-fig" }, plans.yearly.price, /* @__PURE__ */ React$1.createElement("span", null, " or ", plans.monthly.price)), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted" }, "Full refund within 30 days. Cancel any time. ", GS.tax, "."));
+  };
+  const FreeBand = () => {
+    const gs = useGs();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "gs-band ppg-free", "aria-labelledby": "ppg-free-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-free-art", "aria-hidden": "true" }, ["word", "mystery", "delve"].map((k) => /* @__PURE__ */ React$1.createElement(GsArt, { key: k, art: GS_GAMES[k].art, shape: "square" }))), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-text" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", id: "ppg-free-h" }, "Free with an account"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "Guess and Accuse every day, and your first Delve. Your streaks, history and achievements are free too, and stay yours.")), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: gs.startFree }, "Start free"));
+  };
+  const ASKS = [
+    ["What do I need to play?", "An AI app you already use, such as ChatGPT or Claude. One Pass works in all of them."],
+    ["What if I cancel?", "You keep the Pass to the end of the time you paid for."],
+    ["Do new games cost more?", "No. A new game comes with the Pass on the day it opens."],
+    ["Where do I pay?", "Only on this site. Your AI will never ask you to pay."]
+  ];
+  const Asks = () => /* @__PURE__ */ React$1.createElement("section", { className: "gs-band", "aria-labelledby": "ppg-ask-h" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", id: "ppg-ask-h" }, "Before you choose"), /* @__PURE__ */ React$1.createElement("dl", { className: "ppg-asks" }, ASKS.map(([q, a]) => /* @__PURE__ */ React$1.createElement("div", { key: q }, /* @__PURE__ */ React$1.createElement("dt", null, q), /* @__PURE__ */ React$1.createElement("dd", { className: "gs-muted" }, a)))));
+  const Tile = ({ id, big }) => {
+    const gs = useGs();
+    const g = GS_GAMES[id];
+    return /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "ppg-tile mcp-art-host gs-host" + (big ? " is-big" : ""), onClick: () => gs.go(g.route) }, /* @__PURE__ */ React$1.createElement(GsArt, { art: g.art, shape: "square" }), /* @__PURE__ */ React$1.createElement("span", { className: "ppg-tile-n" }, g.name));
+  };
+  const Shelf = () => /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("section", { className: "ppg-hero" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-copy" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Every game, and every day you missed."), /* @__PURE__ */ React$1.createElement("p", { className: "ppg-sub" }, "A new Delve every week, four more puzzles every day, and everything we’ve released so far."), /* @__PURE__ */ React$1.createElement(Price, null)), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-mosaic" }, /* @__PURE__ */ React$1.createElement(Tile, { id: "delve", big: true }), DAILIES.map((k) => /* @__PURE__ */ React$1.createElement(Tile, { key: k, id: k })))), /* @__PURE__ */ React$1.createElement("section", { className: "gs-band" }, /* @__PURE__ */ React$1.createElement(DS.CardRow, { kind: "chat", title: "In your chat" }, [
+    ["Delve", turnsOf("delve", 1, 2), "A new world every week. Say what you do, and the dice decide."],
+    ["Where", turnsOf("where", 1, 2), "Four more puzzles every day. In Where, you find the hidden country."],
+    ["Accuse", missedTurns(), "Ask for a day you missed, and play it whenever you like."]
+  ].map(([n, t, cap]) => /* @__PURE__ */ React$1.createElement("figure", { key: n, className: "mcp-chatfig" }, /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { turns: t, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, start: "top", label: n + " being played in a chat" }), /* @__PURE__ */ React$1.createElement("figcaption", null, cap))))));
+  const Lead = () => {
+    const gs = useGs();
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("section", { className: "ppg-head" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-text" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "The whole library, for one price."), /* @__PURE__ */ React$1.createElement("p", { className: "ppg-sub" }, "Every game we make, every day it comes out, and every day before that.")), /* @__PURE__ */ React$1.createElement(Price, { row: true })), /* @__PURE__ */ React$1.createElement("section", { className: "ppg-lead", "aria-labelledby": "ppg-lead-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-scene" }, /* @__PURE__ */ React$1.createElement("img", { src: "assets/home-block-delve.jpg", alt: "A knight in a plumed helm and orange cape on a ridge, looking at a tower burning against a large yellow sun" }), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-scene-t" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label" }, "A NEW WORLD EVERY WEEK"), /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", id: "ppg-lead-h" }, "Delve"), /* @__PURE__ */ React$1.createElement("p", null, "Pick a hero and say what you do. Your AI runs the world, and you fight room by room to the villain."), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("delve") }, "See Delve"))), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-lead-chat" }, /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { turns: turnsOf("delve", 1, 3), mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, start: "top", fill: true, label: "A Delve run being played in a chat" }))), /* @__PURE__ */ React$1.createElement("section", { className: "gs-band" }, /* @__PURE__ */ React$1.createElement(DS.CardRow, { title: "Four more puzzles every day", className: "gs-row4" }, DAILIES.map((k) => /* @__PURE__ */ React$1.createElement(GsCard, { key: k, id: k }))), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted ppg-after" }, "Missed a day? Every past puzzle and every past Delve is there to go back to.")));
+  };
+  const PICKS = [
+    { id: "delve", line: "A new world to fight through every week", turns: () => turnsOf("delve", 1, 3) },
+    { id: "where", line: "Find the hidden country", turns: () => turnsOf("where", 1, 2) },
+    { id: "chain", line: "Fill in the words that link two ends", turns: () => turnsOf("chain", 0, 2) },
+    { id: "salvage", line: "Raise five wrecks from the sea bed", turns: () => turnsOf("salvage", 0, 2) },
+    { id: "common", line: "Work out what the clues share", turns: () => turnsOf("common", 0, 2) },
+    { id: "missed", art: "murder", name: "A day you missed", line: "Go back to any puzzle or Delve", turns: missedTurns }
+  ];
+  const GROUND = { delve: "wine", where: "forest", chain: "wine", salvage: "indigo", common: "indigo", missed: "wine" };
+  const Pick = () => {
+    const [open, setOpen] = React$1.useState("delve");
+    const at = PICKS.find((p) => p.id === open);
+    const nameOf = (p) => p.name || GS_GAMES[p.id].name;
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("section", { className: "ppg-head" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-text" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "All of this comes with the Pass."), /* @__PURE__ */ React$1.createElement("p", { className: "ppg-sub" }, "Pick one to see it played.")), /* @__PURE__ */ React$1.createElement(Price, { row: true })), /* @__PURE__ */ React$1.createElement("section", { className: "ppg-pick", "aria-label": "What comes with the Pass" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-list" }, PICKS.map((p) => /* @__PURE__ */ React$1.createElement("button", { key: p.id, type: "button", className: "ppg-opt mcp-art-host gs-host" + (p.id === open ? " is-open" : ""), "aria-pressed": p.id === open, onClick: () => setOpen(p.id) }, /* @__PURE__ */ React$1.createElement("span", { className: "ppg-opt-art", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: p.art || GS_GAMES[p.id].art, shape: "square" })), /* @__PURE__ */ React$1.createElement("span", { className: "ppg-opt-t" }, /* @__PURE__ */ React$1.createElement("b", null, nameOf(p)), /* @__PURE__ */ React$1.createElement("span", null, p.line))))), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-stage is-" + GROUND[open] }, /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { key: open, turns: at.turns(), mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, start: "top", fill: true, label: nameOf(at) + " being played in a chat" }))));
+  };
+  const VIEWS = { 1: Shelf, 2: Lead, 3: Pick };
+  const PassPagePlayground = () => {
+    const View = VIEWS[usePgSetting("take")] || Shelf;
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main ppg" }, /* @__PURE__ */ React$1.createElement(View, null), /* @__PURE__ */ React$1.createElement(FreeBand, null), /* @__PURE__ */ React$1.createElement(Asks, null));
+  };
+  const passPagePgOn = () => {
+    const d = pgActive();
+    return !!d && d.id === "pass-page";
+  };
+  function initPlaygroundPassPage() {
+    pgRegister("pass-page", { id: "pass-page", title: "Pass page", settings: [
+      { key: "take", kind: "concept", label: "Take", options: [
+        { value: "1", label: "1. The shelf in one picture", state: "fp-pass-page-signed-out" },
+        { value: "2", label: "2. Delve leads", state: "fp-pass-page-signed-out" },
+        { value: "3", label: "3. Pick one, see it played", state: "fp-pass-page-signed-out" }
+      ] }
+    ] });
+  }
   const WH_NOW_RESULT = { ok: { kind: "ok", label: "Solved" }, bad: { kind: "bad", label: "Failed" }, live: { kind: "live", label: "In progress" } };
   const WH_FRESH = { g: [], hint: null, live: true };
   const WhNow = ({ c, done, none, children }) => {
@@ -13781,7 +13861,7 @@ How it works
       case "history":
         return /* @__PURE__ */ React$1.createElement(GsHistory, null);
       case "pass":
-        return /* @__PURE__ */ React$1.createElement(GsPass, null);
+        return passPagePgOn() ? /* @__PURE__ */ React$1.createElement(PassPagePlayground, null) : /* @__PURE__ */ React$1.createElement(GsPass, null);
       case "subscribe":
         return /* @__PURE__ */ React$1.createElement(GsSubscribe, null);
       case "checkout":
@@ -14070,7 +14150,7 @@ How it works
     }, [forcedMobile, showIndex]);
     const Cand = window.KitCandidate || null;
     if (Cand && Cand.bind) Cand.bind(gs);
-    const appTree = /* @__PURE__ */ React$1.createElement(GsCtx.Provider, { value: gs }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-root" + (fitted ? " fitted" : ""), ref: rootRef }, GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? !isDemoHidden() && /* @__PURE__ */ React$1.createElement(PgBar, null) : !fitted && /* @__PURE__ */ React$1.createElement(GsTopBar, null)), fitted ? /* @__PURE__ */ React$1.createElement(FitView, null) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, Cand && Cand.Screen ? /* @__PURE__ */ React$1.createElement(Cand.Screen, { api: gs }) : /* @__PURE__ */ React$1.createElement(GsArrival, { key: idx.current, name: route.name, quick: backNav.current }), (GS_FOOTER.includes(route.name) || !GS_ROUTES.includes(route.name)) && /* @__PURE__ */ React$1.createElement(GsFooter, null), /* @__PURE__ */ React$1.createElement("div", { id: "gs-announce", className: "gs-vh", role: "status", "aria-live": "polite" }), !gsWithout(GS_LISTING, route) && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsPlayPopup, null), !isDemoHidden() && /* @__PURE__ */ React$1.createElement(GsDemoBar, null)))));
+    const appTree = /* @__PURE__ */ React$1.createElement(GsCtx.Provider, { value: gs }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-root" + (fitted ? " fitted" : ""), ref: rootRef }, GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, !isDemoHidden() && /* @__PURE__ */ React$1.createElement(PgBar, null), passPagePgOn() && !fitted && /* @__PURE__ */ React$1.createElement(GsTopBar, null)) : !fitted && /* @__PURE__ */ React$1.createElement(GsTopBar, null)), fitted ? /* @__PURE__ */ React$1.createElement(FitView, null) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, Cand && Cand.Screen ? /* @__PURE__ */ React$1.createElement(Cand.Screen, { api: gs }) : /* @__PURE__ */ React$1.createElement(GsArrival, { key: idx.current, name: route.name, quick: backNav.current }), (GS_FOOTER.includes(route.name) || !GS_ROUTES.includes(route.name)) && /* @__PURE__ */ React$1.createElement(GsFooter, null), /* @__PURE__ */ React$1.createElement("div", { id: "gs-announce", className: "gs-vh", role: "status", "aria-live": "polite" }), !gsWithout(GS_LISTING, route) && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsPlayPopup, null), !isDemoHidden() && /* @__PURE__ */ React$1.createElement(GsDemoBar, null)))));
     return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, showIndex ? /* @__PURE__ */ React$1.createElement(StatesIndexView, { reason: landing, groups: STATE_GROUPS, onGo: goState, onDismiss: () => {
       setLanding(null);
       setShown(null);
@@ -14176,4 +14256,5 @@ How it works
   initGsWhere();
   initGsCommon();
   initGsSalvage();
+  initPlaygroundPassPage();
 })(React, ReactDOM);

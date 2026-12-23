@@ -89,6 +89,7 @@ import { buildStates } from './gs-pass-aids.jsx';
 import { registerEscape } from './gs-escape.jsx';
 import { registerWord } from './gs-word.jsx';
 import { registerDelve } from './gs-delve.jsx';
+import { PassPagePlayground, passPagePgOn, initPlaygroundPassPage } from './playground-pass-page.jsx';
 import { PgBar, pgActive, pgTabName, pgSubscribe } from './playground.jsx';
 import { initGsSalvage } from './gs-salvage.jsx';
 import { initGsAccuse } from './gs-accuse.jsx';
@@ -148,7 +149,7 @@ const GsScreen = ({ name }) => {
     case 'barrow': return <GsBarrow />;
     case 'session': return <GsSession />;
     case 'history': return <GsHistory />;
-    case 'pass': return <GsPass />;
+    case 'pass': return passPagePgOn() ? <PassPagePlayground /> : <GsPass />;
     case 'subscribe': return <GsSubscribe />;
     case 'checkout': return <GsCheckout />;
     case 'update-card': return <GsUpdateCard />;
@@ -395,7 +396,7 @@ const KitApp = () => {
   const appTree = (
     <GsCtx.Provider value={gs}>
       <div className={'gs-root' + (fitted ? ' fitted' : '')} ref={rootRef}>
-        {GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? (!isDemoHidden() && <PgBar />) : !fitted && <GsTopBar />)}
+        {GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? <>{!isDemoHidden() && <PgBar />}{passPagePgOn() && !fitted && <GsTopBar />}</> : !fitted && <GsTopBar />)}
         {fitted ? <FitView /> : <>
         {Cand && Cand.Screen
           ? <Cand.Screen api={gs} />
@@ -504,3 +505,4 @@ initMain();
 initGsWhere();
 initGsCommon();
 initGsSalvage();
+initPlaygroundPassPage();
