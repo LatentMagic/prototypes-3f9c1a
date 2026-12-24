@@ -312,7 +312,7 @@ const Reveal = ({ scene, open }) => {
         <div className="s4-reveal-k">{scene === 'delve' ? <RunCard log={kept.run.log} mine />
           : <section className="lb-card s4-casecard" aria-label="The case you just solved"><S4Crop src="assets/site/accuse-circus.jpg" w={1800} h={1004} phone={[560, 60, 1160, 580]} alt="" /><div className="lb-top"><div className="gs-stack-xs"><span className="gs-label">YOUR SAMPLE CASE</span><h3 className="mcp-t-card">The Marvello Circus</h3></div><p className="gs-vd is-ok">Solved</p></div>
             <dl className="s4-caserow">{[['Suspect', 'Madame Zara'], ['Weapon', 'Brass bugle'], ['Place', 'Big top']].map(([k, v]) => <div key={k}><dt className="gs-small">{k}</dt><dd>{v}</dd></div>)}</dl></section>}
-          <p className="gs-small">In the real game, this is saved to your account.</p></div>
+          <p className="gs-small">{scene === 'delve' ? 'A real run is saved with your hero’s sheet.' : 'In the real game, this is saved to your account.'}</p></div>
         <div className="s4-pick"><h3 className="mcp-t-sec">Which app do you use?</h3><AppTiles onPick={(id) => { setApp(id); open('setup-' + (scene === 'delve' ? 'delve' : 'mystery')); }} /><p className="gs-small">{r.free}</p></div>
       </div>
     </section>
@@ -384,7 +384,7 @@ const Home = ({ open }) => {
   return (
     <>
       <section className="s4-keptband" aria-labelledby="s4-hk"><div className={'gs-wrap s4-sec s4-homekept' + (playedRun() ? ' is-short' : '')}>
-        <div className="s4-homekept-t"><h2 id="s4-hk" className="s4-h">It’s all kept</h2><p className="s4-body">Stop halfway and your game waits where you left it. Finish one and it goes on your record, with your streak and your achievements.</p></div>
+        <div className="s4-homekept-t"><h2 id="s4-hk" className="s4-h">It’s all kept</h2><p className="s4-body">A Delve run has its own page, with your hero’s sheet and the rooms you’ve reached. Check it as you play, or stop and carry on later.</p></div>
         {!playedRun() && <RunCard log={SAMPLE_LOG} />}
         <div ref={ref} className={'s4-homekept-c s4-grow s4-ach' + (seen ? ' is-seen' : '')}><div className="s4-named"><p className="s4-cap">A streak in Guess</p><DS.StreakCard streak={STREAK} headingId="s4-streak-home" /></div>
           <div className="s4-named"><p className="s4-cap" id="s4-ach-home">Achievements in Delve</p><section className="lb-card" aria-labelledby="s4-ach-home"><div className="s4-achs">{ACH.map((x, i) => <DS.Achievement key={x.name} index={i + 1} {...x} />)}</div></section></div><p className="gs-small">The streak and achievements here are examples.</p></div>

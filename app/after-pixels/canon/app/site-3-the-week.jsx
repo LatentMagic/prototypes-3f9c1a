@@ -146,8 +146,8 @@ const Roost = ({ open }) => {
           <div aria-live="polite" className="s3-went">{h ? <><p className="s3-line">{h.line}</p><S3Said key={h.id} label={h.id + ' on the beach'} lines={[['you', h.say], ['game', h.back]]} /></> : <p className="s3-line">Choose one, and see how the beach treats them.</p>}</div>
         </div>
         <div className="s3-text">
-          <p>This is Delve, our adventure game. Try anything you can put into words, and the dice decide how it goes. You win or lose in about half an hour, and if you stop, your place is kept.</p>
-          <p>A friend who plays is in the same world as you. Ask who they went as, and whether they made it out.</p>
+          <p>This is Delve, our adventure game. Try anything you like, and the dice decide how it goes. You win or lose in about half an hour.</p>
+          <p>Your run has its own page, with your hero’s sheet and a map to check as you play. If you stop, it keeps your place. Friends get the same world, so ask who they went as.</p>
           <div className="s3-acts"><DS.Button onClick={gs.startFree}>Play Griffin’s Roost free</DS.Button><DS.TextLink onClick={() => open('delve')}>More about Delve</DS.TextLink></div>
           <Way />
         </div>
@@ -326,7 +326,7 @@ const Kept = () => {
     <section className="s3-keptpart" id="s3-kept" aria-labelledby="s3-kept-h">
       <div className="gs-wrap s3-kept-in">
         <div className="s3-text"><h2 id="s3-kept-h" className="s3-h2">{rows.some(Boolean) ? 'This is what your account would keep.' : 'Everything you play is kept.'}</h2>
-          <p>With a free account, each game is saved as a page you can open again, and what you win earns achievements.{rows.some(Boolean) && ' These were samples, so they go when you close this page.'}</p>
+          <p>With a free account, each game has a page you can open as you play or long after, and what you win earns achievements.{rows.some(Boolean) && ' These were samples, so they go when you close this page.'}</p>
           <ul className="s3-yours">{S3_MARKS.map((m, i) => <li key={m.k}><Mark m={m} on later={!rows[i]} who={w[m.k]} />
             <span><b>{m.name}</b>{rows[i] ? <span>{rows[i]}</span> : <DS.TextLink onClick={() => toPart(m.to)} aria-label={'Go back and play ' + m.name}>Play it above</DS.TextLink>}</span>
             <span className={'s3-feat' + (won[m.k] ? ' is-got' : '')}><AchievementBadge index={i} earned={!!won[m.k]} size={36} /><span><b>{FEATS[m.k][0]}</b><small>{won[m.k] ? 'You’d earn this' : FEATS[m.k][1]}</small></span></span></li>)}</ul></div>
@@ -464,7 +464,7 @@ const Delve = ({ open, bar }) => {
             <ol className="s3-steps s3-beats">{S3_BEATS.map(([n, l], i) => <li key={n}><button type="button" aria-pressed={i === at} onClick={() => setAt(i)}><b>{n}</b><span>{l}</span></button></li>)}</ol></div>
           <Chat key={at} turns={beatTurns(at)} label={'A sample Delve in a chat: ' + S3_BEATS[at][0]} />
         </div></section>
-      <section className="s3-facts"><div className="gs-wrap"><When rows={[['How long', 'About half an hour, and you can stop and come back'], ['How often', 'A new world every week, the same for everyone'], ['What it costs', 'The first is free with an account. The rest come with the Pass'], ['What’s kept', 'Your streak, your achievements and a page for every run']]} />
+      <section className="s3-facts"><div className="gs-wrap"><When rows={[['How long', 'About half an hour, and you can stop and come back'], ['How often', 'A new world every week, the same for everyone'], ['What it costs', 'The first is free with an account. The rest come with the Pass'], ['What’s kept', 'Your streak, achievements and a page for every run, with your hero’s sheet']]} />
         <DS.TextLink onClick={() => { open('front'); setTimeout(() => toPart('s3-pass'), 120); }}>What’s in the Pass</DS.TextLink></div></section>
       <S3Setup id="delve" />
     </main>

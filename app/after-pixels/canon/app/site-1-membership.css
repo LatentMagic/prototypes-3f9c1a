@@ -103,16 +103,17 @@
 .s1-rec > figure { display: grid; gap: 8px; grid-template-rows: auto 1fr; min-width: 0; }
 .s1-rec figcaption { font-weight: 600; }
 .s1-grow { display: grid; min-width: 0; }
-.s1-rec .lb-foot { display: none; }
-.s1-rec .lb-card { align-content: center; }
+/* The sheet without its fold: the header gives back the room its chevron takes. */
+.s1-sheet.s1-sheet .dl-head { padding-right: 16px; }
+.s1-sheet.s1-sheet .dvp-row { padding: 8px 0; }
+/* A phone shows three achievements, so the sheet makes the page no longer. */
+@container gs (max-width: 599.98px) { .s1-rec .mcp-ach:nth-child(3) { display: none; } }
 .s1-rec .s1-ach { padding: 8px 0; display: grid; align-content: center; }
 .s1-share { display: grid; place-items: center; padding: 24px 16px; background: var(--cover-teal); }
 .s1-share pre { background: var(--off-white); color: var(--page); padding: 14px 18px; border-radius: 20px 20px 4px 20px; font: 500 16px/1.35 var(--font-text); white-space: pre; }
 
-:is(.s1-rec-run, .s1-rec-ach):not(.is-seen) :is(.dv2-num, .dl-now-key, .mcp-ach) { opacity: 0; }
-.s1-rec-run.is-seen :is(.dv2-num, .dl-now-key), .s1-rec-ach.is-seen .mcp-ach { animation: s1-land 260ms ease both; animation-delay: calc(var(--s1i, 0) * 90ms); }
-.s1-rec .dv2-num:nth-child(1) { --s1i: 1; } .s1-rec .dv2-num:nth-child(2) { --s1i: 2; } .s1-rec .dv2-num:nth-child(3) { --s1i: 3; } .s1-rec .dv2-num:nth-child(4) { --s1i: 4; } .s1-rec .dv2-num:nth-child(5) { --s1i: 5; } .s1-rec .dv2-num:nth-child(6) { --s1i: 6; } .s1-rec .dv2-num:nth-child(7) { --s1i: 7; } .s1-rec .dv2-num:nth-child(8) { --s1i: 8; } .s1-rec .dv2-num:nth-child(9) { --s1i: 9; } .s1-rec .dv2-num:nth-child(10) { --s1i: 10; } .s1-rec .dv2-num:nth-child(11) { --s1i: 11; } .s1-rec .dv2-num:nth-child(12) { --s1i: 12; } 
-.s1-rec .dl-now-key:nth-child(1) { --s1i: 13; } .s1-rec .dl-now-key:nth-child(2) { --s1i: 15; } .s1-rec .dl-now-key:nth-child(3) { --s1i: 17; } .s1-rec .dl-now-key:nth-child(4) { --s1i: 19; } .s1-rec .dl-now-key:nth-child(5) { --s1i: 21; } 
+.s1-rec-ach:not(.is-seen) .mcp-ach { opacity: 0; }
+.s1-rec-ach.is-seen .mcp-ach { animation: s1-land 260ms ease both; animation-delay: calc(var(--s1i, 0) * 90ms); }
 .s1-rec .mcp-ach:nth-child(1) { --s1i: 2; } .s1-rec .mcp-ach:nth-child(2) { --s1i: 4; } .s1-rec .mcp-ach:nth-child(3) { --s1i: 6; } .s1-rec .mcp-ach:nth-child(4) { --s1i: 8; } 
 @keyframes s1-land { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .s1-rec.s1-rec * { animation: none !important; opacity: 1 !important; } }
@@ -229,6 +230,7 @@
   .s1-tile-t { padding: 16px; } .s1-tile p { font-size: 16px; } .s1-four.is-more { grid-template-columns: repeat(6, minmax(0, 1fr)); } .is-more .s1-tile-t { padding: 12px; } .s1-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .s1-four.is-all { grid-template-columns: repeat(3, minmax(0, 1fr)); } .is-more .s1-tile p { font-size: 14px; }
   .s1-rec { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .s1-rec-ach .s1-ach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s1-sheet.s1-sheet .dvp-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); } .s1-sheet .dvp-row + .dvp-row { border-top: 0; }
   .s1-ways { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; }
   .s1-free { grid-template-rows: auto 1fr; } .s1-free ul { grid-auto-rows: 1fr; }
   .s1-pass { --cut: 270px; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) var(--cut); clip-path: polygon(0 0, calc(100% - var(--cut) - 14px) 0, calc(100% - var(--cut) - 14px) 14px, calc(100% - var(--cut) + 14px) 14px, calc(100% - var(--cut) + 14px) 0, 100% 0, 100% 100%, calc(100% - var(--cut) + 14px) 100%, calc(100% - var(--cut) + 14px) calc(100% - 14px), calc(100% - var(--cut) - 14px) calc(100% - 14px), calc(100% - var(--cut) - 14px) 100%, 0 100%); }

@@ -3,14 +3,13 @@
 // Pages (site-page.js): front, games, game-<id> (one game) and start-<id> (what stands between the visitor and that game, account included).
 // &escape=live shows Escape as it would join: its Coming soon card becomes a second weekly band, and nothing else moves.
 import React from 'react';
-import { DS, GS, GS_GAMES, GS_SESSIONS, GS_DV_TURNCOAT, dlRecord, dlFigures, useGs } from './gs-data.jsx';
+import { DS, GS, GS_GAMES, GS_SESSIONS, useGs } from './gs-data.jsx';
 import { GsArt, useGsArtHost, gsUseMenuDismiss } from './gs-parts.jsx';
 import { GsMark } from './gs-site.jsx';
 import { GS_CHATS, GS_CHAT_MARK, GS_CHAT_BY, gscU, gscAi } from './gs-chats.jsx';
 import { GsAiLogo } from './gs-connect.jsx';
 import { GS_PAGES } from './gs-game.jsx';
 import { lbCopy } from './gs-library.jsx';
-import { DlNow } from './gs-delve.jsx';
 import { gsPlans } from './gs-billing.jsx';
 import { useSitePage } from './site-page.js';
 
@@ -259,47 +258,38 @@ const DAYS = ['won', 'won', 'won', 'won', 'not-played', 'won', 'won', 'won', 'wo
 const streakOf = (n) => ({ play: Math.max(1, n), unit: 'day', recent: DAYS.map((mark, i) => ({ day: new Date(Date.UTC(2026, 8, 27 + i)).toISOString().slice(0, 10), mark: i < 5 + Math.max(1, n) ? mark : 'not-played', now: i === DAYS.length - 1 })) });
 const SHARE = 'Guess No. 198 · 3/6\n\n⬛⬛🟨🟨⬛\n⬛⬛🟩🟨⬛\n🟩🟩🟩🟩🟩';
 const Streak = () => { const [ref, seen] = useS1Seen(0.5); const [n] = useSteps(seen, 5, 270); return <div ref={ref} className="s1-grow"><DS.StreakCard streak={streakOf(n)} headingId="s1-streak" /></div>; };
-// The run's stops light in order and the achievements land one by one, each when its own card is seen.
+// The achievements land one by one, once their card is seen.
 const Fig = ({ cap, className = '', children }) => { const [ref, seen] = useS1Seen(0.4); return <figure ref={ref} className={className + (seen ? ' is-seen' : '')}><figcaption>{cap}</figcaption>{children}</figure>; };
-// A five-room example run: short enough that a phone and a desktop show the same trail, from room 1.
-const S1_RUN = 'site-1-example-run';
-const exampleRun = () => {
-  if (GS_SESSIONS[S1_RUN]) return S1_RUN;
-  const last = (n, d) => Array.from({ length: n }, (_, i) => ['atk', 17, { faces: [d[i]], ...(i < n - 1 ? { foe: { roll: 4, faces: [1] } } : {}) }]);
-  const rec = dlRecord('Bryn the Fighter', 24, [
-    ['chk', 'Dexterity', 'Slip past the chimes', null, 9, 10],
-    ['room', 'the warren'], ['raw', ['Turn', 'The turncoat joins', GS_DV_TURNCOAT]], ['atk', 14, { faces: [3], foe: { roll: 3 } }], ['atk', 14, { faces: [3] }],
-    ['room', "Snaggle's den"], ['chk', 'Strength', 'Climb the bone stair', 'Athletics', 1, 10, { harm: 3 }],
-    ['atk', 12, { heavy: true, faces: [2], foe: { roll: 15, faces: [2] } }], ['atk', 9, { faces: [3], foe: { roll: 6, faces: [1] } }],
-    ['atk', 20, { heavy: true, faces: [4, 3], foe: { roll: 16, faces: [3] } }], ['atk', 4, { foe: { roll: 7, faces: [1] } }], ['atk', 14, { faces: [2] }],
-    ['room', 'the flooded cellar'], ['chk', 'Dexterity', 'Cross the flooded cellar', null, 15, 14],
-    ['room', 'the shrine cavern'], ...last(8, [3, 3, 2, 4, 3, 3, 2, 4]),
-  ], { name: S1_RUN });
-  GS_SESSIONS[S1_RUN] = { ...GS_SESSIONS['delve-key-moments'], lines: rec.lines, detail: rec.detail, figures: dlFigures(rec, 24), threat: rec.threat, tracks: { ...GS_SESSIONS.delve.tracks, progress: 5, threat: rec.threat } };
-  return S1_RUN;
-};
-const S1Record = () => {
-  const run = React.useMemo(exampleRun, []);
+// The top of a hero's sheet partway through a run, and the pack under it: the design system's own parts on canon's sample play, as a picture.
+const S1Sheet = () => {
+  const { DelveSession: D, DelveMeters, DelveSheetPanel } = DS;
+  const c = React.useMemo(() => { const s = GS_SESSIONS['delve-live']; return D.sheet(s, D.read(s)); }, []);
   return (
-    <section className="s1-band is-indigo" aria-labelledby="s1-rec-h">
-      <div className="gs-wrap s1-stack">
-        <div className="s1-head"><h2 className="s1-h2" id="s1-rec-h">Everything you play is kept</h2>
-          <p>Every session is saved to your account, down to the roll that won it. So are your streaks and achievements. You can stop a run and pick it up later.</p></div>
-        <div className="s1-rec">
-          <Fig className="s1-rec-run" cap="An adventure, saved room by room"><DlNow s={{ title: 'The Orc Caves under Raven Hill', end: 'won' }} label="DELVE" sids={[run, run]} next={null} /></Fig>
-          <figure><figcaption>A streak at Guess</figcaption><Streak /></figure>
-          <Fig className="s1-rec-ach" cap="Achievements in Delve"><DS.Card className="s1-ach">
-            <DS.Achievement index={1} name="Out Alive" line="Win for the first time." earnedAt="2026-10-05" />
-            <DS.Achievement index={2} name="Know Thy Enemy" line="Win a run after striking the final foe’s weakness." earnedAt="2026-10-05" />
-            <DS.Achievement index={3} name="Regular" line="Finish a run four weeks in a row." progress={3} target={4} />
-            <DS.Achievement index={4} name="Ten Runs" line="Win 10 times." progress={6} target={10} /></DS.Card></Fig>
-          <figure><figcaption>A result to send a friend</figcaption><div className="s1-share"><pre>{SHARE}</pre></div></figure>
-        </div>
-        <p className="s1-fine">An example record.</p>
-      </div>
-    </section>
+    <section className="dv4 dv5 is-tight dv7 is-band dv8 is-3b is-unfolded s1-sheet" aria-label="An example character sheet"><div className="dv8-rows"><div className="dv7-band">
+      <div className="dl-head"><div className="dv7-grp is-hero"><p className="dv7-hero"><b>{c.name}</b><span>{c.cls}</span></p></div><DelveMeters c={c} /></div>
+      <DelveSheetPanel groups={D.groups(c)} card="pack" />
+    </div></div></section>
   );
 };
+const S1Record = () => (
+  <section className="s1-band is-indigo" aria-labelledby="s1-rec-h">
+    <div className="gs-wrap s1-stack">
+      <div className="s1-head"><h2 className="s1-h2" id="s1-rec-h">Everything you play is kept</h2>
+        <p>Each run of Delve has its own page, with your hero’s sheet to check while you play. Stop when you like and pick it up later. Your streaks and achievements are saved too.</p></div>
+      <div className="s1-rec">
+        <figure className="s1-rec-run"><figcaption>Your hero in Delve, partway through a run</figcaption><S1Sheet /></figure>
+        <figure><figcaption>A streak at Guess</figcaption><Streak /></figure>
+        <Fig className="s1-rec-ach" cap="Achievements in Delve"><DS.Card className="s1-ach">
+          <DS.Achievement index={1} name="Out Alive" line="Win for the first time." earnedAt="2026-10-05" />
+          <DS.Achievement index={2} name="Know Thy Enemy" line="Win a run after striking the final foe’s weakness." earnedAt="2026-10-05" />
+          <DS.Achievement index={3} name="Regular" line="Finish a run four weeks in a row." progress={3} target={4} />
+          <DS.Achievement index={4} name="Ten Runs" line="Win 10 times." progress={6} target={10} /></DS.Card></Fig>
+        <figure><figcaption>A result to send a friend</figcaption><div className="s1-share"><pre>{SHARE}</pre></div></figure>
+      </div>
+      <p className="s1-fine">An example record.</p>
+    </div>
+  </section>
+);
 
 // ---- 7. Free, and the Pass: two ways in, pictured by what each holds ----
 const S1_FREE = [['delve', S1_WORLDS.griffin.name, 'Your first Delve'], ['word', 'Guess', 'A new word every day'], ['mystery', 'Accuse', 'A new case every day']];

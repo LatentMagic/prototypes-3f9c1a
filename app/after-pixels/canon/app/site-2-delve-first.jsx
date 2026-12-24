@@ -259,18 +259,26 @@ const LiveChat = ({ turns, label }) => {
   return <div ref={ref} className="s2-live"><div className="s2-live-pic"><DS.ChatPlayback time={t} fill {...p} /></div>
     <button type="button" className="gs-inlink s2-live-ctl" onClick={() => { if (done) setT(from); setOn(!on); }}><DS.Icon name={on ? 'pause' : 'play'} size={16} />{on ? 'Pause' : done ? 'Play again' : 'Play'}</button></div>;
 };
+// Wren's sheet as the run's own page shows it after the chat's last move: a rogue's 22 hit points and three pack places (words.md), and
+// Griffin's Roost's own gear. The page is read when it is opened, so nothing here moves by itself. An Escape page would bring its own card.
+const S2_WREN = { name: 'Wren', cls: 'Rogue', hp: 22, hpMax: 22, threat: 0, threatMax: 18, carry: 3, stats: [], skills: [], abilities: [], adv: {}, gear: [
+  { name: 'Healing draught', kind: 'once', state: 'held', label: 'Held', does: 'Heals 10' }, { name: 'Roll of lockpicks', kind: 'key', state: 'held', label: 'Held', does: '' }, { name: 'Boat-hook', kind: 'once', state: 'held', label: 'Held', does: 'Deals 4 damage' }] };
+const S2Sheet = () => {
+  const pack = DS.DelveSession.groups(S2_WREN).find((g) => g.key === 'pack').rows;
+  return (
+    <div className="s2-sheet"><p className="s2-sheet-n"><b>{S2_WREN.name}</b> {S2_WREN.cls}</p>
+      <div className="s2-sheet-m">{[['Hit points', S2_WREN.hp, S2_WREN.hpMax], ['Threat', S2_WREN.threat, S2_WREN.threatMax]].map(([l, n, of]) => <div key={l}><span>{l}</span><small>{n}/{of}</small><DS.ProgressBar label={l} value={n} max={of} showValue={false} /></div>)}</div>
+      <ul aria-label="Pack">{pack.map((g) => <li key={g.key}>{g.fig}<b>{g.name}</b><span>{g.text || g.tag}</span></li>)}</ul></div>
+  );
+};
 const Run = () => (
   <section className="s2-run" aria-labelledby="s2-run-h">
     <div className="gs-wrap s2-run-in">
-      <h2 className="s2-h2" id="s2-run-h">Nothing happens until you say so</h2>
+      <div className="s2-head"><h2 className="s2-h2" id="s2-run-h">Nothing happens until you say so</h2><p className="s2-lead">Say it any way you like. There’s no list of commands to learn.</p></div>
       <div className="s2-run-chat"><LiveChat turns={S2_RUN} label="The first minutes of Griffin’s Roost, played in a chat" /></div>
-      <div className="s2-run-copy">
-        <ol className="s2-beats">
-          <li><b>Hear the opening</b><span>Your AI tells it, and you pick who to be.</span></li>
-          <li><b>Say what you do</b><span>Any way you like. There’s no list of commands to learn.</span></li>
-          <li><b>Live with the dice</b><span>The game rolls them. Your AI doesn’t know what’s coming either.</span></li>
-          <li><b>Reach the end</b><span>You win, you fall, or the danger gets there first. Until then, you can still win.</span></li>
-        </ol>
+      <div className="s2-look"><S2Sheet /><p>Every run has a page of its own on this site. It keeps your place and your hero’s sheet, so you can look up what you’re carrying.</p></div>
+      <div className="s2-run-notes">
+        <p>The game rolls the dice, and your AI doesn’t know what’s coming either. You win, you fall, or the danger gets there first. Until then, you can still win.</p>
         <p className="s2-aside">Everyone gets the same world. Ask a friend who they went in as, and whether they made it out.</p>
       </div>
     </div>
