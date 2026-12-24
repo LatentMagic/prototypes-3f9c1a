@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Games you play by talking, in your AI chat. New puzzles every day and a new Delve world every week. Free to start.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../design-system/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../design-system/tokens/colors.css">
+<link rel="stylesheet" href="../../design-system/tokens/typography.css">
+<link rel="stylesheet" href="../../design-system/tokens/spacing.css">
+<link rel="stylesheet" href="../../design-system/tokens/motion.css">
+<link rel="stylesheet" href="../../design-system/tokens/effects.css">
+<link rel="stylesheet" href="../../design-system/tokens/base.css">
+<link rel="stylesheet" href="../../design-system/components/components.css">
+<link rel="stylesheet" href="../../canon/app/gs-cards.css">
+<link rel="stylesheet" href="home.css">
+<script src="home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="#main" aria-label="After Pixels, top of page"><img src="../../brand/after-pixels-lockup-reversed.svg" alt="" width="124" height="26"></a>
+    <nav aria-label="Main"><a href="#worlds">Discover</a><a href="#start">How it works</a><a href="#pass">Plans</a></nav>
+    <a class="signin" href="../../canon/index.html?state=sign-in">Sign in</a>
+    <details class="menu" id="menu"><summary><span class="bars" aria-hidden="true"></span><span class="vh">Menu</span></summary>
+      <nav aria-label="Menu"><a href="#worlds">Discover</a><a href="#start">How it works</a><a href="#pass">Plans</a><a href="../../canon/index.html?state=sign-in">Sign in</a></nav></details>
+    <a class="mcp-btn mcp-btn-main" href="#start">Start free</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="intro">
+    <h1 id="h1">Games you play by talking.</h1>
+    <p class="sub">A new Delve world every week and new puzzles every day, in your AI chat: ChatGPT, Claude, Muse and more.</p>
+  </div>
+  <div class="scene">
+    <div class="stage rest" id="stage">
+      <i class="torch l"><b></b></i><i class="torch r"><b></b></i>
+      <div class="turn" role="group" aria-label="A turn in Delve, for example">
+        <p class="turn-you"><span>You say</span> I search the wrack.</p>
+        <p class="turn-back"><b aria-hidden="true">14</b><span>You rolled 14. You work a boat-hook loose.</span></p>
+      </div>
+      <div class="door" id="door" role="img" aria-label="The Delve cover: an arched doorway with stairs leading in and a torch either side">
+        <div class="inside">
+          <div class="pan shingle" id="shingle"><img alt="" width="1800" height="850" decoding="async" data-src="img/shingle.jpg"><i class="orb"></i></div>
+          <div class="pan stair" id="stair"><img alt="" width="1200" height="670" decoding="async" data-src="img/stair.jpg"></div>
+          <i class="step s1"></i><i class="step s2"></i><i class="step s3"></i>
+        </div>
+      </div>
+      <span class="sill" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="die" aria-hidden="true"></span>
+    </div>
+    <button class="pause" id="pause" type="button" hidden aria-pressed="false">Pause motion</button>
+  </div>
+  <div class="talk">
+    <div class="ask" id="ask">
+      <p class="cue">Say it and the door opens.</p>
+      <button class="go" id="go" type="button"><span class="mcp-say">Play Delve on After Pixels</span><span class="send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></span></button>
+      <p class="hint">The crown’s griffin is taken. Your first adventure is free with an account.</p>
+      <noscript><p><a class="mcp-btn mcp-btn-main" href="#start">Start free</a></p></noscript>
+    </div>
+    <div class="log" id="log" role="group" aria-label="The game" hidden></div>
+    <p class="vh" id="heard" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="week-band" id="worlds" aria-labelledby="h-worlds">
+  <div class="wrap">
+    <div class="head"><h2 id="h-worlds">A new world every week.</h2><p>The first is free. The Pass adds every weekly adventure after it.</p></div>
+    <ul class="weeks">
+      <li><div class="arch"><span class="view"><i class="mouth"></i><i class="step s1"></i><i class="step s2"></i><i class="step s3"></i><img src="img/roost.jpg" alt="A griffin chained on a ruined keep above the sea, a ship coming" width="800" height="600" loading="lazy" decoding="async" style="object-position:47% 50%"></span></div>
+        <div class="cap"><h3>Griffin’s Roost</h3><span class="mcp-tag mcp-tag-free">First free</span><p>The crown’s griffin is taken, and you’re the nearest sword the crown trusts.</p><a class="mcp-btn mcp-btn-main" href="#start">Play it free</a></div></li>
+      <li><div class="arch"><span class="view"><i class="mouth"></i><i class="step s1"></i><i class="step s2"></i><i class="step s3"></i><img src="img/cold.jpg" alt="A wrecked ship adrift, someone climbing out on a line" width="800" height="600" loading="lazy" decoding="async" style="object-position:56% 50%"></span></div>
+        <div class="cap"><h3>Cold Sleep</h3><span class="mcp-tag mcp-tag-daily">Out now</span><p>You wake on a drifting colony ship, years too early. The captain has stopped answering.</p><a class="mcp-lnk" href="#pass">Comes with the Pass</a></div></li>
+      <li><div class="arch shut" aria-hidden="true"><span class="view"><i class="mouth"></i><i class="step s1"></i><i class="step s2"></i><i class="step s3"></i></span></div>
+        <div class="cap"><h3>Next week</h3><span class="mcp-tag mcp-tag-daily">Not open yet</span><p>Another adventure opens, with a new place to get out of alive.</p><a class="mcp-lnk" href="#pass">Comes with the Pass</a></div></li>
+    </ul>
+    <p class="soon"><strong>Escape is coming soon.</strong> You’re locked in a room, and you work out the way out.</p>
+  </div>
+</section>
+
+<section class="puzzles" id="puzzles" aria-labelledby="h-puzzles">
+  <div class="wrap head"><h2 id="h-puzzles">New puzzles every day.</h2><p>Guess and Accuse are free. Try a round of each here.</p></div>
+  <div class="tabs" role="tablist" aria-label="Today’s free puzzles" hidden>
+    <button type="button" role="tab" id="tab-guess" aria-controls="guess" aria-selected="true" class="t-guess"><span class="pip" aria-hidden="true"><i></i><i></i><i></i></span>Guess</button>
+    <button type="button" role="tab" id="tab-accuse" aria-controls="accuse" aria-selected="false" tabindex="-1" class="t-accuse"><span class="pip" aria-hidden="true"><i></i><i></i></span>Accuse</button>
+  </div>
+  <div class="rooms">
+    <article class="puz guess" id="guess">
+      <div class="puz-in">
+        <div class="puz-t"><h3>Guess</h3><span class="mcp-tag mcp-tag-free">Free</span></div>
+        <p id="guess-say" role="status">One hidden word a day, and six guesses to find it.</p>
+        <div class="puz-art"><ol class="rows" id="rows" aria-label="Your guesses"><li aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></li><li aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></li><li aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></li><li aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></li><li aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></li><li aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></li></ol></div>
+        <form id="guess-form" autocomplete="off"><label class="vh" for="word">Your five-letter guess</label><input id="word" name="word" maxlength="5" placeholder="Say a word" autocapitalize="characters" spellcheck="false"><button class="send" type="submit" aria-label="Guess"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button></form>
+      </div>
+    </article>
+    <article class="puz accuse" id="accuse">
+      <div class="puz-in">
+        <div class="puz-t"><h3>Accuse</h3><span class="mcp-tag mcp-tag-free">Free</span></div>
+        <p>The ringmaster is dead, and the killer was in the big top. Name who did it.</p>
+        <ul class="clues"><li>Coco was in the cook tent.</li><li>Ivan was in the generator truck.</li><li>Madame Zara was not in the costume tent.</li><li>Each suspect was in a different place.</li></ul>
+        <div class="lineup" id="lineup">
+          <i class="hoop" aria-hidden="true"></i>
+          <div class="suspects" role="group" aria-label="Who do you accuse?">
+            <button type="button" data-s="Coco" aria-pressed="false"><span class="peg" aria-hidden="true"><i></i><b></b></span>Coco</button>
+            <button type="button" data-s="Bella" aria-pressed="false"><span class="peg" aria-hidden="true"><i></i><b></b></span>Bella Flint</button>
+            <button type="button" data-s="Ivan" aria-pressed="false"><span class="peg" aria-hidden="true"><i></i><b></b></span>Ivan</button>
+            <button type="button" data-s="Zara" aria-pressed="false"><span class="peg" aria-hidden="true"><i></i><b></b></span>Madame Zara</button>
+          </div>
+          <p id="acc-say" role="status" class="verdict">Tap the one who did it.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap">
+    <p class="with">The Pass adds four more every day.</p>
+    <ul class="mores">
+      <li><a class="more mcp-art-host" href="#pass"><span class="mcp-art mcp-art-43 is-forest" aria-hidden="true"><span class="gs-st"><i class="ga-wh-needle"></i><i class="ga-wh-ans"></i></span></span><span class="mcp-t-card">Where</span><span class="more-l">Find the hidden country by how far off you are.</span></a></li>
+      <li><a class="more mcp-art-host" href="#pass"><span class="mcp-art mcp-art-43 " aria-hidden="true"><span class="gs-st"><i class="ga-sv-p ga-sv-miss ga-sv-m1"></i><i class="ga-sv-p ga-sv-miss ga-sv-m2"></i><i class="ga-sv-p ga-sv-miss ga-sv-m3"></i><i class="ga-sv-p ga-sv-miss ga-sv-m4"></i><i class="ga-sv-hull"></i><i class="ga-sv-p ga-sv-hit ga-sv-h1"></i><i class="ga-sv-p ga-sv-hit ga-sv-h2"></i><i class="ga-sv-p ga-sv-hit ga-sv-h3"></i></span></span><span class="mcp-t-card">Salvage</span><span class="more-l">Hunt wrecks on the sea bed, dive by dive.</span></a></li>
+      <li><a class="more mcp-art-host" href="#pass"><span class="mcp-art mcp-art-43 is-wine" aria-hidden="true"><span class="gs-st"><i class="ga-ch-l ga-ch-l1"></i><i class="ga-ch-l ga-ch-l2"></i><i class="ga-ch ga-ch-1"></i><i class="ga-ch ga-ch-o ga-ch-2"></i><i class="ga-ch ga-ch-o ga-ch-3"></i><i class="ga-ch ga-ch-o ga-ch-4"></i><i class="ga-ch ga-ch-5"></i></span></span><span class="mcp-t-card">Chain</span><span class="more-l">Join word to word until the chain is whole.</span></a></li>
+      <li><a class="more mcp-art-host" href="#pass"><span class="mcp-art mcp-art-43 " aria-hidden="true"><span class="gs-st"><i class="ga-cm ga-cm-1"></i><i class="ga-cm ga-cm-2"></i><i class="ga-cm ga-cm-3"></i><i class="ga-cm ga-cm-4"></i></span></span><span class="mcp-t-card">Common</span><span class="more-l">Spot what unlike things share.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block wrap kept" id="kept" aria-labelledby="h-kept">
+  <div class="head"><h2 id="h-kept">Your play is kept.</h2><p>Stop mid-climb and come back tomorrow. You’ll find the room as you left it, with your hero’s sheet, your streak and what you’ve earned.</p></div>
+  <div class="sheet">
+    <div class="hero-card">
+      <p class="label" id="sheet-tag">A hero’s sheet, for example</p>
+      <div class="who">
+        <a class="thumb" id="thumb" href="#hero" aria-label="Back to the room"><i></i><img id="thumb-img" alt="" data-src="img/stair.jpg" width="1200" height="670"></a>
+        <div><h3>Halvard</h3><p>Fighter · Griffin’s Roost</p><p class="at">You stand in <strong id="where">the sea cave</strong></p></div>
+      </div>
+      <div class="hp"><div class="mcp-prog-top"><span>Hit points</span><span id="hp-n">17/24</span></div><div class="mcp-track" role="meter" aria-label="Hit points" aria-valuemin="0" aria-valuemax="24" aria-valuenow="17" id="hp"><i style="width:71%"></i></div></div>
+      <ul class="pack" aria-label="Pack">
+        <li><span class="item draught" aria-hidden="true"><i></i><i></i><i></i></span>Healing draught</li>
+        <li><span class="item bar" aria-hidden="true"><i></i><i></i><i></i></span>Pry bar</li>
+        <li id="slot"><span class="item boat" aria-hidden="true"><i></i><i></i><i></i></span><span id="slot-n">Boat-hook</span></li>
+      </ul>
+    </div>
+    <div class="streak">
+      <p class="big"><b>6</b> days in a row</p>
+      <ol class="run" aria-label="Six puzzle days solved, today still open"><li></li><li></li><li></li><li></li><li></li><li></li><li class="today"></li></ol>
+    </div>
+    <ul class="achs" aria-label="Achievements"><li class="mcp-ach" id="ach-out"><span class="mcp-ach-badge m-out" aria-hidden="true"><i></i><i></i><i></i></span><span class="mcp-ach-text"><span class="mcp-ach-name">Out Alive</span><span class="mcp-ach-status">Earned</span></span></li><li class="mcp-ach" id="ach-nat"><span class="mcp-ach-badge is-todo m-nat" aria-hidden="true"><i></i><i>20</i></span><span class="mcp-ach-text"><span class="mcp-ach-name">Natural Twenty</span><span class="mcp-ach-status">Not earned yet</span></span></li><li class="mcp-ach" id="ach-foe"><span class="mcp-ach-badge is-todo m-foe" aria-hidden="true"><i></i><i></i><i></i></span><span class="mcp-ach-text"><span class="mcp-ach-name">Know Thy Enemy</span><span class="mcp-ach-status">Not earned yet</span></span></li></ul>
+  </div>
+</section>
+
+<section class="block wrap way" id="start" aria-labelledby="h-start">
+  <h2 id="h-start">Play it where you already talk.</h2>
+  <ol class="steps">
+    <li class="one"><h3><b>1</b> Copy our address</h3><div class="addr"><code id="addr">https://play.afterpixels.com</code><button type="button" class="mcp-btn mcp-btn-secondary" id="copy-addr">Copy<span class="vh"> the address</span></button></div></li>
+    <li class="two"><h3><b>2</b> Add it to your AI app</h3><p>ChatGPT, Claude, Muse or another. Paste it where the app takes connectors, then sign in or make a free account.</p><a class="mcp-btn mcp-btn-main" href="../../canon/index.html">Make a free account</a></li>
+    <li class="three"><h3><b>3</b> Say this in any chat</h3><button type="button" class="mcp-say is-copy bigsay" id="copy"><span class="mcp-say-in"><span class="a">Play After Pixels</span></span><span class="vh">, copy</span></button></li>
+  </ol>
+  <p class="vh" id="copied" role="status"></p>
+  <div class="watching">
+    <div class="watch-say">
+      <p class="lead">See it done, start to finish.</p>
+      <div class="picks"><button type="button" class="mcp-btn mcp-btn-secondary watch" data-v="any-app">Watch: any AI app</button><button type="button" class="mcp-btn mcp-btn-secondary watch" data-v="claude">Watch: Claude</button></div>
+    </div>
+    <div class="film"><video id="film" preload="none" playsinline muted data-poster="img/any-app.jpg" width="1080" height="1350" aria-label="Video: adding After Pixels to an AI app"></video></div>
+  </div>
+</section>
+
+<section class="plans" id="pass" aria-labelledby="h-pass">
+  <div class="wrap">
+    <h2 id="h-pass">Start free. The Pass adds the rest.</h2>
+    <div class="tiers">
+      <div class="tier free"><h3>Free with an account</h3>
+        <ul><li>Delve’s first adventure, Griffin’s Roost</li><li>Guess and Accuse, new every day</li></ul>
+        <a class="mcp-btn mcp-btn-main" href="../../canon/index.html?state=sign-up">Make a free account</a></div>
+      <div class="tier paid"><h3>With the Pass</h3>
+        <ul><li>Every weekly Delve adventure after the first</li><li>All six puzzles: Where, Salvage, Chain and Common too</li></ul>
+        <a class="mcp-btn mcp-btn-main" href="../../canon/index.html?state=pass-free">See the Pass</a></div>
+    </div>
+    <div class="last">
+      <span class="gate" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p class="last-h">The door’s open.</p>
+      <div class="last-go"><button type="button" class="mcp-say is-copy bigsay" id="copy-end"><span class="mcp-say-in"><span class="a">Play After Pixels</span></span><span class="vh">, copy</span></button><a class="mcp-btn mcp-btn-main" href="../../canon/index.html?state=sign-up">Start free</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="../../brand/after-pixels-lockup-reversed.svg" alt="After Pixels" width="124" height="26" loading="lazy">
+    <nav aria-label="Footer"><a href="#worlds">Discover</a><a href="#start">How it works</a><a href="#pass">Plans</a><a href="#main">Get in touch</a><a href="#main">Privacy</a><a href="#main">Terms</a><a href="#main">Refunds</a></nav>
+    <p>© 2026 Harness Intent Ltd. Registered in England and Wales, No. 17277971.</p>
+  </div>
+</footer>
+</body>
+</html>

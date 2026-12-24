@@ -1,0 +1,17 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels: the doors</title><link rel="stylesheet" href="base.css">
+<style>
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;text-align:center;padding:36px 16px 0}
+h1{font-size:clamp(46px,7.4vw,124px);line-height:.92;max-width:11em;margin:0 auto}
+.hero p{margin:18px 0;color:var(--muted)}
+.row{flex:1;display:flex;gap:16px;align-items:flex-end;justify-content:center;margin-top:28px}
+.d{width:min(22vw,300px);aspect-ratio:3/5;border-radius:999px 999px 0 0;border:14px solid var(--lilac);border-bottom:0;overflow:hidden;background:var(--indigo)}
+.d img{width:100%;height:100%;object-fit:cover;display:block}
+.esc{border-radius:0;background:var(--teal);border-color:var(--teal)}.shut{border-color:#4B4457}
+.floor{background:var(--indigo);padding:48px 24px 64px}h2{font-size:clamp(40px,5vw,80px)}
+.say{margin-top:24px}
+@media(max-width:700px){.d{width:42vw;border-width:9px}.d:nth-child(n+3){display:none}}
+</style>
+<header class="bar"><div class="logo"><span class="mark"><i></i><i></i><i></i><i></i></span>After Pixels</div><a class="nav" href="#">Discover</a><a class="nav" href="#">Plans</a><a class="btn" style="min-height:40px;padding:0 16px" href="#">Start free</a></header>
+<main><section class="hero"><h1>Games you play by talking.</h1><p>A new world every week. The first is free.</p><div><a class="btn" href="#">Start free</a></div>
+<div class="row"><div class="d"><img src="img/roost.jpg" alt=""></div><div class="d"><img src="img/sleep.jpg" alt=""></div><div class="d shut"></div><div class="d esc"></div></div></section>
+<section class="floor"><h2>Say what you do.</h2><p style="font:700 24px/1.3 var(--h);margin-top:20px;max-width:30em">The shingle below the cliff, wet and black under the stars.</p><button class="say">Play Delve on After Pixels</button></section></main>

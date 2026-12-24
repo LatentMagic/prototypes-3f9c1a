@@ -1,0 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap");
+:root{--page:#1B1917;--card:#262320;--line:#37332E;--edge:#918B80;--text:#F0EEE8;--muted:#ABA79E;--off:#EDE8DF;
+--indigo:#1D1B3A;--wine:#421A28;--forest:#163328;--green:#4CC38A;--orange:#D66847;--amber:#E5A63B;--teal:#328A88;--lilac:#A390B2;--cream:#F2EBE0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font:400 16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(46px,6.4vw,92px)} h2{font-size:clamp(38px,4.8vw,68px)} h3{font-size:24px}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--off);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 12px}
+.brand{font:700 19px "Bricolage Grotesque",sans-serif;display:flex;gap:9px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1.5px solid var(--edge);background:none;cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--off);color:var(--page);border-color:var(--off)}
+.small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.bubble{background:var(--off);color:var(--page);border-radius:18px 18px 4px 18px;padding:11px 16px;font-weight:600;white-space:nowrap}

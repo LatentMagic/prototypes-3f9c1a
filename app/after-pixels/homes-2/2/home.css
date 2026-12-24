@@ -1,0 +1,446 @@
+/* After Pixels home 2: the cover is the room. Tokens and parts are the design system's; this file is the page's layout and the stage. */
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url(fonts/bricolage.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400 600;font-display:swap;src:url(fonts/hanken.woff2) format("woff2")}
+/* fallbacks sized to the real faces, so the swap moves nothing */
+@font-face{font-family:"ap-head-fb";src:local("Arial Bold"),local("Arial");font-weight:700;size-adjust:99%;ascent-override:94%;descent-override:27%;line-gap-override:0%}
+@font-face{font-family:"ap-text-fb";src:local("Arial");size-adjust:99.5%;ascent-override:101%;descent-override:30%;line-gap-override:0%}
+:root{--font-heading:"Bricolage Grotesque","ap-head-fb",system-ui,sans-serif;--font-text:"Hanken Grotesk","ap-text-fb",system-ui,sans-serif;--head:60px;--ink:#120f26}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--font-heading);font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.wrap{max-width:1184px;margin:0 auto;padding-inline:16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:20;background:var(--off-white);color:var(--page);padding:12px 16px}
+.skip:focus{top:8px}
+#main:focus{outline:none}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:var(--page);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;height:calc(var(--head) - 1px)}
+.lockup{display:flex;align-items:center;min-height:44px;margin-right:auto}
+.lockup img,.foot img{height:26px;width:auto;display:block}
+.top nav a,.signin,.foot a{color:var(--text);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover,.signin:hover,.foot a:hover{text-decoration:underline}
+.top>.wrap>nav,.top .signin{display:none}
+.top .mcp-btn{display:inline-flex!important;width:auto!important;min-height:44px;text-decoration:none}
+a.mcp-btn{text-decoration:none}
+a.mcp-btn-main,a.mcp-btn-main:hover{color:var(--page)}
+
+.menu{position:relative}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.bars,.bars::before,.bars::after{display:block;width:22px;height:2px;background:var(--text)}
+.bars{position:relative}.bars::before,.bars::after{content:"";position:absolute;left:0}.bars::before{top:-7px}.bars::after{top:7px}
+.menu[open] summary{background:var(--card)}
+.menu nav{position:fixed;left:0;right:0;top:var(--head);display:grid;background:var(--card);border-bottom:1px solid var(--line);padding:4px 16px 8px}
+.top .menu nav a{display:flex;min-height:52px;font-size:18px}
+@media(max-width:359px){.turn{font-size:13px}.turn p{padding:6px 10px}.top .wrap{gap:4px;padding-inline:12px}.top .lockup img{height:22px}.top .mcp-btn{padding-inline:12px}}
+
+/* hero */
+.hero{display:flex;flex-direction:column}
+.intro{padding:20px 16px 18px}
+h1{font-size:clamp(46px,15.4vw,64px);line-height:.95;letter-spacing:-.035em}
+.sub{margin-top:14px;color:var(--muted);max-width:44ch}
+.scene{position:relative}
+.stage{position:relative;width:100%;height:clamp(280px,calc(100svh - 468px),440px);overflow:hidden;container-type:size;contain:layout paint;background:var(--cover-bg-wine);transition:background-color .4s var(--ease-art);cursor:pointer}
+.talk{padding:12px 16px 48px}
+.cue{font:700 20px/1.2 var(--font-heading);letter-spacing:-.01em;margin-bottom:10px;text-align:right}
+.go{display:flex;width:100%;align-items:stretch;justify-content:flex-end;gap:8px;padding:0;background:none;border:0;color:var(--text);cursor:pointer;font:inherit}
+.go .mcp-say{display:flex;align-items:center;margin:0;padding:14px 20px;font-size:17px;line-height:1.3;border-radius:28px 28px 4px 28px;text-align:right;white-space:normal}
+.send{display:grid;place-items:center;width:56px;min-height:56px;flex:none;background:var(--off-white);color:var(--page)}
+.send svg{width:24px;height:24px}
+.go:active .send{transform:scale(.94)}
+.go:focus-visible{outline:none}
+.go:focus-visible>span{outline:2px solid var(--off-white);outline-offset:3px}
+@media(max-width:359px){.addr{grid-template-columns:minmax(0,1fr)}.addr .mcp-btn{width:100%}.go .mcp-say{font-size:14px;padding:10px 14px}.send{width:48px}.cue{font-size:18px}.intro{padding-block:14px 12px}}
+/* a short phone: tighter words, so the turn, the door and the line to say share the first screen */
+@media(max-width:899px) and (max-height:700px){
+ .intro{padding-block:12px}.intro h1{font-size:min(12.4vw,44px)}.intro .sub{margin-top:8px;font-size:14px;line-height:1.4}
+ .hero .stage{--th:100px;height:clamp(236px,calc(100svh - 340px),340px)}
+ .turn{font-size:12px;gap:4px}.turn p{padding:4px 8px}
+}
+@media(max-width:359px){.hero .stage{--th:110px}}
+@media(max-width:359px) and (min-height:701px){.hero .stage{height:320px}}
+@media(max-width:359px) and (max-height:600px){.hero .stage{height:270px}}
+.hint{margin-top:12px;color:var(--muted);text-wrap:pretty;text-align:right}
+
+/* the log: what you said, then what the game said back */
+.log{display:grid;gap:12px;justify-items:start}
+.log[hidden]{display:none}
+.log .mcp-say{justify-self:end;margin:0;padding:8px 14px;line-height:1.35;white-space:normal;border-radius:18px 18px 4px 18px}
+.log h2{font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.log p{max-width:48ch;text-wrap:pretty}
+.roll{display:flex;gap:10px;align-items:center;font-weight:600}
+.roll b{display:grid;place-items:center;width:36px;aspect-ratio:1/1.12;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--success);color:var(--success-on);font:700 16px var(--font-heading)}
+.roll.partial b{background:var(--warning);color:var(--warning-on)}
+.roll.miss b{background:var(--error);color:var(--error-on)}
+.moves{display:grid;gap:8px;justify-self:stretch;margin-top:4px}
+.moves .mcp-btn{width:100%;justify-content:space-between;text-align:left;text-decoration:none}
+.moves .mcp-lnk{justify-self:start;min-height:44px}
+
+/* the stage: the Delve cover. Said once, its doorway widens and Griffin's Roost is through it. */
+.stage .torch,.stage .step,.stage .door,.stage .inside,.pan{position:absolute;display:block}
+.stage{--th:96px}
+.stage>*{--u:min(.625cqw,calc((100cqh - var(--th) - 32px)/110),3.6px);--dw:calc(60*var(--u));--dh:calc(110*var(--u));--edge:calc(14*var(--u));--floor:max(24px,calc((100cqh - var(--dh) - var(--th))/2))}
+.stage .door{left:calc(50% - var(--dw)/2);bottom:var(--floor);border-bottom:2px solid var(--cover-cream);box-sizing:content-box;width:var(--dw);height:var(--dh);background:var(--cover-lilac);border-radius:999px 999px 0 0;transition:width .5s var(--ease-art),height .5s var(--ease-art),left .5s var(--ease-art)}
+.inside{left:var(--edge);right:var(--edge);bottom:0;top:calc(26*var(--u));overflow:hidden;background:var(--cover-bg-indigo);border-radius:999px 999px 0 0;container-type:size;transition:left .5s var(--ease-art),right .5s var(--ease-art),top .5s var(--ease-art)}
+.stage .torch{bottom:calc(var(--floor) + 44*var(--u));width:calc(6*var(--u));height:calc(30*var(--u));background:var(--cover-cream);transition:left .5s var(--ease-art),right .5s var(--ease-art)}
+.torch.l{left:calc(50% - 54*var(--u))}.torch.r{right:calc(50% - 54*var(--u))}
+/* a flame with a point and a hot core, held in a cup */
+.stage .torch::before{content:"";position:absolute;left:50%;top:0;translate:-50% 0;width:calc(15*var(--u));height:calc(6*var(--u));background:var(--cover-amber);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.torch b{position:absolute;left:50%;bottom:calc(100% - .2*var(--u));translate:-50% 0;rotate:45deg;width:calc(13*var(--u));height:calc(13*var(--u));border-radius:0 50% 50% 50%;background:var(--cover-orange);transform-origin:50% 50%;transition:border-radius .4s var(--ease-art),translate .4s var(--ease-art)}
+.torch b::after{content:"";position:absolute;right:14%;bottom:14%;width:46%;height:46%;border-radius:0 50% 50% 50%;background:var(--cover-amber)}
+@media(prefers-reduced-motion:no-preference){.rest .torch b{animation:flicker .55s steps(2,jump-none) 8 alternate}}
+@keyframes flicker{to{scale:1.16}}
+.stage .step{left:50%;translate:-50% 0;height:9.5%;background:var(--cover-amber);z-index:2;transition:width .5s var(--ease-art)}
+.step.s1{width:100%;bottom:28.6%}.step.s2{width:75%;bottom:14.3%}.step.s3{width:50%;bottom:0}
+@media(hover:hover){
+ .stage.rest:hover .torch b{border-radius:0;translate:-50% calc(-3*var(--u))}
+ .stage.rest:hover .step.s3{width:70%}
+}
+
+/* one turn, shown before anything is pressed: it arrives once and stays */
+.turn{position:absolute;left:12px;right:12px;bottom:calc(var(--floor) + var(--dh) + 10px);max-width:380px;margin:0 auto;display:grid;gap:6px;font-size:14px;line-height:1.35;pointer-events:none}
+.turn p{background:var(--page);padding:8px 12px}
+.turn-you{justify-self:end;border:1.5px solid var(--off-white);font-weight:600}
+.turn-you span{color:var(--muted);font-weight:400;margin-right:8px}
+.turn-back{justify-self:start;display:flex;align-items:center;gap:10px}
+.turn-back b{display:grid;place-items:center;flex:none;width:28px;aspect-ratio:1/1.12;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--success);color:var(--success-on);font:700 13px var(--font-heading)}
+@media(prefers-reduced-motion:no-preference){
+ .turn p{animation:arrive .35s var(--ease-art) both}
+ .turn-you{animation-delay:.7s!important}.turn-back{animation-delay:1.9s!important}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+.stage:not(.rest) .turn{display:none}
+
+/* open: the same arch, a little wider and never large; the torches step aside; the steps come out to the sill */
+.stage:not(.rest)>*{--dw:min(58cqw,66cqh,290px);--dh:min(calc(100cqh - 72px),390px);--floor:max(48px,calc((100cqh - var(--dh))/2))}
+.stage:not(.rest){cursor:default}
+.stage:not(.rest) .inside{left:8px;right:8px;top:8px}
+.stage:not(.rest) .torch.l{left:calc(50% - var(--dw)/2 - 11*var(--u) - 6px)}
+.stage:not(.rest) .torch.r{right:calc(50% - var(--dw)/2 - 11*var(--u) - 6px)}
+.stage:not(.rest) .step{display:none}
+.sill{position:absolute;left:50%;translate:-50% 0;top:calc(100% - var(--floor));width:var(--dw);display:none;justify-items:center;gap:4px;padding-top:6px}
+.sill i{display:block;height:9px;background:var(--cover-amber)}
+.sill i:nth-child(1){width:66%}.sill i:nth-child(2){width:86%}.sill i:nth-child(3){width:108%}
+.stage:not(.rest) .sill{display:grid}
+
+/* the poster keeps its own shape; the doorway looks at one part of it, and moves along it */
+.pan{top:0;height:100%;width:calc(100cqh*var(--r));left:calc(50cqw - var(--fx)*var(--r)*100cqh);clip-path:circle(0% at var(--cx) 40%);transition:left .9s var(--ease-art),transform .9s var(--ease-art),clip-path .6s var(--ease-art)}
+.pan img{display:block;width:100%;height:100%}
+.pan.shingle{--r:2.118;--fx:.35;--cx:36%}
+.pan.stair{--r:1.791;--fx:.505;--cx:70%}
+.stage.room .shingle,.stage.cave .shingle,.stage.cave .stair{clip-path:circle(110% at var(--cx) 40%)}
+.pan{transform-origin:81% 55%}
+.stage.later .shingle{--fx:.81;transform:scale(1.7)}
+
+/* the die rolls on the stage */
+.die{position:absolute;left:16px;top:16px;z-index:3;display:grid;place-items:center;width:56px;aspect-ratio:1/1.12;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--success);color:var(--success-on);font:700 24px var(--font-heading);visibility:hidden;transform:scale(0) rotate(-60deg);transition:transform .4s var(--ease-art)}
+.die.on{visibility:visible;transform:none}
+.die.partial{background:var(--warning);color:var(--warning-on)}
+.die.miss{background:var(--error);color:var(--error-on)}
+
+/* what keeps moving: the pale rings spin, as the room says. It pauses. */
+.orb{position:absolute;left:43%;top:28%;width:0;height:0;display:none}
+.orb::after{content:"";position:absolute;box-sizing:border-box;width:34cqh;height:34cqh;margin:-17cqh;border:2px solid transparent;border-top-color:var(--cover-cream);border-radius:50%}
+.room .orb{display:block;animation:orbit 24s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.stage.still .orb{animation-play-state:paused!important}
+.pause{position:absolute;right:0;top:0;z-index:4;min-height:44px;padding:0 14px;background:var(--page);color:var(--text);border:0;font:600 13px var(--font-text);cursor:pointer}
+.pause[hidden]{display:none}
+/* nothing eases into place while the page is still arriving */
+html:not(.ready) .stage,html:not(.ready) .stage *{transition:none!important}
+
+/* blocks below the first screen: cover grounds, edge to edge, and the covers' own shapes doing the work */
+.block{padding-top:64px;padding-bottom:16px}
+h2{font-size:clamp(38px,11vw,48px);line-height:.98;letter-spacing:-.035em}
+.head{display:grid;gap:12px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:44ch;text-wrap:pretty}
+#main .mcp-art{display:block}
+.note,.label{color:var(--muted)}
+.note{font-size:14px}
+
+/* the week: three of the cover's own doors, each widening onto a week's world as you reach it */
+.week-band{background:var(--cover-bg-indigo);padding:56px 0 40px}
+.week-band .head p,.week-band .cap p,.soon{color:var(--text)}
+.weeks{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.weeks li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:16px;align-items:end}
+.arch{background:var(--cover-lilac);padding:6px 6px 0;border-radius:999px 999px 0 0;height:220px;border-bottom:2px solid var(--cover-cream)}
+.view{display:block;position:relative;width:100%;height:100%;overflow:clip;border-radius:999px 999px 0 0;background:var(--cover-bg-wine)}
+.view i{position:absolute;display:block;left:50%;translate:-50% 0}
+.view .mouth{left:50%;width:54%;top:30%;bottom:0;background:var(--cover-bg-indigo);border-radius:999px 999px 0 0}
+.view .step{height:4%;background:var(--cover-amber)}
+.view .s1{width:54%;bottom:20%}.view .s2{width:40%;bottom:11%}.view .s3{width:26%;bottom:2%}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  .view img{animation:widen linear both;animation-timeline:view();animation-range:entry 70% cover 46%}
+  @keyframes widen{from{clip-path:inset(30% 23% 0 23% round 200px 200px 0 0)}to{clip-path:inset(0 0 0 0 round 0px)}}
+ }
+}
+.cap{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.cap h3{font-size:26px;line-height:1.05}
+.cap p{font-size:15px;line-height:1.45;text-wrap:pretty}
+.cap .mcp-btn{width:100%}
+.cap .mcp-lnk{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.soon{margin-top:28px;font-size:15px;max-width:44ch}
+.soon strong{display:block}
+
+/* puzzles: each free one is its cover's ground, and the cover's shapes are the pieces you play with */
+.puzzles{padding-top:56px}
+.puzzles>.head{margin-bottom:24px}
+.tabs{display:grid;grid-template-columns:1fr 1fr}
+.tabs[hidden]{display:none}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;border:0;background:var(--card);color:var(--muted);font:700 22px var(--font-heading);cursor:pointer}
+.tabs [aria-selected="true"]{color:var(--text)}
+.tabs .t-guess[aria-selected="true"]{background:var(--cover-bg-forest)}
+.tabs .t-accuse[aria-selected="true"]{background:var(--cover-bg-wine)}
+.tabs button:focus-visible,.suspects button:focus-visible{outline:2px solid var(--off-white);outline-offset:-4px}
+.pip{display:flex;gap:3px;align-items:flex-end}
+.pip i{display:block;width:9px;height:9px;background:var(--cover-green)}
+.t-guess .pip i:nth-child(2){background:var(--cover-amber)}
+.t-guess .pip i:nth-child(3){background:var(--control-edge)}
+.t-accuse .pip i:first-child{width:18px;height:18px;background:none;border:4px solid var(--cover-orange);border-radius:50%;box-sizing:border-box}
+.t-accuse .pip i:last-child{width:5px;height:18px;background:var(--cover-cream);border-top:5px solid var(--cover-amber);box-sizing:border-box}
+.rooms{display:grid;grid-template-columns:minmax(0,1fr)}
+.puz{min-width:0;padding:24px 16px 28px}
+.puz[hidden]{display:block;visibility:hidden}
+/* one room for both, as tall as the taller, so changing tabs moves nothing */
+@media(max-width:899px){.rooms>.puz{grid-area:1/1}}
+.puz.guess{background:var(--cover-bg-forest)}
+.puz.accuse{background:var(--cover-bg-wine)}
+.puz-in{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px;height:100%}
+.puz-t{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.puz h3{font-size:40px;line-height:1;letter-spacing:-.03em}
+.puz-art{flex:1;display:grid;place-content:center;min-height:236px}
+.rows{display:grid;gap:6px}
+.rows li{display:grid;grid-template-columns:repeat(5,34px);gap:6px}
+.rows b{display:grid;place-items:center;aspect-ratio:1;font:700 19px var(--font-heading);color:var(--success-on);box-shadow:inset 0 0 0 1.5px var(--control-edge)}
+.rows b.h{background:var(--cover-green);box-shadow:none}
+.rows b.n{background:var(--cover-amber);box-shadow:none}
+.rows b.x{background:var(--control-edge);box-shadow:none}
+.rows b.new{animation:flip .3s var(--ease-art) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes flip{from{transform:scaleY(0)}}
+#guess-form{display:flex;gap:8px;padding:8px;background:var(--page);border:1.5px solid var(--control-edge)}
+#guess-form:focus-within{border-color:var(--off-white)}
+#word:focus-visible,#word:focus{outline:none;box-shadow:none}
+#word{flex:1;width:0;min-width:0;height:46px;padding:0 8px;background:none;border:0;color:var(--text);font:600 18px var(--font-text);letter-spacing:.1em;text-transform:uppercase}
+#word::placeholder{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+#guess-form .send{border:0;cursor:pointer}
+#guess-form .mcp-btn{width:100%}
+.clues{display:grid;gap:3px;font-size:15px;line-height:1.4}
+.clues li{position:relative;padding-left:16px}
+.clues li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;background:var(--cover-orange)}
+.lineup{position:relative;container-type:inline-size;margin-top:auto}
+.suspects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.suspects button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 2px 10px;border:0;background:var(--cover-bg-indigo);color:var(--text);font:600 13px/1.25 var(--font-text);cursor:pointer;transition:opacity .3s var(--ease-art)}
+/* a person in two shapes: a head and shoulders */
+.peg{display:block;position:relative;width:100%;height:25cqw;max-height:120px}
+.peg i,.peg b{position:absolute;left:50%;translate:-50% 0;display:block}
+.peg b{top:8%;width:42%;aspect-ratio:1;border-radius:50%;background:var(--cover-cream)}
+.peg i{bottom:0;width:72%;height:42%;border-radius:999px 999px 0 0;background:var(--cover-amber);transition:height .3s var(--ease-art)}
+.suspects button:nth-child(2) .peg i{background:var(--cover-lilac)}
+.suspects button:nth-child(3) .peg i{background:var(--cover-teal)}
+.suspects button:nth-child(4) .peg i{background:var(--cover-green)}
+@media(hover:hover){.suspects button:hover .peg i{height:48%}}
+/* the cover's ring, round whoever you name */
+.hoop{position:absolute;z-index:1;top:calc(8px + min(25cqw,120px)*.08);left:calc(var(--i,0)*25cqw + 12.5cqw);translate:-50% 0;width:15cqw;height:15cqw;max-width:72px;max-height:72px;box-sizing:border-box;border-radius:50%;border:3px solid var(--cover-orange);outline:5px solid var(--cover-orange);outline-offset:-3px;pointer-events:none;opacity:0;scale:1.6;transition:left .4s var(--ease-art),opacity .2s,scale .4s var(--ease-art)}
+.lineup.at .hoop{opacity:1;scale:1.15;border-color:transparent;outline-offset:2px;outline-width:4px}
+.lineup.solved .hoop{outline-color:var(--cover-amber)}
+.suspects button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:4px}
+.lineup.solved button:not([aria-pressed="true"]){opacity:.45}
+.verdict{min-height:52px;display:grid;place-content:center;margin-top:10px;text-align:center;font-weight:600;text-wrap:balance}
+#guess-form:has(>a){padding:0;border:0;background:none}
+.with{margin:32px 0 14px;font:700 22px/1.2 var(--font-heading)}
+.mores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}
+.more{display:flex;flex-direction:column;gap:6px;color:var(--text);text-decoration:none;min-width:0}
+.more:hover{color:var(--text)}
+.more .mcp-art{aspect-ratio:4/3;width:100%}
+.more-l{color:var(--muted);font-size:13px;line-height:1.4}
+
+/* what is kept: a hero's sheet, a row of opened doors and three marks, each on a cover's ground */
+.sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.sheet>*{min-width:0;padding:20px 16px}
+.hero-card{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;background:var(--cover-bg-wine)}
+.hero-card .label,.hero-card .who p{color:var(--text)}
+.who{display:flex;gap:16px;align-items:flex-end}
+.thumb{position:relative;flex:none;width:120px;height:160px;padding:6px 6px 0;background:var(--cover-lilac);border-radius:99px 99px 0 0;overflow:hidden;border-bottom:2px solid var(--cover-cream)}
+.thumb i,.thumb img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 6px);border-radius:99px 99px 0 0;background:var(--cover-bg-indigo)}
+.thumb img{object-fit:cover;object-position:55% 50%}
+.who h3{font-size:34px;line-height:1;letter-spacing:-.035em}
+.who p{font-size:14px}
+.who .at{margin-top:6px}
+.hp{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hp .mcp-track{height:14px}
+.pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;line-height:1.3;font-weight:600}
+.pack li{display:grid;gap:6px;align-content:start}
+.item{position:relative;display:block;height:84px;background:var(--page)}
+.item i{position:absolute;display:block;left:50%;top:50%;translate:-50% -50%}
+/* a corked flask */
+.draught i:nth-child(1){width:42px;height:42px;border-radius:50%;background:var(--cover-green);margin-top:11px}
+.draught i:nth-child(2){width:16px;height:22px;background:var(--cover-cream);margin-top:-17px}
+.draught i:nth-child(3){width:22px;height:8px;background:var(--cover-amber);margin-top:-30px}
+/* a bar with a hooked, split end */
+.bar i:nth-child(1){width:8px;height:62px;background:var(--cover-lilac);rotate:45deg}
+.bar i:nth-child(2){width:24px;height:24px;box-sizing:border-box;border:8px solid var(--cover-lilac);border-bottom-color:transparent;border-left-color:transparent;border-radius:50%;margin:-22px 0 0 17px}
+.bar i:nth-child(3){width:14px;height:8px;background:var(--cover-lilac);rotate:45deg;margin:21px 0 0 -23px}
+/* a long pole, a point and a hook */
+.boat i:nth-child(1){width:6px;height:68px;background:var(--cover-amber)}
+.boat i:nth-child(2){width:16px;height:18px;background:var(--cover-cream);clip-path:polygon(50% 0,100% 100%,0 100%);margin-top:-27px}
+.boat i:nth-child(3){width:26px;height:24px;box-sizing:border-box;border:6px solid var(--cover-cream);border-top:0;border-radius:0 0 13px 13px;margin:-6px 0 0 12px}
+.empty{font-weight:400}
+.empty .item{background:none;box-shadow:inset 0 0 0 1.5px var(--control-edge)}
+.empty .item i{opacity:.3}
+.streak{display:grid;gap:16px;align-content:center;background:var(--cover-bg-forest)}
+.big{font:700 22px/1 var(--font-heading)}
+.big b{font-size:72px;line-height:.8;margin-right:8px;color:var(--cover-amber)}
+/* a door for each day: lit once you've played it */
+.run{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.run li{aspect-ratio:3/5;background:var(--cover-lilac);border-radius:99px 99px 0 0;position:relative}
+.run li::after{content:"";position:absolute;inset:22% 22% 0;background:var(--cover-amber);border-radius:99px 99px 0 0}
+.run .today::after{background:var(--cover-bg-indigo)}
+.run .today{background:var(--off-white)}
+.achs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--cover-bg-indigo);align-content:center}
+.achs .mcp-ach{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;padding:0;background:none;border:0}
+.achs .mcp-ach-badge{display:block;position:relative;width:100%;max-width:120px;height:auto;aspect-ratio:1;overflow:hidden;container-type:size;border:0;border-radius:0;background:var(--page)}
+.achs .mcp-ach-badge i{position:absolute;display:block;left:50%;top:50%;translate:-50% -50%;font-style:normal}
+/* out alive: the lit way out, and you on the step */
+.m-out i:nth-child(1){width:56cqw;height:76cqw;margin-top:12cqw;background:var(--cover-lilac);border-radius:99px 99px 0 0}
+.m-out i:nth-child(2){width:36cqw;height:64cqw;margin-top:18cqw;background:var(--cover-amber);border-radius:99px 99px 0 0}
+.m-out i:nth-child(3){width:14cqw;height:30cqw;margin-top:35cqw;background:var(--page);border-radius:99px 99px 0 0}
+/* natural twenty: the die */
+.m-nat i:nth-child(1){width:70cqw;height:80cqw;background:var(--cover-teal);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.m-nat i:nth-child(2){font:700 30cqw/1 var(--font-heading);color:var(--cover-cream)}
+/* know thy enemy: its eye */
+.m-foe i:nth-child(1){width:60cqw;height:60cqw;background:var(--cover-orange);border-radius:100% 0;rotate:45deg}
+.m-foe i:nth-child(2){width:32cqw;height:32cqw;background:var(--cover-amber);border-radius:50%}
+.m-foe i:nth-child(3){width:8cqw;height:28cqw;background:var(--page);border-radius:50%}
+.achs .is-todo{opacity:.5}
+.achs .mcp-ach-text{display:grid;gap:2px}
+.achs .mcp-ach-name{font-size:13px;line-height:1.3}
+.achs .mcp-ach-status{font-size:12px;line-height:1.35;color:var(--text)}
+
+/* the way in, and the end: three steps on three cover grounds, a film, and what the Pass adds */
+.way{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:64px}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.steps li{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:20px 16px;min-width:0}
+.steps .one{background:var(--cover-bg-wine)}.steps .two{background:var(--cover-bg-indigo)}.steps .three{background:var(--cover-bg-forest)}
+.steps h3{font-size:24px;line-height:1.1;display:grid;gap:12px}
+.steps h3 b{font-size:56px;line-height:.8;color:var(--cover-amber)}
+.steps .mcp-btn{margin-top:auto}
+.steps .two .mcp-btn{width:100%}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;margin-top:auto;align-items:center}
+.addr code{font:600 14px/1.3 var(--font-text);overflow-wrap:anywhere;user-select:all;background:var(--page);border:1.5px solid var(--control-edge);padding:0 10px;min-height:48px;display:flex;align-items:center}
+.addr .mcp-btn{width:auto;margin:0}
+.bigsay.mcp-say{margin:auto 0 0;padding:14px 22px;font-family:var(--font-heading);font-weight:700;font-size:clamp(22px,6.6vw,30px);letter-spacing:-.02em;line-height:1.1;border-radius:32px 32px 6px 32px}
+.watching{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.watch-say{display:grid;gap:14px;align-content:center}
+.lead{font:700 22px/1.2 var(--font-heading)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.picks .mcp-btn{width:100%;padding:0 6px;font-size:14px}
+.picks [aria-pressed="true"]{background:var(--off-white);color:var(--page)}
+.film{aspect-ratio:4/5;background:var(--page);width:100%;max-width:520px;justify-self:center}
+.film video{width:100%;height:100%;display:block;object-fit:contain;cursor:pointer}
+@media(max-width:599px){.film{width:calc(100% + 32px);margin-inline:-16px;max-width:none}}
+
+/* plans, and the way in once more */
+.plans{padding:56px 0 64px;border-top:1px solid var(--line)}
+.tiers{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:24px}
+.tier{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:24px 16px}
+.tier.free{background:var(--cover-bg-forest)}.tier.paid{background:var(--cover-bg-indigo)}
+.tier h3{font-size:30px;line-height:1.05}
+.tier ul{display:grid;gap:10px;font-size:17px;line-height:1.4}
+.tier li{position:relative;padding-left:20px}
+.tier li::before{content:"";position:absolute;left:0;top:.4em;width:9px;height:11px;background:var(--cover-amber);border-radius:9px 9px 0 0}
+.tier .mcp-btn{margin-top:auto;width:100%;text-align:center}
+.last{display:grid;justify-items:center;gap:20px;margin-top:64px;text-align:center}
+.last-h{font:700 34px/1.05 var(--font-heading);letter-spacing:-.03em}
+.last-go{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+.last-go .bigsay.mcp-say{margin:0}
+.last-go .mcp-btn{width:auto;min-height:56px;padding-inline:28px;display:inline-flex;align-items:center}
+.gate{position:relative;display:block;width:120px;height:150px;background:var(--cover-lilac);border-radius:99px 99px 0 0;border-bottom:2px solid var(--cover-cream)}
+.gate i{position:absolute;left:50%;translate:-50% 0;background:var(--cover-amber);height:8px}
+.gate i:nth-child(1){top:30px;bottom:0;width:68px;height:auto;background:var(--cover-bg-indigo);border-radius:99px 99px 0 0}
+.gate i:nth-child(2){bottom:34px;width:68px}.gate i:nth-child(3){bottom:19px;width:50px}.gate i:nth-child(4){bottom:4px;width:34px}
+
+.foot{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px}
+.foot .wrap{display:grid;gap:16px;justify-items:start}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
+
+@media(min-width:600px) and (max-width:899px){
+ .weeks li{grid-template-columns:240px minmax(0,1fr)}
+ .arch{height:300px}
+}
+@media(min-width:900px){
+ :root{--head:68px}
+ .wrap{padding-inline:32px}
+ .top>.wrap>nav{display:flex;gap:28px;margin-right:auto;margin-left:32px}
+ .menu{display:none}
+ .top .lockup{margin-right:0}
+ .top .signin{display:inline-flex;margin-right:12px}
+ /* words and moves on the left, the world to the right edge; the headline stays put when the door opens */
+ .hero{--gut:max(32px,calc(50vw - 560px));display:grid;grid-template-columns:calc(var(--gut) + min(520px,40vw)) minmax(0,1fr);grid-template-rows:auto 1fr;min-height:clamp(540px,calc(100svh - var(--head)),900px)}
+ .intro{grid-column:1;grid-row:1;padding:clamp(24px,calc(50vh - 350px),140px) 32px 0 var(--gut)}
+ .talk{grid-column:1;grid-row:2;padding:24px 32px 24px var(--gut);min-height:0}
+ .scene{grid-column:2;grid-row:1/3;min-height:0}
+ .hero .stage{height:100%}
+ h1{font-size:clamp(52px,min(6vw,9.4vh),84px)}
+ .sub{font-size:17px;margin-top:16px}
+ .cue,.hint{text-align:left}
+ .go{justify-content:flex-start}
+ .log{gap:10px}
+
+ h2{font-size:clamp(48px,4.6vw,64px)}
+ .block{padding-top:104px;padding-bottom:24px}
+ .head{gap:14px;margin-bottom:40px}
+ .head p{max-width:56ch}
+
+ .week-band{padding:96px 0 64px}
+ .weeks{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ .weeks li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-items:start}
+ .arch{height:380px;padding:8px 8px 0;width:100%;max-width:300px}
+ .cap .mcp-btn{width:auto}
+ .cap{height:100%}
+
+ .puzzles{padding-top:104px}
+ .rooms{grid-template-columns:1fr 1fr}
+ .puz{padding:48px 32px 40px}
+ .puz.guess{padding-left:max(32px,calc(50vw - 560px))}
+ .puz.accuse{padding-right:max(32px,calc(50vw - 560px))}
+ .puz-in{margin:0;max-width:460px}
+ .with{margin-top:48px}
+ .mores{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+
+ .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:16px}
+ .sheet>*{padding:28px}
+ .hero-card{grid-row:1/3}
+ .thumb{width:180px;height:240px}
+ .achs{gap:16px}
+ .plans{padding:96px 0 104px}
+ .tiers{grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+ .tier{padding:36px 32px}
+ .tier .mcp-btn{width:auto}
+ .last{margin-top:96px}
+ .last-h{font-size:48px}
+
+ .way{gap:32px;padding-block:104px 96px}
+ .way h2{margin-bottom:8px}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .steps li{padding:28px 24px}
+ .watching{grid-template-columns:minmax(0,360px) min(600px,54vw,calc((100svh - var(--head) - 40px)*.8));justify-content:center;gap:64px;margin-top:40px;align-items:center}
+ .film{max-width:none}
+ .lead{font-size:40px;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+ .picks{grid-template-columns:minmax(0,1fr);max-width:320px}
+ .picks .mcp-btn{font-size:16px;min-height:56px}
+}
+@media(min-width:900px) and (max-width:1199px){
+ .addr{grid-template-columns:minmax(0,1fr)}
+ .addr .mcp-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .pause{display:none}
+}

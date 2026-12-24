@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels - the board (sketch)</title><link rel="stylesheet" href="base.css"><style>
+main{max-width:1200px;margin:0 auto;padding:0 8px 40px}
+.board{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:4px}
+.t{border:0;position:relative;cursor:pointer;background:var(--card) center/cover no-repeat;padding:10px;text-align:left;display:flex;align-items:flex-end;font-weight:600}
+.head{grid-column:1/-1;grid-row:span 2;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;background:var(--page);cursor:default}
+.head h1{font-size:clamp(42px,5vw,70px)}
+.big{grid-column:1/-1;grid-row:span 2}
+.wide{grid-column:1/-1}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.t b{position:relative}
+.open{grid-column:1/-1!important;grid-row:span 3!important}
+h2{margin:56px 8px 16px}
+.week{display:grid;gap:4px}.week img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.week div{background:var(--card)}.week p{padding:12px}
+@media(min-width:900px){.board{grid-template-columns:repeat(6,1fr);grid-auto-rows:190px}.head{grid-column:span 3}.big{grid-column:span 3}.wide{grid-column:span 2}.week{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="top"><span class="brand">After Pixels</span><a class="btn" href="#">Start free</a></header>
+<main><div class="board" id="b">
+<div class="t head"><h1>Games you play by talking.</h1><span class="bubble">Play After Pixels</span><a class="btn main" href="#">Start free</a></div>
+<button class="t big" data-c="delve"><b>Delve. A new world every week.</b></button>
+<button class="t" data-c="guess"><b>Guess</b></button><button class="t" data-c="accuse"><b>Accuse</b></button>
+<button class="t" data-c="where"><b>Where</b></button><button class="t" data-c="chain"><b>Chain</b></button><button class="t" data-c="salvage"><b>Salvage</b></button><button class="t" data-c="common"><b>Common</b></button>
+<button class="t wide" data-c="escape"><b>Escape. Coming soon.</b></button>
+<button class="t wide" style="background:var(--forest)"><b>Your streaks and your hero's sheet, kept</b></button>
+<button class="t wide" style="background:var(--indigo)"><b>Start in ChatGPT, Claude or Muse</b></button>
+</div>
+<h2>This week's door</h2><div class="week"><div><img src="img/roost.jpg" alt="A griffin chained on a ruined sea keep"><p><b>Griffin's Roost.</b> Free with an account.</p></div><div><img src="img/sleep.jpg" alt="A broken ship adrift in space"><p><b>Cold Sleep.</b> With the Pass.</p></div></div>
+</main>
+<script>
+document.querySelectorAll('[data-c]').forEach(t=>{const c=t.dataset.c;t.style.backgroundImage=`url(/app/after-pixels/design-system/assets/covers/${c}.svg)`;
+ t.onclick=()=>{const o=!t.classList.contains('open');const go=()=>{t.classList.toggle('open',o);if(c==='delve'){let im=t.querySelector('img');if(o&&!im){t.insertAdjacentHTML('afterbegin','<img src="img/roost.jpg" alt="Griffin\'s Roost" style="inset:12% 22%;width:56%;height:76%">')}else if(!o&&im)im.remove()}};
+ document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(go):go()}});
+</script></body></html>

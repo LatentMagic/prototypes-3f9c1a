@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sketch A: the cover is the room</title><link rel="stylesheet" href="base.css">
+<style>
+.hero{display:grid;gap:16px;padding-top:12px;padding-bottom:64px}
+h1{font-size:44px}
+.sub{color:var(--mut);margin-top:10px;max-width:40ch}
+.stage{position:relative;width:100%;aspect-ratio:4/3;background:var(--wine);overflow:hidden;container-type:size;transition:background-color .4s var(--ease)}
+.stage i{position:absolute;display:block;transition:left .5s var(--ease),top .5s var(--ease),width .5s var(--ease),height .5s var(--ease),border-radius .4s var(--ease),background-color .4s var(--ease),border-width .4s var(--ease),transform .4s var(--ease),opacity .4s;
+ left:calc(var(--x)*.625cqw);top:calc(var(--y)*.625cqw);width:calc(var(--w)*.625cqw);height:calc(var(--h)*.625cqw);background:var(--f)}
+.cliff{--x:50;--y:10;--w:60;--h:110;--f:var(--lilac);border-radius:30cqw 30cqw 0 0/40cqh 40cqh 0 0}
+.stage .cliff{border-radius:18.75cqw 18.75cqw 0 0}
+.stage .mouth{--x:64;--y:36;--w:32;--h:84;--f:var(--indigo);border-radius:10cqw 10cqw 0 0}
+.s1{--x:64;--y:88;--w:32;--h:8;--f:var(--amber)}.s2{--x:68;--y:100;--w:24;--h:8;--f:var(--amber)}.s3{--x:72;--y:112;--w:16;--h:8;--f:var(--amber)}
+.p1{--x:29;--y:46;--w:6;--h:30;--f:var(--cream)}.p2{--x:125;--y:46;--w:6;--h:30;--f:var(--cream)}
+.stage .f1,.stage .f2{border:0 solid var(--cream);border-radius:50%;--f:var(--orange)}
+.f1{--x:24;--y:30;--w:16;--h:16}.f2{--x:120;--y:30;--w:16;--h:16}
+.sea{--x:0;--y:120;--w:88;--h:20;--f:var(--teal)}
+.hook{--x:52;--y:122;--w:30;--h:3;--f:var(--cream);transform-origin:0 50%}
+.glint{--x:60;--y:121;--w:6;--h:6;--f:var(--amber)}
+/* room: the same pieces */
+.room{background:var(--indigo)}
+.room .cliff{--x:74;--y:38;--w:96;--h:82;border-radius:0}
+.room .mouth{--x:96;--y:62;--w:36;--h:58;border-radius:11.25cqw 11.25cqw 0 0}
+.room .s1{--x:100;--y:110;--w:12;--h:6}.room .s2{--x:108;--y:100;--w:12;--h:6}.room .s3{--x:116;--y:90;--w:12;--h:6}
+.room .p1{--x:20;--y:66;--w:6;--h:54}.room .p2{--x:44;--y:80;--w:6;--h:40}
+.stage.room .f1{--x:106;--y:4;--w:28;--h:28;--f:transparent;border-width:.9cqw}
+.stage.room .f2{--x:114;--y:12;--w:12;--h:12;--f:transparent;border-width:.9cqw}
+.room .sea{--y:108;--w:74}
+.room .glint{--x:60;--y:102}
+.found .glint{opacity:0}
+.found .hook{--y:88;--x:54;transform:rotate(-24deg)}
+.cave .cliff{--x:-10;--y:-10;--w:180;--h:140}
+.cave .mouth{--x:40;--y:14;--w:80;--h:106;border-radius:25cqw 25cqw 0 0}
+.cave .s1{--x:52;--y:104;--w:56;--h:9}.cave .s2{--x:60;--y:88;--w:40;--h:9}.cave .s3{--x:68;--y:72;--w:24;--h:9}
+.cave .p1,.cave .p2,.cave .f1,.cave .f2,.cave .sea,.cave .glint,.cave .hook{opacity:0}
+.die{position:absolute;left:8%;top:9%;width:17%;aspect-ratio:1/1.1;background:var(--green);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;color:#08140e;font:700 7cqw 'Bricolage Grotesque';transform:scale(0);transition:transform .4s var(--ease)}
+.found .die{transform:scale(1)}
+.cave .die{transform:scale(0)}
+.turn{min-height:176px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.turn .said{align-self:flex-end}
+.turn p{max-width:46ch}
+.moves{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.moves .btn{justify-content:flex-start}
+.kept{font-size:13px;color:var(--mut)}
+@media(min-width:900px){.hero{grid-template-columns:400px 1fr;grid-template-areas:"copy stage" "turn stage";column-gap:48px;align-items:start;padding-top:40px}.copy{grid-area:copy}.stagew{grid-area:stage}.turn{grid-area:turn}h1{font-size:68px}}
+h2{font-size:34px}
+.block{padding-top:40px;padding-bottom:72px;border-top:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.week{display:grid;gap:16px}
+@media(min-width:900px){.week{grid-template-columns:repeat(3,1fr)}h2{font-size:52px}}
+.ed{position:relative;aspect-ratio:4/3;overflow:hidden;border:0;background:var(--wine);cursor:pointer;width:100%;display:block}
+.ed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(var(--r) at var(--cx) var(--cy));transition:clip-path .6s var(--ease)}
+.ed .sun{position:absolute;border-radius:50%;background:var(--amber);left:var(--cx);top:var(--cy);width:40%;aspect-ratio:1;translate:-50% -50%}
+.ed .land{position:absolute;bottom:0;left:0;right:0;height:30%;background:var(--indigo)}
+.ed:hover img,.ed.open img,.ed:focus-visible img{clip-path:circle(120% at var(--cx) var(--cy))}
+.cap{margin-top:10px;display:flex;justify-content:space-between;gap:8px}
+</style></head><body>
+<header class="wrap"><img src="../../../brand/after-pixels-lockup-reversed.svg" alt="After Pixels"><a class="btn sm" href="#start">Start free</a></header>
+<main>
+<section class="hero wrap">
+ <div class="copy"><h1>Games you play by talking.</h1><p class="sub">Inside ChatGPT, Claude, Muse or any AI app. A new world every week and new puzzles every day.</p></div>
+ <div class="stagew"><div class="stage" id="st" role="img" aria-label="The Delve cover: an arched door with a torch on each side">
+  <i class="f1"></i><i class="f2"></i><i class="cliff"></i><i class="mouth"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="p1"></i><i class="p2"></i><i class="sea"></i><i class="glint"></i><i class="hook"></i><span class="die" aria-hidden="true">17</span></div></div>
+ <div class="turn" id="turn" aria-live="polite"><button class="say said" id="go">Play Delve on After Pixels</button><p class="mut">Say it, and watch the cover. Your first adventure is free.</p></div>
+</section>
+<section class="block wrap"><div class="head"><h2>A new world every week.</h2><p class="mut">The first one is free.</p></div>
+<div class="week">
+ <div><button class="ed" style="--cx:35%;--cy:36%;--r:20%" aria-label="Griffin's Roost"><i class="land"></i><img src="img/roost.jpg" alt="" loading="lazy"></button><div class="cap"><h3>Griffin's Roost</h3><span class="mut">Free</span></div></div>
+ <div><button class="ed" style="--cx:50%;--cy:44%;--r:20%;background:var(--indigo)" aria-label="Cold Sleep"><img src="img/cold.jpg" alt="" loading="lazy"></button><div class="cap"><h3>Cold Sleep</h3><span class="mut">Pass</span></div></div>
+</div></section>
+</main>
+<script>
+const st=document.getElementById('st'),turn=document.getElementById('turn');
+const say=(h)=>{turn.innerHTML=h;const f=turn.querySelector('[data-f]');f&&f.focus({preventScroll:true})};
+function room(){st.className='stage room';st.setAttribute('aria-label','The same shapes make the shingle: a cliff, a cave mouth, two mooring posts, the swell and rings of light');
+say(`<p>The shingle below the cliff, wet and black under the stars. Far above, pale rings of light spin slowly.</p><div class="moves"><button class="btn sec" data-f onclick="search()">Search the wrack along the tideline</button><button class="btn sec" onclick="cave()">Into the sea cave</button></div>`)}
+function search(){st.className='stage room found';say(`<p>Wedged in the wrack, half buried, is a boat-hook from the galley's last visit. You work it loose.</p><p class="kept">In your own game it goes on your hero's sheet.</p><div class="moves"><button class="btn sec" data-f onclick="cave()">Into the sea cave</button></div>`)}
+function cave(){st.className='stage cave';say(`<p>A stair climbs to the keep. The tide is rising behind you.</p><a class="btn" data-f href="#start">Start free and go up</a>`)}
+document.getElementById('go').onclick=room;
+document.querySelectorAll('.ed').forEach(e=>e.onclick=()=>e.classList.toggle('open'));
+</script></body></html>

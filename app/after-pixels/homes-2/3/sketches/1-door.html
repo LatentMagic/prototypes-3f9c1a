@@ -1,0 +1,167 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels: the cover is the room</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{position:relative;background:var(--wine);height:calc(100svh - 64px);min-height:600px;max-height:1000px;overflow:hidden}
+.hero svg{position:absolute;right:0;bottom:0;width:62%;height:100%;overflow:visible}
+.hero svg>*{transition:transform .4s var(--ease)}
+.acts .say{font-size:16px}
+.words{position:relative;z-index:1;padding:clamp(28px,8vh,100px) clamp(16px,4vw,56px);max-width:44%;pointer-events:none}
+.words>*{pointer-events:auto}
+h1{font-size:clamp(48px,min(7.6vw,13vh),132px);line-height:.9}
+.words p{margin:22px 0 28px;font-size:clamp(17px,1.5vw,21px);max-width:28em;color:#E9DCE0}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cue{position:absolute;z-index:2;right:calc(31% - 160px);bottom:20px;width:320px;display:flex;justify-content:center}
+.cue .say{box-shadow:0 0 0 6px rgba(27,25,23,.55)}
+/* the turn, below: the same ground the swell ends in */
+.turn{background:var(--indigo);padding:56px clamp(16px,4vw,56px) 72px;display:grid;grid-template-columns:1.15fr 1fr;gap:48px}
+.turn h2,.sec h2{font-size:clamp(40px,5vw,84px);line-height:.95}
+.gm{font:700 clamp(21px,2vw,30px)/1.3 var(--h);letter-spacing:-.01em;margin-top:24px}
+.gm span{transition:color .4s}
+.playing .gm span{color:#5F5A86}.playing .gm span.lit{color:var(--text)}
+.moves{display:grid;gap:8px;margin-top:28px}
+.moves button{border:1px solid var(--edge);min-height:56px;text-align:left;padding:0 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.moves button[aria-pressed=true]{background:var(--off);color:#1B1917}
+.sheet{background:var(--page);border:1px solid var(--line);align-self:start}
+.sheet header{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);align-items:baseline}
+.sheet h3{font-size:30px}
+.row{padding:16px 20px;border-bottom:1px solid var(--line)}
+.track{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin-top:8px}.track i{height:14px;background:var(--line)}.track i.on{background:var(--teal)}
+.hp i.on{background:var(--green)}
+.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.slot{aspect-ratio:1;background:var(--card);display:grid;grid-template-rows:1fr auto;place-items:center;font-size:13px;font-weight:600;text-align:center;padding:8px;position:relative}
+.slot svg{width:70%;height:70%}
+.slot.new{outline:2px solid var(--green)}
+.slot.empty{background:none;border:1px dashed var(--line)}
+.live{margin-top:20px;min-height:54px;color:var(--text)}
+.sec{padding:72px clamp(16px,4vw,56px)}
+.sec>p{margin-top:16px;color:var(--muted);max-width:34em}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;align-items:end}
+.door figure{aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;border:14px solid var(--lilac);border-bottom:0;background:var(--indigo);position:relative}
+.door img{width:100%;height:100%;object-fit:cover;display:block}
+.door b{display:block;font:700 24px/1.1 var(--h);margin-top:14px}
+.door span{color:var(--muted);font-size:15px}
+.shut figure{border-color:#4B4457;background:var(--indigo)}
+.shut figure:after{content:"";position:absolute;left:50%;top:22%;bottom:0;width:4px;margin-left:-2px;background:#4B4457}
+.esc figure{border-radius:0;border-color:var(--teal);background:var(--teal)}
+.esc figure:after{content:"";position:absolute;right:16%;top:52%;width:22px;height:22px;border-radius:50%;background:var(--amber)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}
+.tile{display:block;width:100%;text-align:left}
+.tile svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.tile svg *{transition:transform .4s var(--ease),fill .4s,stroke .4s}
+.tile span{display:flex;justify-content:space-between;align-items:baseline;padding:12px 2px 18px;gap:8px}
+.tile b{font:700 clamp(22px,2.4vw,34px) var(--h)}
+.tile em{font:600 13px var(--t);font-style:normal;color:var(--muted)}
+@media(max-width:900px){
+ .tiles{grid-template-columns:1fr 1fr;gap:6px}.tile span{display:block;padding-bottom:12px}.tile b{display:block}
+
+ .hero{height:calc(100svh - 64px);max-height:none;display:flex;flex-direction:column}
+ .words{max-width:none;padding:24px 16px 0}
+ h1{font-size:clamp(46px,13.4vw,72px)}
+ .words p{margin:14px 0 16px}
+  .hero svg{position:relative;width:100%;flex:1;min-height:0;height:auto}
+ .cue{right:0;left:0;width:auto;bottom:14px}
+ .turn{grid-template-columns:1fr;padding:40px 16px}
+ .doors{grid-template-columns:repeat(2,1fr);gap:14px}.door figure{border-width:9px}
+ .sec{padding:48px 16px}
+}
+.result{display:flex;gap:16px;align-items:flex-start;margin-top:20px}.result svg{width:44px;flex:none}.result .live{margin:0}
+.own{margin-top:8px;color:#A9A4C8;font-size:15px}
+.keep{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}
+.k{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+.k.g{background:var(--forest)}.k.i{background:var(--indigo)}.k.w{background:var(--wine)}
+.k svg{width:100%;flex:1;min-height:0}.k p{font-weight:600}.k strong{display:block;font:700 clamp(36px,4.4vw,72px)/1 var(--h)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days i{aspect-ratio:1;border:2px solid var(--edge)}.days i.on{background:var(--green);border:0}
+.eg{color:var(--muted);font-size:14px;margin-top:12px}
+.start{background:var(--wine);padding:80px clamp(16px,4vw,56px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.giant{display:block;width:100%;background:var(--off);color:#1B1917;text-align:left;font:700 clamp(46px,9.4vw,150px)/.95 var(--h);letter-spacing:-.03em;padding:.45em .5em;border-radius:.75em .75em .1em .75em}
+.lead{margin-top:20px;font-size:19px}
+.how{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:40px}
+.film{position:relative;padding:0;text-align:left;background:var(--page)}.film img{display:block;width:100%;height:auto}.film span{display:block;padding:14px 18px;font-weight:600}
+.price{background:var(--page);padding:28px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.price h3{font-size:28px;margin-top:10px}.price p{color:var(--muted);margin-bottom:12px}.more{color:var(--text)}
+footer{padding:32px clamp(16px,4vw,56px);color:var(--muted);font-size:14px}
+@media(max-width:900px){.keep,.how{grid-template-columns:1fr}.k{aspect-ratio:auto;min-height:190px}.start{padding:48px 16px}.giant{font-size:14.5vw;padding:.4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header class="bar"><div class="logo"><span class="mark"><i></i><i></i><i></i><i></i></span>After Pixels</div><a class="nav" href="#">Discover</a><a class="nav" href="#">How it works</a><a class="nav" href="#">Plans</a><a class="btn" style="min-height:40px;padding:0 16px" href="#start">Start free</a></header>
+<main>
+<section class="hero" aria-labelledby="h1">
+ <div class="words">
+  <h1 id="h1">Games you play by talking.</h1>
+  <p>A new world every week and new puzzles every day, in your AI chat: ChatGPT, Claude, Muse and more. Free to start.</p>
+  <div class="acts"><a class="btn" href="#start">Start free</a><button class="say" id="say">Play Delve on After Pixels</button></div>
+ </div>
+ <svg id="room" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The Delve cover: a lilac doorway with amber steps between two torches"></svg>
+</section>
+<section class="turn" id="turn" aria-label="A turn of a game being played">
+ <div>
+  <h2>Say what you do.</h2>
+  <p class="gm" id="gm"><span data-s="1">The shingle below the cliff, wet and black under the stars. </span><span data-s="2">The galley’s empty mooring posts stand in the shallows, waiting. </span><span data-s="3">A wide cave opens in the cliff’s foot and swallows the swell, and somewhere inside it a stair climbs to the keep. </span><span data-s="4">Far above the cliff, pale rings of light spin slowly against the stars.</span></p>
+  <div class="moves"><button id="search" aria-pressed="true">Search the wrack along the tideline</button><button id="cave" aria-pressed="false">Into the sea cave at the cliff’s foot</button></div>
+  <div class="result"><svg viewBox="0 0 40 44" aria-label="A roll of 14"><path d="M20 0L40 11V33L20 44L0 33V11Z" fill="#4CC38A"/><text x="20" y="28" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="17" fill="#08140E">14</text></svg><p class="live" id="live" aria-live="polite">Wedged in the wrack, half buried, is a boat-hook from the galley’s last visit. You work it loose.</p></div>
+  <p class="own">Say it your own way. The game rolls the dice and keeps count.</p>
+ </div>
+ <aside class="sheet" aria-label="Your hero’s sheet">
+  <header><h3>Halvard</h3><span class="label" style="color:var(--muted)">Fighter</span></header>
+  <div class="row"><span class="label">The tide</span><div class="track" id="tide"></div></div>
+  <div class="row"><span class="label">Pack</span><div class="pack">
+   <div class="slot"><svg viewBox="0 0 40 40"><rect x="14" y="14" width="12" height="20" fill="#D66847"/><rect x="17" y="6" width="6" height="8" fill="#F2EBE0"/></svg>Healing draught</div>
+   <div class="slot"><svg viewBox="0 0 40 40"><path d="M8 34L30 8h6" stroke="#A390B2" stroke-width="5" fill="none"/></svg>Guild pry bar</div>
+   <div class="slot new" id="slot"><svg viewBox="0 0 40 40"><path d="M6 34L30 10M29 11l6 6 3-8" stroke="#F2EBE0" stroke-width="4" fill="none"/></svg>Boat-hook</div></div></div>
+  <div class="row" style="border:0;color:var(--muted);font-size:15px">Kept for you. Come back and it is all where you left it.</div>
+ </aside>
+</section>
+<section class="sec">
+ <h2>A new world<br>every week.</h2><p>The first is free. The Pass adds every adventure after it.</p>
+ <div class="doors">
+  <div class="door"><figure><img src="img/roost.jpg" alt="A chained griffin on a ruined tower above the sea" loading="lazy"></figure><b>Griffin’s Roost</b><span>Free with an account</span></div>
+  <div class="door"><figure><img src="img/sleep.jpg" alt="A broken ship in space with someone climbing its hull" loading="lazy"></figure><b>Cold Sleep</b><span>Comes with the Pass</span></div>
+  <div class="door shut"><figure></figure><b>Next week</b><span>A new one opens</span></div>
+  <div class="door esc"><figure></figure><b>Escape</b><span>Coming soon</span></div>
+ </div>
+</section>
+<section class="sec" id="daily">
+ <h2>New puzzles<br>every day.</h2><p>Guess and Accuse are free. The Pass adds the rest. Press one and it opens.</p>
+ <div class="tiles" id="tiles"></div>
+</section>
+<section class="sec kept">
+ <h2>It keeps<br>your place.</h2><p>Your streak, your achievements and your hero are there when you come back.</p>
+ <div class="keep">
+  <div class="k g"><div class="days" aria-label="An example streak of 12 days"></div><p><strong>12</strong> day streak</p></div>
+  <div class="k i"><svg viewBox="0 0 160 80" role="img" aria-label="Achievements: three earned, three to go"><circle cx="30" cy="22" r="14" fill="#D66847"/><rect x="66" y="8" width="28" height="28" fill="#328A88"/><path d="M130 7L146 36H114Z" fill="#A390B2"/><g fill="none" stroke="#5F5A86" stroke-width="2"><path d="M30 44L44 58L30 72L16 58Z"/><circle cx="80" cy="58" r="13"/><rect x="117" y="45" width="26" height="26"/></g></svg><p><strong>3</strong> achievements earned</p></div>
+  <div class="k w"><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="62" y="28" width="36" height="52" fill="#A390B2"/><circle cx="80" cy="28" r="18" fill="#A390B2"/><rect x="71" y="38" width="18" height="42" fill="#1D1B3A"/><circle cx="80" cy="38" r="9" fill="#1D1B3A"/></svg><p><strong>Halvard</strong> at the shingle</p></div>
+ </div>
+ <p class="eg">An example. Yours fills as you play.</p>
+</section>
+<section class="start" id="start">
+ <h2 class="vh">How to start</h2>
+ <button class="giant" id="copy">Play After Pixels</button>
+ <p class="lead">Add After Pixels to ChatGPT, Claude, Muse or your own AI app, then say this. <span id="copied" aria-live="polite">Press to copy.</span></p>
+ <div class="how">
+  <button class="film" aria-label="Watch After Pixels being added to Claude"><img src="img/claude.jpg" alt="" loading="lazy" width="1200" height="675"><span>Watch it added to Claude</span></button>
+  <div class="price"><h3>Free with an account</h3><p>Delve’s first adventure, Guess and Accuse.</p><h3>The Pass</h3><p>Every game and every weekly adventure. £3 a month or £30 a year.</p><a class="btn" href="#">Start free</a><a class="more" href="#">What’s included</a></div>
+ </div>
+</section>
+</main>
+<footer>© 2026 Harness Intent Ltd</footer>
+<script src="room.js"></script>
+<script src="covers.js"></script>
+<script>
+const svg=document.getElementById('room');const fit=()=>svg.setAttribute('viewBox',innerWidth<901?'54 0 292 300':'0 0 400 300');fit();addEventListener('resize',fit);
+const room=Room(document.getElementById('room')),say=document.getElementById('say'),turn=document.getElementById('turn'),live=document.getElementById('live');
+const tide=document.getElementById('tide');for(let i=0;i<18;i++){const e=document.createElement('i');if(i<6)e.className='on';tide.appendChild(e)}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let open=false,timers=[];
+say.onclick=()=>{timers.forEach(clearTimeout);timers=[];
+ if(open){open=false;room.to(0);svg.setAttribute('aria-label','The Delve cover: a lilac doorway with amber steps between two torches');say.textContent='Play Delve on After Pixels';turn.classList.remove('playing');return}
+ open=true;say.textContent='Close the door';svg.setAttribute('aria-label','The first room: a cave mouth in a cliff with a stair inside, two mooring posts in the shallows, a boat-hook in the weed, stars and three rings of light');
+ if(still){room.to(4);return}
+ turn.classList.add('playing');turn.querySelectorAll('.gm span').forEach(s=>s.classList.remove('lit'));
+ [1,2,3,4].forEach((s,i)=>timers.push(setTimeout(()=>{room.to(s);turn.querySelector(`.gm [data-s="${s}"]`).classList.add('lit')},i*650)));
+};
+document.getElementById('cave').onclick=e=>{e.currentTarget.setAttribute('aria-pressed','true');live.textContent='You go in under the arch. The stair climbs into the dark.';document.getElementById('search').setAttribute('aria-pressed','false');[...tide.children].slice(6,7).forEach(x=>x.className='on')};
+Covers(document.getElementById('tiles'));
+const days=document.querySelector('.days');for(let i=0;i<14;i++){const e=document.createElement('i');if(i<12)e.className='on';days.appendChild(e)}
+document.getElementById('copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('Play After Pixels');document.getElementById('copied').textContent='Copied.'};
+if(location.hash==='#open'){open=true;room.to(4)}
+</script>

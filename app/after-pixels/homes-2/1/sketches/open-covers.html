@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels - open covers (sketch)</title><link rel="stylesheet" href="base.css"><style>
+main{max-width:1200px;margin:0 auto;padding:0 8px 120px}
+.blk{margin-top:8px;position:relative}
+.hero{display:grid;gap:8px}
+.hero .say{padding:10px 8px 8px}
+.hero .say p{margin-top:12px;font-size:18px;color:var(--muted);max-width:34ch}
+.stage{background:var(--wine);position:relative}
+.stage svg,.door svg{display:block;width:100%;height:auto}
+.stage svg{max-width:520px;margin:0 auto}
+.reply{min-height:196px;background:var(--card);padding:16px;display:flex;flex-direction:column;gap:12px}
+.reply .acts{display:flex;gap:8px;flex-wrap:wrap}
+.head{padding:64px 8px 20px;display:flex;flex-direction:column;gap:12px}
+.head p{font-size:18px;color:var(--muted);max-width:44ch}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:8px}.door i{display:block;font-style:normal}
+.door{background:var(--wine);border:0;text-align:left;cursor:pointer;display:flex;flex-direction:column}
+.door.b{background:var(--indigo)}.door.shut i svg{opacity:.5}
+.door span{display:block;padding:12px;background:var(--card);min-height:84px}
+.door b{display:block;font:700 19px "Bricolage Grotesque",sans-serif;line-height:1.15}
+.door.wide{grid-column:1/-1}
+.shut{cursor:default}
+.esc{grid-column:1/-1;background:var(--indigo);display:grid;grid-template-columns:120px 1fr;align-items:center}
+.esc svg{width:120px;display:block}
+.pz{display:grid;gap:8px}
+.puz{border:0;width:100%;cursor:pointer;text-align:left;background:var(--forest);display:block}
+.puz.acc{background:var(--wine)}
+.puz svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.puz>span{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--card);min-height:80px;align-items:center}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.four div{aspect-ratio:1;background:var(--indigo)}.four svg{width:100%;height:100%;display:block}
+.kept{display:grid;gap:8px}
+.sheet{background:var(--card);padding:20px 16px}
+.pack{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.item{background:var(--wine);aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:6px;font-size:12px;line-height:1.2;font-weight:600}
+.item svg{position:absolute;inset:0;width:100%;height:100%}
+.item.empty{background:none;border:1.5px solid var(--line)}
+.streak{background:var(--forest);padding:20px 16px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.days i{aspect-ratio:1;background:var(--green)}.days i.n{background:none;border:1.5px solid var(--edge)}
+.won{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.won li{padding:12px;display:flex;flex-direction:column}.won svg{width:100%;max-width:150px;align-self:center}.won small{color:var(--muted)}.apps{display:grid;gap:8px}
+.apps video{width:100%;display:block;background:#000;aspect-ratio:16/10}
+.sayfix[hidden]{display:none}.sayfix{position:fixed;left:8px;right:8px;bottom:8px;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#322E2A;border:1.5px solid var(--edge);padding:8px}
+.sayfix .bubble{border:0;cursor:pointer;font-size:14px;padding:10px 13px}
+@media(min-width:900px){
+ main{padding-left:24px;padding-right:24px}.top{max-width:1200px;margin:0 auto;padding:0 24px}
+ .hero{grid-template-columns:1fr 520px;grid-template-rows:1fr auto;gap:8px}
+ .hero .say{grid-row:1;align-self:center}.stage{grid-column:2;grid-row:1/3}.reply{grid-column:1;grid-row:2}
+ .doors{grid-template-columns:repeat(4,1fr)}
+ .pz{grid-template-columns:1fr 1fr}.pz .four{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}.four div{aspect-ratio:2}
+ .won{grid-template-columns:repeat(4,1fr)}.kept{grid-template-columns:2fr 1fr}.apps{grid-template-columns:1fr 1fr}
+ .sayfix{left:50%;right:auto;transform:translateX(-50%);gap:28px;bottom:16px}
+}
+.kept{grid-template-columns:minmax(0,1fr)}.pack{grid-template-columns:repeat(4,minmax(0,1fr))}.sheet,.streak,.kept>*{min-width:0}
+@media(max-width:899px){.item{aspect-ratio:auto;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:0 2px 8px}.item svg{position:static;height:auto;aspect-ratio:1}.item.empty{justify-content:center;min-height:100px}}
+@media(min-width:900px){.kept{grid-template-columns:2fr 1fr}}
+</style></head><body>
+<header class="top"><span class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path fill="#4CC38A" d="M3 5h11v11H3zM3 19h11v11H3zM18 19h11v11H18z"/><circle cx="24" cy="8" r="5.5" fill="#D66847"/></svg>After Pixels</span><a class="btn" href="#start">Start free</a></header>
+<main>
+<section class="hero">
+ <div class="say"><h1>Games you play by talking.</h1><p>Free to play in your AI chat: ChatGPT, Claude, Muse and more.</p></div>
+ <div class="stage" id="stage"></div>
+ <div class="reply" id="reply" aria-live="polite"><div class="acts"><button class="bubble" data-go>Play Delve on After Pixels</button></div><p class="muted">Press the line to see the first turn of Griffin's Roost, a free adventure.</p></div>
+</section>
+
+<section aria-labelledby="w"><div class="head"><h2 id="w">A new world behind the door every week.</h2><p>In Delve you talk your way through an adventure. Griffin's Roost is free. The Pass adds every weekly one after it.</p></div>
+ <div class="doors">
+  <button class="door" data-door="roost" aria-label="Open Griffin's Roost"><i></i><span><b>Griffin's Roost</b><small class="muted">Free with an account</small></span></button>
+  <button class="door b" data-door="sleep" aria-label="Open Cold Sleep"><i></i><span><b>Cold Sleep</b><small class="muted">With the Pass</small></span></button>
+  <div class="door shut" data-door="next"><i></i><span><b>Next week</b><small class="muted">A new one every week</small></span></div>
+  <div class="door b shut"><i><svg viewBox="0 0 400 420" aria-hidden="true"><rect x="122" y="130" width="156" height="290" fill="#328A88"/><circle cx="246" cy="282" r="14" fill="#E5A63B"/><rect x="58" y="96" width="40" height="40" fill="#F2EBE0"/></svg></i><span><b>Escape</b><small class="muted">Coming soon</small></span></div>
+ </div></section>
+
+<section aria-labelledby="p"><div class="head"><h2 id="p">New puzzles every day.</h2><p>Guess and Accuse are free. Four more come with the Pass.</p></div>
+ <div class="pz">
+  <button class="puz" id="guess" aria-pressed="false"><div></div><span><span><b>Guess</b><br><small class="muted">One hidden word, six guesses. Free.</small></span><span class="small">Open</span></span></button>
+  <button class="puz acc" id="accuse" aria-pressed="false"><div></div><span><span><b>Accuse</b><br><small class="muted">Work out who killed the ringmaster. Free.</small></span><span class="small">Open</span></span></button>
+  <div class="four" aria-label="With the Pass: Where, Chain, Salvage, Common">
+   <div style="background:var(--forest)"><svg viewBox="0 0 100 100"><path d="M22 66L46 34l-9 24z" fill="#D66847"/><path d="M22 66l15-8 9-24z" fill="#F2EBE0"/><rect x="58" y="38" width="20" height="20" fill="#E5A63B"/></svg></div>
+   <div style="background:var(--wine)"><svg viewBox="0 0 100 100" fill="none" stroke-width="4"><rect x="10" y="43" width="14" height="14" fill="#F2EBE0"/><rect x="32" y="43" width="14" height="14" stroke="#D66847"/><rect x="54" y="43" width="14" height="14" stroke="#E5A63B"/><rect x="76" y="43" width="14" height="14" fill="#F2EBE0"/></svg></div>
+   <div><svg viewBox="0 0 100 100"><g fill="#F2EBE0"><circle cx="20" cy="46" r="5"/><circle cx="66" cy="30" r="5"/><circle cx="34" cy="68" r="5"/><circle cx="80" cy="68" r="5"/></g><g fill="#D66847"><circle cx="38" cy="46" r="5"/><circle cx="54" cy="46" r="5"/></g></svg></div>
+   <div><svg viewBox="0 0 100 100"><circle cx="17" cy="50" r="8" fill="#D66847"/><rect x="32" y="43" width="14" height="14" fill="#328A88"/><path d="M62 42l9 15H53z" fill="#A390B2"/><path d="M84 40l10 10-10 10-10-10z" fill="#F2EBE0"/></svg></div>
+  </div>
+ </div></section>
+
+<section aria-labelledby="k"><div class="head"><h2 id="k">What you find, you keep.</h2><p>Check your hero's sheet as you play. Your streaks and achievements stay with your account.</p></div>
+ <div class="kept"><div class="sheet"><h3>Halvard</h3><p class="muted">Fighter &middot; Griffin's Roost</p><div class="pack" id="pack">
+   <div class="item"><svg viewBox="0 0 100 100"><path d="M47 16h7l4 46H43z" fill="#F2EBE0"/><rect x="32" y="62" width="37" height="6" fill="#E5A63B"/><rect x="46" y="68" width="9" height="12" fill="#A390B2"/></svg><span>Longsword</span></div>
+   <div class="item"><svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="22" fill="#328A88"/><rect x="44" y="18" width="12" height="18" fill="#F2EBE0"/></svg><span>Healing draught</span></div>
+   <div class="item"><svg viewBox="0 0 100 100"><path d="M34 14h9l24 60-9 4z" fill="#A390B2"/></svg><span>Pry bar</span></div>
+   <div class="item empty" id="hook"><span class="muted">Empty</span></div></div></div>
+  <div class="streak"><h3>Your streak</h3><p>A square for every day you play.</p><div class="days" role="img" aria-label="Example: a five day streak"><i></i><i></i><i></i><i></i><i></i><i class="n"></i><i class="n"></i></div></div></div>
+ <ul class="won" aria-label="Some achievements">
+ <li style="background:var(--forest)"><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="36" y="21" width="28" height="28" fill="#4CC38A"/></svg><b>First Word</b><small>Win Guess once</small></li>
+ <li style="background:var(--forest)"><svg viewBox="0 0 100 70" aria-hidden="true"><g fill="#E5A63B"><rect x="18" y="27" width="17" height="17"/><rect x="42" y="27" width="17" height="17"/><rect x="66" y="27" width="17" height="17"/></g></svg><b>Three and Done</b><small>Win in three guesses</small></li>
+ <li style="background:var(--wine)"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 8l23 13.500v27L50 62 27 48.500v-27z" fill="#A390B2"/><text x="50" y="43" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="22" fill="#1D1B3A">20</text></svg><b>Natural Twenty</b><small>Roll a 20 in Delve</small></li>
+ <li style="background:var(--wine)"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M32 70V30a18 18 0 0 1 36 0v40z" fill="#A390B2"/><path d="M41 70V34a9 9 0 0 1 18 0v36z" fill="#1D1B3A"/></svg><b>Out Alive</b><small>Win your first run</small></li></ul></section>
+
+<section id="start" aria-labelledby="s"><div class="head"><h2 id="s">Start where you already chat.</h2><p>Add After Pixels to ChatGPT, Claude, Muse or another AI app. Then type the line. You start free, and the Pass adds the rest.</p><p><span class="bubble">Play After Pixels</span></p><div><a class="btn main" href="#">Start free</a> <a class="btn" href="#">See plans</a></div></div>
+ <div class="apps"><video controls preload="none" poster="../../../home-videos/claude-still.png" src="../../../home-videos/claude.mp4" aria-label="Connecting in Claude"></video><video controls preload="none" poster="../../../home-videos/any-app-still.png" src="../../../home-videos/any-app.mp4" aria-label="Connecting in any other app"></video></div></section>
+</main>
+<div class="sayfix" id="bar" hidden><button class="bubble" id="line">Play Delve on After Pixels</button><a class="btn main" href="#start">Start free</a></div>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let n=0;
+/* One door. k=0 is the cover as it is on Discover, k=1 is the same shapes, open. */
+function door(el,{art,x=.38,open=0,shut=false}){
+ const id='c'+(n++);
+ el.innerHTML=`<svg viewBox="0 24 400 ${el.id==='stage'?396:396}" role="img" aria-label="An arched door with a torch either side"><clipPath id="${id}"><circle/><rect/></clipPath>
+ <circle class="o" fill="#A390B2"/><rect class="o2" fill="#A390B2"/><circle class="i" fill="#1D1B3A"/><rect class="i2" fill="#1D1B3A"/>
+ ${art?`<image data-src="img/${art}.jpg" ${art==='sleep-bay'?'width="290" height="520" x="55" y="-20"':`width="842" height="470" x="${200-842*x}" y="-30"`} clip-path="url(#${id})" opacity="0"/>`:''}
+ <g fill="#E5A63B"><rect class="s"/><rect class="s"/><rect class="s"/></g>
+ <g class="tl"><rect x="-8" y="0" width="16" height="78" fill="#F2EBE0"/><circle cy="-22" r="21" fill="#D66847"/></g><g class="tr"><rect x="-8" y="0" width="16" height="78" fill="#F2EBE0"/><circle cy="-22" r="21" fill="#D66847"/></g></svg>`;
+ const q=s=>el.querySelector(s),L=(a,b,t)=>a+(b-a)*t;
+ const set=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+ let k=open;
+ function draw(){
+  const ro=L(78,146,k),yo=L(150,184,k),ri=L(42,130,k),yi=L(181,188,k);
+  set(q('.o'),{cx:200,cy:yo,r:ro});set(q('.o2'),{x:200-ro,y:yo,width:2*ro,height:420-yo});
+  set(q('.i'),{cx:200,cy:yi,r:ri});set(q('.i2'),{x:200-ri,y:yi,width:2*ri,height:420-yi});
+  const c=q('clipPath');set(c.children[0],{cx:200,cy:yi,r:ri});set(c.children[1],{x:200-ri,y:yi,width:2*ri,height:420-yi});
+  const im=q('image');if(im)im.setAttribute('opacity',k>0?1:0);
+  [...el.querySelectorAll('.s')].forEach((s,j)=>{const w=L([84,62,42][j],[190,140,92][j],k),h=L(21,14,k);set(s,{x:200-w/2,y:L([306,338,370][j],[354,376,398][j],k),width:w,height:h})});
+  const tx=L(67,24,k),ty=L(160,230,k);set(q('.tl'),{transform:`translate(${tx} ${ty}) scale(${L(1,.8,k)})`});set(q('.tr'),{transform:`translate(${400-tx} ${ty}) scale(${L(1,.8,k)})`});
+  
+ }
+ draw();
+ return to=>{if(still){k=to;return draw()}const a=k,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/600);k=a+(to-a)*ease(p);draw();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+}
+const $=s=>document.querySelector(s);
+const hero=door($('#stage'),{art:'roost',open:still?1:0});
+document.querySelectorAll('[data-door]').forEach(d=>{const k=d.dataset.door;let o=0;const g=door(d.querySelector('i'),k==='next'?{}:{art:k==='sleep'?'sleep-bay':k,open:still?1:0});if(still&&k!=='next'){o=1;d.setAttribute('aria-pressed','true')}if(k!=='next')d.onclick=()=>{o=1-o;g(o);d.setAttribute('aria-pressed',!!o)}});
+const reply=$('#reply');let opened=false;
+function play(){
+ scrollTo({top:0,behavior:still?'auto':'smooth'});if(opened)return;opened=true;hero(1);
+ reply.innerHTML=`<p class="small muted">Game Master</p><p>The shingle below the cliff, wet and black under the stars. The galley's empty mooring posts stand in the shallows, waiting.</p><div class="acts"><button class="btn" id="wrack">Search the wrack</button><a class="btn main" href="#start">Start free</a></div>`;
+ $('#wrack').onclick=()=>{reply.innerHTML=`<p class="small muted">Game Master</p><p>Wedged in the wrack, half buried, is a boat-hook from the galley's last visit. You work it loose.</p><p class="small" style="color:var(--amber)">Boat-hook added to your pack</p><div class="acts"><a class="btn main" href="#start">Start free</a></div>`;
+  const h=$('#hook');h.className='item';h.innerHTML='<svg viewBox="0 0 100 100"><rect x="46" y="20" width="8" height="54" fill="#F2EBE0"/><path d="M54 20h16v22h-8V28h-8z" fill="#E5A63B"/></svg><span>Boat-hook</span>'};
+}
+document.querySelector('[data-go]').onclick=play;
+$('#line').onclick=()=>{const l=$('#line').textContent;if(l.includes('Delve'))play();else location.hash='start'};
+/* the line follows what you are looking at */
+new IntersectionObserver(([e])=>{$('#bar').hidden=e.isIntersecting||e.boundingClientRect.top>0}).observe(reply);
+addEventListener('scroll',()=>{const p=$('#p').getBoundingClientRect().top<innerHeight*.7;$('#line').textContent=p?'Play After Pixels':'Play Delve on After Pixels'},{passive:true});
+/* puzzles: the same cover, open */
+function puzzle(btn,closed,openSvg){const box=btn.querySelector('div');let o=false;box.innerHTML=closed;btn.onclick=()=>{o=!o;box.innerHTML=o?openSvg:closed;btn.setAttribute('aria-pressed',o);btn.querySelector('.small').textContent=o?'Close':'Open';if(o&&!still)box.querySelectorAll('.m').forEach((e,i)=>e.animate([{transform:e.dataset.from||'scale(0)'},{transform:'none'}],{duration:400,delay:i*25,easing:'cubic-bezier(.45,0,.2,1)',fill:'backwards'}))}}
+const S=(x,y,s,f,extra='')=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${f}" ${extra}/>`;
+const T=(rows,marks)=>rows.map((w,r)=>[...w].map((c,i)=>{const m=marks[r][i],x=42+i*65,y=54+r*65,f={h:'#4CC38A',n:'#E5A63B',x:'#37332E'}[m];return `<g class="m" style="transform-origin:${x+28}px ${y+28}px">${S(x,y,56,f)}<text x="${x+28}" y="${y+39}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="30" fill="${m==='x'?'#F0EEE8':'#1B1917'}">${c}</text></g>`}).join('')).join('');
+puzzle($('#guess'),`<svg viewBox="0 0 400 240">${S(84,88,64,'#4CC38A')}${S(168,88,64,'#E5A63B')}${S(254,90,60,'none','stroke="#918B80" stroke-width="4"')}</svg>`,
+ `<svg viewBox="0 0 400 240" role="img" aria-label="Two guesses, SPRAY and GUARD. In GUARD the A is in place and R is in the word.">${T(['SPRAY','GUARD'],['xxnnx','xxhnx'])}</svg>`);
+const ring=(x,y,r,w)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#D66847" stroke-width="${w}"/>`,cig='<rect x="262" y="70" width="16" height="30" fill="#E5A63B"/><rect x="262" y="100" width="16" height="80" fill="#F2EBE0"/>';
+const names=['Coco','Bella Flint','Ivan the Mighty','Madame Zara'];
+puzzle($('#accuse'),`<svg viewBox="0 0 400 240">${ring(165,126,52,18)}${cig}</svg>`,
+ `<svg viewBox="0 0 400 240" role="img" aria-label="Four suspects. Madame Zara is ringed.">${names.map((t,i)=>`<g class="m" style="transform-origin:200px ${42+i*52}px"><rect x="70" y="${20+i*52}" width="260" height="44" fill="#1D1B3A"/><text x="200" y="${49+i*52}" text-anchor="middle" font-family="Hanken Grotesk" font-weight="600" font-size="19" fill="#F0EEE8">${t}</text></g>`).join('')}<g class="m" style="transform-origin:200px 198px" data-from="scale(1.5)"><rect x="66" y="172" width="268" height="52" fill="none" stroke="#D66847" stroke-width="6"/></g></svg>`);
+const art=()=>document.querySelectorAll('image[data-src]').forEach(i=>i.setAttribute('href',i.dataset.src));
+document.readyState==='complete'?art():addEventListener('load',art);
+</script></body></html>

@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels: games you play by talking</title><link rel="stylesheet" href="base.css"><style>
+html{scroll-behavior:smooth}
+header{display:block;position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);height:auto}
+header .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;height:60px}
+header nav{display:none;gap:24px;margin-right:auto;margin-left:32px}header nav a{color:var(--text);text-decoration:none;font-weight:600}
+h1{font-size:44px}h2{font-size:38px}h3{font-size:20px}
+.hero{display:grid;gap:14px;padding-top:24px;padding-bottom:72px}
+.sub{color:var(--mut);margin-top:10px;max-width:40ch}
+.stage{position:relative;width:100%;aspect-ratio:4/3;background:var(--wine);overflow:hidden;container-type:size;transition:background-color .4s var(--ease);cursor:pointer}
+.stage i{position:absolute;display:block;left:calc(var(--x)*.625cqw);top:calc(var(--y)*.625cqw);width:calc(var(--w)*.625cqw);height:calc(var(--h)*.625cqw);background:var(--f);
+ transition:left .5s var(--ease),top .5s var(--ease),width .5s var(--ease),height .5s var(--ease),border-radius .4s var(--ease),background-color .4s var(--ease),border-width .4s var(--ease),transform .4s var(--ease),opacity .3s}
+.stage .cliff{--x:50;--y:10;--w:60;--h:110;--f:var(--lilac);border-radius:18.75cqw 18.75cqw 0 0}
+.stage .mouth{--x:64;--y:36;--w:32;--h:84;--f:var(--indigo);border-radius:10cqw 10cqw 0 0}
+.s1{--x:64;--y:88;--w:32;--h:8;--f:var(--amber)}.s2{--x:68;--y:100;--w:24;--h:8;--f:var(--amber)}.s3{--x:72;--y:112;--w:16;--h:8;--f:var(--amber)}
+.p1{--x:29;--y:46;--w:6;--h:30;--f:var(--cream)}.p2{--x:125;--y:46;--w:6;--h:30;--f:var(--cream)}
+.stage .f1,.stage .f2{--f:var(--orange);border:0 solid var(--cream);border-radius:50%}
+.f1{--x:24;--y:30;--w:16;--h:16}.f2{--x:120;--y:30;--w:16;--h:16}
+.stage .f3{--x:128;--y:38;--w:0;--h:0;--f:transparent;border:0 solid var(--cream);border-radius:50%}
+.stage .star{--f:var(--cream);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);--w:0;--h:0}
+.t1{--x:30;--y:20}.t2{--x:66;--y:12}.t3{--x:84;--y:34}
+.sea{--x:0;--y:120;--w:92;--h:24;--f:var(--teal)}.foam{--x:0;--y:120;--w:92;--h:1.2;--f:var(--cream)}
+.hook,.barb{--f:var(--cream);opacity:0}.hook{--x:50;--y:108;--w:34;--h:3;transform-origin:0 50%}.barb{--x:76;--y:80;--w:3;--h:11}
+.glint{--x:58;--y:121;--w:6;--h:6;--f:var(--amber)}
+.room,.cave{background:var(--indigo)}
+.room .cliff{--x:74;--y:42;--w:96;--h:80;border-radius:0}
+.room .mouth{--x:96;--y:64;--w:36;--h:58;border-radius:11.25cqw 11.25cqw 0 0}
+.room .s1{--x:100;--y:111;--w:13;--h:6}.room .s2{--x:108;--y:101;--w:13;--h:6}.room .s3{--x:116;--y:91;--w:13;--h:6}
+.room .p1{--x:20;--y:66;--w:6;--h:54}.room .p2{--x:42;--y:82;--w:6;--h:38}
+.stage.room .f1{--x:104;--y:2;--w:44;--h:44;--f:transparent;border-width:.5cqw}
+.stage.room .f2{--x:112;--y:10;--w:28;--h:28;--f:transparent;border-width:.5cqw}
+.stage.room .f3{--x:120;--y:18;--w:12;--h:12;border-width:.5cqw}
+.room .t1{--x:26;--y:14;--w:9;--h:9}.room .t2{--x:64;--y:28;--w:6;--h:6}.room .t3{--x:84;--y:10;--w:5;--h:5}
+.room .sea{--y:106;--w:74}.room .foam{--y:106;--w:74}.room .glint{--x:58;--y:100}
+.found .glint{opacity:0}
+.found .hook,.found .barb{opacity:1}.found .hook{--y:92;--x:52;transform:rotate(-20deg)}.found .barb{--x:81;--y:72;transform:rotate(-20deg)}
+.found .sea,.found .foam{--y:99}
+.cave .cliff{--x:-10;--y:-10;--w:180;--h:140;border-radius:0}
+.cave .mouth{--x:40;--y:14;--w:80;--h:108;border-radius:25cqw 25cqw 0 0}
+.cave .s1{--x:48;--y:96;--w:28;--h:9}.cave .s2{--x:66;--y:78;--w:28;--h:9}.cave .s3{--x:84;--y:60;--w:28;--h:9}
+.cave .sea,.cave .foam{--x:40;--w:80;--y:110}
+.cave .p1,.cave .p2,.cave .f1,.cave .f2,.cave .f3,.cave .glint{opacity:0}
+.die{position:absolute;left:6%;top:30%;width:15%;aspect-ratio:1/1.12;background:var(--green);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;color:#08140e;font:700 6.5cqw 'Bricolage Grotesque';transform:scale(0) rotate(-60deg);transition:transform .4s var(--ease)}
+.found .die{transform:none}
+.cave.found .die,.cave.found .hook,.cave.found .barb{transform:scale(0);opacity:0}
+.turn{min-height:236px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.turn .said{align-self:flex-end}
+.turn p{max-width:46ch}
+.turn .moves{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.turn .moves .btn{justify-content:flex-start;text-align:left}
+@media(hover:hover){.stage[class="stage"]:hover .f1,.stage[class="stage"]:hover .f2{transform:translateY(-4.7cqw);border-radius:0}.stage[class="stage"]:hover .p1,.stage[class="stage"]:hover .p2{transform:scaleY(1.25);transform-origin:50% 100%}.stage[class="stage"]:hover .mouth{transform:scale(1.07);transform-origin:50% 87%}}
+.small{font-size:13px;color:var(--mut)}
+.link{background:none;border:0;color:var(--mut);font:600 14px 'Hanken Grotesk';text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.block{padding-top:56px;padding-bottom:72px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}.head p{color:var(--mut);max-width:70ch}
+.week{display:grid;gap:24px}
+.ed{position:relative;aspect-ratio:4/3;overflow:hidden;border:0;width:100%;display:block;background:var(--wine);cursor:pointer}
+.ed i{position:absolute;display:block}
+.ed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(0% at var(--cx) var(--cy));transition:clip-path .7s var(--ease)}
+.ed.open img{clip-path:circle(120% at var(--cx) var(--cy))}
+.sun{border-radius:50%;background:var(--amber);left:var(--cx);top:var(--cy);width:var(--d);aspect-ratio:1;translate:-50% -50%}
+.cap{margin-top:12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mark{border:1.5px solid var(--edge);padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.pz{display:grid;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:none;border:0;color:var(--text);cursor:pointer;text-align:left;font:600 14px 'Hanken Grotesk';display:flex;flex-direction:column;gap:6px;padding-bottom:6px;border-bottom:2px solid transparent}
+.tile svg{width:100%;display:block}.tile[aria-pressed=true]{border-bottom-color:var(--off)}.tile span{display:flex;justify-content:space-between}.tile em{font-style:normal;color:var(--mut);font-weight:400}
+.big{position:relative;aspect-ratio:4/3;container-type:size;overflow:hidden}
+.big>svg{width:100%;height:100%;display:block}
+.gt{position:absolute;top:38%;width:16%;aspect-ratio:1;display:grid;place-items:center;font:700 9cqw 'Bricolage Grotesque';color:#08140e;transition:left .4s var(--ease),background-color .4s var(--ease),box-shadow .4s var(--ease),color .2s}
+.pzsay{min-height:150px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sheet{display:grid;gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px}
+.meter{height:14px;background:var(--off)}
+.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item{aspect-ratio:1;position:relative;background:var(--page)}
+.item i{position:absolute;display:block}
+.item.empty{background:transparent;border:1.5px dashed var(--edge)}
+.items-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days b{aspect-ratio:1;border:2px solid var(--edge)}.days b.on{background:var(--green);border-color:var(--green)}
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;text-align:center}
+.ach i{display:block;width:60%;aspect-ratio:1;margin:0 auto 8px;border:3px solid var(--amber)}
+.start{display:grid;gap:32px}
+.start .say{font-size:28px;padding:20px 28px;border-radius:32px 32px 4px 32px;align-self:flex-start;font-family:'Bricolage Grotesque'}
+.vids{display:grid;gap:12px}.vids video{width:100%;aspect-ratio:4/5;background:#111;display:block}
+.pass{border-top:1px solid var(--line);margin-top:40px;padding-top:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:13px}
+@media(min-width:900px){
+ header nav{display:flex}
+ h1{font-size:72px}h2{font-size:56px}
+ .hero{grid-template-columns:400px 1fr;grid-template-areas:"copy stage" "turn stage";grid-template-rows:auto 1fr;column-gap:48px;padding-top:56px;min-height:640px}.copy{grid-area:copy}.stagew{grid-area:stage}.turn{grid-area:turn}
+ .week{grid-template-columns:repeat(3,1fr)}
+ .pz{grid-template-columns:1fr 440px;gap:48px;grid-template-areas:"big tiles" "big say"}.bigw{grid-area:big}.tiles{grid-area:tiles;align-content:start}.pzsay{grid-area:say}
+ .sheet{grid-template-columns:1.2fr 1fr}
+ .start{grid-template-columns:420px 1fr;gap:48px}.vids{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="wrap"><img src="../../../brand/after-pixels-lockup-reversed.svg" alt="After Pixels" width="140" height="26" style="width:auto"><nav aria-label="Main"><a href="#puzzles">Discover</a><a href="#start">How it works</a><a href="#pass">Plans</a></nav><a class="btn sm" href="#start">Start free</a></div></header>
+<main>
+<section class="hero wrap">
+ <div class="copy"><h1>Games you play by talking.</h1><p class="sub">Inside ChatGPT, Claude, Muse or any AI app. A new world every week and new puzzles every day.</p></div>
+ <div class="stagew"><div class="stage" id="st" role="img" aria-label="The Delve cover: an arched door with a torch on each side">
+ <i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="star t1"></i><i class="star t2"></i><i class="star t3"></i><i class="cliff"></i><i class="mouth"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="p1"></i><i class="p2"></i><i class="sea"></i><i class="foam"></i><i class="glint"></i><i class="hook"></i><i class="barb"></i><span class="die" aria-hidden="true">17</span></div></div>
+ <div class="turn" id="turn" aria-live="polite"><button class="say said" id="go">Play Delve on After Pixels</button><p class="mut">Tap the line and the cover opens. Your first adventure is free.</p><noscript><a class="btn" href="#start">Start free</a></noscript></div>
+</section>
+
+<section class="block wrap" id="worlds"><div class="head"><h2>A new world every week.</h2><p>The first one is free. The Pass adds every weekly adventure after it.</p></div>
+<div class="week">
+ <div><button class="ed" style="--cx:38%;--cy:49%;--d:40%" aria-pressed="false" aria-label="Open the world of Griffin's Roost"><i class="sun"></i><i style="left:36%;top:44%;width:8%;bottom:0;background:var(--lilac)"></i><i style="left:36%;top:38%;width:2.5%;height:6%;background:var(--lilac)"></i><i style="left:41.5%;top:38%;width:2.5%;height:6%;background:var(--lilac)"></i><i style="left:0;right:0;bottom:0;height:36%;background:var(--indigo)"></i><i style="left:0;right:0;bottom:36%;height:1.5%;background:var(--cream)"></i><img src="img/roost.jpg" alt="" loading="lazy"></button><div class="cap"><h3>Griffin’s Roost</h3><span class="mark">First free</span></div></div>
+ <div><button class="ed" style="--cx:50%;--cy:49%;--d:47%;background:var(--indigo)" aria-pressed="false" aria-label="Open the world of Cold Sleep"><i class="sun"></i><i style="left:8%;top:44%;width:84%;height:14%;background:var(--lilac);rotate:-14deg"></i><i style="left:8%;top:58%;width:74%;height:4%;background:var(--teal);rotate:-14deg"></i><i style="left:14%;top:16%;width:6%;aspect-ratio:1;background:var(--cream);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)"></i><i style="right:12%;top:74%;width:5%;aspect-ratio:1;background:var(--cream);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)"></i><img src="img/cold.jpg" alt="" loading="lazy"></button><div class="cap"><h3>Cold Sleep</h3><span class="small">Out now</span></div></div>
+ <div><div class="ed" style="background:var(--indigo);cursor:default"><i style="left:37.5%;top:22%;width:27.5%;bottom:0;background:var(--teal)"></i><i style="left:55.6%;top:59%;width:6%;aspect-ratio:1;border-radius:50%;background:var(--amber)"></i><i style="left:14%;top:18%;width:10%;aspect-ratio:1;background:var(--cream)"></i></div><div class="cap"><h3>Escape</h3><span class="mark">Coming soon</span></div></div>
+</div></section>
+
+<section class="block wrap" id="puzzles"><div class="head"><h2>New puzzles every day.</h2><p>Guess and Accuse are free. The Pass adds the rest.</p></div>
+<div class="pz"><div class="bigw"><div class="big" id="big"></div></div><div class="tiles" role="group" aria-label="Choose a puzzle"><button class="tile" data-g="guess" aria-pressed="true"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#163328"/><path fill="#4cc38a" d="M24 44h32v32H24z"/><path fill="#e5a63b" d="M64 44h32v32H64z"/><path fill="none" stroke="#918b80" stroke-width="2" d="M110 50h20v20h-20z"/></svg><span>Guess<em>Free</em></span></button><button class="tile" data-g="accuse" aria-pressed="false"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#421a28"/><circle cx="72" cy="60" r="30" fill="none" stroke="#d66847" stroke-width="12"/><path fill="#f2ebe0" d="M114 24h10v72h-10z"/><path fill="#e5a63b" d="M114 24h10v20h-10z"/></svg><span>Accuse<em>Free</em></span></button><button class="tile" data-g="where" aria-pressed="false"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#163328"/><g transform="rotate(45 52 60)"><path fill="#d66847" d="M52 32l8 28h-16z"/><path fill="#f2ebe0" d="M52 88l-8-28h16z"/></g><path fill="#e5a63b" d="M96 44h32v32H96z"/></svg><span>Where</span></button><button class="tile" data-g="salvage" aria-pressed="false"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#1d1b3a"/><g fill="#f2ebe0"><circle cx="32" cy="60" r="6"/><circle cx="104" cy="36" r="6"/><circle cx="56" cy="84" r="6"/><circle cx="128" cy="84" r="6"/></g><g fill="#d66847"><circle cx="56" cy="60" r="6"/><circle cx="80" cy="60" r="6"/></g></svg><span>Salvage</span></button><button class="tile" data-g="chain" aria-pressed="false"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#421a28"/><path fill="#f2ebe0" d="M24 52h16v16H24zM120 52h16v16h-16zM32 57h17v6H32zM112 57h16v6h-16z"/><g fill="none" stroke-width="3"><path stroke="#d66847" d="M50 54h12v12H50z"/><path stroke="#e5a63b" d="M74 54h12v12H74z"/><path stroke="#a390b2" d="M98 54h12v12H98z"/></g></svg><span>Chain</span></button><button class="tile" data-g="common" aria-pressed="false"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#1d1b3a"/><circle cx="34" cy="60" r="10" fill="#d66847"/><path fill="#328a88" d="M54 50h20v20H54z"/><path fill="#a390b2" d="M96 50l10 18H86z"/><path fill="#f2ebe0" d="M126 50l10 10-10 10-10-10z"/></svg><span>Common</span></button></div><div class="pzsay" id="pzsay" aria-live="polite"></div></div></section>
+
+<section class="block wrap" id="kept"><div class="head"><h2>Your play is kept.</h2><p>Check your hero’s sheet as you play. Your streaks and achievements build up beside it.</p></div>
+<div class="sheet">
+ <div class="panel"><div><h3>Halvard</h3><span class="small">Fighter, Griffin’s Roost</span></div><div><div class="small">Hit points</div><div class="meter"></div></div>
+  <div><div class="small" style="margin-bottom:8px">Pack</div><div class="pack">
+   <div class="item"><i style="left:36%;top:38%;width:28%;height:40%;background:var(--green)"></i><i style="left:43%;top:22%;width:14%;height:16%;background:var(--cream)"></i></div>
+   <div class="item"><i style="left:18%;top:46%;width:64%;height:8%;background:var(--lilac);rotate:-45deg"></i><i style="left:66%;top:22%;width:14%;height:8%;background:var(--lilac)"></i></div>
+   <div class="item empty" id="slot"></div></div>
+   <div class="items-n" style="margin-top:6px"><span>Healing draught</span><span>Pry bar</span><span id="slotn" class="mut">Search the shingle</span></div></div></div>
+ <div class="panel"><div><h3>Puzzle streak</h3><span class="small" id="streakn">Your first square is waiting.</span></div><div class="days" aria-hidden="true"><b id="d1"></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  <h3 style="margin-top:12px">Achievements to earn</h3><div class="ach"><div><i></i>Out Alive</div><div><i style="border-radius:50%;border-color:var(--lilac)"></i>Know Thy Enemy</div><div><i style="rotate:45deg;scale:.75;border-color:var(--green)"></i>Natural Twenty</div></div></div>
+</div></section>
+
+<section class="block wrap" id="start"><div class="start"><div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start"><h2>Play it where you already talk.</h2><p class="mut">Add After Pixels to ChatGPT, Claude, Muse or any other AI app. Then say the line.</p><button class="say" id="copy" aria-label="Copy the line: Play After Pixels">Play After Pixels</button><span class="small" id="copied" aria-live="polite">Tap to copy.</span><a class="btn" href="#">Start free</a></div>
+<div class="vids"><figure><video controls preload="none" playsinline poster="img/any-app.jpg" src="../../../home-videos/any-app.mp4"></video><figcaption class="small">Add it to any AI app</figcaption></figure><figure><video controls preload="none" playsinline poster="img/claude.jpg" src="../../../home-videos/claude.mp4"></video><figcaption class="small">Add it to Claude</figcaption></figure></div></div>
+<div class="pass" id="pass"><h3>Free with an account, more with the Pass.</h3><p class="mut">Free: Griffin’s Roost, Guess and Accuse. The Pass adds every weekly adventure after it and all six puzzles.</p><a class="btn sec" href="#">See the Pass</a></div></section>
+</main>
+<footer><div class="wrap">After Pixels, by Harness Intent Ltd. Contact, Privacy, Terms, Refunds.</div></footer>
+<script src="page.js"></script></body></html>

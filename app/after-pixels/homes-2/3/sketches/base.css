@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;600;700&display=swap");
+:root{--page:#1B1917;--card:#262320;--line:#37332E;--edge:#918B80;--text:#F0EEE8;--muted:#ABA79E;--off:#EDE8DF;
+--wine:#421A28;--indigo:#1D1B3A;--forest:#163328;--green:#4CC38A;--amber:#E5A63B;--orange:#D66847;--teal:#328A88;--lilac:#A390B2;--cream:#F2EBE0;
+--h:"Bricolage Grotesque",system-ui,sans-serif;--t:"Hanken Grotesk",system-ui,sans-serif;--ease:cubic-bezier(.45,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--text);font:400 17px/1.5 var(--t);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.02em;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--off);outline-offset:3px}
+.bar{display:flex;align-items:center;gap:28px;height:64px;padding:0 clamp(16px,4vw,56px);border-bottom:1px solid var(--line);background:var(--page);position:sticky;top:0;z-index:9}
+.logo{display:flex;gap:10px;align-items:center;font:700 20px var(--h);margin-right:auto}
+.mark{display:grid;grid-template:repeat(2,9px)/repeat(2,9px);gap:3px}.mark i{background:var(--green)}.mark i:nth-child(2){background:var(--orange);border-radius:50%}
+.bar a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--off);color:#1B1917!important;font:700 16px var(--t);border:0;text-decoration:none}
+.btn.ghost{background:none;color:var(--text)!important;border:1px solid var(--edge)}
+.say{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;background:var(--off);color:#1B1917;font:600 18px var(--t);border-radius:24px 24px 4px 24px}
+.label{font:600 13px/1.3 var(--t);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){.bar .nav{display:none}}

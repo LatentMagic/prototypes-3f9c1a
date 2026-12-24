@@ -1,0 +1,16 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels: the board</title><link rel="stylesheet" href="base.css">
+<style>
+.board{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:calc((100svh - 80px)/3);gap:8px;padding:8px}
+.head{grid-column:span 2;grid-row:span 2;background:var(--card);padding:40px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px}
+h1{font-size:clamp(44px,5.6vw,92px);line-height:.94}
+.board .tile{position:relative;overflow:hidden}.board .tile svg{width:100%;height:100%;display:block}
+.tile svg *{transition:transform .4s var(--ease),fill .4s}
+.tile span{position:absolute;left:14px;bottom:10px;display:flex;gap:10px;align-items:baseline}.tile b{font:700 26px var(--h)}.tile em{font:600 13px var(--t);font-style:normal;color:var(--muted)}
+.sec{padding:64px 24px}h2{font-size:clamp(40px,5vw,84px)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.doors img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;border:12px solid var(--lilac);border-bottom:0}
+@media(max-width:700px){.board{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.head{grid-row:span 3;padding:20px}.sec{padding:40px 16px}}
+</style>
+<header class="bar"><div class="logo"><span class="mark"><i></i><i></i><i></i><i></i></span>After Pixels</div><a class="nav" href="#">Discover</a><a class="nav" href="#">Plans</a><a class="btn" style="min-height:40px;padding:0 16px" href="#">Start free</a></header>
+<main><div class="board" id="b"><div class="head"><h1>Games you play by talking.</h1><p>In your AI chat. Start free.</p><div><a class="btn" href="#">Start free</a></div></div></div>
+<section class="sec"><h2>A new world every week.</h2><div class="doors"><img src="img/roost.jpg" alt=""><img src="img/sleep.jpg" alt=""></div></section></main>
+<script src="covers.js"></script><script>const t=document.createElement('div');Covers(t);const b=document.getElementById('b');[...t.children].forEach(c=>{c.querySelector('svg').setAttribute('preserveAspectRatio','xMidYMid slice');c.querySelector('rect').setAttribute('x','-80');c.querySelector('rect').setAttribute('y','-80');c.querySelector('rect').setAttribute('width','320');c.querySelector('rect').setAttribute('height','280');b.appendChild(c)})</script>
