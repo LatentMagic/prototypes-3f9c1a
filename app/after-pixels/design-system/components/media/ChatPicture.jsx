@@ -54,6 +54,7 @@ export const chatPlain=t=>chatRuns(t).map(r=>r.s).join('');
 const styled=(r,node,key)=>{let n=node; if(r.u) n=<u>{n}</u>; if(r.i) n=<em>{n}</em>; if(r.b) n=<strong>{n}</strong>; return React.isValidElement(n)&&n!==node?React.cloneElement(n,{key}):<React.Fragment key={key}>{n}</React.Fragment>;};
 // A paragraph with its markup drawn. Plain text comes back as the string itself.
 export function chatRich(text){
+  if(React.isValidElement(text)) return text;
   const runs=chatRuns(text); if(runs.every(r=>!r.b&&!r.i&&!r.u)) return String(text);
   return runs.map((r,k)=>styled(r,r.s,k));
 }

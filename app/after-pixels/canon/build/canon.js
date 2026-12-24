@@ -49,7 +49,7 @@
       return /* @__PURE__ */ React2.createElement("svg", { className: ("mcp-ico " + className).trim(), viewBox: "0 0 24 24", width: size, height: size, style: { width: size, height: size, ...style }, role: label ? "img" : void 0, "aria-label": label, "aria-hidden": label ? void 0 : true, focusable: "false", dangerouslySetInnerHTML: { __html: body } });
     }
     function useHeld(on, min) {
-      const [held, setHeld] = React2.useState(on);
+      const [held2, setHeld] = React2.useState(on);
       const t0 = React2.useRef(on ? Date.now() : 0);
       React2.useEffect(() => {
         if (on) {
@@ -65,7 +65,7 @@
         const id = setTimeout(() => setHeld(false), left);
         return () => clearTimeout(id);
       }, [on]);
-      return on || held;
+      return on || held2;
     }
     function Button({ variant = "main", children, loading = false, loadingLabel, done = false, doneLabel, disabled = false, block = false, icon, type = "button", onClick, className = "", ...rest }) {
       const { pressed, handlers } = usePress();
@@ -151,11 +151,11 @@
       }))));
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb mcp-cb-clues mcp-cb-fence " + className).trim() }, folded ? cbFold2({ title: title || (solo ? groups[0].kind : "Clues"), count: groups.reduce((n, g) => n + g.facts.length, 0), closed: fold === "closed" }, sections) : sections);
     }
-    function FactRows2({ items = [], plain = false, label, title, fold, className = "" }) {
+    function FactRows2({ items = [], plain: plain2 = false, label, title, fold, className = "" }) {
       const folded = !!fold;
-      const rows = /* @__PURE__ */ React2.createElement("dl", { className: ("mcp-cb mcp-cb-facts" + (plain || folded ? "" : " mcp-cb-fence") + " " + className).trim(), "aria-label": label || title }, items.map((f, i) => /* @__PURE__ */ React2.createElement("div", { key: i }, /* @__PURE__ */ React2.createElement("dt", null, f.label), /* @__PURE__ */ React2.createElement("dd", null, cbRich2(f.value)))));
+      const rows = /* @__PURE__ */ React2.createElement("dl", { className: ("mcp-cb mcp-cb-facts" + (plain2 || folded ? "" : " mcp-cb-fence") + " " + className).trim(), "aria-label": label || title }, items.map((f, i) => /* @__PURE__ */ React2.createElement("div", { key: i }, /* @__PURE__ */ React2.createElement("dt", null, f.label), /* @__PURE__ */ React2.createElement("dd", null, cbRich2(f.value)))));
       if (!folded) return rows;
-      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb" + (plain ? "" : " mcp-cb-fence") + " " + className).trim() }, cbFold2({ title: title || label || "Details", count: items.length, closed: fold === "closed", pad: true }, React2.cloneElement(rows, { className: "mcp-cb-facts" })));
+      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-cb" + (plain2 ? "" : " mcp-cb-fence") + " " + className).trim() }, cbFold2({ title: title || label || "Details", count: items.length, closed: fold === "closed", pad: true }, React2.cloneElement(rows, { className: "mcp-cb-facts" })));
     }
     function ConfirmCard2({ title, question, facts, note, confirm = "Confirm", cancel = "Cancel", answer, pressed, onConfirm, onCancel, className = "" }) {
       const done = answer === "confirm" || answer === "cancel";
@@ -397,6 +397,7 @@
       return React2.isValidElement(n) && n !== node ? React2.cloneElement(n, { key }) : /* @__PURE__ */ React2.createElement(React2.Fragment, { key }, n);
     };
     function chatRich2(text) {
+      if (React2.isValidElement(text)) return text;
       const runs = chatRuns2(text);
       if (runs.every((r) => !r.b && !r.i && !r.u)) return String(text);
       return runs.map((r, k) => styled2(r, r.s, k));
@@ -526,7 +527,7 @@
     function ChatSide2({ label, blocks, name, inverted = false, className = "" }) {
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-chat mcp-chat-side " + (inverted ? "is-inverted " : "") + className).trim(), role: "group", "aria-label": name || "The game beside the chat" }, label && /* @__PURE__ */ React2.createElement("p", { className: "mcp-chat-side-ed" }, label), /* @__PURE__ */ React2.createElement("div", { className: "mcp-chat-side-body" }, blocks.map((b, k) => /* @__PURE__ */ React2.createElement(Part2, { key: k, b }))));
     }
-    const ART = {
+    const ART2 = {
       "daily-puzzles": '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1D1B3A"/><rect x="14" y="14" width="22" height="22" fill="#E5A63B"/><rect x="39" y="14" width="22" height="22" fill="#328A88"/><rect x="64" y="14" width="22" height="22" fill="#E5A63B"/><rect x="14" y="39" width="22" height="22" fill="#328A88"/><rect x="39" y="39" width="22" height="22" fill="#D66847"/><rect x="64" y="39" width="22" height="22" fill="#328A88"/><rect x="14" y="64" width="22" height="22" fill="#E5A63B"/><rect x="39" y="64" width="22" height="22" fill="#328A88"/><rect x="64" y="64" width="22" height="22" fill="#E5A63B"/></svg>',
       "daily-puzzles-diagonal": '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1D1B3A"/><rect x="14" y="14" width="22" height="22" fill="#E5A63B"/><rect x="39" y="39" width="22" height="22" fill="#D66847"/><rect x="64" y="64" width="22" height="22" fill="#328A88"/></svg>',
       "weekly-interrogation": '<svg viewBox="0 0 171 108" preserveAspectRatio="xMidYMid slice"><rect width="171" height="108" fill="#421A28"/><circle cx="75" cy="54" r="36" fill="none" stroke="#D66847" stroke-width="14"/><rect x="107" y="20" width="14" height="68" fill="#F2EBE0"/><rect x="107" y="20" width="14" height="22" fill="#E5A63B"/></svg>',
@@ -534,15 +535,15 @@
       "dungeon-quest-single": '<svg viewBox="0 0 171 108" preserveAspectRatio="xMidYMid slice"><rect width="171" height="108" fill="#163328"/><path d="M47,108 L93,22 L139,108Z" fill="#A390B2"/></svg>'
     };
     const META = { "daily-puzzles": ["indigo", "centre"], "daily-puzzles-diagonal": ["indigo", "centre"], "weekly-interrogation": ["wine", "centre"], "dungeon-quest": ["forest", "bottom"], "dungeon-quest-single": ["forest", "bottom"] };
-    function Cover({ name, art, src, children, onClick, fill = false, ground, extend, className = "" }) {
+    function Cover({ name, art, src, children, onClick, fill = false, ground: ground2, extend, className = "" }) {
       const m = META[art] || [];
-      const g = ground || m[0] || "indigo";
+      const g = ground2 || m[0] || "indigo";
       const x = extend || m[1];
       if (fill && !x && typeof console !== "undefined") console.warn('Cover: fill needs the asset to declare extend ("bottom" or "centre").');
       const cls = "mcp-cover" + (fill ? " is-fill is-" + g + " from-" + (x || "centre") : "") + (className ? " " + className : "");
-      const inner = children ? children : src ? /* @__PURE__ */ React2.createElement("img", { src, alt: "" }) : ART[art] ? /* @__PURE__ */ React2.createElement("span", { style: { display: "contents" }, dangerouslySetInnerHTML: { __html: ART[art] } }) : null;
+      const inner = children ? children : src ? /* @__PURE__ */ React2.createElement("img", { src, alt: "" }) : ART2[art] ? /* @__PURE__ */ React2.createElement("span", { style: { display: "contents" }, dangerouslySetInnerHTML: { __html: ART2[art] } }) : null;
       const Tag2 = onClick ? "button" : "figure";
-      return /* @__PURE__ */ React2.createElement(Tag2, { className: cls, onClick, type: onClick ? "button" : void 0, style: onClick ? { background: "none", border: 0, padding: 0, cursor: "pointer", textAlign: "left", color: "inherit", font: "inherit" } : void 0 }, !children && !src && ART[art] ? /* @__PURE__ */ React2.createElement("div", { className: "mcp-cover-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: ART[art] } }) : /* @__PURE__ */ React2.createElement("div", { className: "mcp-cover-art", "aria-hidden": "true" }, inner), name && (onClick ? /* @__PURE__ */ React2.createElement("span", { className: "mcp-cover-name" }, name) : /* @__PURE__ */ React2.createElement("figcaption", { className: "mcp-cover-name" }, name)));
+      return /* @__PURE__ */ React2.createElement(Tag2, { className: cls, onClick, type: onClick ? "button" : void 0, style: onClick ? { background: "none", border: 0, padding: 0, cursor: "pointer", textAlign: "left", color: "inherit", font: "inherit" } : void 0 }, !children && !src && ART2[art] ? /* @__PURE__ */ React2.createElement("div", { className: "mcp-cover-art", "aria-hidden": "true", dangerouslySetInnerHTML: { __html: ART2[art] } }) : /* @__PURE__ */ React2.createElement("div", { className: "mcp-cover-art", "aria-hidden": "true" }, inner), name && (onClick ? /* @__PURE__ */ React2.createElement("span", { className: "mcp-cover-name" }, name) : /* @__PURE__ */ React2.createElement("figcaption", { className: "mcp-cover-name" }, name)));
     }
     const dg = () => /* @__PURE__ */ React2.createElement("div", { className: "mcp-art-dg" }, [0, 1, 2, 3].map((r) => /* @__PURE__ */ React2.createElement("div", { key: r }, [0, 1, 2, 3].map((c) => /* @__PURE__ */ React2.createElement("b", { key: c, style: { "--s": (r + 3 - c) * 20 } })))));
     const cb = () => /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("i", { className: "mcp-art-cb-bar mcp-art-cb-1" }), /* @__PURE__ */ React2.createElement("i", { className: "mcp-art-cb-bar mcp-art-cb-2" }), /* @__PURE__ */ React2.createElement("i", { className: "mcp-art-cb-bar mcp-art-cb-3" }), /* @__PURE__ */ React2.createElement("i", { className: "mcp-art-cb-sun" }));
@@ -556,7 +557,7 @@
       if (!p) return null;
       return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-art " + RATIO[shape] + (p.bg ? " is-" + p.bg + " " : " ") + className).trim(), "aria-hidden": "true" }, p.body());
     }
-    const PACE = { lead: 500, type: 32, typeMin: 450, typeMax: 1600, send: 300, enter: 260, think: 700, call: 450, word: 55, wordIn: 140, gap: 300, tap: 140, tapSend: 240, user: 450, read: 1400, end: 4e3 };
+    const PACE2 = { lead: 500, type: 32, typeMin: 450, typeMax: 1600, send: 300, enter: 260, think: 700, call: 450, word: 55, wordIn: 140, gap: 300, tap: 140, tapSend: 240, user: 450, read: 1400, end: 4e3 };
     function ease(x) {
       const cx = 0.48, bx = 3 * (0.3 - 0.16) - cx, ax = 1 - cx - bx, cy = 3, by = -3, ay = 1;
       let t = x;
@@ -570,7 +571,7 @@
     const c01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
     const nWords = (s) => chatPlain(s).split(/\s+/).filter(Boolean).length;
     function timeline(turns, pace, composer) {
-      const p = { ...PACE, ...pace };
+      const p = { ...PACE2, ...pace };
       const sp = p.speed > 0 ? p.speed : 1;
       const d = (x) => x / sp;
       let t = d(p.lead), last = 0;
@@ -828,9 +829,9 @@
     }
     const SessionMoves = ({ s }) => /* @__PURE__ */ React2.createElement("section", { className: "gs-moves" }, /* @__PURE__ */ React2.createElement(Disclosure, { title: "Every move (" + s.lines.length + ")" }, /* @__PURE__ */ React2.createElement(MoveList, { label: "Every move" }, s.lines.map((l, i) => /* @__PURE__ */ React2.createElement(MoveRow, { key: i, label: l[0], parts: l.slice(1) })))));
     const SheetFold = ({ open, children }) => {
-      const kept = React2.useRef(null);
-      if (open) kept.current = children;
-      return /* @__PURE__ */ React2.createElement("div", { className: "esx-fold" + (open ? " is-open" : "") }, /* @__PURE__ */ React2.createElement("div", null, open ? children : kept.current));
+      const kept2 = React2.useRef(null);
+      if (open) kept2.current = children;
+      return /* @__PURE__ */ React2.createElement("div", { className: "esx-fold" + (open ? " is-open" : "") }, /* @__PURE__ */ React2.createElement("div", null, open ? children : kept2.current));
     };
     const CountFigure = ({ n, of, cap }) => /* @__PURE__ */ React2.createElement("div", { className: "slv-big", role: "img", "aria-label": n + " of " + of + (cap ? " " + cap : "") }, /* @__PURE__ */ React2.createElement("b", { "aria-hidden": "true" }, n), /* @__PURE__ */ React2.createElement("small", { "aria-hidden": "true" }, "/", of, cap ? " " + cap : ""));
     const accLow2 = (x) => x.charAt(0).toLowerCase() + x.slice(1);
@@ -907,10 +908,10 @@
       }
       return d;
     };
-    const accRing = (L, T, R, B, r) => {
-      const cx = (L + R) / 2;
+    const accRing = (L, T, R2, B, r) => {
+      const cx = (L + R2) / 2;
       const cy = (T + B) / 2;
-      const rx = (R - L) / 2;
+      const rx = (R2 - L) / 2;
       const ry = (B - T) / 2;
       const tilt = (r() - 0.5) * 0.06;
       const a0 = -2 + (r() - 0.5) * 0.4;
@@ -948,11 +949,11 @@
         const rs = accRects(el);
         if (!rs.length) return;
         const L = Math.min(...rs.map((q) => q.left)) - H.left;
-        const R = Math.max(...rs.map((q) => q.right)) - H.left;
+        const R2 = Math.max(...rs.map((q) => q.right)) - H.left;
         const T = Math.min(...rs.map((q) => q.top)) - H.top;
         const B = Math.max(...rs.map((q) => q.bottom)) - H.top;
         const C = el.closest(".acc-col").getBoundingClientRect();
-        if (k !== "miss") out += '<path class="' + (k === "right" ? "g" : "a") + '" d="' + accRing(Math.max(L - 7, C.left - H.left - 5), T - 4, Math.min(R + 7, C.right - H.left + 5), B + 3, r) + '"/>';
+        if (k !== "miss") out += '<path class="' + (k === "right" ? "g" : "a") + '" d="' + accRing(Math.max(L - 7, C.left - H.left - 5), T - 4, Math.min(R2 + 7, C.right - H.left + 5), B + 3, r) + '"/>';
         else rs.forEach((q) => {
           out += '<path class="g" d="' + accLine(q.left - H.left - 1, q.right - H.left + 1, q.bottom - H.top + 1, r) + '"/>';
         });
@@ -1059,9 +1060,9 @@
     const chnRead = (s) => {
       const P = s.play;
       const last = P.w.length - 1;
-      const w = P.w.map((word, i) => {
+      const w = P.w.map((word2, i) => {
         const end = i === 0 || i === last;
-        return { i, word, state: end ? "end" : "hidden", shown: end ? word.length : 1 };
+        return { i, word: word2, state: end ? "end" : "hidden", shown: end ? word2.length : 1 };
       });
       const g = P.p.map(([guess, k, near], j) => {
         const x = w[k];
@@ -1563,9 +1564,9 @@
       const t = parts.join(" · ");
       const m = /(?:d20s (\d+) and (\d+), kept (\d+)|d20 (\d+)) ([+-]) (\d+) = (-?\d+) vs (\d+)/.exec(t);
       if (!m) return null;
-      const kept = +(m[3] || m[4]);
+      const kept2 = +(m[3] || m[4]);
       const two = m[1] != null;
-      const other = two ? +m[1] === kept ? +m[2] : +m[1] : null;
+      const other = two ? +m[1] === kept2 ? +m[2] : +m[1] : null;
       const mod = (m[5] === "-" ? -1 : 1) * +m[6];
       const crit = /Natural 20/.test(t);
       const fumble = /Natural 1\b/.test(t);
@@ -1574,7 +1575,7 @@
       const hp = /HP\s+(\d+)\/(\d+)/.exec(t);
       const bonus = dlParts(mod, l[0], d);
       const dmg = d && d.dmg ? { ...d.dmg, total: dlSumOf(d.dmg.v, d.dmg.parts) } : null;
-      return { stat: l[0], fight, kept, other, mod, parts: bonus, dmg, skill: d && d.skill, total: +m[7], dc: +m[8], gap: +m[7] - +m[8], tier, crit, fumble, two, hp: hp ? +hp[1] : null, foe: (() => {
+      return { stat: l[0], fight, kept: kept2, other, mod, parts: bonus, dmg, skill: d && d.skill, total: +m[7], dc: +m[8], gap: +m[7] - +m[8], tier, crit, fumble, two, hp: hp ? +hp[1] : null, foe: (() => {
         const f = dlStruck(parts);
         return f && { ...f, ...d && d.foe };
       })(), light: d && d.light, action: DL_GRADE.test(parts[0]) || DL_GRADED.test(parts[0]) ? "" : /^Heavy attack/.test(parts[0]) ? "Heavy attack" : parts[0], move: (/^Heavy attack: (.+)$/.exec(parts[0]) || [])[1] || "" };
@@ -1907,9 +1908,9 @@
       React2.useLayoutEffect(() => {
         const el = ref.current;
         if (!el) return void 0;
-        const read = () => setValue(measure(el));
-        read();
-        const ro = new ResizeObserver(read);
+        const read2 = () => setValue(measure(el));
+        read2();
+        const ro = new ResizeObserver(read2);
         ro.observe(el);
         return () => ro.disconnect();
       }, [ref, measure]);
@@ -2191,8 +2192,8 @@
       foeMax: { "snaggle's den": 27, "the shrine cavern": 44 },
       shareLines: ["The Goblin Warren", "Bryn the Fighter · ✅ Elsie rescued · " + DL_SAMPLE_REC.rolls + " rolls", dlShareRow2(DL_SAMPLE_REC)]
     };
-    const wdScore = (word, answer) => {
-      const w = word.split("");
+    const wdScore = (word2, answer) => {
+      const w = word2.split("");
       const a = answer.split("");
       const marks = w.map(() => "miss");
       const left = {};
@@ -2485,11 +2486,11 @@
     const WhereLog = ({ p }) => /* @__PURE__ */ React2.createElement("div", { className: "wh-log" }, /* @__PURE__ */ React2.createElement("div", { className: "wh-line is-head" }, /* @__PURE__ */ React2.createElement("span", null, "Guess"), /* @__PURE__ */ React2.createElement("span", null, "Country"), /* @__PURE__ */ React2.createElement("span", null, "Distance")), p.g.map((g) => /* @__PURE__ */ React2.createElement("div", { key: g.n, className: "wh-line is-" + g.band }, /* @__PURE__ */ React2.createElement("span", { className: "wh-n" }, g.n), /* @__PURE__ */ React2.createElement("b", null, g.c), /* @__PURE__ */ React2.createElement("span", { className: "wh-km" }, g.dist))));
     const WhereGlobe = ({ p }) => {
       const c = 60;
-      const R = 52;
+      const R2 = 52;
       const lon = [-90, -60, -30, 0, 30, 60, 90].map((d) => d * Math.PI / 180);
-      const down = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l < 0 ? 0 : 1) + " " + c + " " + (c + R);
-      const up = (l) => "A " + Math.abs(R * Math.sin(l)) + " " + R + " 0 0 " + (l > 0 ? 0 : 1) + " " + c + " " + (c - R);
-      return /* @__PURE__ */ React2.createElement("div", { className: "wh-globe" + (p.g.length ? "" : " is-none"), role: "img", "aria-label": p.g.length + " of six guesses" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5].map((i) => /* @__PURE__ */ React2.createElement("path", { key: i, className: i < p.g.length ? "is-" + p.g[i].band : "is-spare", d: "M " + c + " " + (c - R) + " " + down(lon[i]) + " " + up(lon[i + 1]) + " Z" })), /* @__PURE__ */ React2.createElement("line", { x1: c - R, y1: c, x2: c + R, y2: c, className: "wh-g-eq" }), /* @__PURE__ */ React2.createElement("circle", { cx: c, cy: c, r: R, className: "wh-g-rim" })), /* @__PURE__ */ React2.createElement("span", { className: "wh-say" }, p.g.length, " of 6"));
+      const down = (l) => "A " + Math.abs(R2 * Math.sin(l)) + " " + R2 + " 0 0 " + (l < 0 ? 0 : 1) + " " + c + " " + (c + R2);
+      const up = (l) => "A " + Math.abs(R2 * Math.sin(l)) + " " + R2 + " 0 0 " + (l > 0 ? 0 : 1) + " " + c + " " + (c - R2);
+      return /* @__PURE__ */ React2.createElement("div", { className: "wh-globe" + (p.g.length ? "" : " is-none"), role: "img", "aria-label": p.g.length + " of six guesses" }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 120 120", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5].map((i) => /* @__PURE__ */ React2.createElement("path", { key: i, className: i < p.g.length ? "is-" + p.g[i].band : "is-spare", d: "M " + c + " " + (c - R2) + " " + down(lon[i]) + " " + up(lon[i + 1]) + " Z" })), /* @__PURE__ */ React2.createElement("line", { x1: c - R2, y1: c, x2: c + R2, y2: c, className: "wh-g-eq" }), /* @__PURE__ */ React2.createElement("circle", { cx: c, cy: c, r: R2, className: "wh-g-rim" })), /* @__PURE__ */ React2.createElement("span", { className: "wh-say" }, p.g.length, " of 6"));
     };
     const WhereChart = ({ p }) => {
       const h = p.hint;
@@ -2531,22 +2532,22 @@
         ["Guess 3", "Hungary", "Found it"]
       ]
     };
-    const GROUNDS = ["#1D1B3A", "#421A28", "#163328"];
-    const INKS = ["#E5A63B", "#328A88", "#D66847", "#A390B2", "#4CC38A"];
-    const PAPER = "#F2EBE0";
-    const TODO_STROKE = "#918B80";
-    const circle = (cx, cy, r) => "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0Z";
-    const rect = (x, y, w, h) => "M" + x + " " + y + "h" + w + "v" + h + "h" + -w + "Z";
-    const SHAPES = [
-      (ink) => [{ d: rect(10, 10, 20, 20), ink }, { d: circle(34, 34, 7), ink: PAPER }],
+    const GROUNDS2 = ["#1D1B3A", "#421A28", "#163328"];
+    const INKS2 = ["#E5A63B", "#328A88", "#D66847", "#A390B2", "#4CC38A"];
+    const PAPER2 = "#F2EBE0";
+    const TODO_STROKE2 = "#918B80";
+    const circle2 = (cx, cy, r) => "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0Z";
+    const rect2 = (x, y, w, h) => "M" + x + " " + y + "h" + w + "v" + h + "h" + -w + "Z";
+    const SHAPES2 = [
+      (ink) => [{ d: rect2(10, 10, 20, 20), ink }, { d: circle2(34, 34, 7), ink: PAPER2 }],
       (ink) => [{ d: "M8 40L24 10L40 40Z", ink }],
-      (ink) => [{ d: circle(24, 24, 13), ink }, { d: rect(8, 38, 32, 4), ink: PAPER }],
-      (ink) => [5, 15, 25, 35].map((x) => ({ d: rect(x, 14, 6, 20), ink }))
+      (ink) => [{ d: circle2(24, 24, 13), ink }, { d: rect2(8, 38, 32, 4), ink: PAPER2 }],
+      (ink) => [5, 15, 25, 35].map((x) => ({ d: rect2(x, 14, 6, 20), ink }))
     ];
     const DAY_MONTH$1 = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
-    function AchievementBadge({ index = 0, earned = false, size = 40, className = "" }) {
-      const shapes = SHAPES[index % SHAPES.length](INKS[index % INKS.length]);
-      return /* @__PURE__ */ React2.createElement("span", { className: ("mcp-ach-badge" + (earned ? "" : " is-todo") + " " + className).trim(), style: { width: size, height: size } }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 48 48", "aria-hidden": "true", focusable: "false" }, earned && /* @__PURE__ */ React2.createElement("rect", { width: "48", height: "48", fill: GROUNDS[index % GROUNDS.length] }), shapes.map((s, i) => /* @__PURE__ */ React2.createElement("path", { key: i, d: s.d, fill: earned ? s.ink : "none", stroke: earned ? void 0 : TODO_STROKE, strokeWidth: earned ? void 0 : 1.5 }))));
+    function AchievementBadge2({ index = 0, earned = false, size = 40, className = "" }) {
+      const shapes = SHAPES2[index % SHAPES2.length](INKS2[index % INKS2.length]);
+      return /* @__PURE__ */ React2.createElement("span", { className: ("mcp-ach-badge" + (earned ? "" : " is-todo") + " " + className).trim(), style: { width: size, height: size } }, /* @__PURE__ */ React2.createElement("svg", { viewBox: "0 0 48 48", "aria-hidden": "true", focusable: "false" }, earned && /* @__PURE__ */ React2.createElement("rect", { width: "48", height: "48", fill: GROUNDS2[index % GROUNDS2.length] }), shapes.map((s, i) => /* @__PURE__ */ React2.createElement("path", { key: i, d: s.d, fill: earned ? s.ink : "none", stroke: earned ? void 0 : TODO_STROKE2, strokeWidth: earned ? void 0 : 1.5 }))));
     }
     function achievementStatus({ earnedAt = null, progress = null, target = null }) {
       if (earnedAt != null) return "Earned " + DAY_MONTH$1.format(new Date(earnedAt));
@@ -2555,7 +2556,7 @@
     }
     function Achievement({ name, line, index = 0, earnedAt = null, progress = null, target = null, className = "" }) {
       const earned = earnedAt != null;
-      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-ach " + className).trim() }, /* @__PURE__ */ React2.createElement(AchievementBadge, { index, earned }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-text" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-name" }, name), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-line" }, line), !earned && /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-status" }, achievementStatus({ earnedAt, progress, target }))));
+      return /* @__PURE__ */ React2.createElement("div", { className: ("mcp-ach " + className).trim() }, /* @__PURE__ */ React2.createElement(AchievementBadge2, { index, earned }), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-text" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-name" }, name), /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-line" }, line), !earned && /* @__PURE__ */ React2.createElement("span", { className: "mcp-ach-status" }, achievementStatus({ earnedAt, progress, target }))));
     }
     function Card({ title, action, children, className = "", style, href, onClick, label, chevron = true }) {
       const { pressed, handlers } = usePress();
@@ -2580,16 +2581,16 @@
       React2.useLayoutEffect(() => {
         const el = ref.current;
         if (!el) return void 0;
-        const read = () => {
+        const read2 = () => {
           const over2 = el.scrollWidth > el.clientWidth + 1, start = el.scrollLeft <= 1, end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
           setAt((a) => a.over === over2 && a.start === start && a.end === end ? a : { over: over2, start, end });
         };
-        read();
-        el.addEventListener("scroll", read, { passive: true });
-        const ro = window.ResizeObserver ? new ResizeObserver(read) : null;
+        read2();
+        el.addEventListener("scroll", read2, { passive: true });
+        const ro = window.ResizeObserver ? new ResizeObserver(read2) : null;
         if (ro) ro.observe(el);
         return () => {
-          el.removeEventListener("scroll", read);
+          el.removeEventListener("scroll", read2);
           if (ro) ro.disconnect();
         };
       }, []);
@@ -2781,20 +2782,20 @@
       return m ? +m[3] + " " + MON[+m[2] - 1] : String(s || "").toUpperCase();
     };
     const count = (n, one, many) => n + " " + (n === 1 ? one : many);
-    function needsPassCopy({ game, word, words, record, total }) {
-      const many = words || (word ? word + "s" : "");
-      const cadence = word ? "Play every " + word + " as it comes out." : "Play the whole game.";
+    function needsPassCopy({ game, word: word2, words, record, total }) {
+      const many = words || (word2 ? word2 + "s" : "");
+      const cadence = word2 ? "Play every " + word2 + " as it comes out." : "Play the whole game.";
       if (!record) {
         return { label: null, heading: game + " comes only with the Pass.", foot: null, rightLabel: "WHAT YOU GET", lines: [cadence, total ? "Earn " + count(total, "achievement", "achievements") + "." : null].filter(Boolean), action: "Get the Pass" };
       }
-      const label = !word ? "LAST PLAYED · " + fmt(record.last) : "YOUR LAST " + word.toUpperCase() + " · " + (record.chapter != null ? record.chapter : fmt(record.last));
-      const played = word && record.played ? "played " + count(record.played, word, many) : null;
+      const label = !word2 ? "LAST PLAYED · " + fmt(record.last) : "YOUR LAST " + word2.toUpperCase() + " · " + (record.chapter != null ? record.chapter : fmt(record.last));
+      const played = word2 && record.played ? "played " + count(record.played, word2, many) : null;
       const earned = record.earned ? "earned " + count(record.earned, "achievement", "achievements") : null;
       const foot = played || earned ? "You " + [played, earned].filter(Boolean).join(" and ") + "." : null;
       return { label, heading: "You stopped here. Everything you earned is still yours.", foot, rightLabel: "WHAT COMES BACK", lines: [cadence, "Pick up where you stopped."], action: "Get the Pass again" };
     }
-    function NeedsPass({ game, word, words, record, total = 0, onGet, className = "", style }) {
-      const c = needsPassCopy({ game, word, words, record, total });
+    function NeedsPass({ game, word: word2, words, record, total = 0, onGet, className = "", style }) {
+      const c = needsPassCopy({ game, word: word2, words, record, total });
       return /* @__PURE__ */ React2.createElement("section", { className: ("mcp-npass " + className).trim(), style, "aria-label": c.heading }, /* @__PURE__ */ React2.createElement("div", { className: "mcp-npass-half" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-npass-label", "aria-hidden": c.label ? void 0 : true }, c.label || " "), /* @__PURE__ */ React2.createElement("h3", { className: "mcp-t-sec" }, c.heading), /* @__PURE__ */ React2.createElement("div", { className: "mcp-npass-foot" }, c.foot && /* @__PURE__ */ React2.createElement("p", { className: "mcp-npass-note" }, c.foot))), /* @__PURE__ */ React2.createElement("div", { className: "mcp-npass-half" }, /* @__PURE__ */ React2.createElement("span", { className: "mcp-npass-label" }, c.rightLabel), c.lines.map((l, i) => /* @__PURE__ */ React2.createElement("p", { key: i, className: "mcp-npass-line" }, l)), /* @__PURE__ */ React2.createElement("div", { className: "mcp-npass-foot" }, /* @__PURE__ */ React2.createElement(Button, { variant: "secondary", onClick: onGet }, c.action))));
     }
     const reveal = (el) => {
@@ -2826,11 +2827,11 @@
         const btn = r.querySelector('[aria-pressed="true"][aria-controls="' + panelId + '"]');
         if (!btn) return void 0;
         const tile = btn.closest("[data-np-tile]") || btn, track = tile.parentElement;
-        const place = (glide) => {
+        const place = (glide2) => {
           const pointed = target === "aside" ? r.querySelector("[data-np-aside]") : tile;
           if (!pointed) return;
           const pr = n.parentElement.getBoundingClientRect(), tr = pointed.getBoundingClientRect();
-          n.style.transition = glide ? "" : "none";
+          n.style.transition = glide2 ? "" : "none";
           if (pointer === "side") {
             n.style.left = "";
             n.style.visibility = "";
@@ -2937,9 +2938,9 @@
     const DAY_MONTH = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
     const NARROW_CELLS = 6;
     const MARK_READ = { "not-played": "not played", played: "failed", won: "completed" };
-    const plural = (n, word) => n === 1 ? word : word + "s";
-    const dayMonth = (iso) => DAY_MONTH.format(new Date(iso));
-    const shortMonth = (iso) => dayMonth(iso).split(" ")[1].slice(0, 3);
+    const plural = (n, word2) => n === 1 ? word2 : word2 + "s";
+    const dayMonth = (iso2) => DAY_MONTH.format(new Date(iso2));
+    const shortMonth = (iso2) => dayMonth(iso2).split(" ")[1].slice(0, 3);
     function cellsOf(recent) {
       const cut = recent.length - NARROW_CELLS;
       const won = (i) => {
@@ -3063,7 +3064,7 @@
     ns.WhereGlobe = WhereGlobe;
     ns.WhereChart = WhereChart;
     ns.WhereSession = WhereSession;
-    ns.AchievementBadge = AchievementBadge;
+    ns.AchievementBadge = AchievementBadge2;
     ns.Achievement = Achievement;
     ns.Card = Card;
     ns.Heading = Heading;
@@ -3136,14 +3137,14 @@
   const kitScrollLocks = /* @__PURE__ */ new Map();
   const kitLockScroll = () => {
     const scroller = document.querySelector(".kit-phone-screen") || document.scrollingElement || document.documentElement;
-    const held = kitScrollLocks.get(scroller) || { count: 0, prevOverflow: scroller.style.overflow };
-    held.count += 1;
-    kitScrollLocks.set(scroller, held);
+    const held2 = kitScrollLocks.get(scroller) || { count: 0, prevOverflow: scroller.style.overflow };
+    held2.count += 1;
+    kitScrollLocks.set(scroller, held2);
     scroller.style.overflow = "hidden";
     return () => {
-      held.count -= 1;
-      if (held.count > 0) return;
-      scroller.style.overflow = held.prevOverflow;
+      held2.count -= 1;
+      if (held2.count > 0) return;
+      scroller.style.overflow = held2.prevOverflow;
       kitScrollLocks.delete(scroller);
     };
   };
@@ -3154,6 +3155,7 @@
   const GS = {
     today: "Tuesday 6 October",
     link: "https://play.afterpixels.com",
+    email: "you@example.com",
     tax: "Prices include tax",
     // no full stop where it stands alone (the user, 2026-11-18); Plans adds one because it runs into the purchase sentence.
     taxShort: "includes tax",
@@ -3226,8 +3228,8 @@
   const GS_BARROW_CREDIT = "Rules material from the System Reference Document 5.2.1 by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd, licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode).";
   const GS_ORD = ["first", "second", "third", "fourth", "fifth", "sixth"];
   const gsJoin = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
-  const gsGuessParts = (word, answer) => {
-    const w = word.split("");
+  const gsGuessParts = (word2, answer) => {
+    const w = word2.split("");
     const a = answer.split("");
     const marks = w.map(() => "miss");
     const left = {};
@@ -3877,7 +3879,7 @@
   const useGsBusy = (ms = GS_WORK_MS) => {
     const [busy, setBusy] = React$1.useState(false);
     const live = React$1.useRef(true);
-    const held = React$1.useRef(false);
+    const held2 = React$1.useRef(false);
     const t = React$1.useRef(null);
     React$1.useEffect(() => {
       live.current = true;
@@ -3887,11 +3889,11 @@
       };
     }, []);
     const run = (fn) => {
-      if (held.current) return;
-      held.current = true;
+      if (held2.current) return;
+      held2.current = true;
       setBusy(true);
       t.current = setTimeout(() => {
-        held.current = false;
+        held2.current = false;
         if (!live.current) return;
         setBusy(false);
         fn();
@@ -3899,7 +3901,7 @@
     };
     const cancel = () => {
       clearTimeout(t.current);
-      held.current = false;
+      held2.current = false;
       setBusy(false);
     };
     return [busy, run, cancel];
@@ -4528,7 +4530,7 @@
     const stamp = (id) => {
       if (!(id in at)) at[id] = ++n;
     };
-    let held = false;
+    let held2 = false;
     let used = false;
     let reveal = false;
     const objOf = (k) => objs.find((o) => o.key === k) || (k === ESX_OAK.key ? ESX_OAK : null) || extra.find((o) => o.key === k);
@@ -4541,7 +4543,7 @@
     GS_SESSIONS[sid].lines.forEach(([label, what = "", res = "", more]) => {
       let m;
       if (label === "Item") {
-        held = true;
+        held2 = true;
         stamp("key");
         return;
       }
@@ -4576,7 +4578,7 @@
         stamp(esxKeyOf(name));
       }
       if (esxKeyOf(name) === "workbench drawer" && res === GS_ES1.drawer) {
-        held = true;
+        held2 = true;
         stamp("key");
         rewrite("open");
       }
@@ -4589,7 +4591,7 @@
       }
     });
     const shown = [...objs, ...extra, ...reveal || seen.has(ESX_OAK.id) ? [ESX_OAK] : []].map((o) => ({ id: o.id, kind: "thing", name: o.name, seen: seen.has(o.id), text: text[o.id] || o.text, at: at[o.id] }));
-    return { room, shown, held, used, notes: notes.map((x) => ({ ...x, at: at[x.id] })), keyAt: at.key };
+    return { room, shown, held: held2, used, notes: notes.map((x) => ({ ...x, at: at[x.id] })), keyAt: at.key };
   };
   const esxGroups = (sid) => {
     const r = esxRead(sid);
@@ -4633,9 +4635,9 @@
   const EsxStill = ({ it }) => /* @__PURE__ */ React$1.createElement("div", { className: "esx-still esx-chip " + (it.kind === "thing" ? "is-unread" : "is-used"), "aria-label": it.name + ", " + (it.kind === "thing" ? "not looked at" : it.use.toLowerCase()) }, /* @__PURE__ */ React$1.createElement(EsxMark, { it }), /* @__PURE__ */ React$1.createElement("span", { className: "esx-rn" }, esxShortName(it)));
   const EsxChip = ({ it, sel, pick }) => esxOpens(it) ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "esx-chip", "aria-expanded": sel === it.id, onClick: () => pick(it.id) }, /* @__PURE__ */ React$1.createElement(EsxMark, { it }), /* @__PURE__ */ React$1.createElement("b", null, esxShortName(it))) : /* @__PURE__ */ React$1.createElement(EsxStill, { it });
   const EsxReader = ({ it }) => {
-    const read = React$1.useRef(null);
-    useEsxReveal(read, it && it.id);
-    return /* @__PURE__ */ React$1.createElement("div", { ref: read }, /* @__PURE__ */ React$1.createElement(DS.SheetFold, { open: !!it }, it && /* @__PURE__ */ React$1.createElement(EsxRead, { it })));
+    const read2 = React$1.useRef(null);
+    useEsxReveal(read2, it && it.id);
+    return /* @__PURE__ */ React$1.createElement("div", { ref: read2 }, /* @__PURE__ */ React$1.createElement(DS.SheetFold, { open: !!it }, it && /* @__PURE__ */ React$1.createElement(EsxRead, { it })));
   };
   const EsxChips = ({ grp, sel, pick }) => /* @__PURE__ */ React$1.createElement("div", { key: grp.key, className: "esx-chips esx-in", role: "group", "aria-label": grp.head }, grp.items.map((it) => /* @__PURE__ */ React$1.createElement(EsxChip, { key: it.id, it, sel, pick })));
   const esxLastLine = (sid) => GS_SESSIONS[sid].lines.filter(([label]) => /^(Move \d+|Hint|Item)$/.test(label)).pop();
@@ -4805,10 +4807,10 @@
     const W = useEsWidth(ref);
     const [hov, setHov] = React$1.useState(null);
     const hp = (k) => ({ onMouseEnter: () => setHov(k), onMouseLeave: () => setHov((h) => h === k ? null : h), onFocus: () => setHov(k), onBlur: () => setHov((h) => h === k ? null : h) });
-    const [BAR, OH, DW, NUM, ROW] = card ? [20, 6, 12, 20, 24] : [28, 8, 14, 24, 32];
+    const [BAR, OH, DW, NUM2, ROW] = card ? [20, 6, 12, 20, 24] : [28, 8, 14, 24, 32];
     const TOP = 20;
-    const R = 10;
-    const inner = W - R;
+    const R2 = 10;
+    const inner = W - R2;
     const parText = "Par " + m.par + " min";
     const parW = esMeasure(parText, "400 13px " + ES_FONT);
     const outText = "Out " + m.min + " min";
@@ -4840,7 +4842,7 @@
     }
     const labs = m.locks.map((lk, i) => {
       const out = lk.exit && !m.live;
-      const w = out ? outW : NUM;
+      const w = out ? outW : NUM2;
       return { lk, xx: dx[i], w, l: Math.max(0, Math.min(dx[i] - w / 2, W - w)), out };
     });
     const ls = labs.slice().sort((a, b) => a.l - b.l);
@@ -4875,12 +4877,12 @@
           type: "button",
           className: "es-lab" + (b.out ? " is-out" : "") + (sel === b.lk.key ? " is-sel" : "") + (hov === b.lk.key ? " is-hov" : ""),
           ...hp(b.lk.key),
-          style: { left: b.l, top, width: b.w, height: NUM },
+          style: { left: b.l, top, width: b.w, height: NUM2 },
           "aria-hidden": "true",
           tabIndex: -1,
           onClick: () => onSel(b.lk.key)
         },
-        b.out ? outText : /* @__PURE__ */ React$1.createElement(EsNum, { n: b.lk.index, size: NUM })
+        b.out ? outText : /* @__PURE__ */ React$1.createElement(EsNum, { n: b.lk.index, size: NUM2 })
       ));
     })));
   };
@@ -4987,17 +4989,17 @@
     React$1.useLayoutEffect(() => {
       const el = ref.current;
       if (!el) return void 0;
-      const read = () => {
+      const read2 = () => {
         const col = (el.clientWidth - DL_KEY_GAP * (n - 1)) / n;
         const cs = getComputedStyle(el.querySelector(".dl-now-name"));
         const ctx = document.createElement("canvas").getContext("2d");
         ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
         setTwo(!names.every((x) => x.every((t) => ctx.measureText(t).width <= col)));
       };
-      read();
-      const ro = new ResizeObserver(read);
+      read2();
+      const ro = new ResizeObserver(read2);
       ro.observe(el);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(read);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(read2);
       return () => ro.disconnect();
     }, [sig, n]);
     return /* @__PURE__ */ React$1.createElement("div", { ref, className: "dl-now-keys" + (two ? " is-two" : ""), style: { "--k": n, "--col": DL_KEY_COL + "px", "--kgap": DL_KEY_GAP + "px" } }, keys.map((r, i) => /* @__PURE__ */ React$1.createElement("span", { key: r.t, className: "dl-now-key" }, /* @__PURE__ */ React$1.createElement(DL.Die, { r, size: 44, even: true }), /* @__PURE__ */ React$1.createElement("span", { className: "dl-now-name" }, names[i].map((k) => /* @__PURE__ */ React$1.createElement("span", { key: k, className: "dl-now-k" }, k.split(" ").map((w, j) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: j }, j > 0 && " ", /* @__PURE__ */ React$1.createElement("span", null, w)))))))));
@@ -5217,7 +5219,7 @@
   }
   const cnRead = (P, live) => {
     const end = P.w.length - 1;
-    const w = P.w.map((word, i) => ({ i, word, state: i === 0 || i === end ? "end" : "hidden", shown: i === 0 || i === end ? word.length : 1 }));
+    const w = P.w.map((word2, i) => ({ i, word: word2, state: i === 0 || i === end ? "end" : "hidden", shown: i === 0 || i === end ? word2.length : 1 }));
     let last = null;
     const g = P.p.map(([guess, k], j) => {
       const x = w[k];
@@ -5427,7 +5429,7 @@
     const gs = useGs();
     const g = GS_GAMES[id];
     const items = ach || [];
-    let word = g.ed[0];
+    let word2 = g.ed[0];
     let words = g.ed[1];
     let record = null;
     if (had) {
@@ -5440,11 +5442,11 @@
         record = { chapter: ch, played: eds.size, earned };
       } else record = { last: plays[0] ? cprIso(plays[0].at) : "", played: eds.size, earned };
       if (!eds.size) {
-        word = void 0;
+        word2 = void 0;
         words = void 0;
       }
     }
-    return /* @__PURE__ */ React$1.createElement(DS.NeedsPass, { game: GS_NAME[id] || g.name, word, words, record, total: items.length, onGet: () => gs.go("pass"), style: id === "barrow" || id === "casebook" ? { gridColumn: "1 / -1" } : void 0 });
+    return /* @__PURE__ */ React$1.createElement(DS.NeedsPass, { game: GS_NAME[id] || g.name, word: word2, words, record, total: items.length, onGet: () => gs.go("pass"), style: id === "barrow" || id === "casebook" ? { gridColumn: "1 / -1" } : void 0 });
   };
   const cprNowCard = (gs, id, ach) => {
     const f = cprLapsedOf(id);
@@ -7733,13 +7735,13 @@
     React$1.useLayoutEffect(() => {
       const el = box.current;
       if (!el) return void 0;
-      const read = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
-      read();
-      el.addEventListener("scroll", read, { passive: true });
-      const ro = window.ResizeObserver ? new ResizeObserver(read) : null;
+      const read2 = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
+      read2();
+      el.addEventListener("scroll", read2, { passive: true });
+      const ro = window.ResizeObserver ? new ResizeObserver(read2) : null;
       if (ro) ro.observe(el);
       return () => {
-        el.removeEventListener("scroll", read);
+        el.removeEventListener("scroll", read2);
         if (ro) ro.disconnect();
       };
     }, [text]);
@@ -7815,7 +7817,7 @@
     return t === "FREE" ? /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "free" }, "Free") : /* @__PURE__ */ React$1.createElement(DS.Tag, { kind: "open", go: false }, t === "FIRST" ? "First " + g.ed[0] + " free" : "Pass");
   };
   const gsTyped = (say) => /* @__PURE__ */ React$1.createElement(GsCopyBubble, { wrap: true, edge: true }, say);
-  const GsStartChat = ({ title, say, turns, caption, plain }) => /* @__PURE__ */ React$1.createElement("figure", { className: "mcp-chatfig hw-chatfig" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, title), /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { start: "top", turns: [{ from: "user", text: plain ? say : gsTyped(say) }, ...turns], label: title + " " + say }), /* @__PURE__ */ React$1.createElement("figcaption", null, caption));
+  const GsStartChat = ({ title, say, turns, caption, plain: plain2 }) => /* @__PURE__ */ React$1.createElement("figure", { className: "mcp-chatfig hw-chatfig" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, title), /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { start: "top", turns: [{ from: "user", text: plain2 ? say : gsTyped(say) }, ...turns], label: title + " " + say }), /* @__PURE__ */ React$1.createElement("figcaption", null, caption));
   const GsStart = () => {
     const gs = useGs();
     const d = GS_START_DELVE;
@@ -8473,10 +8475,10 @@
     return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, c.p1.replace(/ with your account\. $/, " free. ").replace(/(he) start of select games/i, "$1 first edition of select games"), c.p1 ? "Everything else" : "Everything", " comes with ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("pass") }, "the Pass"), ".");
   };
   const cprMix = (ids) => {
-    const ground = (k) => (GS_ART[GS_GAMES[k].art] || {}).ground;
+    const ground2 = (k) => (GS_ART[GS_GAMES[k].art] || {}).ground;
     const out = [];
     const used = ids.map(() => false);
-    const ok = (k, i) => !(i % 4 && ground(out[i - 1]) === ground(k) || i >= 4 && ground(out[i - 4]) === ground(k));
+    const ok = (k, i) => !(i % 4 && ground2(out[i - 1]) === ground2(k) || i >= 4 && ground2(out[i - 4]) === ground2(k));
     const fill = (i) => {
       if (i === ids.length) return true;
       for (let j = 0; j < ids.length; j++) if (!used[j] && ok(ids[j], i)) {
@@ -8623,11 +8625,11 @@
       return cbPress(onChoose && !done && (() => onChoose(t, i)), { key: i, className: "mcp-cb-choice" + s, "aria-pressed": p }, /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, p && /* @__PURE__ */ React$1.createElement(Icon, { name: "check", size: 14 }), t));
     }));
   }
-  function FactRows({ items = [], plain = false, label, title, fold, className = "" }) {
+  function FactRows({ items = [], plain: plain2 = false, label, title, fold, className = "" }) {
     const folded = !!fold;
-    const rows = /* @__PURE__ */ React$1.createElement("dl", { className: ("mcp-cb mcp-cb-facts" + (plain || folded ? "" : " mcp-cb-fence") + " " + className).trim(), "aria-label": label || title }, items.map((f, i) => /* @__PURE__ */ React$1.createElement("div", { key: i }, /* @__PURE__ */ React$1.createElement("dt", null, f.label), /* @__PURE__ */ React$1.createElement("dd", null, cbRich(f.value)))));
+    const rows = /* @__PURE__ */ React$1.createElement("dl", { className: ("mcp-cb mcp-cb-facts" + (plain2 || folded ? "" : " mcp-cb-fence") + " " + className).trim(), "aria-label": label || title }, items.map((f, i) => /* @__PURE__ */ React$1.createElement("div", { key: i }, /* @__PURE__ */ React$1.createElement("dt", null, f.label), /* @__PURE__ */ React$1.createElement("dd", null, cbRich(f.value)))));
     if (!folded) return rows;
-    return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb" + (plain ? "" : " mcp-cb-fence") + " " + className).trim() }, cbFold({ title: title || label || "Details", count: items.length, closed: fold === "closed", pad: true }, React$1.cloneElement(rows, { className: "mcp-cb-facts" })));
+    return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-cb" + (plain2 ? "" : " mcp-cb-fence") + " " + className).trim() }, cbFold({ title: title || label || "Details", count: items.length, closed: fold === "closed", pad: true }, React$1.cloneElement(rows, { className: "mcp-cb-facts" })));
   }
   function ConfirmCard({ title, question, facts, note, confirm = "Confirm", cancel = "Cancel", answer, pressed, onConfirm, onCancel, className = "" }) {
     const done = answer === "confirm" || answer === "cancel";
@@ -8744,7 +8746,7 @@
     return /* @__PURE__ */ React$1.createElement("svg", { className: cls, viewBox: "-2 -2 40 44", width: size, height: Math.round(size * 44 / 40), "aria-hidden": "true" }, other != null && /* @__PURE__ */ React$1.createElement("polygon", { className: "gf", points: "18,0 36,20 18,40 0,20", transform: "translate(-3.5 -4.5)" }), /* @__PURE__ */ React$1.createElement("polygon", { className: "fx", points: "18,0 36,20 18,40 0,20" }), /* @__PURE__ */ React$1.createElement("text", { className: "nm", x: "18", y: "20.5" }, value));
   }
   const KIND = { hit: "strong", weak: "weak", miss: "miss" };
-  const WORD = { hit: "Hit", weak: "Weak hit", miss: "Miss", use: "Used" };
+  const WORD$1 = { hit: "Hit", weak: "Weak hit", miss: "Miss", use: "Used" };
   const FOE_WORD = { hit: "You’re hit", miss: "They miss" };
   const TONE = { hit: "won", weak: "warn", miss: "lost", use: "idle" };
   const FOE_TONE = { hit: "lost", miss: "won" };
@@ -8754,7 +8756,7 @@
     const foe = by === "foe";
     const use = result === "use";
     const sum = total ?? roll + mod;
-    const text = outcome || (foe ? FOE_WORD[result] : WORD[result]) || "";
+    const text = outcome || (foe ? FOE_WORD[result] : WORD$1[result]) || "";
     const say = use ? (label ? label + ": " : "") + text + "." : (label ? label + ": " : "") + (foe ? "The foe rolled " : "") + die + (foe ? " " : " rolled ") + roll + (other != null ? " and " + other + " with advantage" : "") + (mod ? (mod > 0 ? " plus " : " minus ") + Math.abs(mod) : "") + ", " + sum + (target != null ? " against " + target : "") + ". " + text + ".";
     const nat20 = die === "d20" && roll === 20;
     const nat1 = die === "d20" && roll === 1;
@@ -8823,6 +8825,7 @@
     return React$1.isValidElement(n) && n !== node ? React$1.cloneElement(n, { key }) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key }, n);
   };
   function chatRich(text) {
+    if (React$1.isValidElement(text)) return text;
     const runs = chatRuns(text);
     if (runs.every((r) => !r.b && !r.i && !r.u)) return String(text);
     return runs.map((r, k) => styled(r, r.s, k));
@@ -8910,7 +8913,7 @@
   }
   function chatShell({ body, bodyRef, up, toStart, start, title, height, width, fill, inverted, label, more, className, comp, control, extraClass }) {
     const name = label || "A game being played in a chat";
-    return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-chat" + (fill ? " is-fill" : "") + " is-top" + (inverted ? " is-inverted" : "") + (extraClass ? " " + extraClass : "") + " " + className).trim(), style: fill ? void 0 : { width: "min(100%," + width + "px)" }, role: "group", "aria-label": name }, title && /* @__PURE__ */ React$1.createElement("div", { className: "mcp-chat-head" }, title), /* @__PURE__ */ React$1.createElement("div", { ref: bodyRef, className: "mcp-chat-body" + (height === "auto" && !fill ? " is-auto" : ""), style: fill || height === "auto" ? void 0 : { height }, tabIndex: 0, role: "region", "aria-label": name + ", scrolls" }, body), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "mcp-chat-up" + (comp ? " is-down" : " is-down is-bare"), hidden: !up, onClick: toStart, "aria-label": more }, /* @__PURE__ */ React$1.createElement(Icon, { name: "down", size: 16, style: void 0 })), control, comp);
+    return /* @__PURE__ */ React$1.createElement("div", { className: ("mcp-chat" + (fill ? " is-fill" : "") + (start === "top" ? " is-top" : "") + (inverted ? " is-inverted" : "") + (extraClass ? " " + extraClass : "") + " " + className).trim(), style: fill ? void 0 : { width: "min(100%," + width + "px)" }, role: "group", "aria-label": name }, title && /* @__PURE__ */ React$1.createElement("div", { className: "mcp-chat-head" }, title), /* @__PURE__ */ React$1.createElement("div", { ref: bodyRef, className: "mcp-chat-body" + (height === "auto" && !fill ? " is-auto" : ""), style: fill || height === "auto" ? void 0 : { height }, tabIndex: 0, role: "region", "aria-label": name + ", scrolls" }, body), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "mcp-chat-up" + (start === "top" ? comp ? " is-down" : " is-down is-bare" : ""), hidden: !up, onClick: toStart, "aria-label": more }, /* @__PURE__ */ React$1.createElement(Icon, { name: "down", size: 16, style: start === "top" ? void 0 : { transform: "rotate(180deg)" } })), control, comp);
   }
   function chatReply({ action, placeholder = "Reply" }) {
     return /* @__PURE__ */ React$1.createElement("div", { className: "mcp-chat-comp has-action", role: "group", "aria-label": "Reply" }, /* @__PURE__ */ React$1.createElement("span", null, placeholder), action);
@@ -8976,12 +8979,12 @@
     React$1.useLayoutEffect(() => {
       const el = ref.current;
       if (!el) return void 0;
-      const read = () => {
+      const read2 = () => {
         const w = el.getBoundingClientRect().width;
         setSize(w < 400 ? "list" : w < 640 ? "phone" : w < 960 ? "tablet" : "desktop");
       };
-      read();
-      const ro = new ResizeObserver(read);
+      read2();
+      const ro = new ResizeObserver(read2);
       ro.observe(el);
       return () => ro.disconnect();
     }, []);
@@ -9352,7 +9355,7 @@
     const ed = gsSessEd ? gsSessEd(gs, sid) : null;
     const over = !!s.gid && gsStartsOver(s.gid);
     const canPlay = !s.gid || gs.view === "pass" || GS_GAMES[s.gid].free || !!PH_FIRST && PH_FIRST[s.gid] === (s.phEd || s.edKey);
-    const kept = !canPlay && (s.live || over && s.restarted);
+    const kept2 = !canPlay && (s.live || over && s.restarted);
     const again = over && canPlay ? /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.play(s.game, sid) }, "Play again") : null;
     const back = s.gid && /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBackTo, { gid: s.gid }));
     const list = s.lines.length > 0 ? /* @__PURE__ */ React$1.createElement(DS.SessionMoves, { s }) : null;
@@ -9361,7 +9364,7 @@
     const title = gsHeadTitle(s, ed);
     const label = gsHeadGame(s) + " · " + gsHeadDay(gsSessDate(s));
     const art = s.art;
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, back, /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(GsSessHead, { art, label, title, replay: !!s.replay, actions: kept ? /* @__PURE__ */ React$1.createElement(GsNeedsPass, { gid: s.gid, text: "This session is kept. Carrying it on comes with the Pass." }) : s.live ? /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.play(s.game, sid) }, "Play") : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, again, text && /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => setShare(true) }, "Share")) }), !Body && /* @__PURE__ */ React$1.createElement(DS.SessionResult, { s, title }), body, s.credit && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted", style: { overflowWrap: "anywhere", maxWidth: "72ch" } }, GS_BARROW_CREDIT), /* @__PURE__ */ React$1.createElement(GsSharePopup, { open: share, onClose: closeShare, lines: text, linkOnly })));
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, back, /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement(GsSessHead, { art, label, title, replay: !!s.replay, actions: kept2 ? /* @__PURE__ */ React$1.createElement(GsNeedsPass, { gid: s.gid, text: "This session is kept. Carrying it on comes with the Pass." }) : s.live ? /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.play(s.game, sid) }, "Play") : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, again, text && /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => setShare(true) }, "Share")) }), !Body && /* @__PURE__ */ React$1.createElement(DS.SessionResult, { s, title }), body, s.credit && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small gs-muted", style: { overflowWrap: "anywhere", maxWidth: "72ch" } }, GS_BARROW_CREDIT), /* @__PURE__ */ React$1.createElement(GsSharePopup, { open: share, onClose: closeShare, lines: text, linkOnly })));
   };
   const GsSessionGone = ({ gid }) => {
     const gs = useGs();
@@ -9504,14 +9507,14 @@
     const cut = weeks.length - 6;
     const streak = on === "Completed";
     const off = legend || (streak ? "Not played" : "Not completed");
-    const word = (w) => (w.frozen ? "frozen" : w.played ? on : streak && w.failed ? "Failed" : off).toLowerCase();
+    const word2 = (w) => (w.frozen ? "frozen" : w.played ? on : streak && w.failed ? "Failed" : off).toLowerCase();
     return /* @__PURE__ */ React$1.createElement("section", { className: "lb-card lb-runcard" + (pass ? " is-pass" : "") }, pass ? /* @__PURE__ */ React$1.createElement("div", { className: "lb-sechead" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, c13CapLb(unit) + " in a row")) : /* @__PURE__ */ React$1.createElement("div", { className: "lb-streakhead" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-figure" }, n), /* @__PURE__ */ React$1.createElement("span", { className: "gs-strong" }, figure || (n === 1 ? unit.replace(/s$/, "") : unit) + " in a row"), weeks.some((w) => w.frozen) && /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted gs-strong" }, "· Frozen")), /* @__PURE__ */ React$1.createElement("div", { className: "lb-runbody" }, /* @__PURE__ */ React$1.createElement(
       "div",
       {
         className: "lb-run",
         style: { gridTemplateColumns: "repeat(" + weeks.length + ", minmax(0, 1fr))" },
         role: "img",
-        "aria-label": pass ? "The last " + weeks.length + " " + unit + ", oldest first: " + weeks.filter((w) => !w.empty).map((w) => w.day + " " + w.month).join(", ") : "The last " + weeks.length + " " + unit + ", oldest first: " + weeks.map((w) => w.empty ? "before you started" : w.day + " " + w.month + " " + word(w)).join(", ")
+        "aria-label": pass ? "The last " + weeks.length + " " + unit + ", oldest first: " + weeks.filter((w) => !w.empty).map((w) => w.day + " " + w.month).join(", ") : "The last " + weeks.length + " " + unit + ", oldest first: " + weeks.map((w) => w.empty ? "before you started" : w.day + " " + w.month + " " + word2(w)).join(", ")
       },
       weeks.map((w, i) => {
         const join = i > 0 && !w.empty && (w.played || w.frozen) && (weeks[i - 1].played || weeks[i - 1].frozen && w.frozen);
@@ -9551,9 +9554,9 @@
     const gs = useGs();
     const [open, setOpen] = React$1.useState(null);
     const list = lbAchView(items, access, gs);
-    const kept = list.some((a) => a.state === "kept");
-    const of = kept ? items.length : list.length;
-    return /* @__PURE__ */ React$1.createElement("section", { className: "lb-card" }, /* @__PURE__ */ React$1.createElement("div", { className: "lb-sechead" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Achievements"), list.length > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, lbAchEarned(list) + " of " + of + " earned")), access === "first" && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "These are the achievements the first " + (ed || ["edition"])[0] + " can earn. Every " + (ed || ["edition"])[0] + " after it needs the Pass."), kept && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "You can’t earn the rest until the Pass returns."), /* @__PURE__ */ React$1.createElement("ul", { className: "lb-ach" }, list.map((a) => /* @__PURE__ */ React$1.createElement("li", { key: a.k }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "lb-achbtn", onClick: () => setOpen(a) }, /* @__PURE__ */ React$1.createElement(LbBadge, { art: badges[a.k], got: !!a.got }), /* @__PURE__ */ React$1.createElement("span", { className: "lb-achtx" }, /* @__PURE__ */ React$1.createElement("span", { className: "lb-ach-n" }, a.n), /* @__PURE__ */ React$1.createElement("span", { className: "lb-ach-sub" }, a.how), !a.got && /* @__PURE__ */ React$1.createElement("span", { className: "lb-ach-st" }, lbAchLine(a))))))), /* @__PURE__ */ React$1.createElement(DS.Popup, { open: !!open, onClose: () => setOpen(null), title: open ? open.n : "", actions: /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => setOpen(null) }, "Close") }, open && /* @__PURE__ */ React$1.createElement("div", { className: "lb-achpop" }, /* @__PURE__ */ React$1.createElement(LbBadge, { art: badges[open.k], got: !!open.got }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("p", null, open.how), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, lbAchLine(open))))));
+    const kept2 = list.some((a) => a.state === "kept");
+    const of = kept2 ? items.length : list.length;
+    return /* @__PURE__ */ React$1.createElement("section", { className: "lb-card" }, /* @__PURE__ */ React$1.createElement("div", { className: "lb-sechead" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Achievements"), list.length > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, lbAchEarned(list) + " of " + of + " earned")), access === "first" && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "These are the achievements the first " + (ed || ["edition"])[0] + " can earn. Every " + (ed || ["edition"])[0] + " after it needs the Pass."), kept2 && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "You can’t earn the rest until the Pass returns."), /* @__PURE__ */ React$1.createElement("ul", { className: "lb-ach" }, list.map((a) => /* @__PURE__ */ React$1.createElement("li", { key: a.k }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "lb-achbtn", onClick: () => setOpen(a) }, /* @__PURE__ */ React$1.createElement(LbBadge, { art: badges[a.k], got: !!a.got }), /* @__PURE__ */ React$1.createElement("span", { className: "lb-achtx" }, /* @__PURE__ */ React$1.createElement("span", { className: "lb-ach-n" }, a.n), /* @__PURE__ */ React$1.createElement("span", { className: "lb-ach-sub" }, a.how), !a.got && /* @__PURE__ */ React$1.createElement("span", { className: "lb-ach-st" }, lbAchLine(a))))))), /* @__PURE__ */ React$1.createElement(DS.Popup, { open: !!open, onClose: () => setOpen(null), title: open ? open.n : "", actions: /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => setOpen(null) }, "Close") }, open && /* @__PURE__ */ React$1.createElement("div", { className: "lb-achpop" }, /* @__PURE__ */ React$1.createElement(LbBadge, { art: badges[open.k], got: !!open.got }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("p", null, open.how), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, lbAchLine(open))))));
   };
   const lbDate = (d) => d.getDate() + " " + d.toLocaleString("en-GB", { month: "long" }) + (d.getFullYear() !== 2026 ? " " + d.getFullYear() : "");
   const lbMonth = (d) => d.toLocaleString("en-GB", { month: "long" }) + (d.getFullYear() !== 2026 ? " " + d.getFullYear() : "");
@@ -12437,7 +12440,7 @@ How it works
       return !lbNow(api, gid);
     };
     const edVal = api.view === "out" || g && cprLocked(api, gid) ? null : notStarted() ? "none" : r.week === "live" ? r.begun ? "begun" : "live" : ["average", "hard", "failed"].includes(r.ed) ? r.ed : null;
-    const needsPass = !!g && !g.free && !g.first;
+    const needsPass2 = !!g && !g.free && !g.first;
     const [forced, setForced] = React$1.useState(null);
     const edAt = (v) => [v, route.name, route.id, route.page].join("|");
     const edLabel2 = { hard: "Hard", failed: "Failed" };
@@ -12445,7 +12448,7 @@ How it works
       if (!g || !v || v === "none") return null;
       const ids = GS_ED_SIDS[gid];
       if (!ids) return { text: g.name + " has no result for an edition, so this doesn’t change it." };
-      if (api.view === "free" && needsPass) return { view: "pass", text: g.name + " needs the Pass, so the view is now Pass." };
+      if (api.view === "free" && needsPass2) return { view: "pass", text: g.name + " needs the Pass, so the view is now Pass." };
       if (edLabel2[v] && !ids[v]) return { text: g.name + " has no " + edLabel2[v] + " play, so it shows its normal play." };
       return null;
     };
@@ -12476,8 +12479,8 @@ How it works
       if (api.view === "out") api.setView("free");
       api.setSub(patch);
     });
-    const R = (label, value, onChange, options, hint) => /* @__PURE__ */ React$1.createElement(Row, { label, value, onChange, options, hint });
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Group, { title: "After Pixels", scope: "global" }, R("Your AI", api.connected ? "yes" : "no", (v) => set(() => api.setConnected(v === "yes")), o([["yes", "Connected"], ["no", "Not connected"]])), R(
+    const R2 = (label, value, onChange, options, hint) => /* @__PURE__ */ React$1.createElement(Row, { label, value, onChange, options, hint });
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Group, { title: "After Pixels", scope: "global" }, R2("Your AI", api.connected ? "yes" : "no", (v) => set(() => api.setConnected(v === "yes")), o([["yes", "Connected"], ["no", "Not connected"]])), R2(
       "Account",
       api.user && api.user.fresh ? "new" : "played",
       (v) => set(() => {
@@ -12486,61 +12489,61 @@ How it works
       }),
       o([["played", "Has played"], ["new", "New, nothing played"]]),
       "New: the Library shows every game never played and History is empty, as for an account made here."
-    )), /* @__PURE__ */ React$1.createElement(Group, { title: "Subscription", scope: "global" }, R(
+    )), /* @__PURE__ */ React$1.createElement(Group, { title: "Subscription", scope: "global" }, R2(
       "Subscription",
       sub.status || "none",
       (v) => setSub({ status: v, pending: null, ...v === "none" ? {} : { hadPass: true } }),
       o([["none", "None"], ["active", "Active"], ["failed", "Payment failed"], ["ending", "Ending"]]),
       "The demo bar at the foot of every screen agrees: Free is None, Pass is Active."
-    ), R(
+    ), R2(
       "Had the Pass before",
       sub.hadPass ? "yes" : "no",
       (v) => setSub({ hadPass: v === "yes" }),
       o([["no", "No"], ["yes", "Yes"]]),
       "Subscription None with this set to Yes is the lapsed card."
-    ), R("Plan", sub.plan || "monthly", (v) => setSub({ plan: v, pending: null }), o([["monthly", "Monthly"], ["yearly", "Yearly"]]))), /* @__PURE__ */ React$1.createElement(Group, { title: "Sign-in and account" }, R("Signed in with", api.provider || "email", (v) => set(() => api.setProvider(v)), o([["email", "Email"], ["google", "Google"], ["apple", "Apple"]])), R("Provider sheet", r.sheet || "completes", (v) => set(() => api.setReview({ sheet: v })), o([["completes", "Completes"], ["cancelled", "Cancelled"]])), R("Google and Apple sign-in", r.providerFail ? "fail" : "ok", (v) => set(() => api.setReview({ providerFail: v === "fail" })), o([["ok", "Works"], ["fail", "Fails"]])), R(
+    ), R2("Plan", sub.plan || "monthly", (v) => setSub({ plan: v, pending: null }), o([["monthly", "Monthly"], ["yearly", "Yearly"]]))), /* @__PURE__ */ React$1.createElement(Group, { title: "Sign-in and account" }, R2("Signed in with", api.provider || "email", (v) => set(() => api.setProvider(v)), o([["email", "Email"], ["google", "Google"], ["apple", "Apple"]])), R2("Provider sheet", r.sheet || "completes", (v) => set(() => api.setReview({ sheet: v })), o([["completes", "Completes"], ["cancelled", "Cancelled"]])), R2("Google and Apple sign-in", r.providerFail ? "fail" : "ok", (v) => set(() => api.setReview({ providerFail: v === "fail" })), o([["ok", "Works"], ["fail", "Fails"]])), R2(
       "Device",
       r.device === "new" ? "new" : "known",
       (v) => set(() => api.setReview({ device: v })),
       o([["known", "Known"], ["new", "New"]]),
       "Applies to email, Google and Apple sign-in."
-    ), R("Username", api.user && api.user.locked ? "recent" : "free", (v) => set(() => api.setUser({ locked: v === "recent", since: v === "recent" ? GS_DAY0.getTime() : null })), o([["free", "Free to change"], ["recent", "Changed recently"]]))), /* @__PURE__ */ React$1.createElement(Group, { title: "Editions" }, R(
+    ), R2("Username", api.user && api.user.locked ? "recent" : "free", (v) => set(() => api.setUser({ locked: v === "recent", since: v === "recent" ? GS_DAY0.getTime() : null })), o([["free", "Free to change"], ["recent", "Changed recently"]]))), /* @__PURE__ */ React$1.createElement(Group, { title: "Editions" }, R2(
       "This edition",
       edVal,
       setEd,
       o([["none", "Not played"], ["live", "In progress"], ["begun", "In progress, nothing played yet"], ["average", "Average"], ["hard", "Hard"], ["failed", "Failed"]]),
       edHint
-    ), edNote ? /* @__PURE__ */ React$1.createElement("p", { className: "kit-config-edwarn", role: "status" }, edNote) : null, R(
+    ), edNote ? /* @__PURE__ */ React$1.createElement("p", { className: "kit-config-edwarn", role: "status" }, edNote) : null, R2(
       "Delve’s free first run",
       r.later ? "later" : "own",
       (v) => set(() => api.setReview({ later: v === "later" })),
       o([["own", "In its own week"], ["later", "A later week is current"]]),
       "For a free account that has finished the first run: a later week’s Delve card, with no Play."
-    ), R(
+    ), R2(
       "Past day",
       r.pastDay || "none",
       (v) => set(() => api.setReview({ pastDay: v })),
       o([["none", "None"], ["live", "In progress"], ["late", "Finished late"]]),
       "Adds a Common day (Pass) and a Guess day from before today, each started on its day."
-    )), /* @__PURE__ */ React$1.createElement(Group, { title: "Escape" }, R(
+    )), /* @__PURE__ */ React$1.createElement(Group, { title: "Escape" }, R2(
       "This week’s room, finished",
       r.escape === "par" || r.escape === "over" ? r.escape : "under",
       (v) => set(() => api.setReview({ escape: v })),
       o([["under", "Under par"], ["par", "On par"], ["over", "Over par"]]),
       "The finished play when This edition is Average or nothing is picked."
-    )), GsBarrowConfigRow ? /* @__PURE__ */ React$1.createElement(Group, { title: "The Barrow of Hollowmere" }, /* @__PURE__ */ React$1.createElement(GsBarrowConfigRow, null)) : null, /* @__PURE__ */ React$1.createElement(Group, { title: "Pass changes" }, R(
+    )), GsBarrowConfigRow ? /* @__PURE__ */ React$1.createElement(Group, { title: "The Barrow of Hollowmere" }, /* @__PURE__ */ React$1.createElement(GsBarrowConfigRow, null)) : null, /* @__PURE__ */ React$1.createElement(Group, { title: "Pass changes" }, R2(
       "Pass changes",
       r.passFail ? "fail" : "work",
       (v) => set(() => api.setReview({ passFail: v === "fail" })),
       o([["work", "Work"], ["fail", "Fail"]]),
       "Covers cancel, resume, switch and keeping the current plan."
-    ), R(
+    ), R2(
       "Pass ended",
       sub.endedOn ? "today" : "earlier",
       (v) => setSub({ endedOn: v === "today" ? GS_DAY0.getTime() : null }),
       o([["earlier", "18 September"], ["today", "Today"]]),
       "The one date every page prints for an ended Pass (Subscription None, Had the Pass before Yes)."
-    )), /* @__PURE__ */ React$1.createElement(Group, { title: "Pricing" }, R(
+    )), /* @__PURE__ */ React$1.createElement(Group, { title: "Pricing" }, R2(
       "Currency",
       r.cur,
       (v) => set(() => api.setReview({ cur: v })),
@@ -12646,9 +12649,9 @@ How it works
     const [src] = React$1.useState(fitFrameUrl);
     React$1.useEffect(() => {
       const el = box.current;
-      const read = () => setSize({ w: el.clientWidth, h: el.clientHeight });
-      read();
-      const ro = new ResizeObserver(read);
+      const read2 = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+      read2();
+      const ro = new ResizeObserver(read2);
       ro.observe(el);
       return () => ro.disconnect();
     }, []);
@@ -12710,14 +12713,14 @@ How it works
     const onPointerDown = (e) => {
       if (e.button != null && e.button !== 0) return;
       const wrap = e.currentTarget.closest(".kit-config-wrap");
-      const rect = wrap.getBoundingClientRect();
+      const rect2 = wrap.getBoundingClientRect();
       const st = dragRef.current;
       st.dragging = true;
       st.moved = false;
-      st.dx = e.clientX - rect.left;
-      st.dy = e.clientY - rect.top;
-      st.w = rect.width;
-      st.h = rect.height;
+      st.dx = e.clientX - rect2.left;
+      st.dy = e.clientY - rect2.top;
+      st.w = rect2.width;
+      st.h = rect2.height;
       st.ox = e.clientX;
       st.oy = e.clientY;
       const move = (ev) => {
@@ -13710,12 +13713,12 @@ How it works
     { name: "The troll", line: "You swing first. Then it swings back." },
     { name: "The orc chief", line: "One last blow, and the war drums stop." }
   ];
-  const Story = ({ ground }) => {
+  const Story = ({ ground: ground2 }) => {
     const gs = useGs();
     const [at, setAt] = React$1.useState(0);
     const last = at === BEATS.length - 1;
     const turns = GS_CHATS.delve[at].turns;
-    return /* @__PURE__ */ React$1.createElement("section", { className: "gs-band", "aria-labelledby": "ppg-story-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-text" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", id: "ppg-story-h" }, "Step into a Delve"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "You say what you do. The dice decide how it goes, and your AI tells the story.")), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-story" }, /* @__PURE__ */ React$1.createElement("ol", { className: "ppg-beats" }, BEATS.map((b, i) => /* @__PURE__ */ React$1.createElement("li", { key: b.name }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "ppg-beat" + (i === at ? " is-open" : ""), "aria-pressed": i === at, onClick: () => setAt(i) }, /* @__PURE__ */ React$1.createElement("span", { className: "ppg-beat-n", "aria-hidden": "true" }, i + 1), /* @__PURE__ */ React$1.createElement("span", { className: "ppg-beat-t" }, /* @__PURE__ */ React$1.createElement("b", null, b.name), /* @__PURE__ */ React$1.createElement("span", null, b.line)))))), /* @__PURE__ */ React$1.createElement("p", { className: "ppg-beat-line" }, BEATS[at].line), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-stage is-" + ground }, /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { key: at, turns, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, start: "top", fill: true, label: "Delve being played in a chat: " + BEATS[at].name })), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-next" }, last ? /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: gs.startFree }, "Play your first Delve free") : /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => setAt(at + 1) }, "Next: ", BEATS[at + 1].name))));
+    return /* @__PURE__ */ React$1.createElement("section", { className: "gs-band", "aria-labelledby": "ppg-story-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "ppg-text" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-sec", id: "ppg-story-h" }, "Step into a Delve"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "You say what you do. The dice decide how it goes, and your AI tells the story.")), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-story" }, /* @__PURE__ */ React$1.createElement("ol", { className: "ppg-beats" }, BEATS.map((b, i) => /* @__PURE__ */ React$1.createElement("li", { key: b.name }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "ppg-beat" + (i === at ? " is-open" : ""), "aria-pressed": i === at, onClick: () => setAt(i) }, /* @__PURE__ */ React$1.createElement("span", { className: "ppg-beat-n", "aria-hidden": "true" }, i + 1), /* @__PURE__ */ React$1.createElement("span", { className: "ppg-beat-t" }, /* @__PURE__ */ React$1.createElement("b", null, b.name), /* @__PURE__ */ React$1.createElement("span", null, b.line)))))), /* @__PURE__ */ React$1.createElement("p", { className: "ppg-beat-line" }, BEATS[at].line), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-stage is-" + ground2 }, /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { key: at, turns, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, start: "top", fill: true, label: "Delve being played in a chat: " + BEATS[at].name })), /* @__PURE__ */ React$1.createElement("div", { className: "ppg-next" }, last ? /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: gs.startFree }, "Play your first Delve free") : /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => setAt(at + 1) }, "Next: ", BEATS[at + 1].name))));
   };
   const WORLDS = [
     { tag: "Free", name: "Griffin’s Roost", line: "The crown’s griffin is taken, and you’re the nearest sword the crown trusts." },
@@ -13737,10 +13740,1427 @@ How it works
       ] }
     ] });
   }
-  const SiteMembership = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 1"));
-  const SiteDelveFirst = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 2"));
-  const SiteTheWeek = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 3"));
-  const SiteFirstMove = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 4"));
+  const read = (first) => new URLSearchParams(window.location.search).get("at") || first;
+  const useSitePage = (first) => {
+    const [at, setAt] = React$1.useState(() => read(first));
+    React$1.useEffect(() => {
+      const f = () => setAt(read(first));
+      window.addEventListener("popstate", f);
+      return () => window.removeEventListener("popstate", f);
+    }, [first]);
+    const open = (page) => {
+      const url = new URL(window.location.href);
+      if (page === first) url.searchParams.delete("at");
+      else url.searchParams.set("at", page);
+      window.history.pushState(window.history.state, "", url);
+      setAt(page);
+      window.scrollTo(0, 0);
+    };
+    return [at, open];
+  };
+  const ESCAPE_LIVE = /[?&]escape=live(&|$)/.test(window.location.search);
+  const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const useS1Seen = (threshold = 0.3) => {
+    const ref = React$1.useRef(null);
+    const [seen, setSeen] = React$1.useState(() => calm() || !window.IntersectionObserver);
+    React$1.useEffect(() => {
+      if (seen || !ref.current) return void 0;
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          io.disconnect();
+          setSeen(true);
+        }
+      }, { threshold });
+      io.observe(ref.current);
+      return () => io.disconnect();
+    }, []);
+    return [ref, seen];
+  };
+  const useSteps = (seen, to, ms) => {
+    const [n, setN] = React$1.useState(() => calm() ? to : 0);
+    React$1.useEffect(() => {
+      if (!seen || n >= to) return void 0;
+      const t = setTimeout(() => setN((x) => x + 1), ms);
+      return () => clearTimeout(t);
+    }, [seen, n]);
+    return [n, setN];
+  };
+  const S1_WORLDS = {
+    griffin: {
+      name: "Griffin’s Roost",
+      src: "assets/site/griffins-roost.jpg",
+      size: [1800, 1004],
+      crop: [523, 145, 485, 727],
+      alt: "A griffin chained on a ruined tower above the sea, with a huge yellow sun behind it"
+    },
+    cold: {
+      name: "Cold Sleep",
+      src: "assets/site/cold-sleep-cryo-bay.jpg",
+      size: [1004, 1800],
+      crop: [0, 190, 1004, 1506],
+      alt: "A dark bay of frosted sleeping pods, one of them open, with pale clawed hands reaching from the ceiling and the wall"
+    }
+  };
+  const S1Crop = ({ src, size, crop: [x, y, w, h], alt = "", className = "" }) => /* @__PURE__ */ React$1.createElement("span", { className: "s1-crop " + className, style: { aspectRatio: w + " / " + h } }, /* @__PURE__ */ React$1.createElement("img", { src, alt, style: { width: size[0] / w * 100 + "%", left: -x / w * 100 + "%", top: -y / h * 100 + "%" } }));
+  const Door = ({ world }) => {
+    const [ref, open] = useS1Seen(0.25);
+    return /* @__PURE__ */ React$1.createElement("div", { ref, className: "s1-door" + (open ? " is-open" : "") }, /* @__PURE__ */ React$1.createElement("i", { className: "s1-torch is-l", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("i", { className: "s1-torch is-r", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("div", { className: "s1-arch" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-way" }, /* @__PURE__ */ React$1.createElement(S1Crop, { ...S1_WORLDS[world] }), /* @__PURE__ */ React$1.createElement("i", { className: "s1-leaf is-l", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement("i", { className: "s1-leaf is-r", "aria-hidden": "true" }))), /* @__PURE__ */ React$1.createElement("div", { className: "s1-steps", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("i", null)));
+  };
+  const MiniDoor = ({ world }) => /* @__PURE__ */ React$1.createElement("span", { className: "s1-mini", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement(S1Crop, { ...S1_WORLDS[world], alt: "" }));
+  const Sq = ({ id }) => /* @__PURE__ */ React$1.createElement("span", { className: "s1-sq", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[id].art, shape: "square" }));
+  const NUM = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+  const dailies = () => Object.keys(GS_GAMES).filter((k) => GS_GAMES[k].real && GS_GAMES[k].daily).sort((a, b) => Number(!!GS_GAMES[b].free) - Number(!!GS_GAMES[a].free));
+  const word = (n) => NUM[n] || String(n);
+  const minutes = (size) => {
+    const t = DS.TIME_CHIPS[size].replace("–", " to ").replace("min", "minutes");
+    return t;
+  };
+  const S1Said = ({ children }) => /* @__PURE__ */ React$1.createElement("p", { className: "s1-say-so" }, children);
+  const playable = (id) => id === "delve" || dailies().includes(id);
+  const needsPass = (id) => id !== "delve" && !GS_GAMES[id].free;
+  const S1Bar = ({ at, open, toPrice }) => {
+    const gs = useGs();
+    const [menu, setMenu] = React$1.useState(false);
+    const wrap = React$1.useRef(null);
+    gsUseMenuDismiss(menu, setMenu, wrap);
+    const links = [["games", "Games", () => open("games")], ["price", "Price", toPrice], ["how", "How it works", gs.goHow]];
+    const pick = (fn) => {
+      setMenu(false);
+      fn();
+    };
+    return /* @__PURE__ */ React$1.createElement("header", { className: "gs-top" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-top-in" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-brand", "aria-label": "After Pixels, home", onClick: () => open("front") }, /* @__PURE__ */ React$1.createElement(GsMark, null), /* @__PURE__ */ React$1.createElement("span", null, "After Pixels")), /* @__PURE__ */ React$1.createElement("nav", { className: "gs-nav", "aria-label": "Main" }, links.map(([id, l, fn]) => /* @__PURE__ */ React$1.createElement("button", { key: id, type: "button", className: "gs-navlink", "aria-current": at === id ? "page" : void 0, onClick: fn }, l))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-top-end mcp-menu-wrap" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wide-only" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.go("signin") }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Start free")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-narrow-only gs-menu-anchor", ref: wrap }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", "aria-expanded": menu, "aria-haspopup": "menu", onClick: () => setMenu((m) => !m) }, "Menu"), menu && /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop", role: "menu", "aria-label": "Menu" }, links.map(([id, l, fn]) => /* @__PURE__ */ React$1.createElement("button", { key: id, type: "button", role: "menuitem", className: "gs-menu-item", onClick: () => pick(fn) }, l)), /* @__PURE__ */ React$1.createElement("div", { className: "gs-menu-div", role: "separator" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop-cta" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, role: "menuitem", onClick: () => pick(() => gs.go("signin")) }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, role: "menuitem", onClick: () => pick(() => open("start-delve")) }, "Start free")))))));
+  };
+  const S1Hero = ({ open }) => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-wine s1-hero" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-hero-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-hero-copy" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s1-h1" }, /* @__PURE__ */ React$1.createElement("span", null, "Say what you do."), " ", /* @__PURE__ */ React$1.createElement("span", null, "The game answers.")), /* @__PURE__ */ React$1.createElement("p", { className: "s1-lead" }, "Delve is an adventure you play in your own words, with a different world every week. There are new puzzles every day too. You play in an AI app: ChatGPT, Claude, Muse or any other."), /* @__PURE__ */ React$1.createElement("div", { className: "s1-act" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Play your first Delve free")), /* @__PURE__ */ React$1.createElement("p", { className: "s1-fine" }, minutes("small"), " a run, free with an account. Every Delve and every puzzle comes with the Pass, ", plans.monthly.price, ".")), /* @__PURE__ */ React$1.createElement(Door, { world: "griffin" }), /* @__PURE__ */ React$1.createElement("div", { className: "s1-world" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "THE FIRST WORLD, FREE"), /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2" }, S1_WORLDS.griffin.name), /* @__PURE__ */ React$1.createElement("p", null, "A herald slides a purse across the table. “Half now. Half when it’s free.”"), /* @__PURE__ */ React$1.createElement("p", null, "Bandits have taken the crown’s griffin and chained it in a ruined keep above the sea. A galley is coming for it on the high tide, and the tide is already rising."), /* @__PURE__ */ React$1.createElement("p", { className: "s1-turn" }, "You stand alone on the shingle below the walls. What do you do?"), /* @__PURE__ */ React$1.createElement("div", { className: "s1-ideas" }, /* @__PURE__ */ React$1.createElement(S1Said, null, "I look for a way in round the back"), /* @__PURE__ */ React$1.createElement(S1Said, null, "I wait for the tide to hide me")), /* @__PURE__ */ React$1.createElement("p", { className: "s1-fine" }, "Or anything else you can think of."))));
+  };
+  const TURNS = [
+    { ...gscAi("Delve", ["Orcs have burned the watchtower above Brackenford, and at dawn they march on the village.", "A rope bridge is the only way into their caves. Half its planks are rotten. What do you do?"]), hold: 3200 },
+    gscU("I cross slowly and test every plank"),
+    gscAi("Delve", "The fourth plank snaps under your boot. You swing down hard against the rock and haul yourself back. Deep in the hill, the drums beat faster."),
+    gscU("I haul myself along the ropes"),
+    gscAi("Delve", "You grip the ropes and haul yourself across, hand over hand, to the far side.")
+  ];
+  const PACE = { lead: 0, think: 250, call: 150, word: 32 };
+  const Playing = ({ turns, label, tall }) => {
+    const [ref, seen] = useS1Seen(0.05);
+    return /* @__PURE__ */ React$1.createElement("div", { ref, className: "s1-play" + (tall ? " is-tall" : "") }, /* @__PURE__ */ React$1.createElement(DS.ChatPlayback, { key: String(seen), autoplay: seen, turns, speed: 1.15, pace: PACE, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, fill: true, label }));
+  };
+  const Sample = () => /* @__PURE__ */ React$1.createElement("section", { className: "s1-band s1-say", "aria-labelledby": "s1-say-h" }, /* @__PURE__ */ React$1.createElement("img", { className: "s1-say-pic", src: "assets/home-block-delve.jpg", alt: "A knight in an orange cape on a ridge, watching a tower burn above a village" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-say-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-say-copy" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-say-h" }, "Try anything"), /* @__PURE__ */ React$1.createElement("p", null, "Say it your way and the story carries on from there. The game keeps the secrets and rolls the dice, so a bad idea can cost you.")), /* @__PURE__ */ React$1.createElement("figure", { className: "s1-say-chat" }, /* @__PURE__ */ React$1.createElement(Playing, { tall: true, turns: TURNS, label: "A sample Delve run being played in a chat" }), /* @__PURE__ */ React$1.createElement("figcaption", null, "An example run."))));
+  const S1_CREW = [["Okafor", "Marine", "Broad enough to block a corridor, with almost no patience."], ["Vasquez", "Engineer", "A torch on her hip and an opinion about every pipe."], ["Singh", "Pilot", "Knows every duct and shortcut aboard."]];
+  const Cold = () => /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-plum s1-cold", "aria-labelledby": "s1-cold-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-cold-in" }, /* @__PURE__ */ React$1.createElement(Door, { world: "cold" }), /* @__PURE__ */ React$1.createElement("div", { className: "s1-world" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-cold-h" }, "A ruined keep one week, a starship the next"), /* @__PURE__ */ React$1.createElement("p", null, "Your pod opens in a breath of frost. You’re awake years too early, on a colony ship drifting off course with two thousand sleepers aboard."), /* @__PURE__ */ React$1.createElement("p", null, "The captain has stopped answering. In the walls, something is tearing at the cables."), /* @__PURE__ */ React$1.createElement("p", { className: "s1-turn" }, "This one is ", S1_WORLDS.cold.name, ", and it comes with the Pass.")), /* @__PURE__ */ React$1.createElement("figure", { className: "s1-crew" }, /* @__PURE__ */ React$1.createElement("img", { src: "assets/site/cold-sleep-heroes.jpg", alt: "Three of the ship’s crew from behind: a marine in heavy armour, an engineer with a welding torch and a pilot with a knife" }), /* @__PURE__ */ React$1.createElement("figcaption", null, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Choose who wakes up"), /* @__PURE__ */ React$1.createElement("ul", null, S1_CREW.map(([n, c, l]) => /* @__PURE__ */ React$1.createElement("li", { key: n }, /* @__PURE__ */ React$1.createElement("b", null, n), /* @__PURE__ */ React$1.createElement("span", null, c), /* @__PURE__ */ React$1.createElement("p", null, l))))))));
+  const EscapeSoon = () => /* @__PURE__ */ React$1.createElement("section", { className: "s1-next", "aria-labelledby": "s1-esc-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-next-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-next-art" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: "escape", shape: "landscape" })), /* @__PURE__ */ React$1.createElement("div", { className: "s1-next-t" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "COMING SOON"), /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-esc-h" }, "Escape"), /* @__PURE__ */ React$1.createElement("p", null, GS_GAMES.escape.blurb, " Look around, work out the locks and get out. New rooms will come weekly.")))));
+  const EscapeLive = () => /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-teal", "aria-labelledby": "s1-esc-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-esc" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-world" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "ALSO NEW EVERY WEEK"), /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-esc-h" }, "Escape"), /* @__PURE__ */ React$1.createElement("p", null, "Ezra Vale, the clockmaker, has not been seen for a week. You let yourself into his study to look for him, and the door locks behind you."), /* @__PURE__ */ React$1.createElement("p", { className: "s1-turn" }, "Look around, work out the locks and get out.")), /* @__PURE__ */ React$1.createElement("div", { className: "s1-esc-art" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: "escape", shape: "landscape" }))));
+  const BOARD = [{ letters: "SPRAY", marks: "xxnnx" }, { letters: "GUARD", marks: "xxhnx" }];
+  const S1Board = () => {
+    const [ref, seen] = useS1Seen(0.6);
+    const [n] = useSteps(seen, BOARD.length, 800);
+    return /* @__PURE__ */ React$1.createElement("div", { ref, className: "mcp-chat is-inverted s1-board" }, /* @__PURE__ */ React$1.createElement(DS.TileGrid, { length: 5, count: 4, rows: BOARD.slice(0, n) }));
+  };
+  const Access = ({ id }) => /* @__PURE__ */ React$1.createElement("span", { className: "s1-acc" + (needsPass(id) ? "" : " is-free") }, id === "delve" ? "First one free" : GS_GAMES[id].free ? "Free every day" : "With the Pass");
+  const PuzzleTile = ({ id, open }) => {
+    const host = useGsArtHost();
+    const g = GS_GAMES[id];
+    return /* @__PURE__ */ React$1.createElement("li", { className: "s1-tile mcp-art-host gs-host" }, /* @__PURE__ */ React$1.createElement("div", { ref: host }, /* @__PURE__ */ React$1.createElement(GsArt, { art: g.art, shape: "square" })), /* @__PURE__ */ React$1.createElement("div", { className: "s1-tile-t" }, /* @__PURE__ */ React$1.createElement(Access, { id }), /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "mcp-art-link", onClick: () => open("game-" + id) }, g.name)), /* @__PURE__ */ React$1.createElement("p", null, g.blurb)));
+  };
+  const TALK = {
+    word: ["Guard", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "A is in place now.")],
+    mystery: ["A hint, please", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Madame Zara was not in the costume tent.")],
+    where: ["France", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "France is ", /* @__PURE__ */ React$1.createElement("b", null, "140 km"), " away.")],
+    chain: ["Word", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, "CROSS"), ", ", /* @__PURE__ */ React$1.createElement("b", null, "WORD"), ". Next: ", /* @__PURE__ */ React$1.createElement("b", null, "P…"))],
+    salvage: ["Dragnet along row 1, from the left", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "The dragnet snagged at ", /* @__PURE__ */ React$1.createElement("b", null, "D1"), ", a hit.")],
+    common: ["Things that hold water", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "That wasn’t it. A river, a bottle and ", /* @__PURE__ */ React$1.createElement("b", null, "a cave"), ".")]
+  };
+  const TalkTile = ({ id, open }) => {
+    const [ref, seen] = useS1Seen(0.7);
+    const [n] = useSteps(seen, 2, 650);
+    const g = GS_GAMES[id];
+    const [say, back] = TALK[id];
+    return /* @__PURE__ */ React$1.createElement("li", { ref, className: "s1-tile s1-talk" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-talk-h" }, /* @__PURE__ */ React$1.createElement(Sq, { id }), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(Access, { id }), /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", onClick: () => open("game-" + id) }, g.name)))), /* @__PURE__ */ React$1.createElement("p", { className: "s1-talk-l" }, g.blurb), /* @__PURE__ */ React$1.createElement("div", { className: "s1-talk-x at-" + n }, /* @__PURE__ */ React$1.createElement(S1Said, null, say), /* @__PURE__ */ React$1.createElement("p", { className: "s1-back" }, back)));
+  };
+  const Daily = ({ open }) => {
+    const all = dailies();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-forest", "aria-labelledby": "s1-day-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-head" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-day-h" }, word(all.length), " new puzzles every day"), /* @__PURE__ */ React$1.createElement("p", null, "Each takes ", minutes("tiny"), ". Make your move and the game tells you how close you are. Everyone gets the same puzzle, so you can compare how you did.")), /* @__PURE__ */ React$1.createElement("div", { className: "s1-day" }, /* @__PURE__ */ React$1.createElement("article", { className: "s1-case" }, /* @__PURE__ */ React$1.createElement("img", { src: "assets/site/accuse-circus.jpg", alt: "A clown, an acrobat, a strongman and a fortune teller stare down at a body in a circus ring" }), /* @__PURE__ */ React$1.createElement("div", { className: "s1-case-t" }, /* @__PURE__ */ React$1.createElement(Access, { id: "mystery" }), /* @__PURE__ */ React$1.createElement("h3", { className: "s1-h3" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", onClick: () => open("game-mystery") }, "Accuse")), /* @__PURE__ */ React$1.createElement("p", null, "The ringmaster is dead. Four suspects, four weapons, four places, and clues enough to name the killer."))), /* @__PURE__ */ React$1.createElement("article", { className: "s1-guess" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-guess-t" }, /* @__PURE__ */ React$1.createElement(Access, { id: "word" }), /* @__PURE__ */ React$1.createElement("h3", { className: "s1-h3" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", onClick: () => open("game-word") }, "Guess")), /* @__PURE__ */ React$1.createElement("p", null, "Find the hidden word in six guesses. Here A is in the right place, and R belongs somewhere else.")), /* @__PURE__ */ React$1.createElement(S1Board, null)), /* @__PURE__ */ React$1.createElement("ul", { className: "s1-four" }, all.filter(needsPass).map((k) => /* @__PURE__ */ React$1.createElement(TalkTile, { key: k, id: k, open })))), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("games") }, "Every game"))));
+  };
+  const DAYS = ["won", "not-played", "won", "won", "won", "won", "won", "won", "won", "won"];
+  const streakOf = (n) => ({ play: Math.max(1, Math.min(8, n)), unit: "day", recent: DAYS.map((mark, i) => ({ day: new Date(Date.UTC(2026, 8, 27 + i)).toISOString().slice(0, 10), mark: i < 2 + n ? mark : "not-played", now: i === DAYS.length - 1 })) });
+  const SHARE = "Guess No. 198 · 3/6\n\n⬛⬛🟨🟨⬛\n⬛⬛🟩🟨⬛\n🟩🟩🟩🟩🟩";
+  const Streak = () => {
+    const [ref, seen] = useS1Seen(0.5);
+    const [n] = useSteps(seen, 8, 170);
+    return /* @__PURE__ */ React$1.createElement("div", { ref, className: "s1-grow" }, /* @__PURE__ */ React$1.createElement(DS.StreakCard, { streak: streakOf(n), headingId: "s1-streak" }));
+  };
+  const Fig = ({ cap, className = "", children }) => {
+    const [ref, seen] = useS1Seen(0.4);
+    return /* @__PURE__ */ React$1.createElement("figure", { ref, className: className + (seen ? " is-seen" : "") }, /* @__PURE__ */ React$1.createElement("figcaption", null, cap), children);
+  };
+  const S1_RUN = "site-1-example-run";
+  const exampleRun = () => {
+    if (GS_SESSIONS[S1_RUN]) return S1_RUN;
+    const last = (n, d) => Array.from({ length: n }, (_, i) => ["atk", 17, { faces: [d[i]], ...i < n - 1 ? { foe: { roll: 4, faces: [1] } } : {} }]);
+    const rec = dlRecord("Bryn the Fighter", 24, [
+      ["chk", "Dexterity", "Slip past the chimes", null, 9, 10],
+      ["room", "the warren"],
+      ["raw", ["Turn", "The turncoat joins", GS_DV_TURNCOAT]],
+      ["atk", 14, { faces: [3], foe: { roll: 3 } }],
+      ["atk", 14, { faces: [3] }],
+      ["room", "Snaggle's den"],
+      ["chk", "Strength", "Climb the bone stair", "Athletics", 1, 10, { harm: 3 }],
+      ["atk", 12, { heavy: true, faces: [2], foe: { roll: 15, faces: [2] } }],
+      ["atk", 9, { faces: [3], foe: { roll: 6, faces: [1] } }],
+      ["atk", 20, { heavy: true, faces: [4, 3], foe: { roll: 16, faces: [3] } }],
+      ["atk", 4, { foe: { roll: 7, faces: [1] } }],
+      ["atk", 14, { faces: [2] }],
+      ["room", "the flooded cellar"],
+      ["chk", "Dexterity", "Cross the flooded cellar", null, 15, 14],
+      ["room", "the shrine cavern"],
+      ...last(8, [3, 3, 2, 4, 3, 3, 2, 4])
+    ], { name: S1_RUN });
+    GS_SESSIONS[S1_RUN] = { ...GS_SESSIONS["delve-key-moments"], lines: rec.lines, detail: rec.detail, figures: dlFigures(rec, 24), threat: rec.threat, tracks: { ...GS_SESSIONS.delve.tracks, progress: 5, threat: rec.threat } };
+    return S1_RUN;
+  };
+  const S1Record = () => {
+    const run = React$1.useMemo(exampleRun, []);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-indigo", "aria-labelledby": "s1-rec-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-head" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-rec-h" }, "It all adds up"), /* @__PURE__ */ React$1.createElement("p", null, "Every session is saved to your account, down to the roll that won it. Streaks grow, achievements collect, and you can stop a run and pick it up later.")), /* @__PURE__ */ React$1.createElement("div", { className: "s1-rec" }, /* @__PURE__ */ React$1.createElement(Fig, { className: "s1-rec-run", cap: "An adventure, saved room by room" }, /* @__PURE__ */ React$1.createElement(DlNow, { s: { title: "The Orc Caves under Raven Hill", end: "won" }, label: "DELVE", sids: [run, run], next: null })), /* @__PURE__ */ React$1.createElement("figure", null, /* @__PURE__ */ React$1.createElement("figcaption", null, "A streak at Guess"), /* @__PURE__ */ React$1.createElement(Streak, null)), /* @__PURE__ */ React$1.createElement(Fig, { className: "s1-rec-ach", cap: "Achievements in Delve" }, /* @__PURE__ */ React$1.createElement(DS.Card, { className: "s1-ach" }, /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 1, name: "Hot Streak", line: "Land three hits or successes in a row.", earnedAt: "2026-10-05" }), /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 2, name: "Know Thy Enemy", line: "Bring down a foe by what it fears.", earnedAt: "2026-10-05" }), /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 3, name: "Regular", line: "Complete four weeks in a row.", progress: 3, target: 4 }), /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 4, name: "Ten Runs", line: "Complete ten runs.", progress: 6, target: 10 }))), /* @__PURE__ */ React$1.createElement("figure", null, /* @__PURE__ */ React$1.createElement("figcaption", null, "A result to send a friend"), /* @__PURE__ */ React$1.createElement("div", { className: "s1-share" }, /* @__PURE__ */ React$1.createElement("pre", null, SHARE)))), /* @__PURE__ */ React$1.createElement("p", { className: "s1-fine" }, "An example record.")));
+  };
+  const S1_FREE = [["delve", S1_WORLDS.griffin.name, "Your first Delve"], ["word", "Guess", "A new word every day"], ["mystery", "Accuse", "A new case every day"]];
+  const S1Price = ({ open }) => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    const all = dailies();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-wine", "aria-labelledby": "s1-price" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-head" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-price" }, "Start free. Get the Pass when you want the next world.")), /* @__PURE__ */ React$1.createElement("div", { className: "s1-ways" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-free" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s1-h3" }, "Free with an account"), /* @__PURE__ */ React$1.createElement("ul", null, S1_FREE.map(([id, n, l]) => /* @__PURE__ */ React$1.createElement("li", { key: id }, /* @__PURE__ */ React$1.createElement("button", { type: "button", onClick: () => open("start-" + id) }, id === "delve" ? /* @__PURE__ */ React$1.createElement(MiniDoor, { world: "griffin" }) : /* @__PURE__ */ React$1.createElement(Sq, { id }), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, n), /* @__PURE__ */ React$1.createElement("span", null, l)), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20 })))))), /* @__PURE__ */ React$1.createElement("div", { className: "s1-pass" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-pass-in" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s1-h3" }, "The Pass"), /* @__PURE__ */ React$1.createElement("ul", null, /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("span", { className: "s1-pics is-one" }, /* @__PURE__ */ React$1.createElement(MiniDoor, { world: "cold" })), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, "A new Delve every week"), /* @__PURE__ */ React$1.createElement("span", null, "And every one already out"))), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("span", { className: "s1-pics is-four" }, all.filter(needsPass).map((k) => /* @__PURE__ */ React$1.createElement(Sq, { key: k, id: k }))), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, "All ", word(all.length).toLowerCase(), " puzzles, every day"), /* @__PURE__ */ React$1.createElement("span", null, "And any day you missed"))), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("span", { className: "s1-pics" }, /* @__PURE__ */ React$1.createElement(Sq, { id: "escape" })), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, "New games as they come out"), /* @__PURE__ */ React$1.createElement("span", null, "Escape is next"))))), /* @__PURE__ */ React$1.createElement("div", { className: "s1-stub" }, /* @__PURE__ */ React$1.createElement("p", { className: "s1-fig" }, plans.monthly.price), /* @__PURE__ */ React$1.createElement("p", null, "or ", plans.yearly.price), /* @__PURE__ */ React$1.createElement(DS.Button, { className: "s1-ink", onClick: () => gs.go("subscribe") }, "Choose a plan"), /* @__PURE__ */ React$1.createElement("p", { className: "s1-stub-f" }, "Full refund within 30 days of a payment. ", GS.tax, ".")))), /* @__PURE__ */ React$1.createElement("p", { className: "s1-both" }, "Streaks, achievements and saved sessions come with both.")));
+  };
+  const S1_APPS = [["chatgpt", "ChatGPT"], ["claude", "Claude"], ["muse", "Muse"], ["other", "Another app"]];
+  const appName = (app) => !app || app === "other" ? "your AI app" : S1_APPS.find(([k]) => k === app)[1];
+  const MUSE_ADD = "Add https://play.afterpixels.com as an MCP server.";
+  const LISTED = { claude: ["Choose Add in Plugins", "Sign in", "Type your game"] };
+  const S1Setup = ({ app = "claude", game }) => {
+    const [ref, seen] = useS1Seen(0.5);
+    const [held2, setHeld] = React$1.useState(null);
+    const [n] = useSteps(seen && held2 === null, 2, 2200);
+    const at = held2 === null ? n : held2;
+    const name = appName(app);
+    const say = game ? "Play " + GS_GAMES[game].name + " on After Pixels" : "Play After Pixels";
+    const steps = LISTED[app] || [app === "muse" ? "Send the message" : "Add After Pixels", "Sign in", "Type your game"];
+    return /* @__PURE__ */ React$1.createElement("figure", { ref, className: "s1-setup" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-stage at-" + at, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-win" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-win-top" }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: app || "other", size: 24 }), /* @__PURE__ */ React$1.createElement("b", null, name === "your AI app" ? "Your AI app" : name)), /* @__PURE__ */ React$1.createElement("div", { className: "s1-shot is-0" }, app === "muse" ? /* @__PURE__ */ React$1.createElement("span", { className: "s1-said" }, MUSE_ADD) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "s1-row" }, /* @__PURE__ */ React$1.createElement(GsMark, { size: 40 }), /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), /* @__PURE__ */ React$1.createElement("span", { className: "s1-key" }, "Add")), /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("i", null))), /* @__PURE__ */ React$1.createElement("div", { className: "s1-shot is-1" }, /* @__PURE__ */ React$1.createElement(GsMark, { size: 48 }), /* @__PURE__ */ React$1.createElement("b", null, "Sign in to After Pixels"), /* @__PURE__ */ React$1.createElement("span", { className: "s1-key" }, "Sign in")), /* @__PURE__ */ React$1.createElement("div", { className: "s1-shot is-2" }, /* @__PURE__ */ React$1.createElement("span", { className: "s1-said" }, say), /* @__PURE__ */ React$1.createElement("span", { className: "s1-answer" }, (game ? [game] : ["delve", "word", "mystery"]).map((k) => /* @__PURE__ */ React$1.createElement(Sq, { key: k, id: k })), game && /* @__PURE__ */ React$1.createElement("b", null, GS_GAMES[game].name))))), /* @__PURE__ */ React$1.createElement("figcaption", null, /* @__PURE__ */ React$1.createElement("ol", null, steps.map((s, i) => /* @__PURE__ */ React$1.createElement("li", { key: s }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-pressed": at === i, onClick: () => setHeld(i) }, /* @__PURE__ */ React$1.createElement("i", null, i + 1), s))))));
+  };
+  const S1_ASKS = [
+    ["What does the AI do?", "It tells the story and passes on what you say. The game holds the world, its secrets and the rules, and they’re the same for every player."],
+    ["Does playing use up my AI plan?", "It counts towards that plan’s usage limits, like any other chat."],
+    ["Where do I pay?", "Only on this site. A game never asks you to pay in the chat."]
+  ];
+  const Begin = ({ open }) => {
+    const gs = useGs();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-page", "aria-labelledby": "s1-set-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-begin" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-begin-t" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-set-h" }, "Set up once, then just ask"), /* @__PURE__ */ React$1.createElement("p", null, "In Claude, open Plugins, find After Pixels, choose Add and sign in with your free account. After that, type “Play After Pixels” in any chat."), /* @__PURE__ */ React$1.createElement("p", null, "Another app? You add After Pixels with its web address instead."), /* @__PURE__ */ React$1.createElement("div", { className: "s1-act" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Start free")), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: gs.goHow }, "Steps for each app"))), /* @__PURE__ */ React$1.createElement(S1Setup, null), /* @__PURE__ */ React$1.createElement("dl", { className: "s1-asks" }, S1_ASKS.map(([q, a]) => /* @__PURE__ */ React$1.createElement("div", { key: q }, /* @__PURE__ */ React$1.createElement("dt", null, q), /* @__PURE__ */ React$1.createElement("dd", null, a))))));
+  };
+  const S1Front = ({ open }) => /* @__PURE__ */ React$1.createElement("main", { className: "s1" }, /* @__PURE__ */ React$1.createElement(S1Hero, { open }), /* @__PURE__ */ React$1.createElement(Sample, null), /* @__PURE__ */ React$1.createElement(Cold, null), ESCAPE_LIVE ? /* @__PURE__ */ React$1.createElement(EscapeLive, null) : /* @__PURE__ */ React$1.createElement(EscapeSoon, null), /* @__PURE__ */ React$1.createElement(Daily, { open }), /* @__PURE__ */ React$1.createElement(S1Record, null), /* @__PURE__ */ React$1.createElement(S1Price, { open }), /* @__PURE__ */ React$1.createElement(Begin, { open }));
+  const WorldRow = ({ id, tag, line }) => /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement(MiniDoor, { world: id }), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("span", { className: "s1-acc" }, tag), /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, S1_WORLDS[id].name), /* @__PURE__ */ React$1.createElement("p", null, line)));
+  const Games = ({ open }) => /* @__PURE__ */ React$1.createElement("main", { className: "s1" }, /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-wine" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-stack" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s1-h1 is-page" }, "Every game"), /* @__PURE__ */ React$1.createElement("div", { className: "s1-wk" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-wk-t" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "NEW EVERY WEEK"), /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2" }, "Delve"), /* @__PURE__ */ React$1.createElement("p", null, "An adventure you play alone, in ", minutes("small"), ". Pick a hero, go room by room and say what you do. Your first is free with an account."), /* @__PURE__ */ React$1.createElement("div", { className: "s1-act" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Play Griffin’s Roost free")), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("game-delve") }, "More about Delve"))), /* @__PURE__ */ React$1.createElement("ul", { className: "s1-worlds" }, /* @__PURE__ */ React$1.createElement(WorldRow, { id: "griffin", tag: "Free", line: "Free the crown’s griffin before the galley comes on the high tide." }), /* @__PURE__ */ React$1.createElement(WorldRow, { id: "cold", tag: "With the Pass", line: "You wake years too early on a colony ship, and it’s drifting off course." }))))), ESCAPE_LIVE ? /* @__PURE__ */ React$1.createElement(EscapeLive, null) : /* @__PURE__ */ React$1.createElement(EscapeSoon, null), /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-forest", "aria-labelledby": "s1-all-day" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-head" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "NEW EVERY DAY"), /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2", id: "s1-all-day" }, "Puzzles")), /* @__PURE__ */ React$1.createElement("ul", { className: "s1-four is-all" }, dailies().map((k) => /* @__PURE__ */ React$1.createElement(TalkTile, { key: k, id: k, open }))))));
+  const ground = (id) => id === "delve" || id === "mystery" ? "is-wine" : id === "word" || id === "where" ? "is-forest" : "is-indigo";
+  const GamePage = ({ id, open }) => {
+    const g = GS_GAMES[id];
+    const p = GS_PAGES[id];
+    const pass = needsPass(id);
+    const host = useGsArtHost();
+    const turns = id === "delve" ? TURNS : GS_CHATS[id].flatMap((c) => c.turns);
+    const others = ["delve", ...dailies()].filter((k) => k !== id);
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s1" }, /* @__PURE__ */ React$1.createElement("section", { className: "s1-band s1-one " + ground(id) }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-one-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-one-art" }, id === "delve" ? /* @__PURE__ */ React$1.createElement("img", { className: "s1-start-pic is-knight", src: "assets/home-block-delve.jpg", alt: "A knight in an orange cape watches a tower burn above a village" }) : id === "mystery" ? /* @__PURE__ */ React$1.createElement("img", { className: "s1-start-pic", src: "assets/site/accuse-circus.jpg", alt: "Four circus performers stare down at a body in the ring" }) : /* @__PURE__ */ React$1.createElement("div", { ref: host, className: "mcp-art-host gs-host" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: g.art, shape: "square" }))), /* @__PURE__ */ React$1.createElement("div", { className: "s1-one-t" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, id === "delve" ? "NEW EVERY WEEK" : "NEW EVERY DAY"), /* @__PURE__ */ React$1.createElement("h1", { className: "s1-h1 is-page" }, g.name), /* @__PURE__ */ React$1.createElement("p", { className: "s1-lead" }, id === "delve" ? "A different world each week. Pick a hero, say what you do in your own words, and get out alive if you can." : g.blurb), /* @__PURE__ */ React$1.createElement("div", { className: "s1-act" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-" + id) }, id === "delve" ? "Play your first Delve free" : "Play today’s " + g.name)), /* @__PURE__ */ React$1.createElement("p", { className: "s1-fine" }, id === "delve" ? minutes("small") + " a run. Your first is free with an account, and every other Delve comes with the Pass." : minutes("tiny") + (pass ? ". Comes with the Pass. Guess and Accuse are free with an account." : ". Free every day with an account. Any day you missed comes with the Pass."))))), /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-page" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-one-play" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-one-t" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2" }, "How it plays"), id === "delve" ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", null, "Your AI app tells the story and speaks for everyone you meet. The game rolls every die and keeps each room hidden until you walk in."), /* @__PURE__ */ React$1.createElement("p", null, "Everyone gets the same world that week. You bring your own hero, and how it ends is down to you.")) : p.pitch.ps.map((t, i) => /* @__PURE__ */ React$1.createElement("p", { key: i }, t))), /* @__PURE__ */ React$1.createElement("figure", { className: "s1-one-chat" }, /* @__PURE__ */ React$1.createElement(Playing, { turns, label: "A sample game of " + g.name }), /* @__PURE__ */ React$1.createElement("figcaption", { className: "s1-fine" }, "An example game.")))), /* @__PURE__ */ React$1.createElement("section", { className: "s1-band is-forest" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-stack" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s1-h2" }, "More games"), /* @__PURE__ */ React$1.createElement("ul", { className: "s1-four is-more" }, others.map((k) => /* @__PURE__ */ React$1.createElement(PuzzleTile, { key: k, id: k, open }))))));
+  };
+  const HOW = {
+    none: "Pick your app in step 1 and the way to add it shows here.",
+    claude: "Open Plugins, find After Pixels, choose Add, then sign in.",
+    chatgpt: "After Pixels isn’t in ChatGPT’s own list yet, so you add it by its web address.",
+    muse: "In a chat with Muse, send this message. When Muse shows the sign-in, use your After Pixels account.",
+    other: "You add After Pixels by its web address. This is the way for Grok, Gemini and others."
+  };
+  const S1Start = ({ id, open }) => {
+    const gs = useGs();
+    const [app, setApp] = React$1.useState(null);
+    const g = GS_GAMES[id];
+    const pass = needsPass(id);
+    const plans = gsPlans(gs.review.cur);
+    const free = ["delve", ...dailies()].filter((k) => k !== id && !needsPass(k));
+    const host = useGsArtHost();
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s1" }, /* @__PURE__ */ React$1.createElement("section", { className: "s1-band s1-start " + ground(id) }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s1-start-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-start-art" }, id === "delve" ? /* @__PURE__ */ React$1.createElement(Door, { world: "griffin" }) : id === "mystery" ? /* @__PURE__ */ React$1.createElement("img", { className: "s1-start-pic", src: "assets/site/accuse-circus.jpg", alt: "Four circus performers stare down at a body in the ring" }) : /* @__PURE__ */ React$1.createElement("div", { ref: host, className: "mcp-art-host gs-host" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: g.art, shape: "square" }))), /* @__PURE__ */ React$1.createElement("div", { className: "s1-start-t" }, /* @__PURE__ */ React$1.createElement("div", { className: "s1-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s1-h1 is-page" }, "Play ", id === "delve" ? S1_WORLDS.griffin.name : "today’s " + g.name), /* @__PURE__ */ React$1.createElement("p", null, pass ? g.name + " comes with the Pass, and playing takes an account." : id === "delve" ? "Your first Delve, free with an account." : "Free every day with an account.", " It takes ", minutes(id === "delve" ? "small" : "tiny"), ". You set up once, then just ask for a game.")), /* @__PURE__ */ React$1.createElement("ol", { className: "s1-do" }, /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card", id: "s1-app" }, "Where will you play?"), /* @__PURE__ */ React$1.createElement("div", { className: "s1-apps", role: "group", "aria-labelledby": "s1-app" }, S1_APPS.map(([k, l]) => /* @__PURE__ */ React$1.createElement("button", { key: k, type: "button", "aria-pressed": app === k, onClick: () => setApp(k) }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: k, size: 24 }), /* @__PURE__ */ React$1.createElement("span", null, l))))), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Make your free account"), /* @__PURE__ */ React$1.createElement("p", null, "It keeps your streaks, achievements and sessions."), /* @__PURE__ */ React$1.createElement("div", { className: "s1-act" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("signup") }, "Create a free account"))), pass && /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Get the Pass"), /* @__PURE__ */ React$1.createElement("p", null, plans.monthly.price, " or ", plans.yearly.price, ", for every game. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("subscribe") }, "Choose a plan"))), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Add After Pixels to ", appName(app), ", and ask for your game"), /* @__PURE__ */ React$1.createElement("p", null, HOW[app || "none"]), app === "muse" && /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { copy: true, wrap: true, onCopy: (t) => lbCopy([t]) }, MUSE_ADD)), /* @__PURE__ */ React$1.createElement(S1Setup, { key: app || "none", app: app || "other", game: id }), app && app !== "muse" && /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("connect", { app: LISTED[app] ? app : "other" }) }, LISTED[app] ? "Every step for " + appName(app) : "Get the address and the steps")), /* @__PURE__ */ React$1.createElement("p", { className: "s1-sayit" }, "Then, in a new chat, say ", /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { copy: true, wrap: true, onCopy: (t) => lbCopy([t]) }, "Play " + g.name + " on After Pixels")))), /* @__PURE__ */ React$1.createElement("p", { className: "s1-fine" }, pass ? "Try one free first: " : "Rather start with ", free.map((k, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: k }, i > 0 && (i === free.length - 1 ? " or " : ", "), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => open("start-" + k) }, GS_GAMES[k].name))), pass ? "." : "?")))));
+  };
+  const SiteMembership = () => {
+    const [at, open] = useSitePage("front");
+    const toPrice = () => {
+      if (at !== "front") open("front");
+      setTimeout(() => {
+        const el = document.getElementById("s1-price");
+        if (el) el.closest("section").scrollIntoView({ behavior: calm() ? "auto" : "smooth" });
+      }, 80);
+    };
+    const [kind, id] = [at.split("-")[0], at.split("-").slice(1).join("-")];
+    const ok = playable(id);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(S1Bar, { at, open, toPrice }), at === "games" ? /* @__PURE__ */ React$1.createElement(Games, { open }) : kind === "start" && ok ? /* @__PURE__ */ React$1.createElement(S1Start, { key: at, id, open }) : kind === "game" && ok ? /* @__PURE__ */ React$1.createElement(GamePage, { key: at, id, open }) : /* @__PURE__ */ React$1.createElement(S1Front, { open }));
+  };
+  const Nav = React$1.createContext(() => {
+  });
+  const useOpen = () => React$1.useContext(Nav);
+  const IMG = "assets/site/";
+  const S2_APPS = "ChatGPT, Claude, Muse or any other AI app";
+  const LEAD = "delve";
+  const S2_DOORS = [
+    { id: "delve", page: "front", name: "Delve", when: "New every week" },
+    { id: "word", page: "puzzles", name: "Puzzles", when: "New every day" },
+    { id: "escape", name: "Escape", when: "Coming soon", soon: true }
+  ];
+  const S2_PUZZLES = ["word", "mystery", "where", "chain", "salvage", "common"];
+  const S2_SAY = { word: "Find the hidden word in six guesses.", mystery: "Four suspects and one body. Name the killer.", where: "Find the hidden country. Each guess shows how far off you are.", chain: "Fill in the words that join each to the next.", salvage: "Find five wrecks on the sea bed.", common: "Say what an egg, a tortoise and a peanut share." };
+  const isFree = (k) => GS_GAMES[k].access === "daily";
+  const useLife = (at = 0.35) => {
+    const ref = React$1.useRef(null);
+    const [phase, setPhase] = React$1.useState("rest");
+    React$1.useEffect(() => {
+      if (!ref.current || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return void 0;
+      const near = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          setPhase((p) => p === "rest" ? "armed" : p);
+          near.disconnect();
+        }
+      }, { rootMargin: "0px 0px 240px 0px" });
+      const seen = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          setPhase("play");
+          seen.disconnect();
+        }
+      }, { threshold: at });
+      near.observe(ref.current);
+      seen.observe(ref.current);
+      return () => {
+        near.disconnect();
+        seen.disconnect();
+      };
+    }, []);
+    return [ref, phase];
+  };
+  const useCount = (phase, n, ms, from = 0) => {
+    const [i, setI] = React$1.useState(n);
+    React$1.useEffect(() => {
+      if (phase === "rest") return void 0;
+      setI(from);
+      if (phase === "armed") return void 0;
+      let k = from;
+      const t = setInterval(() => {
+        k += 1;
+        setI(k);
+        if (k >= n) clearInterval(t);
+      }, ms);
+      return () => clearInterval(t);
+    }, [phase]);
+    return i;
+  };
+  const R = 1004 / 1800;
+  const S2Crop = ({ src, alt, x = 0, y = 0, w = 1, ar, r = R, className = "" }) => /* @__PURE__ */ React$1.createElement("span", { className: "s2-crop " + className, style: { aspectRatio: String(ar) } }, /* @__PURE__ */ React$1.createElement("img", { src: IMG + src, alt: alt || "", style: { width: 100 / w + "%", left: -x / w * 100 + "%", top: -y * r / w * ar * 100 + "%" } }));
+  const Doorway = ({ children, big }) => {
+    const [ref, phase] = useLife(0.45);
+    return /* @__PURE__ */ React$1.createElement("span", { ref, className: "s2-door is-" + phase + (big ? " is-big" : "") }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-door-in" }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-torch", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("b", null)), /* @__PURE__ */ React$1.createElement("span", { className: "s2-arch" }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-arch-in" }, children)), /* @__PURE__ */ React$1.createElement("span", { className: "s2-torch", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("b", null))));
+  };
+  const Dark = ({ children }) => /* @__PURE__ */ React$1.createElement("span", { className: "s2-dark" }, children, /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("i", null));
+  const BAY = { src: "cold-sleep-cryo-bay.jpg", x: 0.05, y: 0.2, w: 0.9, r: 1800 / 1004 };
+  const BAY_ALT = "A cryo bay with one pod standing open, and pale hands reaching from the vents";
+  const ED = {
+    "griffins-roost": {
+      name: "Griffin’s Roost",
+      free: true,
+      other: "cold-sleep",
+      call: "The crown’s griffin is taken, and you’re the nearest sword the crown trusts.",
+      door: { src: "griffins-roost.jpg", x: 0.258, y: 0.19, w: 0.32, alt: "A griffin chained to the tower of a ruined sea keep, against a low yellow sun" },
+      hero: { src: "griffins-roost.jpg", alt: "A griffin chained on the tower of a ruined sea keep, a galley waiting on the water" },
+      passages: [
+        { text: ["The herald didn’t stumble in. He asked the innkeeper for you by name: the crown’s griffin is taken, and you’re the nearest sword the crown trusts.", "He slides a purse across. “Half now. Half when it’s free.”"] },
+        {
+          text: ["Bandits took this one, and they hold it in the ruined sea keep on the cliffs. Their captain planned the ambush and set the chains.", "Then he brought in Cyrus the hired wizard. Cyrus has served bandits, smugglers and once, briefly, a baron, always siding with whoever is winning."],
+          pic: { src: "griffins-roost-mage.jpg", x: 0.06, y: 0.12, w: 0.53, ar: 1.3, alt: "The griffin straining against the chains on its legs" }
+        },
+        {
+          text: ["A galley is coming for the griffin, and it sails on the high tide. The tide is already rising.", "You stand alone on the shingle below the keep’s broken walls."],
+          pic: { src: "griffins-roost.jpg", x: 0.655, y: 0.44, w: 0.3, ar: 1.9, alt: "A galley with striped sails on dark water" }
+        }
+      ],
+      heroes: [
+        ["Halvard", "Fighter", "Bright plate, a shield, and a reputation for finishing the job."],
+        ["Wren", "Rogue", "A cutpurse who went straight, mostly. Royal coin is clean coin."],
+        ["Isolde", "Fire mage", "She knows Cyrus by name and reputation, and doesn’t think much of either."]
+      ],
+      heroPic: { src: "griffins-roost-sea-stair.jpg", x: 0.24, y: 0.36, w: 0.36, ar: 1, alt: "A knight in an orange cape climbing a stair cut into the cliff, waves breaking behind" },
+      room: ["The shingle", "You’re on the shingle below the cliff, wet and black under the stars. The galley’s empty mooring posts stand in the shallows, waiting. A wide cave opens in the cliff’s foot, and somewhere inside it a stair climbs to the keep.", "In the weed along the tideline, something long and iron glints."]
+    },
+    "cold-sleep": {
+      name: "Cold Sleep",
+      tall: true,
+      other: "griffins-roost",
+      call: "You wake on a ship of two thousand sleepers, years too early. Something is loose in the walls.",
+      door: { ...BAY, alt: BAY_ALT },
+      hero: { src: BAY.src, alt: BAY_ALT },
+      passages: [
+        { text: ["Your pod opens in a breath of frost. You wake in the cryo bay of the colony ship Long Hope, years too early.", "Days ago the ship’s computer woke the captain to set things right, and she has stopped answering. Now the power is failing, and the computer could thaw one more pod. It chose yours."] },
+        {
+          text: ["The Long Hope is drifting off course. Unless someone turns her, she will sail past her new world into the dark, and two thousand sleepers with her."],
+          pic: { src: "cold-sleep.jpg", x: 0, y: 0.32, w: 0.44, ar: 1.3, alt: "The bow of the colony ship crossing a yellow star" }
+        },
+        {
+          text: ["Cables hang chewed through, and everything wired to them has gone haywire: the robots, the reactor, the steering.", "In the walls, something is tearing at the cables."],
+          pic: { src: BAY.src, x: 0.3, y: 0.08, w: 0.7, r: BAY.r, ar: 1.3, alt: "Torn cables and pale hands hanging from the ceiling" }
+        }
+      ],
+      heroes: [
+        ["Okafor", "Marine", "Broad enough to block a corridor, with almost no patience and a stun rifle drained flat."],
+        ["Vasquez", "Engineer", "Oil under every nail, a welding torch on her hip and an opinion about every pipe."],
+        ["Singh", "Pilot", "Small and quick, and knows every duct and shortcut aboard."]
+      ],
+      lineup: true,
+      room: ["The cryo bay", "Pods stand in long rows, two thousand sleepers dreaming behind fogged glass. Yours is open and still steaming. The pod beside it, stencilled CAPTAIN, is empty, its padding long cold.", "A cable along the wall has been gnawed through, its bare wires sparking, and more cable tears in the ducts above. A round hatch leads on."]
+    }
+  };
+  const DoorPic = ({ id, plain: plain2 }) => /* @__PURE__ */ React$1.createElement(S2Crop, { ...ED[id].door, ...plain2 ? { alt: "" } : {}, ar: 0.78 });
+  const Top = ({ at }) => {
+    const gs = useGs();
+    const open = useOpen();
+    const [menu, setMenu] = React$1.useState(false);
+    const wrap = React$1.useRef(null);
+    gsUseMenuDismiss(menu, setMenu, wrap);
+    const links = [["front", "Delve"], ["puzzles", "Puzzles"], ["pass", "The Pass"]];
+    const cur = ED[at] ? "front" : at.startsWith("game-") ? "puzzles" : at;
+    const pick = (fn) => {
+      setMenu(false);
+      fn();
+    };
+    const doors = S2_DOORS.some((d) => d.page === at);
+    return /* @__PURE__ */ React$1.createElement("header", { className: "gs-top" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-top-in" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-brand", "aria-label": "After Pixels, home", onClick: () => open("front") }, /* @__PURE__ */ React$1.createElement(GsMark, null), /* @__PURE__ */ React$1.createElement("span", null, "After Pixels")), /* @__PURE__ */ React$1.createElement("nav", { className: "gs-nav", "aria-label": "Main" }, links.filter(([p]) => !(doors && S2_DOORS.some((d) => d.page === p))).map(([p, l]) => /* @__PURE__ */ React$1.createElement("button", { key: p, type: "button", className: "gs-navlink", "aria-current": cur === p ? "page" : void 0, onClick: () => open(p) }, l)), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-navlink", onClick: gs.goHow }, "How it works")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-top-end mcp-menu-wrap" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wide-only" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.go("signin") }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Start free")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-narrow-only gs-menu-anchor", ref: wrap }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", "aria-expanded": menu, "aria-haspopup": "menu", onClick: () => setMenu((m) => !m) }, "Menu"), menu && /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop", role: "menu", "aria-label": "Menu" }, links.map(([p, l]) => /* @__PURE__ */ React$1.createElement("button", { key: p, type: "button", role: "menuitem", className: "gs-menu-item", "aria-current": cur === p ? "page" : void 0, onClick: () => pick(() => open(p)) }, l)), /* @__PURE__ */ React$1.createElement("button", { type: "button", role: "menuitem", className: "gs-menu-item", onClick: () => pick(gs.goHow) }, "How it works"), /* @__PURE__ */ React$1.createElement("div", { className: "gs-menu-div", role: "separator" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop-cta" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, role: "menuitem", onClick: () => pick(() => gs.go("signin")) }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, role: "menuitem", onClick: () => pick(() => open("start-delve")) }, "Start free")))))));
+  };
+  const Doors = ({ at }) => {
+    const open = useOpen();
+    return /* @__PURE__ */ React$1.createElement("nav", { className: "s2-doors", "aria-label": "Games" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-doors-in" }, S2_DOORS.map((d) => {
+      const body = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "s2-doors-art" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[d.id].art, shape: "square" })), /* @__PURE__ */ React$1.createElement("span", { className: "s2-doors-t" }, /* @__PURE__ */ React$1.createElement("b", null, d.name), /* @__PURE__ */ React$1.createElement("span", null, d.when)));
+      return d.soon ? /* @__PURE__ */ React$1.createElement("div", { key: d.id, className: "s2-doors-one is-soon" }, body) : /* @__PURE__ */ React$1.createElement("button", { key: d.id, type: "button", className: "s2-doors-one mcp-art-host", "aria-current": at === d.page ? "page" : void 0, onClick: () => open(d.page) }, body);
+    })));
+  };
+  const S2Hero = () => {
+    const open = useOpen();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s2-hero" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-hero-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-hero-door" }, /* @__PURE__ */ React$1.createElement(Doorway, { big: true }, /* @__PURE__ */ React$1.createElement(S2Crop, { src: "griffins-roost-sea-stair.jpg", x: 0.27, y: 0, w: 0.58, ar: 1.04, alt: "A knight climbs a stair cut into a sea cliff, towards a ruined keep and a huge yellow sun" }))), /* @__PURE__ */ React$1.createElement("div", { className: "s2-hero-copy" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s2-h1" }, "A new world every week, and you’re the hero"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "Delve is an adventure you play by talking to ChatGPT, Claude, Muse or any other AI app. Say what you do, in your own words. The dice decide if it works."), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Play your first run free")), /* @__PURE__ */ React$1.createElement("p", { className: "s2-note" }, "Free with an account. A run is one whole adventure, ", /* @__PURE__ */ React$1.createElement("span", { className: "s2-nb" }, DS.TIME_CHIPS.small), "."))));
+  };
+  const S2World = ({ id }) => {
+    const open = useOpen();
+    const e = ED[id];
+    return /* @__PURE__ */ React$1.createElement("article", { className: "s2-world is-" + id }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s2-world-go", onClick: () => open(id), "aria-label": "Step into " + e.name }, /* @__PURE__ */ React$1.createElement(Doorway, null, /* @__PURE__ */ React$1.createElement(DoorPic, { id, plain: true }))), /* @__PURE__ */ React$1.createElement("div", { className: "s2-world-t" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s2-h3" }, e.name), /* @__PURE__ */ React$1.createElement("p", null, e.call), /* @__PURE__ */ React$1.createElement("p", { className: "s2-access" }, e.free ? "Free with an account" : "Comes with the Pass"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => open(id) }, "Step inside")));
+  };
+  const KINDS = ["a keep by the sea", "a ship in deep space", "a city of neon", "a Greek myth"];
+  const Kinds = () => {
+    const [ref, phase] = useLife(0.6);
+    const i = useCount(phase, KINDS.length, 900);
+    return /* @__PURE__ */ React$1.createElement("ul", { ref, className: "s2-kinds" }, KINDS.map((k, n) => /* @__PURE__ */ React$1.createElement("li", { key: k, className: n < i ? "" : "is-off" }, k)));
+  };
+  const S2Worlds = () => {
+    const open = useOpen();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s2-worlds", "aria-labelledby": "s2-worlds-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-head" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-worlds-h" }, "Step through a door"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "Each run is a story of its own, with three heroes to choose from.")), /* @__PURE__ */ React$1.createElement("div", { className: "s2-worlds-row" }, /* @__PURE__ */ React$1.createElement(S2World, { id: "griffins-roost" }), /* @__PURE__ */ React$1.createElement(S2World, { id: "cold-sleep" }), /* @__PURE__ */ React$1.createElement("article", { className: "s2-world is-next" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-world-go" }, /* @__PURE__ */ React$1.createElement(Doorway, null, /* @__PURE__ */ React$1.createElement(Dark, null, /* @__PURE__ */ React$1.createElement(Kinds, null)))), /* @__PURE__ */ React$1.createElement("div", { className: "s2-world-t" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s2-h3" }, "The next one"), /* @__PURE__ */ React$1.createElement("p", null, "You find out where you are when you arrive, and who needs you."), /* @__PURE__ */ React$1.createElement("p", { className: "s2-access" }, "Comes with the Pass"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => open("pass") }, "See the Pass")))));
+  };
+  const S2_RUN = [
+    gscU("Wren, the rogue"),
+    gscAi("Delve", ["You’re Wren, a cutpurse who went straight, mostly.", "The shingle lies wet and black under the stars. In the weed along the tideline, something long and iron glints. What do you do?"]),
+    gscU("I wade in and pull it out, one eye on the cliff"),
+    gscAi("Delve", ["Wedged in the wrack, half buried, is a boat-hook from the galley’s last visit. You work it loose.", "The cave is ahead of you, and the tide is still rising. What now?"])
+  ];
+  const LiveChat = ({ turns, label }) => {
+    const [ref, phase] = useLife(0.45);
+    const from = React$1.useMemo(() => DS.ChatPlayback.duration(turns.slice(0, 2)), []);
+    const total = React$1.useMemo(() => DS.ChatPlayback.duration(turns), []);
+    const [t, setT] = React$1.useState(from);
+    const [on, setOn] = React$1.useState(false);
+    const [still] = React$1.useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    React$1.useEffect(() => {
+      if (phase === "play") setOn(true);
+    }, [phase]);
+    React$1.useEffect(() => {
+      if (!on) return void 0;
+      let raf;
+      let last = null;
+      const step = (now) => {
+        const dt = last === null ? 0 : Math.min(250, now - last);
+        last = now;
+        setT((x) => Math.min(x + dt, total));
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+      return () => cancelAnimationFrame(raf);
+    }, [on]);
+    const done = t >= total;
+    React$1.useEffect(() => {
+      if (done) setOn(false);
+    }, [done]);
+    const p = { turns, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, label };
+    if (still) return /* @__PURE__ */ React$1.createElement("div", { className: "s2-live is-still" }, /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { start: "top", height: "auto", ...p }));
+    return /* @__PURE__ */ React$1.createElement("div", { ref, className: "s2-live" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-live-pic" }, /* @__PURE__ */ React$1.createElement(DS.ChatPlayback, { time: t, fill: true, ...p })), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink s2-live-ctl", onClick: () => {
+      if (done) setT(from);
+      setOn(!on);
+    } }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: on ? "pause" : "play", size: 16 }), on ? "Pause" : done ? "Play again" : "Play"));
+  };
+  const Run = () => /* @__PURE__ */ React$1.createElement("section", { className: "s2-run", "aria-labelledby": "s2-run-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-run-in" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-run-h" }, "You say it. The story answers."), /* @__PURE__ */ React$1.createElement("div", { className: "s2-run-chat" }, /* @__PURE__ */ React$1.createElement(LiveChat, { turns: S2_RUN, label: "The first minutes of Griffin’s Roost, played in a chat" })), /* @__PURE__ */ React$1.createElement("div", { className: "s2-run-copy" }, /* @__PURE__ */ React$1.createElement("ol", { className: "s2-beats" }, /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("b", null, "Hear the opening"), /* @__PURE__ */ React$1.createElement("span", null, "Your AI tells it, and you pick who to be.")), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("b", null, "Say what you do"), /* @__PURE__ */ React$1.createElement("span", null, "Any way you like. There’s no list of commands to learn.")), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("b", null, "Live with the dice"), /* @__PURE__ */ React$1.createElement("span", null, "The game rolls them. Your AI doesn’t know what’s coming either.")), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("b", null, "Reach the end"), /* @__PURE__ */ React$1.createElement("span", null, "You win, you fall, or the danger gets there first. Until then, it can still be won."))), /* @__PURE__ */ React$1.createElement("p", { className: "s2-aside" }, "Everyone gets the same world. Ask a friend who they went in as, and whether they made it out."))));
+  const Mosaic = ({ ids = S2_PUZZLES, all }) => {
+    const open = useOpen();
+    const [ref, phase] = useLife(0.4);
+    const i = useCount(phase, ids.length + 1, 420);
+    return /* @__PURE__ */ React$1.createElement("ul", { className: "s2-mosaic", ref }, ids.map((k, n) => /* @__PURE__ */ React$1.createElement("li", { key: k, className: phase === "play" && (n === i - 1 || n === i - 2) ? "is-awake" : "" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s2-tile mcp-art-host", onClick: () => open("game-" + k) }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[k].art, shape: "square" }), /* @__PURE__ */ React$1.createElement("span", { className: "s2-tile-t" }, /* @__PURE__ */ React$1.createElement("b", null, GS_GAMES[k].name), /* @__PURE__ */ React$1.createElement("span", null, isFree(k) ? "Free" : "Pass"), /* @__PURE__ */ React$1.createElement("span", { className: "s2-tile-say" }, S2_SAY[k]))))), all && /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s2-tile is-all", onClick: () => open("puzzles") }, /* @__PURE__ */ React$1.createElement("b", null, "All the daily puzzles"))));
+  };
+  const PuzzleBand = () => {
+    const open = useOpen();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s2-pz", "aria-labelledby": "s2-pz-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-pz-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-pz-copy" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-pz-h" }, "The puzzles answer you too"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "After Pixels has new ones every day, for the time between runs. Say your guess, and work out the rest from what comes back."), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => open("puzzles") }, "See the daily puzzles")), /* @__PURE__ */ React$1.createElement("div", { className: "s2-pz-chat" }, /* @__PURE__ */ React$1.createElement(DS.ChatPicture, { start: "top", height: "auto", composer: false, mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY, turns: GS_CHATS.word[1].turns.slice(0, 2), label: "A guess in Guess, and the game’s answer" }))), /* @__PURE__ */ React$1.createElement(Mosaic, null)));
+  };
+  const S2_MARKS = ["won", "won", "not-played", "won", "won", "won", "won", "won", "won", "won", "won", "won"];
+  const DAY = (i) => "2026-12-" + String(13 + i);
+  const streakAt = (n) => {
+    let c = 0;
+    for (let i = n - 1; i >= 0 && S2_MARKS[i] !== "not-played"; i -= 1) c += 1;
+    return c;
+  };
+  const KEPT = [
+    { gid: "delve", title: "Griffin’s Roost", result: "Triumphed", tone: "ok", day: 6 },
+    { gid: "word", title: "No. 34", result: "Solved in 3 of 6", tone: "ok", day: 7 },
+    { gid: "mystery", title: "No. 64", result: "Solved", tone: "ok", day: 9 },
+    { gid: "delve", title: "Cold Sleep", result: "In progress", day: 11 }
+  ];
+  const S2Record = () => {
+    const [ref, phase] = useLife(0.2);
+    const n = useCount(phase, S2_MARKS.length, 450, 5);
+    const got = (d) => n >= d ? { earnedAt: DAY(d) } : {};
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s2-rec", "aria-labelledby": "s2-rec-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-head" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-rec-h" }, "Leave halfway, and it waits for you"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "After Pixels keeps your sessions, streaks and achievements. They’re free, and they stay yours.")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-label s2-sample" }, "A SAMPLE PLAYER’S RECORD"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-rec-grid is-" + phase, ref }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("div", { className: "s2-rec-streak" }, /* @__PURE__ */ React$1.createElement(DS.StreakCard, { headingId: "s2-streak", streak: { play: streakAt(n), unit: "day", recent: S2_MARKS.map((m, i) => ({ day: DAY(i), mark: i < n ? m : "not-played", now: i === S2_MARKS.length - 1 })) } })), /* @__PURE__ */ React$1.createElement(DS.Card, { className: "s2-rec-card s2-rec-list" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Sessions"), /* @__PURE__ */ React$1.createElement("ul", { className: "s2-kept" }, KEPT.map((k) => /* @__PURE__ */ React$1.createElement("li", { key: k.gid + k.title, className: n >= k.day ? "" : "is-off" }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-kept-art" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[k.gid].art, shape: "square" })), /* @__PURE__ */ React$1.createElement("span", { className: "s2-kept-t" }, /* @__PURE__ */ React$1.createElement("b", null, GS_GAMES[k.gid].name, " ", /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, k.title)), /* @__PURE__ */ React$1.createElement("span", { className: k.tone ? "is-ok" : "" }, k.tone && /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check", size: 16 }), k.result))))))), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.Card, { className: "s2-rec-card s2-rec-ach" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Achievements"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-ach" }, /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 0, name: "Out Alive", line: "Win a Delve run for the first time.", ...got(6) }), /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 8, name: "Natural Twenty", line: "Roll a natural 20.", ...got(6) }), /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 7, name: "Three and Done", line: "Win Guess in three guesses or fewer.", ...got(7) }), /* @__PURE__ */ React$1.createElement(DS.Achievement, { index: 2, name: "Regular", line: "Finish a run four weeks in a row.", progress: n >= 6 ? 1 : 0, target: 4 }))), /* @__PURE__ */ React$1.createElement(DS.Card, { className: "s2-rec-card s2-rec-guess" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Guess No. 34, move by move"), /* @__PURE__ */ React$1.createElement("div", { className: "dv2 gs-sc wd-card s2-board" }, /* @__PURE__ */ React$1.createElement(DS.GuessBoard, { s: GS_SESSIONS["word-today"], guessesOnly: true })))))));
+  };
+  const S2_ADDRESS = GS.link;
+  const ADD_MSG = "Add " + GS.link + " as an MCP server.";
+  const FORM = (name, look) => ({ t: "Add it", l: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "In ", name, "’s settings, look for ", /* @__PURE__ */ React$1.createElement("b", null, look), ". Paste this address and name it After Pixels. If you don’t see it, your plan or country may not have it yet."), copy: S2_ADDRESS, pic: "form" });
+  const SIGN = { t: "Sign in", l: "Use your free After Pixels account.", pic: "sign" };
+  const ROUTES = {
+    chatgpt: ["ChatGPT", "You paste one address.", [FORM("ChatGPT", "Add custom MCP server"), SIGN]],
+    claude: ["Claude", "After Pixels is in Claude’s Plugins, so there’s nothing to paste.", [{ t: "Add it", l: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Open ", /* @__PURE__ */ React$1.createElement("b", null, "Plugins"), ", find After Pixels and choose ", /* @__PURE__ */ React$1.createElement("b", null, "Add"), "."), pic: "list" }, SIGN]],
+    muse: ["Muse", "You send one message.", [{ t: "Add it", l: "Send this in a chat with Muse.", copy: ADD_MSG, pic: "msg" }, { ...SIGN, l: "When Muse shows the sign-in, use your free After Pixels account." }]],
+    grok: ["Grok", "You paste one address.", [FORM("Grok", "New Connector, then Custom"), SIGN]],
+    other: ["Another", "If it takes connectors, plugins or MCP servers, you can play in it.", [{ ...FORM("your app", ""), l: "Find where your app adds a connector, plugin or MCP server. Paste this address." }, SIGN]]
+  };
+  const copyText = (t) => {
+    try {
+      return navigator.clipboard.writeText(t).then(() => true, () => false);
+    } catch (e) {
+      return false;
+    }
+  };
+  const Field = ({ l, v }) => /* @__PURE__ */ React$1.createElement("span", { className: "s2-field" }, /* @__PURE__ */ React$1.createElement("small", null, l), /* @__PURE__ */ React$1.createElement("span", null, v));
+  const FilmPic = ({ pic, app, say }) => {
+    if (pic === "msg" || pic === "play") return /* @__PURE__ */ React$1.createElement("div", { className: "s2-film-chat" }, /* @__PURE__ */ React$1.createElement(
+      DS.ChatPicture,
+      {
+        start: "top",
+        fill: true,
+        mark: GS_CHAT_MARK,
+        toolBy: GS_CHAT_BY,
+        label: pic === "msg" ? "The message that adds After Pixels, sent in a chat" : "A game starting in a chat",
+        turns: pic === "msg" ? [gscU(ADD_MSG)] : [gscU(say), gscAi(say.split(" ")[1], "You’re in. Let’s begin.")]
+      }
+    ));
+    if (pic === "list") return /* @__PURE__ */ React$1.createElement("div", { className: "s2-win", role: "img", "aria-label": "A Plugins page with After Pixels and an Add button" }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-win-h" }, "Plugins"), /* @__PURE__ */ React$1.createElement("span", { className: "s2-win-row" }, /* @__PURE__ */ React$1.createElement("img", { src: GS_CHAT_MARK, alt: "", width: "36", height: "36" }), /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), /* @__PURE__ */ React$1.createElement("span", { className: "s2-win-btn" }, "Add")));
+    if (pic === "form") return /* @__PURE__ */ React$1.createElement("div", { className: "s2-win", role: "img", "aria-label": "A form with the name After Pixels and its address filled in" }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-win-h" }, "New connection"), /* @__PURE__ */ React$1.createElement(Field, { l: "Name", v: "After Pixels" }), /* @__PURE__ */ React$1.createElement(Field, { l: "Address", v: S2_ADDRESS }), /* @__PURE__ */ React$1.createElement("span", { className: "s2-win-btn" }, "Connect"));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s2-win", role: "img", "aria-label": "An After Pixels sign-in form" }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-win-h" }, /* @__PURE__ */ React$1.createElement("img", { src: GS_CHAT_MARK, alt: "", width: "28", height: "28" }), "Sign in to After Pixels"), /* @__PURE__ */ React$1.createElement(Field, { l: "Email", v: GS.email }), /* @__PURE__ */ React$1.createElement("span", { className: "s2-win-btn" }, "Sign in"), /* @__PURE__ */ React$1.createElement("small", null, "Then you’re back in ", app, "."));
+  };
+  const S2Film = ({ say = "Play Delve on After Pixels", last = true }) => {
+    const gs = useGs();
+    const [app, setApp] = React$1.useState("claude");
+    const [ref, phase] = useLife(0.4);
+    const [i, setI] = React$1.useState(0);
+    const [held2, setHeld] = React$1.useState(false);
+    const [name, gist, route] = ROUTES[app];
+    const steps = last ? [...route, { t: "Ask for a game", l: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Type ", /* @__PURE__ */ React$1.createElement("b", null, say), " in any chat."), pic: "play" }] : route;
+    React$1.useEffect(() => {
+      if (phase !== "play" || held2 || i >= steps.length - 1) return void 0;
+      const t = setTimeout(() => setI(i + 1), 3400);
+      return () => clearTimeout(t);
+    }, [phase, held2, i]);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s2-film", ref }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-film-pick" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-apps", role: "group", "aria-label": "Your AI app" }, Object.keys(ROUTES).map((id) => /* @__PURE__ */ React$1.createElement("button", { key: id, type: "button", "aria-pressed": app === id, onClick: () => {
+      setApp(id);
+      setHeld(true);
+      setI(0);
+    } }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: id, size: 24 }), ROUTES[id][0]))), /* @__PURE__ */ React$1.createElement("p", null, gist)), /* @__PURE__ */ React$1.createElement("div", { className: "s2-film-frame", "data-video-slot": "connect", key: app + i }, /* @__PURE__ */ React$1.createElement(FilmPic, { pic: steps[i].pic, app: app === "other" ? "your AI app" : name, say })), /* @__PURE__ */ React$1.createElement("div", { className: "s2-film-side" }, /* @__PURE__ */ React$1.createElement("ol", { className: "s2-film-steps" }, steps.map((x, k) => /* @__PURE__ */ React$1.createElement("li", { key: x.t, className: i === k ? "is-now" : "" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-pressed": i === k, onClick: () => {
+      setHeld(true);
+      setI(k);
+    } }, /* @__PURE__ */ React$1.createElement("b", null, x.t), /* @__PURE__ */ React$1.createElement("span", null, x.l)), x.copy && /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { copy: true, wrap: true, onCopy: copyText }, x.copy)))), app === "claude" && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("connect", { app }) }, "Open Claude’s setup")));
+  };
+  const S2Setup = () => /* @__PURE__ */ React$1.createElement("section", { className: "s2-setup", "aria-labelledby": "s2-setup-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-head" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-setup-h" }, "Set up once, then just ask"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "You play inside the AI app you already use.")), /* @__PURE__ */ React$1.createElement(S2Film, null)));
+  const S2FreeBand = () => {
+    const gs = useGs();
+    const open = useOpen();
+    const plans = gsPlans(gs.review.cur);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s2-free", "aria-labelledby": "s2-free-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-free-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-free-one" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-free-h" }, "Start free"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "A free account gets you the first Delve run, Griffin’s Roost, and Guess and Accuse every day."), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Play your first run free"))), /* @__PURE__ */ React$1.createElement("div", { className: "s2-free-one" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2" }, "Then open the rest"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "The Pass brings every other world and puzzle, for ", plans.yearly.price, " or ", plans.monthly.price, "."), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => open("pass") }, "See the Pass")))));
+  };
+  const GameList = () => {
+    const open = useOpen();
+    const row = (k) => {
+      const g = GS_GAMES[k];
+      const say = g.soon ? "Coming soon" : g.first ? "First run free" : g.free ? "Free" : "Pass";
+      const body = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "s2-list-art" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: g.art, shape: "square" })), /* @__PURE__ */ React$1.createElement("b", null, g.name), /* @__PURE__ */ React$1.createElement("span", { className: "s2-list-say" }, say));
+      return /* @__PURE__ */ React$1.createElement("li", { key: k }, g.soon ? /* @__PURE__ */ React$1.createElement("div", { className: "s2-list-row is-soon" }, body) : /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s2-list-row mcp-art-host", onClick: () => open(k === LEAD ? "front" : "game-" + k) }, body));
+    };
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s2-list", "aria-labelledby": "s2-list-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-list-h" }, "Every game"), /* @__PURE__ */ React$1.createElement("ul", null, ["delve", ...S2_PUZZLES, "escape"].map(row))));
+  };
+  const S2Front = () => /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Doors, { at: "front" }), /* @__PURE__ */ React$1.createElement(S2Hero, null), /* @__PURE__ */ React$1.createElement(Run, null), /* @__PURE__ */ React$1.createElement(S2Worlds, null), /* @__PURE__ */ React$1.createElement(PuzzleBand, null), /* @__PURE__ */ React$1.createElement(S2Record, null), /* @__PURE__ */ React$1.createElement(S2Setup, null), /* @__PURE__ */ React$1.createElement(S2FreeBand, null), /* @__PURE__ */ React$1.createElement(GameList, null));
+  const S2Next = ({ to, tone, label, name, line }) => {
+    const open = useOpen();
+    return /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s2-next is-" + tone, onClick: () => open(to) }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-wrap s2-next-in" }, /* @__PURE__ */ React$1.createElement("span", { className: "s2-next-pic" }, /* @__PURE__ */ React$1.createElement(Doorway, null, /* @__PURE__ */ React$1.createElement(DoorPic, { id: tone, plain: true }))), /* @__PURE__ */ React$1.createElement("span", { className: "s2-next-t" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label" }, label), /* @__PURE__ */ React$1.createElement("span", { className: "s2-h2" }, name), /* @__PURE__ */ React$1.createElement("span", null, line))));
+  };
+  const ToDelve = () => /* @__PURE__ */ React$1.createElement(S2Next, { to: "front", tone: "griffins-roost", label: "GOT LONGER?", name: "Delve", line: "A whole adventure, and a new world every week." });
+  const Edition = ({ id }) => {
+    const open = useOpen();
+    const e = ED[id];
+    const o = ED[e.other];
+    const act = e.free ? /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-delve") }, "Play this run free") : /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("pass") }, "See the Pass");
+    const [first, ...rest] = e.passages;
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s2-ed is-" + id }, /* @__PURE__ */ React$1.createElement("section", { className: "s2-poster" + (e.tall ? " is-tall" : "") }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-poster-pic" }, /* @__PURE__ */ React$1.createElement("img", { src: IMG + e.hero.src, alt: e.hero.alt })), /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-poster-t" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s2-title" }, e.name), /* @__PURE__ */ React$1.createElement("div", { className: "s2-poster-acts" }, act, /* @__PURE__ */ React$1.createElement("span", null, e.free ? "Free with an account" : "Comes with the Pass"), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => open("front") }, "Back to Delve")), /* @__PURE__ */ React$1.createElement("div", { className: "s2-tell" }, first.text.map((t) => /* @__PURE__ */ React$1.createElement("p", { key: t }, t))))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-book" }, rest.map((p, i) => /* @__PURE__ */ React$1.createElement("section", { key: i, className: "s2-leaf" + (i % 2 ? " is-flip" : "") }, /* @__PURE__ */ React$1.createElement(S2Crop, { ...p.pic }), /* @__PURE__ */ React$1.createElement("div", { className: "s2-tell" }, p.text.map((t) => /* @__PURE__ */ React$1.createElement("p", { key: t }, t)))))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-cast" + (e.lineup ? " is-lineup" : ""), "aria-labelledby": "s2-cast-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-cast-h" }, "Who will you be?"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-cast-in" }, e.lineup ? /* @__PURE__ */ React$1.createElement(S2Crop, { src: "cold-sleep-heroes.jpg", x: 0.05, y: 0.02, w: 0.82, ar: 1.5, alt: "A marine, an engineer and a pilot, seen from behind" }) : /* @__PURE__ */ React$1.createElement(S2Crop, { ...e.heroPic }), /* @__PURE__ */ React$1.createElement("ul", null, e.heroes.map(([n, c, t]) => /* @__PURE__ */ React$1.createElement("li", { key: n }, /* @__PURE__ */ React$1.createElement("h3", { className: "s2-h3" }, n), /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, c.toUpperCase()), /* @__PURE__ */ React$1.createElement("p", null, t))))))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-turn", "aria-labelledby": "s2-turn-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-turn-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-turn-copy" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-turn-h" }, "It’s your move"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "This is the first room. Whatever you’d do here, that’s what you say."), /* @__PURE__ */ React$1.createElement("p", { className: "s2-note" }, e.free ? "Griffin’s Roost is free with an account. You connect your AI app once, and then you’re in." : "Cold Sleep comes with the Pass. Griffin’s Roost is free, if you’d like to try a run first."), !e.free && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("start-delve") }, "Play Griffin’s Roost free")), /* @__PURE__ */ React$1.createElement("div", { className: "s2-turn-chat" }, /* @__PURE__ */ React$1.createElement(
+      DS.ChatPicture,
+      {
+        start: "top",
+        height: "auto",
+        mark: GS_CHAT_MARK,
+        toolBy: GS_CHAT_BY,
+        action: act,
+        label: "The first room of " + e.name + ", in a chat",
+        turns: [gscAi("Delve", ["**" + e.room[0] + "**", ...e.room.slice(1), "What do you do?"])]
+      }
+    )))), /* @__PURE__ */ React$1.createElement(S2Next, { to: e.other, tone: e.other, label: "ANOTHER WORLD", name: o.name, line: o.call }));
+  };
+  const S2Puzzles = () => {
+    const open = useOpen();
+    const [ref, phase] = useLife(0.4);
+    const i = useCount(phase, S2_PUZZLES.length + 1, 420);
+    const more = (k) => /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("game-" + k) }, "More about ", GS_GAMES[k].name);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Doors, { at: "puzzles" }), /* @__PURE__ */ React$1.createElement("section", { className: "s2-day" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-day-in" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h1", { className: "s2-h1" }, "New puzzles every day"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "Say your guess in ", S2_APPS, ", and work out the rest from what comes back. Everyone gets the same ones, so you can compare how you did.")), /* @__PURE__ */ React$1.createElement("div", { className: "s2-day-art", "aria-hidden": "true", ref }, S2_PUZZLES.map((k, n) => /* @__PURE__ */ React$1.createElement("span", { key: k, className: phase === "play" && (n === i - 1 || n === i - 2) ? "is-awake" : "" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[k].art, shape: "square" })))))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-guess" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-duo" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-duo-t" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2" }, "Guess"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "One hidden word, six guesses. Send a friend your squares and they’ll see how close you ran it, but not one letter."), /* @__PURE__ */ React$1.createElement("p", { className: "s2-access" }, "Free every day, with an account"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-word") }, "Play Guess free"), more("word"))), /* @__PURE__ */ React$1.createElement("div", { className: "s2-duo-chat" }, /* @__PURE__ */ React$1.createElement(LiveChat, { turns: [...GS_CHATS.word[1].turns, ...GS_CHATS.word[2].turns], label: "Guess being played in a chat" })))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-accuse" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-duo" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-duo-t" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2" }, "Accuse"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "Somebody’s dead. Every clue is in front of you from the start, and you get one accusation."), /* @__PURE__ */ React$1.createElement("p", { className: "s2-access" }, "Free every day, with an account"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-mystery") }, "Play Accuse free"), more("mystery"))), /* @__PURE__ */ React$1.createElement("figure", { className: "s2-duo-pic" }, /* @__PURE__ */ React$1.createElement(S2Crop, { src: "accuse-circus.jpg", x: 0.02, w: 0.98, ar: 1.75, alt: "A ringmaster lies dead under the big top while a clown, an acrobat, a strongman and a fortune teller look on" }), /* @__PURE__ */ React$1.createElement("figcaption", { className: "s2-note" }, "A sample case: the ringmaster is dead, and four of the circus were there.")))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-more", "aria-labelledby": "s2-more-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-head" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-more-h" }, "The Pass adds these, every day"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "It also lets you go back and play any day you missed.")), /* @__PURE__ */ React$1.createElement("ul", { className: "s2-four" }, S2_PUZZLES.filter((k) => !isFree(k)).map((k) => /* @__PURE__ */ React$1.createElement("li", { key: k }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "mcp-art-host", onClick: () => open("game-" + k) }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[k].art, shape: "square" }), /* @__PURE__ */ React$1.createElement("b", null, GS_GAMES[k].name), /* @__PURE__ */ React$1.createElement("span", null, S2_SAY[k]))))), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => open("pass") }, "See the Pass")))), /* @__PURE__ */ React$1.createElement(ToDelve, null));
+  };
+  const Game = ({ id }) => {
+    const open = useOpen();
+    const g = GS_GAMES[id];
+    const p = GS_PAGES[id].pitch;
+    const free = isFree(id);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("section", { className: "s2-gm is-" + id }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-gm-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-gm-art" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: g.art, shape: "square" })), /* @__PURE__ */ React$1.createElement("div", { className: "s2-gm-t" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink s2-back", onClick: () => open("puzzles") }, "All daily puzzles"), /* @__PURE__ */ React$1.createElement("h1", { className: "s2-title" }, g.name), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, p.h), /* @__PURE__ */ React$1.createElement("p", { className: "s2-access" }, free ? "Free every day, with an account" : "New every day with the Pass"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, free ? /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("start-" + id) }, "Play ", g.name, " free") : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("pass") }, "See the Pass"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("start-word") }, "Play Guess free first")))))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-gm-body" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-gm-ps" }, p.ps.map((t) => /* @__PURE__ */ React$1.createElement("p", { key: t }, t))), /* @__PURE__ */ React$1.createElement(GsChatRow, { id }))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-pz" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2" }, "Today’s other puzzles"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-others" }, /* @__PURE__ */ React$1.createElement(Mosaic, { all: true, ids: S2_PUZZLES.filter((k) => k !== id) })))), /* @__PURE__ */ React$1.createElement(ToDelve, null));
+  };
+  const S2_ASKS = [
+    ["Can I stop?", "Yes, any time. You keep the Pass to the end of the time you paid for."],
+    ["What if it isn’t for me?", "Ask within 30 days of paying and you get a full refund."],
+    ["Does it work in every app?", "Yes. It’s on your account, so it goes with you to any app you connect."],
+    ["Where do I pay?", "Only on this site. Your AI will never ask you to pay."]
+  ];
+  const Two = ({ free, pass }) => /* @__PURE__ */ React$1.createElement("dl", { className: "s2-two" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("dt", null, "Free"), /* @__PURE__ */ React$1.createElement("dd", null, free)), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("dt", null, "With the Pass"), /* @__PURE__ */ React$1.createElement("dd", null, pass)));
+  const PassPage = () => {
+    const gs = useGs();
+    const open = useOpen();
+    const plans = gsPlans(gs.review.cur);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("section", { className: "s2-passtop" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-passtop-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-passtop-t" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "THE PASS"), /* @__PURE__ */ React$1.createElement("h1", { className: "s2-h1" }, "Every world, every puzzle"), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "A new Delve world each week, all the puzzles each day, and everything we’ve released so far."), /* @__PURE__ */ React$1.createElement("p", { className: "s2-price" }, plans.yearly.price, /* @__PURE__ */ React$1.createElement("span", null, " or ", plans.monthly.price)), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan")), /* @__PURE__ */ React$1.createElement("p", { className: "s2-note" }, GS.tax, ". Full refund within 30 days. You’ll make an account on the way, if you don’t have one.")), /* @__PURE__ */ React$1.createElement("div", { className: "s2-passtop-doors", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement(Doorway, null, /* @__PURE__ */ React$1.createElement(DoorPic, { id: "cold-sleep", plain: true })), /* @__PURE__ */ React$1.createElement(Doorway, null, /* @__PURE__ */ React$1.createElement(Dark, null, /* @__PURE__ */ React$1.createElement(Kinds, null)))))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-opens" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2" }, "What’s free, and what the Pass opens"), /* @__PURE__ */ React$1.createElement("div", { className: "s2-open is-griffins-roost" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s2-h3" }, "Delve, every week"), /* @__PURE__ */ React$1.createElement(Two, { free: "The first run, Griffin’s Roost.", pass: "Every other run: Cold Sleep now, and each new world the week it opens." })), /* @__PURE__ */ React$1.createElement("div", { className: "s2-open is-pz" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s2-h3" }, "Puzzles, every day"), /* @__PURE__ */ React$1.createElement(Two, { free: "Today’s Guess and Accuse.", pass: "Where, Chain, Salvage and Common too, and any past day of any of them." })), /* @__PURE__ */ React$1.createElement("div", { className: "s2-open is-new" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s2-h3" }, "New games"), /* @__PURE__ */ React$1.createElement(Two, { free: "Some have a free part.", pass: "All of every new game, at no extra cost." })), /* @__PURE__ */ React$1.createElement("div", { className: "s2-open is-rec" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s2-h3" }, "Your record"), /* @__PURE__ */ React$1.createElement("p", null, "Your streaks, achievements and sessions are free either way. If you ever stop the Pass, you keep them all.")))), /* @__PURE__ */ React$1.createElement("section", { className: "s2-asks", "aria-labelledby": "s2-asks-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-stack" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s2-h2", id: "s2-asks-h" }, "Before you choose"), /* @__PURE__ */ React$1.createElement("dl", null, S2_ASKS.map(([q, a]) => /* @__PURE__ */ React$1.createElement("div", { key: q }, /* @__PURE__ */ React$1.createElement("dt", null, q), /* @__PURE__ */ React$1.createElement("dd", null, a)))), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("start-delve") }, "Play a run free first")))));
+  };
+  const START = {
+    delve: { title: "Griffin’s Roost", say: "You’re about to play", back: "griffins-roost" },
+    word: { title: "Guess", say: "You’re about to play today’s", back: "game-word" },
+    mystery: { title: "Accuse", say: "You’re about to play today’s", back: "game-mystery" }
+  };
+  const S2Start = ({ id }) => {
+    const gs = useGs();
+    const open = useOpen();
+    const s = START[id];
+    const phrase = "Play " + GS_GAMES[id].name + " on After Pixels";
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s2-start is-" + id }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s2-start-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s2-start-pic" }, id === "delve" ? /* @__PURE__ */ React$1.createElement(Doorway, null, /* @__PURE__ */ React$1.createElement(DoorPic, { id: "griffins-roost", plain: true })) : /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[id].art, shape: "square" })), /* @__PURE__ */ React$1.createElement("div", { className: "s2-start-t" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink s2-back", onClick: () => open(s.back) }, "Back to ", s.title), /* @__PURE__ */ React$1.createElement("h1", { className: "s2-start-h" }, /* @__PURE__ */ React$1.createElement("span", null, s.say), " ", s.title), /* @__PURE__ */ React$1.createElement("p", { className: "s2-lead" }, "It’s free. You need an account and an AI app, and you set them up once for every game."), /* @__PURE__ */ React$1.createElement("ol", { className: "s2-steps" }, /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Make your free account"), /* @__PURE__ */ React$1.createElement("p", null, "It keeps your runs, streaks and achievements."), /* @__PURE__ */ React$1.createElement("div", { className: "s2-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("signup") }, "Create a free account"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("signin") }, "Sign in"))), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Connect the app you’ll play in"), /* @__PURE__ */ React$1.createElement(S2Film, { last: false })), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Start the game"), /* @__PURE__ */ React$1.createElement("p", null, "In any chat, type ", /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { copy: true, wrap: true, onCopy: copyText }, phrase)))))));
+  };
+  const VIEWS = {
+    front: () => /* @__PURE__ */ React$1.createElement(S2Front, null),
+    puzzles: () => /* @__PURE__ */ React$1.createElement(S2Puzzles, null),
+    pass: () => /* @__PURE__ */ React$1.createElement(PassPage, null),
+    ...Object.fromEntries(Object.keys(ED).map((id) => [id, () => /* @__PURE__ */ React$1.createElement(Edition, { id })])),
+    ...Object.fromEntries(S2_PUZZLES.map((id) => ["game-" + id, () => /* @__PURE__ */ React$1.createElement(Game, { id })])),
+    ...Object.fromEntries(Object.keys(START).map((id) => ["start-" + id, () => /* @__PURE__ */ React$1.createElement(S2Start, { id })]))
+  };
+  const SiteDelveFirst = () => {
+    const [asked, open] = useSitePage("front");
+    const at = VIEWS[asked] ? asked : "front";
+    const main = React$1.useRef(null);
+    const born = React$1.useRef(true);
+    React$1.useEffect(() => {
+      if (born.current) {
+        born.current = false;
+        return;
+      }
+      if (main.current) main.current.focus({ preventScroll: true });
+    }, [at]);
+    React$1.useEffect(() => () => {
+      const u = new URL(window.location.href);
+      if (u.searchParams.has("at")) {
+        u.searchParams.delete("at");
+        window.history.replaceState(window.history.state, "", u);
+      }
+    }, []);
+    return /* @__PURE__ */ React$1.createElement(Nav.Provider, { value: open }, /* @__PURE__ */ React$1.createElement("div", { className: "s2" }, /* @__PURE__ */ React$1.createElement(Top, { at }), /* @__PURE__ */ React$1.createElement("main", { ref: main, tabIndex: -1, className: "s2-main", key: at }, VIEWS[at]())));
+  };
+  const GROUNDS = ["#1D1B3A", "#421A28", "#163328"];
+  const INKS = ["#E5A63B", "#328A88", "#D66847", "#A390B2", "#4CC38A"];
+  const PAPER = "#F2EBE0";
+  const TODO_STROKE = "#918B80";
+  const circle = (cx, cy, r) => "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0Z";
+  const rect = (x, y, w, h) => "M" + x + " " + y + "h" + w + "v" + h + "h" + -w + "Z";
+  const SHAPES = [
+    (ink) => [{ d: rect(10, 10, 20, 20), ink }, { d: circle(34, 34, 7), ink: PAPER }],
+    (ink) => [{ d: "M8 40L24 10L40 40Z", ink }],
+    (ink) => [{ d: circle(24, 24, 13), ink }, { d: rect(8, 38, 32, 4), ink: PAPER }],
+    (ink) => [5, 15, 25, 35].map((x) => ({ d: rect(x, 14, 6, 20), ink }))
+  ];
+  function AchievementBadge({ index = 0, earned = false, size = 40, className = "" }) {
+    const shapes = SHAPES[index % SHAPES.length](INKS[index % INKS.length]);
+    return /* @__PURE__ */ React$1.createElement("span", { className: ("mcp-ach-badge" + (earned ? "" : " is-todo") + " " + className).trim(), style: { width: size, height: size } }, /* @__PURE__ */ React$1.createElement("svg", { viewBox: "0 0 48 48", "aria-hidden": "true", focusable: "false" }, earned && /* @__PURE__ */ React$1.createElement("rect", { width: "48", height: "48", fill: GROUNDS[index % GROUNDS.length] }), shapes.map((s, i) => /* @__PURE__ */ React$1.createElement("path", { key: i, d: s.d, fill: earned ? s.ink : "none", stroke: earned ? void 0 : TODO_STROKE, strokeWidth: earned ? void 0 : 1.5 }))));
+  }
+  const ART = "assets/site/";
+  const S3_PUZZLES = { guess: "word", accuse: "mystery", where: "where", chain: "chain", salvage: "salvage", common: "common" };
+  const PASS_PUZZLES = ["where", "chain", "salvage", "common"];
+  const s3Still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toPart = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: s3Still() ? "auto" : "smooth", block: "start" });
+  };
+  const useS3Seen = (share = 0.35) => {
+    const ref = React$1.useRef(null);
+    const [seen, setSeen] = React$1.useState(false);
+    React$1.useEffect(() => {
+      const el = ref.current;
+      if (!el || seen) return void 0;
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) setSeen(true);
+      }, { threshold: share });
+      io.observe(el);
+      return () => io.disconnect();
+    }, [seen, share]);
+    return [ref, seen];
+  };
+  const S3Said = ({ lines, label, className = "" }) => /* @__PURE__ */ React$1.createElement("div", { className: ("s3-said " + className).trim(), role: "group", "aria-label": label }, lines.map(([who, t], i) => /* @__PURE__ */ React$1.createElement("p", { key: i, className: who === "you" ? "is-you" : void 0, style: { "--i": i } }, who === "you" && /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, "You say: "), t)));
+  const Chat = ({ turns, label }) => {
+    const body = React$1.useRef(null);
+    return chatShell({ bodyRef: body, up: false, toStart: () => {
+    }, height: "auto", width: 2e3, label, more: "", className: "s3-chat", comp: null, body: turns.map((t, i) => chatTurn(t, i, { mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY })) });
+  };
+  let held = { roost: null, word: null, tried: [], accused: null, wrong: [], sleep: null };
+  const Week = React$1.createContext(null);
+  const useWeek = () => React$1.useContext(Week);
+  const S3Bar = ({ at, open }) => {
+    const gs = useGs();
+    const [menu, setMenu] = React$1.useState(false);
+    const wrap = React$1.useRef(null);
+    gsUseMenuDismiss(menu, setMenu, wrap);
+    const part = (id) => {
+      if (at !== "front") open("front");
+      setTimeout(() => toPart(id), at === "front" ? 0 : 120);
+    };
+    const links = [["Delve", () => open("delve")], ["Puzzles", () => part("s3-tuesday")], ["Free and the Pass", () => part("s3-pass")], ["How it works", gs.goHow]];
+    const pick = (fn) => {
+      setMenu(false);
+      fn();
+    };
+    return /* @__PURE__ */ React$1.createElement("header", { className: "s3-bar" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-bar-in" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-brand", "aria-label": "After Pixels, home", onClick: () => {
+      if (at === "front") window.scrollTo({ top: 0, behavior: s3Still() ? "auto" : "smooth" });
+      else open("front");
+    } }, /* @__PURE__ */ React$1.createElement(GsMark, null), /* @__PURE__ */ React$1.createElement("span", null, "After Pixels")), /* @__PURE__ */ React$1.createElement("nav", { className: "s3-nav", "aria-label": "Main" }, links.map(([l, fn]) => /* @__PURE__ */ React$1.createElement("button", { key: l, type: "button", className: "gs-navlink", "aria-current": l === "Delve" && at === "delve" ? "page" : void 0, onClick: fn }, l))), /* @__PURE__ */ React$1.createElement("div", { className: "mcp-menu-wrap s3-bar-end" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-bar-wide" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.go("signin") }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Start free")), /* @__PURE__ */ React$1.createElement("div", { className: "s3-bar-narrow gs-menu-anchor", ref: wrap }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", "aria-expanded": menu, "aria-haspopup": "menu", onClick: () => setMenu((m) => !m) }, "Menu"), menu && /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop", role: "menu", "aria-label": "Menu" }, links.map(([l, fn]) => /* @__PURE__ */ React$1.createElement("button", { key: l, type: "button", role: "menuitem", className: "gs-menu-item", onClick: () => pick(fn) }, l)), /* @__PURE__ */ React$1.createElement("div", { className: "gs-menu-div", role: "separator" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop-cta" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, role: "menuitem", onClick: () => pick(() => gs.go("signin")) }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, role: "menuitem", onClick: () => pick(gs.startFree) }, "Start free")))))));
+  };
+  const Way = ({ pass }) => /* @__PURE__ */ React$1.createElement("p", { className: "s3-way" }, pass ? "You’ll need an account and the Pass, then add After Pixels to your AI app once. " : "You’ll make a free account, then add After Pixels to your AI app once. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => toPart("s3-setup") }, "See how it connects"));
+  const useStickAtFoot = () => {
+    const ref = React$1.useRef(null);
+    React$1.useLayoutEffect(() => {
+      const el = ref.current;
+      if (!el) return void 0;
+      const read2 = () => el.style.setProperty("--s3-stick", Math.min(0, window.innerHeight - el.offsetHeight) + "px");
+      read2();
+      const ro = new ResizeObserver(read2);
+      ro.observe(el);
+      window.addEventListener("resize", read2);
+      return () => {
+        ro.disconnect();
+        window.removeEventListener("resize", read2);
+      };
+    }, []);
+    return ref;
+  };
+  const S3Hero = () => {
+    const gs = useGs();
+    const ref = useStickAtFoot();
+    return /* @__PURE__ */ React$1.createElement("section", { ref, className: "s3-hero", "aria-labelledby": "s3-h1" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-hero-copy" }, /* @__PURE__ */ React$1.createElement("h1", { id: "s3-h1", className: "s3-h1" }, /* @__PURE__ */ React$1.createElement("span", null, "Say what you do."), " ", /* @__PURE__ */ React$1.createElement("span", null, "The game answers.")), /* @__PURE__ */ React$1.createElement(S3Said, { className: "s3-hero-said", label: "A moment from Griffin’s Roost", lines: [["game", "Something long and iron glints in the weed."], ["you", "I check nobody’s watching, then see what it is."], ["game", "It’s a boat-hook, half buried. You work it loose."]] }), /* @__PURE__ */ React$1.createElement("p", { className: "s3-lead" }, "A new world to step into every week, and new puzzles every day. Play in ChatGPT, Claude, Muse or any other AI app."), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Play the first adventure free"))), /* @__PURE__ */ React$1.createElement("img", { className: "s3-hero-pic", src: ART + "griffins-roost-sea-stair.jpg", alt: "A knight in an orange cape climbs a sea stair towards a ruined keep, with waves breaking below and a griffin on the highest tower" }));
+  };
+  const HEROES = [
+    { id: "Halvard", role: "Fighter", line: "Bright plate, a shield, and a reputation for finishing the job.", say: "I wade straight in and grab it.", back: "The weed rolls under your boot and drops you hard on the stones. It was a broken bottle." },
+    { id: "Wren", role: "Rogue", line: "A cutpurse who went straight, mostly.", say: "I check nobody’s watching, then see what it is.", back: "It’s a boat-hook from the galley’s last visit, half buried. You work it loose." },
+    { id: "Isolde", role: "Fire mage", line: "She knows Cyrus by name, and doesn’t think much of him.", say: "I light a flame in my palm and go and look.", back: "It’s a boat-hook. The shingle slides as you pull it free, and you bark a shin on a rock." }
+  ];
+  const People = ({ label, list, value, wrong = [], onPick, under }) => /* @__PURE__ */ React$1.createElement("div", { className: "s3-people" + (under ? " is-under" : ""), role: "group", "aria-label": label, style: { "--n": list.length } }, list.map((p) => /* @__PURE__ */ React$1.createElement("button", { key: p.id, type: "button", className: wrong.includes(p.id) ? "is-out" : void 0, "aria-pressed": value === p.id, onClick: () => onPick(p.id) }, /* @__PURE__ */ React$1.createElement("b", null, p.id), /* @__PURE__ */ React$1.createElement("span", null, p.role))));
+  const Roost = ({ open }) => {
+    const gs = useGs();
+    const [w, keep] = useWeek();
+    const h = HEROES.find((x) => x.id === w.roost);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-roost", id: "s3-monday", "aria-labelledby": "s3-roost-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-tide", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("i", { style: { backgroundImage: "linear-gradient(transparent 55%, #221e39 98%), url(" + ART + "griffins-roost.jpg)" } })), /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-roost-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "This week’s adventure"), /* @__PURE__ */ React$1.createElement("h2", { id: "s3-roost-h", className: "s3-h2" }, "The crown’s griffin is in chains, and the tide is rising."), /* @__PURE__ */ React$1.createElement("p", null, "The herald asked for you by name. He slides a purse across the table."), /* @__PURE__ */ React$1.createElement("p", { className: "s3-quote" }, "“Half now. Half when it’s free.”"), /* @__PURE__ */ React$1.createElement("p", null, "Bandits hold the griffin in a ruined sea keep. A galley is coming to take it away, and it sails on the high tide.")), /* @__PURE__ */ React$1.createElement("figure", { className: "s3-fig" }, /* @__PURE__ */ React$1.createElement("img", { loading: "lazy", src: ART + "griffins-roost-mage.jpg", alt: "A chained griffin rears on the roof of a keep while a hooded wizard raises a staff" }), /* @__PURE__ */ React$1.createElement("figcaption", null, "Cyrus, the hired wizard, always sides with whoever is winning."))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-first" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s3-h3" }, "Something glints in the weed. Who goes to look?"), /* @__PURE__ */ React$1.createElement(People, { label: "Your hero", list: HEROES, value: w.roost, onPick: (id) => keep({ roost: id }) }), /* @__PURE__ */ React$1.createElement("div", { "aria-live": "polite", className: "s3-went" }, h ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", { className: "s3-line" }, h.line), /* @__PURE__ */ React$1.createElement(S3Said, { key: h.id, label: h.id + " on the beach", lines: [["you", h.say], ["game", h.back]] })) : /* @__PURE__ */ React$1.createElement("p", { className: "s3-line" }, "Choose one, and see how the beach treats them."))), /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", null, "This is Delve, our adventure game. Try anything you can put into words, and the dice decide how it goes. You win or lose in about half an hour, and if you stop, your place is kept."), /* @__PURE__ */ React$1.createElement("p", null, "Everyone gets the same world that week. Who you went as, and whether you made it out, is yours to compare."), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Play Griffin’s Roost free"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("delve") }, "More about Delve")), /* @__PURE__ */ React$1.createElement(Way, null))));
+  };
+  const WORD = "COULD";
+  const GIVEN = ["COILS", "CLOUD"];
+  const TRIES = 6;
+  const marksOf = (g) => {
+    const w = g.split("");
+    const left = {};
+    const out = w.map((c, i) => WORD[i] === c ? "hit" : "miss");
+    WORD.split("").forEach((c, i) => {
+      if (w[i] !== c) left[c] = (left[c] || 0) + 1;
+    });
+    w.forEach((c, i) => {
+      if (out[i] === "miss" && left[c]) {
+        out[i] = "near";
+        left[c] -= 1;
+      }
+    });
+    return out;
+  };
+  const S3_SAY = { hit: "in place", near: "in the word", miss: "not in the word" };
+  const S3Board = ({ rows, blank = 0, hide, label }) => /* @__PURE__ */ React$1.createElement("div", { className: "s3-board" + (hide ? " is-small" : ""), role: "img", "aria-label": label || rows.map((g) => g + ": " + marksOf(g).map((m, i) => g[i] + " " + S3_SAY[m]).join(", ")).join(". ") }, rows.map((g, r) => /* @__PURE__ */ React$1.createElement("div", { key: r }, marksOf(g).map((m, i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t is-" + m, style: { "--i": i + (r < 2 ? r * 5 : 0) } }, hide ? "" : g[i])))), Array.from({ length: blank }, (_, r) => /* @__PURE__ */ React$1.createElement("div", { key: "b" + r }, [0, 1, 2, 3, 4].map((i) => /* @__PURE__ */ React$1.createElement("span", { key: i, className: "wd-t is-empty" })))));
+  const Tuesday = ({ open }) => {
+    const [w, keep] = useWeek();
+    const [text, setText] = React$1.useState("");
+    const [slip, setSlip] = React$1.useState(false);
+    const [ref, seen] = useS3Seen(0.25);
+    const rows = GIVEN.concat(w.tried);
+    const over = !!w.word;
+    const reply = (g, i) => gsGuessParts(g, WORD).join(". ") + "." + (i === 1 ? " You already know where the L goes." : g === WORD ? " You found it in " + (i + 1) + "." : i === TRIES - 1 ? " That was the last guess. The word was " + WORD + "." : "");
+    const turns = rows.flatMap((g, i) => [{ from: "user", text: g.charAt(0) + g.slice(1).toLowerCase() }, { from: "ai", tool: i === 1 ? "Guess" : void 0, text: reply(g, i) }]);
+    const send = (e) => {
+      e.preventDefault();
+      const g = text.trim().toUpperCase();
+      if (!/^[A-Z]{5}$/.test(g)) {
+        setSlip(true);
+        return;
+      }
+      const tried = w.tried.concat(g);
+      const n = GIVEN.length + tried.length;
+      setSlip(false);
+      setText("");
+      keep({ tried, word: g === WORD ? "Solved in " + n + " of 6" : n === TRIES ? "Not found" : null }, reply(g, n - 1));
+    };
+    const comp = over ? null : /* @__PURE__ */ React$1.createElement("form", { className: "mcp-chat-comp has-action s3-comp", onSubmit: send }, /* @__PURE__ */ React$1.createElement("input", { value: text, onChange: (e) => {
+      setText(e.target.value);
+      setSlip(false);
+    }, maxLength: 12, placeholder: "Your guess", "aria-label": "Your guess, five letters", "aria-invalid": slip || void 0, "aria-describedby": slip ? "s3-slip" : void 0, autoComplete: "off", autoCapitalize: "off", spellCheck: "false" }), /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit" }, "Send"));
+    return /* @__PURE__ */ React$1.createElement("section", { ref, className: "s3-tue" + (seen ? " is-seen" : ""), id: "s3-tuesday", "aria-labelledby": "s3-tue-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-tue-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text s3-tue-head" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "Tuesday"), /* @__PURE__ */ React$1.createElement("h2", { id: "s3-tue-h", className: "s3-h2" }, "Two guesses in, and it’s your turn."), /* @__PURE__ */ React$1.createElement("p", null, "Green is in the right place. Amber is in the word, somewhere else. Say your guess.")), /* @__PURE__ */ React$1.createElement(S3Board, { rows, blank: over ? 0 : 1 }), /* @__PURE__ */ React$1.createElement("div", { className: "s3-tue-chat" }, chatShell({
+      up: false,
+      toStart: () => {
+      },
+      height: "auto",
+      width: 2e3,
+      label: "A sample game of Guess in a chat",
+      more: "",
+      className: "",
+      comp,
+      body: turns.slice(rows.length > 2 ? -4 : 2).map((t, i) => chatTurn(t, i, { mark: GS_CHAT_MARK, toolBy: GS_CHAT_BY }))
+    }), /* @__PURE__ */ React$1.createElement("p", { id: "s3-slip", className: "s3-slip", role: "status" }, slip ? "A guess is five letters." : "")), /* @__PURE__ */ React$1.createElement("div", { className: "s3-text s3-tue-foot" }, over && /* @__PURE__ */ React$1.createElement("div", { className: "s3-share" }, /* @__PURE__ */ React$1.createElement(S3Board, { rows, hide: true, label: "Your result with the letters hidden" }), /* @__PURE__ */ React$1.createElement("p", null, "Send this to a friend. It shows how you did, and hides every letter.")), /* @__PURE__ */ React$1.createElement("p", null, "Guess has a new word every day, the same one for everyone. Think out loud as you play, and ask for a hint only if you want one. It’s free with an account."), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("guess") }, "More about Guess")))));
+  };
+  const SUSPECTS = [{ id: "Coco", role: "Clown" }, { id: "Bella", role: "Acrobat" }, { id: "Ivan", role: "Strongman" }, { id: "Zara", role: "Mystic" }];
+  const CLUES = ["The killer was in the big top.", "Zara handled the brass bugle.", "Whoever handled the brass bugle was not in the costume tent.", "Coco was in the cook tent.", "Ivan was in the generator truck."];
+  const NOT = { Coco: "Not Coco. Clue 4 has him in the cook tent.", Ivan: "Not Ivan. Clue 5 has him in the generator truck.", Bella: "Not Bella. Read clue 3 again. If the bugle wasn’t in the costume tent, who was?" };
+  const Thursday = ({ open }) => {
+    const [w, keep] = useWeek();
+    const last = w.wrong[w.wrong.length - 1];
+    const done = w.accused === "Zara";
+    const accuse = (id) => {
+      if (done) return;
+      if (id === "Zara") keep({ accused: "Zara" });
+      else keep({ wrong: w.wrong.filter((x) => x !== id).concat(id) });
+    };
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-thu", id: "s3-thursday", "aria-labelledby": "s3-thu-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-thu-stage" }, /* @__PURE__ */ React$1.createElement("img", { loading: "lazy", src: ART + "accuse-circus.jpg", alt: "In a circus tent a man lies dead in the ring. A clown, an acrobat, a strongman and a mystic stare down at him" }), /* @__PURE__ */ React$1.createElement(People, { under: true, label: "Who did it?", list: SUSPECTS, value: w.accused, wrong: w.wrong, onPick: accuse }), /* @__PURE__ */ React$1.createElement("div", { className: "s3-verdict" + (done ? " is-ok" : ""), role: "status" }, /* @__PURE__ */ React$1.createElement(S3Said, { key: done ? "Zara" : last || "start", label: "Talking the case through", lines: done ? [["you", "I accuse Zara."], ["game", "Solved. Zara did it, with the brass bugle, in the big top."]] : last ? [["you", "I accuse " + last + "."], ["game", NOT[last]]] : [["you", "Could it be Coco?"], ["game", "Where does clue 4 put him, and where was the killer?"]] }))), /* @__PURE__ */ React$1.createElement("div", { className: "s3-thu-case" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "Thursday"), /* @__PURE__ */ React$1.createElement("h2", { id: "s3-thu-h", className: "s3-h2" }, "The ringmaster is dead. One of these four did it."), /* @__PURE__ */ React$1.createElement("ol", { className: "s3-clues" }, CLUES.map((c) => /* @__PURE__ */ React$1.createElement("li", { key: c }, c))), /* @__PURE__ */ React$1.createElement("p", null, "Choose a name to accuse them. Accuse has a new case every day, free with an account. In the real game you get one accusation, so talk it through first."), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("accuse") }, "More about Accuse")))));
+  };
+  const Saturday = ({ open }) => {
+    const [ref, seen] = useS3Seen(0.5);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-sat", id: "s3-saturday", "aria-labelledby": "s3-sat-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-sat-head s3-light" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "Saturday"), /* @__PURE__ */ React$1.createElement("h2", { id: "s3-sat-h", className: "s3-h2" }, "Four more puzzles, new every day."), /* @__PURE__ */ React$1.createElement("p", { className: "s3-lead" }, "These come with the Pass, our subscription, and so does any day you missed.")), /* @__PURE__ */ React$1.createElement("ul", { className: "s3-four", ref }, PASS_PUZZLES.map((k) => /* @__PURE__ */ React$1.createElement("li", { key: k }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "mcp-art-host gs-host" + (seen ? " is-on" : ""), onClick: () => open(k) }, /* @__PURE__ */ React$1.createElement(GsArt, { art: GS_GAMES[k].art, shape: "landscape" }), /* @__PURE__ */ React$1.createElement("b", null, GS_GAMES[k].name), /* @__PURE__ */ React$1.createElement("span", null, GS_GAMES[k].blurb))))));
+  };
+  const S3_CREW = [
+    { id: "Okafor", role: "Marine", line: "Broad enough to block a corridor, with a stun rifle the power failure has drained flat." },
+    { id: "Vasquez", role: "Engineer", line: "Oil under every nail, a welding torch on her hip, and an opinion about every pipe." },
+    { id: "Singh", role: "Pilot", line: "Small and quick, and knows every duct and shortcut aboard." }
+  ];
+  const NextMonday = ({ toPass }) => {
+    const [w, keep] = useWeek();
+    const c = S3_CREW.find((x) => x.id === w.sleep);
+    const [ref, seen] = useS3Seen(0.3);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-sleep", id: "s3-next", "aria-labelledby": "s3-sleep-h" }, /* @__PURE__ */ React$1.createElement("div", { ref, className: "s3-pod" + (seen ? " is-seen" : "") }, /* @__PURE__ */ React$1.createElement("img", { loading: "lazy", src: ART + "cold-sleep-cryo-bay.jpg", alt: "Rows of frosted pods in a ship’s cryo bay, one of them open and empty" })), /* @__PURE__ */ React$1.createElement("div", { className: "s3-sleep-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "The week after"), /* @__PURE__ */ React$1.createElement("h2", { id: "s3-sleep-h", className: "s3-h2" }, "You wake up on a ship, years too early."), /* @__PURE__ */ React$1.createElement("p", null, "Your pod opens in a breath of frost. The captain has stopped answering. The power is failing, two thousand people are still asleep, and something in the walls is tearing at the cables."), /* @__PURE__ */ React$1.createElement("p", { className: "s3-quote" }, "Last week it was the tide. This week it’s your air.")), /* @__PURE__ */ React$1.createElement("div", { className: "s3-crew" }, /* @__PURE__ */ React$1.createElement("h3", { className: "s3-h3" }, "Whose pod is it?"), /* @__PURE__ */ React$1.createElement("img", { loading: "lazy", src: ART + "cold-sleep-heroes.jpg", alt: "Three of the crew from behind: a marine in grey armour, an engineer with a torch, and a pilot in a teal flight suit" }), /* @__PURE__ */ React$1.createElement(People, { under: true, label: "Your hero aboard", list: S3_CREW, value: w.sleep, onPick: (id) => keep({ sleep: id }, id + " is awake") }), /* @__PURE__ */ React$1.createElement("p", { className: "s3-line", "aria-live": "polite" }, c ? c.line : "Three people could wake. Choose one.")), /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", null, "This is Cold Sleep, another Delve adventure. The place, the heroes and the danger are new each week. After the free first one, they come with the Pass."), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: toPass }, "What’s in the Pass")))));
+  };
+  const Soon = () => /* @__PURE__ */ React$1.createElement("section", { className: "s3-soon s3-light", "aria-labelledby": "s3-soon-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-soon-in" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: "escape", shape: "square" }), /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "Coming soon"), /* @__PURE__ */ React$1.createElement("h2", { id: "s3-soon-h", className: "s3-h2" }, "Escape locks the door behind you."), /* @__PURE__ */ React$1.createElement("p", null, "A new room every week. Say what you examine, work out each lock and find the way out."))));
+  const S3_MARKS = [
+    { k: "roost", name: "Griffin’s Roost", to: "s3-monday", art: "is-roost", pic: "griffins-roost-sea-stair.jpg" },
+    { k: "word", name: "Guess", to: "s3-tuesday", art: "is-word" },
+    { k: "accused", name: "Accuse", to: "s3-thursday", art: "is-case", pic: "accuse-circus.jpg" },
+    { k: "sleep", name: "Cold Sleep", to: "s3-next", art: "is-sleep", pic: "cold-sleep-heroes.jpg" }
+  ];
+  const FACE = { Okafor: "24%", Vasquez: "52%", Singh: "75%" };
+  const Mark = ({ m, on, who, later }) => /* @__PURE__ */ React$1.createElement("span", { className: "s3-mark " + m.art + (on ? " is-on" : "") + (later ? " is-later" : ""), style: on && m.pic ? { backgroundImage: "url(" + ART + m.pic + ")", backgroundPositionX: FACE[who] } : void 0, "aria-hidden": "true" }, on && m.k === "word" && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("i", null)));
+  const Strip = ({ shown }) => {
+    const gs = useGs();
+    const [w] = useWeek();
+    const got = S3_MARKS.filter((m) => w[m.k]);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s3-strip" + (shown ? " is-in" : ""), inert: shown ? void 0 : "" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-strip-in mcp-menu-wrap" }, got.length ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s3-kept", onClick: () => toPart("s3-kept"), "aria-label": "Your week so far: " + got.map((m) => m.name).join(", ") + ". See what is kept" }, /* @__PURE__ */ React$1.createElement("span", { className: "s3-marks" }, got.map((m) => /* @__PURE__ */ React$1.createElement(Mark, { key: m.k, m, on: true, who: w[m.k] }))), /* @__PURE__ */ React$1.createElement("span", { className: "s3-kept-t" }, "Your week")) : /* @__PURE__ */ React$1.createElement("span", { className: "s3-kept" }, "Your first adventure is free"), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Start free")));
+  };
+  const iso = (i) => new Date(Date.UTC(2026, 0, 5 + i)).toISOString().slice(0, 10);
+  const S3_RUN = "w_wwwwwwww".split("").map((c, i) => ({ day: iso(i), mark: c === "w" ? "won" : "not-played", now: i === 9 }));
+  const FEATS = { roost: ["Out Alive", "Win a Delve"], word: ["First Word", "Win Guess"], accused: ["Case Closed", "Win Accuse"], sleep: ["Regular", "Finish Delve four weeks running"] };
+  const Kept = () => {
+    const [w] = useWeek();
+    const played = w.tried.length > 0;
+    const lines = GIVEN.concat(w.tried).map((g, i) => ["Guess " + (i + 1), g]);
+    const rows = [w.roost && w.roost + " is on the beach", w.word || (played ? "In progress" : null), w.accused && (w.wrong.length ? "Solved, after " + w.wrong.length + " wrong" : "Solved first time"), w.sleep && w.sleep + " is awake"];
+    const won = { word: !!w.word && w.word !== "Not found", accused: !!w.accused };
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-keptpart", id: "s3-kept", "aria-labelledby": "s3-kept-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-kept-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s3-kept-h", className: "s3-h2" }, rows.some(Boolean) ? "That was your week, and it’s kept." : "Everything you play is kept."), /* @__PURE__ */ React$1.createElement("p", null, "Each game is saved as a page you can open again, and what you win earns achievements. It all comes with a free account."), /* @__PURE__ */ React$1.createElement("ul", { className: "s3-yours" }, S3_MARKS.map((m, i) => /* @__PURE__ */ React$1.createElement("li", { key: m.k }, /* @__PURE__ */ React$1.createElement(Mark, { m, on: true, later: !rows[i], who: w[m.k] }), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, m.name), rows[i] ? /* @__PURE__ */ React$1.createElement("span", null, rows[i]) : /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => toPart(m.to), "aria-label": "Go back and play " + m.name }, "Play it above")), /* @__PURE__ */ React$1.createElement("span", { className: "s3-feat" + (won[m.k] ? " is-got" : "") }, /* @__PURE__ */ React$1.createElement(AchievementBadge, { index: i, earned: !!won[m.k], size: 36 }), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, FEATS[m.k][0]), /* @__PURE__ */ React$1.createElement("small", null, won[m.k] ? "Earned" : FEATS[m.k][1]))))))), /* @__PURE__ */ React$1.createElement("div", { className: "s3-later" }, played && /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h3", { className: "s3-h3" }, "Your Guess, as it’s saved"), /* @__PURE__ */ React$1.createElement(DS.GuessSession, { s: { lines, answer: WORD, live: !w.word, loss: w.word === "Not found" } })), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h3", { className: "s3-h3" }, "Come back tomorrow and a streak begins"), /* @__PURE__ */ React$1.createElement(DS.StreakCard, { headingId: "s3-st", streak: { play: 8, unit: "day", recent: S3_RUN } }), /* @__PURE__ */ React$1.createElement("p", { className: "s3-fine" }, "A sample streak in Guess. Delve counts in weeks.")))));
+  };
+  const S3_FREE = [["To begin", "Griffin’s Roost, your first Delve adventure"], ["Every day", "Guess and Accuse"], ["For good", "Your streaks, achievements and saved sessions"]];
+  const PASS = [["Every week", "A new Delve adventure"], ["Every day", "Where, Chain, Salvage and Common"], ["Any time", "Every earlier adventure, and any day’s puzzles you missed"], ["As they arrive", "New games, at no extra cost"]];
+  const When = ({ rows }) => /* @__PURE__ */ React$1.createElement("dl", { className: "s3-when" }, rows.map(([t, d]) => /* @__PURE__ */ React$1.createElement("div", { key: t }, /* @__PURE__ */ React$1.createElement("dt", null, t), /* @__PURE__ */ React$1.createElement("dd", null, d))));
+  const Offer = () => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-offer", id: "s3-pass", "aria-labelledby": "s3-offer-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-free s3-light" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { id: "s3-offer-h", className: "s3-h2" }, "Your first adventure is free."), /* @__PURE__ */ React$1.createElement("p", null, "So are two puzzles every day, with an account."), /* @__PURE__ */ React$1.createElement(When, { rows: S3_FREE }), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Start free")))), /* @__PURE__ */ React$1.createElement("div", { className: "s3-paid s3-light" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { className: "s3-h2" }, "The Pass adds the rest."), /* @__PURE__ */ React$1.createElement("p", null, "It’s a subscription, and it brings all of this on top of what’s free."), /* @__PURE__ */ React$1.createElement(When, { rows: PASS }), /* @__PURE__ */ React$1.createElement("p", { className: "s3-price" }, plans.yearly.price, /* @__PURE__ */ React$1.createElement("span", null, " or ", plans.monthly.price)), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan")), /* @__PURE__ */ React$1.createElement("p", { className: "s3-fine" }, "Full refund within 30 days. Cancel any time. ", GS.tax, "."))));
+  };
+  const S3_APPS = [["claude", "Claude", "listed"], ["chatgpt", "ChatGPT", "paste"], ["muse", "Muse", "message"], ["other", "Another app", "paste"]];
+  const S3_ADDRESS = GS.link;
+  const ADD = { paste: S3_ADDRESS, message: "Add " + S3_ADDRESS + " as an MCP server." };
+  const S3Film = ({ step, app, name, how, ask, reply }) => {
+    const AP = /* @__PURE__ */ React$1.createElement("span", { className: "s3-ap" }, /* @__PURE__ */ React$1.createElement(GsMark, { size: 24 }));
+    if (step === 0) return /* @__PURE__ */ React$1.createElement("div", { className: "s3-win", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("b", null, AP, "Make your account"), /* @__PURE__ */ React$1.createElement("i", null, "Continue with Google"), /* @__PURE__ */ React$1.createElement("i", null, "Continue with Apple"), /* @__PURE__ */ React$1.createElement("i", { className: "is-pick" }, "Continue with email"));
+    if (step === 1 && how === "message") return /* @__PURE__ */ React$1.createElement(Chat, { turns: [{ from: "user", text: ADD.message }, { from: "ai", text: "Sign in to After Pixels to finish." }], label: "Adding After Pixels in a chat with " + name });
+    if (step === 1) return /* @__PURE__ */ React$1.createElement("div", { className: "s3-win", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("b", null, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: app, size: 24 }), how === "listed" ? name + " plugins" : app === "other" ? "Your AI app" : name), /* @__PURE__ */ React$1.createElement("span", { className: "s3-find" }, how === "listed" ? "After Pixels" : "play.afterpixels.com"), /* @__PURE__ */ React$1.createElement("span", { className: "s3-row" }, AP, /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, "After Pixels")), /* @__PURE__ */ React$1.createElement("em", null, /* @__PURE__ */ React$1.createElement("u", null, "Add"), /* @__PURE__ */ React$1.createElement("u", null, "Added"))));
+    return /* @__PURE__ */ React$1.createElement(Chat, { turns: [{ from: "user", text: ask }, { from: "ai", text: reply }], label: "Starting a game in a chat" });
+  };
+  const S3Setup = ({ id }) => {
+    const gs = useGs();
+    const game = id && GS_GAMES[id].name;
+    const [app, setApp] = React$1.useState("claude");
+    const [step, setStep] = React$1.useState(0);
+    const [ref, seen] = useS3Seen(0.5);
+    const touched = React$1.useRef(false);
+    const [, name, how] = S3_APPS.find((a) => a[0] === app);
+    const your = app === "other" ? "your AI app" : name;
+    React$1.useEffect(() => {
+      if (!seen || s3Still()) return void 0;
+      const ts = [2600, 6200].map((ms, i) => setTimeout(() => {
+        if (!touched.current) setStep(i + 1);
+      }, ms));
+      return () => ts.forEach(clearTimeout);
+    }, [seen]);
+    const ask = "Play " + (game ? game + " on " : "") + "After Pixels";
+    const reply = !game ? "Griffin’s Roost is free for you, and so are today’s word and today’s case. Which would you like?" : id === "delve" ? "The herald has asked for you by name. Will you go as Halvard, Wren or Isolde?" : GS_GAMES[id].blurb;
+    const steps = [
+      ["Make a free account", "With Google, Apple or your email."],
+      how === "listed" ? ["Add it in " + name, "Open Plugins, find After Pixels and choose Add. Sign in when it asks."] : how === "message" ? ["Send " + name + " one message", "In a chat, send the message below. Sign in when it asks."] : ["Paste the address into " + your, (app === "chatgpt" ? "Add a plugin, choose Add custom MCP server" : "Find where you add a connector, plugin or MCP server") + " and paste the address below. Then sign in."],
+      ["Ask to play", "Type “" + ask + "” in any chat."]
+    ];
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-setup", id: "s3-setup", "aria-labelledby": "s3-setup-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-setup-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text s3-setup-head" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s3-setup-h", className: "s3-h2" }, "Set up once, then just ask to play."), /* @__PURE__ */ React$1.createElement("div", { className: "s3-ages", role: "group", "aria-label": "Which app do you use?" }, S3_APPS.map(([k, l]) => /* @__PURE__ */ React$1.createElement("button", { key: k, type: "button", "aria-pressed": k === app, onClick: () => setApp(k) }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: k, size: 18 }), l))), /* @__PURE__ */ React$1.createElement("p", { "aria-live": "polite" }, { claude: "You’ll find After Pixels in Claude’s Plugins.", chatgpt: "You add After Pixels to ChatGPT by pasting its address. If you can’t find Add custom MCP server, your plan or country may not offer it yet.", muse: "You add After Pixels to Muse by sending it one message.", other: "Many AI apps can add After Pixels by its address. If yours has nowhere to paste one, it can’t yet." }[app])), /* @__PURE__ */ React$1.createElement("div", { className: "s3-film", ref }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-film-in", key: step + app }, /* @__PURE__ */ React$1.createElement(S3Film, { step, app, name, how, ask, reply }))), /* @__PURE__ */ React$1.createElement("ol", { className: "s3-steps" }, steps.map(([t, l], i) => /* @__PURE__ */ React$1.createElement("li", { key: i }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-pressed": i === step, onClick: () => {
+      touched.current = true;
+      setStep(i);
+    } }, /* @__PURE__ */ React$1.createElement("b", null, t), /* @__PURE__ */ React$1.createElement("span", null, l))))), /* @__PURE__ */ React$1.createElement("div", { className: "s3-setup-foot" }, ADD[how] && /* @__PURE__ */ React$1.createElement("div", { className: "s3-add" }, /* @__PURE__ */ React$1.createElement("p", null, how === "paste" ? "The address to paste. Press it to copy." : "The message to send. Press it to copy."), /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { key: how, wrap: true, copy: true, onCopy: (t) => lbCopy([t]) }, ADD[how])), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Make a free account")))));
+  };
+  const Shore = () => {
+    const gs = useGs();
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s3-end", "aria-labelledby": "s3-end-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s3-end-h", className: "s3-h1" }, "The tide is still rising."), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Play Griffin’s Roost free"))), /* @__PURE__ */ React$1.createElement("div", { className: "s3-end-pic" }, /* @__PURE__ */ React$1.createElement("img", { loading: "lazy", src: ART + "griffins-roost.jpg", alt: "A griffin chained to the tower of a ruined keep at sunset, with a galley under sail nearby" })));
+  };
+  const S3Front = ({ open, bar }) => {
+    const [strip, setStrip] = React$1.useState(false);
+    const week = React$1.useRef(null);
+    const first = React$1.useRef(null);
+    React$1.useEffect(() => {
+      const read2 = () => {
+        const a = first.current.getBoundingClientRect();
+        const b = week.current.getBoundingClientRect();
+        setStrip(a.top < 0 && b.bottom > window.innerHeight - 1);
+      };
+      const at = () => window.requestAnimationFrame(() => first.current && read2());
+      read2();
+      window.addEventListener("scroll", at, { passive: true });
+      window.addEventListener("resize", at);
+      return () => {
+        window.removeEventListener("scroll", at);
+        window.removeEventListener("resize", at);
+      };
+    }, []);
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s3" }, /* @__PURE__ */ React$1.createElement("div", { ref: week }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-sea" }, bar, /* @__PURE__ */ React$1.createElement(S3Hero, null), /* @__PURE__ */ React$1.createElement(Roost, { open })), /* @__PURE__ */ React$1.createElement("div", { ref: first }, /* @__PURE__ */ React$1.createElement(Tuesday, { open })), /* @__PURE__ */ React$1.createElement(Thursday, { open }), /* @__PURE__ */ React$1.createElement(Saturday, { open }), /* @__PURE__ */ React$1.createElement(NextMonday, { toPass: () => toPart("s3-pass") }), /* @__PURE__ */ React$1.createElement(Soon, null), /* @__PURE__ */ React$1.createElement(Strip, { shown: strip })), /* @__PURE__ */ React$1.createElement(Kept, null), /* @__PURE__ */ React$1.createElement(Offer, null), /* @__PURE__ */ React$1.createElement(S3Setup, null), /* @__PURE__ */ React$1.createElement(Shore, null));
+  };
+  const S3_BEATS = [["The call", "Orcs have burned the watchtower. At dawn they march on the village."], ["The bridge", "A plank snaps under your boot, so you try another way across."], ["The troll", "You swing first. Then it swings back."], ["The orc chief", "One last blow, and the war drums stop."]];
+  const plain = (blocks) => blocks && blocks.filter((b) => b.type !== "roll" && b.type !== "mono").map((b) => b.type === "entities" ? { ...b, items: b.items.map((x) => ({ ...x, line: x.line.split(" · ")[0] })) } : b.type === "track" ? { ...b } : b);
+  const beatTurns = (i) => GS_CHATS.delve[i].turns.filter((t, k) => i < 3 || k < 2).map((t) => ({ ...t, blocks: plain(t.blocks), after: plain(t.after) }));
+  const Delve = ({ open, bar }) => {
+    const gs = useGs();
+    const [at, setAt] = React$1.useState(0);
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s3" }, /* @__PURE__ */ React$1.createElement("section", { className: "s3-dv", "aria-labelledby": "s3-dv-h" }, bar, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-dv-copy" }, /* @__PURE__ */ React$1.createElement("h1", { id: "s3-dv-h", className: "s3-h1" }, "Delve"), /* @__PURE__ */ React$1.createElement("p", { className: "s3-lead" }, "Our adventure game, with a new world every week. Pick a hero, say what you try, and see if you get out."), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Play your first Delve free")), /* @__PURE__ */ React$1.createElement(Way, null)), /* @__PURE__ */ React$1.createElement("img", { src: ART + "cold-sleep.jpg", alt: "A torn starship drifts in front of a yellow sun, an astronaut tethered to its hull" })), /* @__PURE__ */ React$1.createElement("section", { className: "s3-worlds", "aria-label": "Two of its worlds" }, /* @__PURE__ */ React$1.createElement("article", { className: "is-roost" }, /* @__PURE__ */ React$1.createElement("img", { src: ART + "griffins-roost-mage.jpg", alt: "A chained griffin and a hooded wizard on the roof of a keep" }), /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "Free with an account"), /* @__PURE__ */ React$1.createElement("h2", { className: "s3-h2" }, "Griffin’s Roost"), /* @__PURE__ */ React$1.createElement("p", null, "Bandits have taken the crown’s griffin and chained it in a ruined sea keep. A galley sails with it on the high tide. You stand alone on the shingle below the walls, with half your pay in your pocket."), /* @__PURE__ */ React$1.createElement("p", null, "Go as Halvard the fighter, Wren the rogue or Isolde the fire mage."))), /* @__PURE__ */ React$1.createElement("article", { className: "is-sleep" }, /* @__PURE__ */ React$1.createElement("img", { src: ART + "cold-sleep-cryo-bay.jpg", alt: "Frosted pods in a ship’s cryo bay, one of them open" }), /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("p", { className: "s3-day" }, "Comes with the Pass"), /* @__PURE__ */ React$1.createElement("h2", { className: "s3-h2" }, "Cold Sleep"), /* @__PURE__ */ React$1.createElement("p", null, "The colony ship Long Hope is drifting off course, and her computer had the power to thaw one more pod. It chose yours. Unless someone turns her, she sails past her new world with two thousand people asleep."), /* @__PURE__ */ React$1.createElement("p", null, "Go as Okafor the marine, Vasquez the engineer or Singh the pilot.")))), /* @__PURE__ */ React$1.createElement("section", { className: "s3-run", "aria-labelledby": "s3-run-h" }, /* @__PURE__ */ React$1.createElement("img", { className: "s3-run-pic", src: "assets/home-block-delve.jpg", alt: "A knight on a ridge looks across at a burning watchtower above a village" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s3-run-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s3-run-h", className: "s3-h2" }, "How a run goes"), /* @__PURE__ */ React$1.createElement("p", null, "This is a sample run, made up to show you one from start to finish. Whatever you try, the game rolls the dice, and a miss costs you."), /* @__PURE__ */ React$1.createElement("ol", { className: "s3-steps s3-beats" }, S3_BEATS.map(([n, l], i) => /* @__PURE__ */ React$1.createElement("li", { key: n }, /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-pressed": i === at, onClick: () => setAt(i) }, /* @__PURE__ */ React$1.createElement("b", null, n), /* @__PURE__ */ React$1.createElement("span", null, l)))))), /* @__PURE__ */ React$1.createElement(Chat, { key: at, turns: beatTurns(at), label: "A sample Delve in a chat: " + S3_BEATS[at][0] }))), /* @__PURE__ */ React$1.createElement("section", { className: "s3-facts" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap" }, /* @__PURE__ */ React$1.createElement(When, { rows: [["How long", "About half an hour, and you can stop and come back"], ["How often", "A new world every week, the same for everyone"], ["What it costs", "The first is free with an account. The rest come with the Pass"], ["What’s kept", "Your streak, your achievements and a page for every run"]] }), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => {
+      open("front");
+      setTimeout(() => toPart("s3-pass"), 120);
+    } }, "What’s in the Pass"))), /* @__PURE__ */ React$1.createElement(S3Setup, { id: "delve" }));
+  };
+  const S3Puzzle = ({ at, open, bar }) => {
+    const gs = useGs();
+    const id = S3_PUZZLES[at];
+    const g = GS_GAMES[id];
+    const p = GS_PAGES[id];
+    const free = !PASS_PUZZLES.includes(at);
+    const others = Object.keys(S3_PUZZLES).filter((k) => k !== at);
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s3 s3-pz is-" + at }, /* @__PURE__ */ React$1.createElement("section", { className: "s3-pz-top", "aria-labelledby": "s3-pz-h" }, bar, /* @__PURE__ */ React$1.createElement("div", { className: "s3-pz-duo" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-text" }, /* @__PURE__ */ React$1.createElement("h1", { id: "s3-pz-h", className: "s3-h1" }, g.name), /* @__PURE__ */ React$1.createElement("p", { className: "s3-lead" }, p.pitch.h), /* @__PURE__ */ React$1.createElement("p", null, free ? "New every day, and free with an account." : "New every day. It comes with the Pass."), /* @__PURE__ */ React$1.createElement("div", { className: "s3-acts" }, free ? /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: gs.startFree }, "Play " + g.name + " free") : /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => {
+      open("front");
+      setTimeout(() => toPart("s3-pass"), 120);
+    } }, "See what’s in the Pass")), /* @__PURE__ */ React$1.createElement(Way, { pass: !free })), at === "accuse" ? /* @__PURE__ */ React$1.createElement("img", { src: ART + "accuse-circus.jpg", alt: "Four suspects stare at a body in a circus ring" }) : /* @__PURE__ */ React$1.createElement(GsArt, { art: g.art, shape: "landscape" }))), /* @__PURE__ */ React$1.createElement("section", { className: "gs-wrap s3-pz-body" }, /* @__PURE__ */ React$1.createElement("div", { className: "s3-pz-ps" }, p.pitch.ps.map((t) => /* @__PURE__ */ React$1.createElement("p", { key: t }, t))), /* @__PURE__ */ React$1.createElement(GsChatRow, { id })), /* @__PURE__ */ React$1.createElement(S3Setup, { id }), /* @__PURE__ */ React$1.createElement("section", { className: "s3-pz-more", "aria-labelledby": "s3-more-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s3-more-h", className: "s3-h3" }, "Also new every day"), /* @__PURE__ */ React$1.createElement("div", { className: "s3-more-links" }, others.map((k) => /* @__PURE__ */ React$1.createElement(DS.TextLink, { key: k, onClick: () => open(k) }, GS_GAMES[S3_PUZZLES[k]].name))))));
+  };
+  const SiteTheWeek = () => {
+    const [at, open] = useSitePage("front");
+    const [week, setWeek] = React$1.useState(held);
+    const keep = (patch, said) => {
+      held = { ...held, ...patch };
+      setWeek(held);
+      if (said) gsAnnounce(said);
+    };
+    const page = at === "delve" || S3_PUZZLES[at] ? at : "front";
+    const bar = /* @__PURE__ */ React$1.createElement(S3Bar, { at: page, open });
+    return /* @__PURE__ */ React$1.createElement(Week.Provider, { value: [week, keep] }, page === "delve" ? /* @__PURE__ */ React$1.createElement(Delve, { open, bar }) : page === "front" ? /* @__PURE__ */ React$1.createElement(S3Front, { open, bar }) : /* @__PURE__ */ React$1.createElement(S3Puzzle, { key: page, at: page, open, bar }));
+  };
+  const s4Still = () => !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const glide = () => s4Still() ? "auto" : "smooth";
+  const useS4Seen = (at = 0.35) => {
+    const ref = React$1.useRef(null);
+    const [seen, setSeen] = React$1.useState(() => s4Still() || !window.IntersectionObserver);
+    React$1.useEffect(() => {
+      if (seen || !ref.current) return void 0;
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+          setSeen(true);
+          io.disconnect();
+        }
+      }, { threshold: at });
+      io.observe(ref.current);
+      return () => io.disconnect();
+    }, [seen]);
+    return [ref, seen];
+  };
+  const S4_RUN = {
+    title: "The Orc Caves under Raven Hill",
+    beats: [
+      {
+        place: "The ridge",
+        lead: "The watchtower above Brackenford is on fire.",
+        text: "Orcs came up from the caves under Raven Hill and lit it. At dawn they march on the village. You’re Garrick, a knight, and you’re the only one here.",
+        moves: [
+          { say: "Wake the village", ok: "You hammer on doors until every lamp in Brackenford is lit. An old woman pushes a lantern into your hand. “They went back under the hill,” she says. “Somebody has to stop those drums.”" },
+          { say: "Run to the tower", ok: "The heat stops you at the door. A guard lies on the steps, alive, his horn crushed flat. “Under the hill,” he says. “When the drums stop, they’re coming.”" },
+          { say: "Follow their tracks", ok: "The tracks are deep and in no hurry. They run down the far side of the ridge to a crack in Raven Hill that breathes cold air. Far inside, something starts to drum." },
+          { say: "Shout for survivors", ok: "One voice answers, from the tower steps. It’s a guard, singed and furious. “Never mind me,” he says. “They’re under the hill, and they’ve got drums.”" },
+          { say: "Lie low and listen", ok: "For a while there’s only the fire. Then the drums start, under the ground, right beneath you. They’re coming from inside the hill." }
+        ]
+      },
+      {
+        place: "The bridge",
+        lead: "Inside the hill, a rope bridge sags over a gorge.",
+        text: "Half its planks are gone. You can’t see the bottom.",
+        moves: [
+          {
+            say: "Test every plank",
+            ok: "You go plank by plank and trust none of them. Behind you, the last one drops. You never hear it land.",
+            slip: "The fourth plank snaps under your boot. You swing down hard against the rock and drag yourself up the far side. Deep in the hill, the drums beat faster."
+          },
+          {
+            say: "Take it at a run",
+            ok: "The planks go like kindling behind you, and you land on the far side on both knees.",
+            slip: "The last plank isn’t there. The far edge hits you in the ribs, and hauling up the rest of you takes a while."
+          },
+          {
+            say: "Haul myself along the ropes",
+            ok: "You haul yourself across, hand over hand. Nothing in the hill has heard you.",
+            slip: "Halfway over, one rope frays and goes. You swing into the far wall, armour first, and the clang runs on down the tunnel ahead of you."
+          },
+          {
+            say: "Look for another way",
+            ok: "Under the lip of the gorge there’s a ledge, worn smooth by many feet. It goes all the way round, and nobody is guarding it.",
+            slip: "There’s a ledge under the lip, and it holds until you’re halfway round. You slide the last ten feet and land loudly on the far side."
+          },
+          {
+            say: "Cut it down behind me",
+            ok: "You cross with your heart in your mouth, then cut the ropes, and the bridge falls away. That would stop an army. Then you see their other bridge, further along, and it’s made of stone.",
+            slip: "The first rope parts while you’re still on it. You arrive on the far side much faster than you meant to. The bridge won’t be used again."
+          }
+        ]
+      },
+      {
+        place: "The troll",
+        lead: "A troll fills the tunnel, asleep on the watchtower’s bell.",
+        text: "There’s firelight beyond it. The drums are close now.",
+        moves: [
+          {
+            say: "Ring the bell",
+            ok: "The troll sits bolt upright, cracks its head on the roof and goes back to sleep for a different reason.",
+            slip: "The troll wakes up delighted, as if you’d called it to dinner. You get past it with half a cape."
+          },
+          {
+            say: "Strike first",
+            ok: "Your blade bites deep, and the troll roars loud enough to shake dust from the roof. Its club swings once. Then it topples, and the bell rolls away down the tunnel, ringing.",
+            slip: "Your blade skids off hide like old bark. The troll opens one eye and swings, and your shield takes the worst of it. The swing leaves a gap just wide enough for a knight."
+          },
+          {
+            say: "Creep past it",
+            ok: "You breathe when it breathes. One step, then another. Your cape brushes its ear, and it only sighs.",
+            slip: "You’re nearly by when your scabbard taps the bell. It’s a small, clear note, and the troll wakes behind you, roaring."
+          },
+          {
+            say: "Offer it my bread",
+            ok: "It eats the bread, the cloth and very nearly your glove. It’s still chewing when you’re past it.",
+            slip: "It sniffs the bread, then sniffs you, and prefers you. You come out the far side with one sleeve."
+          },
+          {
+            say: "Wish it good evening",
+            ok: "The troll looks at you, looks at the tunnel, and shuffles over to let you by.",
+            slip: "The troll considers this. Then it considers you, and you’re through its legs before it finishes."
+          }
+        ]
+      }
+    ],
+    end: { lead: "The tunnel opens on a ring of war drums.", text: "Skarn, the orc chief, puts down his sticks and stands up. He keeps standing up." }
+  };
+  const d20 = () => 1 + Math.floor(Math.random() * 20);
+  const CASE = {
+    lead: "The ringmaster is dead in his own ring.",
+    text: "Four people were at the circus tonight, each in a different place with a different weapon. One of them killed Signor Marvello.",
+    clues: ["Ivan the Mighty was in the generator truck, and so was the iron tent peg.", "The sleeping draught was in the costume tent.", "Madame Zara never had the sleeping draught.", "Coco had the poisoned toffee apple, and he wasn’t in the big top.", "The killer was in the big top."],
+    talk: [
+      ["Where do I start?", "With whoever a clue puts somewhere. One of the four is easy. Then see which places are left for the others."],
+      ["Was Bella in the costume tent?", "No clue says so outright. The sleeping draught was in there, though, so ask yourself who could have been holding it."],
+      ["Can I trust the clues?", "Yes. Every clue is true. It’s the suspects you want to watch."]
+    ],
+    solved: "Madame Zara did it. Ivan was in the truck, Coco was in the cook tent, and the sleeping draught puts Bella in the costume tent. That leaves Zara in the ring, with the bugle.",
+    hint: "Look at the costume tent again. Someone had the sleeping draught in there, and you can work out who.",
+    slots: [
+      { k: "who", ask: "Who did it?", pre: "I accuse", right: "Madame Zara", items: ["Coco", "Bella Flint", "Ivan the Mighty", "Madame Zara"] },
+      { k: "what", ask: "With what?", pre: "with the", right: "brass bugle", items: ["poisoned toffee apple", "iron tent peg", "sleeping draught", "brass bugle"] },
+      { k: "where", ask: "Where?", pre: "in the", right: "big top", items: ["big top", "cook tent", "generator truck", "costume tent"] }
+    ]
+  };
+  const freshRun = () => ({ log: [], last: null });
+  const freshCase = () => ({ picks: {}, asked: [], state: "open", tries: 0 });
+  const kept = { scene: "delve", run: freshRun(), acc: freshCase(), app: "claude" };
+  const useKept = (k) => {
+    const [v, set] = React$1.useState(kept[k]);
+    return [v, (n) => {
+      kept[k] = n;
+      set(n);
+    }];
+  };
+  const playedRun = () => kept.run.log.length === S4_RUN.beats.length;
+  const S4Crop = ({ src, w, h, phone, wide = phone, alt, className = "" }) => {
+    const v = (p, r) => ({ ["--" + p + "r"]: r[2] / r[3], ["--" + p + "w"]: w / r[2] * 100 + "%", ["--" + p + "l"]: -r[0] / r[2] * 100 + "%", ["--" + p + "t"]: -r[1] / r[3] * 100 + "%" });
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s4-crop " + className, style: { ...v("p", phone), ...v("d", wide) } }, /* @__PURE__ */ React$1.createElement("img", { src, alt, width: w, height: h }));
+  };
+  const S4Said = ({ children }) => /* @__PURE__ */ React$1.createElement("p", { className: "s4-said" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, "You said: "), children);
+  const Lines = ({ lines, onSay, label = "Things you can say", ask }) => /* @__PURE__ */ React$1.createElement("div", { className: "s4-choices" + (ask ? " is-ask" : ""), role: "group", "aria-label": label }, lines.map((c) => /* @__PURE__ */ React$1.createElement("button", { key: c, type: "button", className: "s4-choice", onClick: () => onSay(c) }, c)));
+  const LastMove = ({ onSay }) => {
+    const [v, setV] = React$1.useState("");
+    const box = React$1.useRef(null);
+    const send = (e) => {
+      e.preventDefault();
+      const t = v.trim();
+      if (!t) {
+        box.current.focus();
+        return;
+      }
+      box.current.blur();
+      onSay(t);
+    };
+    return /* @__PURE__ */ React$1.createElement("form", { className: "s4-ask", onSubmit: send }, /* @__PURE__ */ React$1.createElement("label", { className: "s4-q", htmlFor: "s4-last" }, "What do you do?"), /* @__PURE__ */ React$1.createElement("div", { className: "s4-type" }, /* @__PURE__ */ React$1.createElement("input", { id: "s4-last", ref: box, className: "mcp-in", value: v, maxLength: 160, autoComplete: "off", enterKeyHint: "send", placeholder: "In your own words", onChange: (e) => setV(e.target.value) }), /* @__PURE__ */ React$1.createElement("button", { type: "submit", className: "s4-send" }, "Send")), /* @__PURE__ */ React$1.createElement("p", { className: "s4-note" }, "Write anything. The sample stops here, so it won’t answer this one. The real game would."));
+  };
+  const S4Bar = ({ at, open }) => {
+    const gs = useGs();
+    const [menu, setMenu] = React$1.useState(false);
+    const wrap = React$1.useRef(null);
+    gsUseMenuDismiss(menu, setMenu, wrap);
+    const links = [["more", "What you get", () => open("more")], ["how", "How it works", gs.goHow]];
+    const pick = (fn) => {
+      setMenu(false);
+      fn();
+    };
+    return /* @__PURE__ */ React$1.createElement("header", { className: "gs-top s4-top" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-top-in" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-brand", "aria-label": "After Pixels, home", onClick: () => open("front") }, /* @__PURE__ */ React$1.createElement(GsMark, null), /* @__PURE__ */ React$1.createElement("span", null, "After Pixels")), /* @__PURE__ */ React$1.createElement("nav", { className: "gs-nav", "aria-label": "Main" }, links.map(([id, l, fn]) => /* @__PURE__ */ React$1.createElement("button", { key: id, type: "button", className: "gs-navlink", "aria-current": at === id ? "page" : void 0, onClick: fn }, l))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-top-end mcp-menu-wrap" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wide-only" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => gs.go("signin") }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("setup-delve") }, "Play free")), /* @__PURE__ */ React$1.createElement("div", { className: "gs-narrow-only gs-menu-anchor", ref: wrap }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", "aria-expanded": menu, "aria-haspopup": "menu", onClick: () => setMenu((m) => !m) }, "Menu"), menu && /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop", role: "menu", "aria-label": "Menu" }, links.map(([id, l, fn]) => /* @__PURE__ */ React$1.createElement("button", { key: id, type: "button", role: "menuitem", className: "gs-menu-item", onClick: () => pick(fn) }, l)), /* @__PURE__ */ React$1.createElement("div", { className: "gs-menu-div", role: "separator" }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-pop-cta" }, /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", block: true, role: "menuitem", onClick: () => pick(() => gs.go("signin")) }, "Sign in"), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, role: "menuitem", onClick: () => pick(() => open("setup-delve")) }, "Play free")))))));
+  };
+  const S4_APPS = {
+    chatgpt: { name: "ChatGPT", how: "paste", tag: "Paste an address", copy: GS.link, find: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Add a plugin in ChatGPT and look for ", /* @__PURE__ */ React$1.createElement("b", null, "Add custom MCP server"), ". Paste this address and name it ", /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), "."), shot: "Paste our address into its settings." },
+    claude: { name: "Claude", how: "listed", tag: "Find us in Plugins", listing: "directory-claude", find: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Open ", /* @__PURE__ */ React$1.createElement("b", null, "Plugins"), " in Claude, find After Pixels and choose ", /* @__PURE__ */ React$1.createElement("b", null, "Add"), "."), shot: "Find After Pixels in Plugins and add it." },
+    muse: { name: "Muse", how: "message", tag: "Send a message", copy: "Add " + GS.link + " as an MCP server.", find: "Send Muse this message in a chat.", shot: "Send Muse one message." }
+  };
+  const AppTiles = ({ value, onPick }) => {
+    const gs = useGs();
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s4-apps", role: "group", "aria-label": "Which app do you use?" }, Object.entries(S4_APPS).map(([id, a]) => /* @__PURE__ */ React$1.createElement("button", { key: id, type: "button", className: "s4-app", "aria-pressed": value === void 0 ? void 0 : value === id, onClick: () => onPick(id) }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: id, size: 28 }), /* @__PURE__ */ React$1.createElement("span", null, a.name), /* @__PURE__ */ React$1.createElement("small", null, a.tag))), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s4-app", onClick: () => gs.go("connect", { app: "other" }) }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: "other", size: 28 }), /* @__PURE__ */ React$1.createElement("span", null, "Another"), /* @__PURE__ */ React$1.createElement("small", null, "Paste an address")));
+  };
+  const SAMPLE_LOG = [{ place: "The ridge", said: "Follow their tracks", roll: null, ok: true }, { place: "The bridge", said: "Test every plank", roll: 6, ok: false }, { place: "The troll", said: "Ring the bell", roll: 17, ok: true }];
+  const RunCard = ({ log, mine }) => {
+    const last = mine && kept.run.last;
+    const [ref, seen] = useS4Seen();
+    return /* @__PURE__ */ React$1.createElement("section", { ref, className: "lb-card s4-run" + (seen ? " is-seen" : ""), "aria-label": mine ? "The run you just played" : "A sample run" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label" }, mine ? "YOUR SAMPLE RUN" : "A SAMPLE RUN"), /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, S4_RUN.title), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "Garrick the Knight")), /* @__PURE__ */ React$1.createElement("ol", { className: "s4-stops" }, log.map((l, i) => /* @__PURE__ */ React$1.createElement("li", { key: i, style: { "--i": i } }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-stop-n", "aria-hidden": "true" }, i + 1), /* @__PURE__ */ React$1.createElement("div", { className: "s4-stop-t" }, /* @__PURE__ */ React$1.createElement("b", null, l.place), /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, "“", l.said, "”")), l.roll != null && /* @__PURE__ */ React$1.createElement("span", { className: "s4-stop-d" }, /* @__PURE__ */ React$1.createElement(DS.DelveDie, { kind: l.ok ? "strong" : "miss", value: l.roll, size: 40 }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, l.ok ? "It worked" : "A slip")))), /* @__PURE__ */ React$1.createElement("li", { className: "is-next", style: { "--i": log.length } }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-stop-n", "aria-hidden": "true" }, log.length + 1), /* @__PURE__ */ React$1.createElement("div", { className: "s4-stop-t" }, /* @__PURE__ */ React$1.createElement("b", null, "The orc chief"), /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, last ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "“", last, "”") : "Saved. You carry on from here.")))));
+  };
+  const PLANKS = [430, 482, 534, 638, 742, 794, 950, 1002, 1106, 1158];
+  const sag = (x) => 236 + 92 * (1 - ((x - 800) / 400) ** 2);
+  const Scene = ({ n, on }) => /* @__PURE__ */ React$1.createElement("svg", { className: "s4-scene" + (on ? " is-on" : ""), viewBox: "0 0 1600 512", preserveAspectRatio: "xMidYMid slice", "aria-hidden": "true" }, n === 1 && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("rect", { width: "1600", height: "512", fill: "#1D1B3A" }), /* @__PURE__ */ React$1.createElement("path", { d: "M470 0 L540 150 L610 0Z M720 0 L765 96 L812 0Z M930 0 L1004 180 L1080 0Z", fill: "#2C0D2D" }), /* @__PURE__ */ React$1.createElement("circle", { cx: "1290", cy: "150", r: "190", fill: "#421A28" }), /* @__PURE__ */ React$1.createElement("circle", { cx: "1290", cy: "150", r: "118", fill: "#D66847" }), /* @__PURE__ */ React$1.createElement("circle", { cx: "1290", cy: "150", r: "66", fill: "#E5A63B" }), /* @__PURE__ */ React$1.createElement("path", { d: "M0 0 H300 L250 110 L330 200 L420 232 L400 330 L452 420 L430 512 H0Z", fill: "#421A28" }), /* @__PURE__ */ React$1.createElement("path", { d: "M1600 0 H1420 L1350 120 L1300 214 L1180 232 L1206 330 L1150 430 L1172 512 H1600Z", fill: "#421A28" }), /* @__PURE__ */ React$1.createElement("path", { d: "M330 200 L420 232 L400 330 L452 420 L430 512 H380 L340 380 L350 270Z M1300 214 L1180 232 L1206 330 L1150 430 L1172 512 H1230 L1262 380 L1250 280Z", fill: "#663049" }), /* @__PURE__ */ React$1.createElement("g", { className: "s4-sway" }, /* @__PURE__ */ React$1.createElement("path", { d: "M400 168 Q800 330 1200 168 M400 236 Q800 420 1200 236", fill: "none", stroke: "#F2EBE0", strokeWidth: "6" }), PLANKS.map((x) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: x }, /* @__PURE__ */ React$1.createElement("path", { d: `M${x + 18} ${sag(x) - 82} V${sag(x) + 6}`, stroke: "#F2EBE0", strokeWidth: "3" }), /* @__PURE__ */ React$1.createElement("rect", { x, y: sag(x), width: "38", height: "15", fill: "#E5A63B", transform: `rotate(${(800 - x) / 26} ${x + 19} ${sag(x)})` })))), /* @__PURE__ */ React$1.createElement("rect", { className: "s4-fall", x: "852", y: "372", width: "38", height: "15", fill: "#E5A63B", transform: "rotate(38 871 380)" })), n === 2 && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("rect", { width: "1600", height: "512", fill: "#2C0D2D" }), /* @__PURE__ */ React$1.createElement("path", { d: "M330 512 V300 Q330 20 800 20 Q1270 20 1270 300 V512Z", fill: "#421A28" }), /* @__PURE__ */ React$1.createElement("path", { d: "M470 512 V310 Q470 84 800 84 Q1130 84 1130 310 V512Z", fill: "#D66847" }), /* @__PURE__ */ React$1.createElement("path", { d: "M590 512 V330 Q590 170 800 170 Q1010 170 1010 330 V512Z", fill: "#E5A63B" }), /* @__PURE__ */ React$1.createElement("rect", { y: "452", width: "1600", height: "60", fill: "#1D1B3A" }), /* @__PURE__ */ React$1.createElement("path", { d: "M612 452 q0 -34 20 -52 q8 -50 48 -58 q40 8 48 58 q20 18 20 52Z", fill: "#F2EBE0" }), /* @__PURE__ */ React$1.createElement("rect", { x: "608", y: "440", width: "144", height: "16", fill: "#A390B2" }), /* @__PURE__ */ React$1.createElement("g", { className: "s4-breathe" }, /* @__PURE__ */ React$1.createElement("path", { d: "M640 372 Q700 196 890 196 Q1080 206 1110 452 H756 Q744 392 640 398Z", fill: "#328A88" }), /* @__PURE__ */ React$1.createElement("path", { d: "M890 196 Q1080 206 1110 452 H1010 Q1000 270 890 196Z", fill: "#226664" }), /* @__PURE__ */ React$1.createElement("path", { d: "M560 330 Q556 256 636 252 Q722 252 730 330 Q728 392 646 396 Q564 392 560 330Z", fill: "#3E9F9C" }), /* @__PURE__ */ React$1.createElement("path", { d: "M712 268 L770 232 L738 312Z", fill: "#328A88" }), /* @__PURE__ */ React$1.createElement("path", { d: "M560 344 Q520 346 522 372 Q540 390 578 374Z", fill: "#328A88" }), /* @__PURE__ */ React$1.createElement("path", { d: "M590 322 q16 12 32 0 M644 322 q16 12 32 0", fill: "none", stroke: "#1D1B3A", strokeWidth: "6", strokeLinecap: "round" }), /* @__PURE__ */ React$1.createElement("path", { d: "M588 366 H660", stroke: "#1D1B3A", strokeWidth: "6", strokeLinecap: "round" }), /* @__PURE__ */ React$1.createElement("path", { d: "M602 366 l7 -20 l8 20Z M640 366 l7 -20 l8 20Z", fill: "#F2EBE0" }), /* @__PURE__ */ React$1.createElement("path", { d: "M780 330 Q700 372 706 452 H800 Q800 400 850 372Z", fill: "#3E9F9C" }))), n === 3 && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("rect", { width: "1600", height: "512", fill: "#421A28" }), /* @__PURE__ */ React$1.createElement("circle", { cx: "800", cy: "300", r: "290", fill: "#663049" }), /* @__PURE__ */ React$1.createElement("circle", { cx: "800", cy: "300", r: "222", fill: "#D66847" }), /* @__PURE__ */ React$1.createElement("circle", { cx: "800", cy: "300", r: "156", fill: "#E5A63B" }), /* @__PURE__ */ React$1.createElement("rect", { y: "436", width: "1600", height: "76", fill: "#1D1B3A" }), /* @__PURE__ */ React$1.createElement("g", { className: "s4-rise" }, /* @__PURE__ */ React$1.createElement("path", { d: "M612 470 Q616 250 726 226 H874 Q984 250 988 470Z", fill: "#2C0D2D" }), /* @__PURE__ */ React$1.createElement("path", { d: "M716 226 Q706 96 800 92 Q894 96 884 226 Q800 262 716 226Z", fill: "#2C0D2D" }), /* @__PURE__ */ React$1.createElement("path", { d: "M722 150 Q650 146 634 72 Q680 112 730 108Z M878 150 Q950 146 966 72 Q920 112 870 108Z", fill: "#F2EBE0" }), /* @__PURE__ */ React$1.createElement("path", { d: "M752 158 l34 12 l-34 8Z M848 158 l-34 12 l34 8Z", fill: "#E5A63B" }), /* @__PURE__ */ React$1.createElement("path", { d: "M762 220 l8 -30 l12 30Z M818 220 l12 -30 l8 30Z", fill: "#F2EBE0" }), /* @__PURE__ */ React$1.createElement("path", { d: "M620 330 L540 398 M980 330 L1060 398", stroke: "#2C0D2D", strokeWidth: "44", strokeLinecap: "round" }), /* @__PURE__ */ React$1.createElement("path", { d: "M560 404 L488 330 M1040 404 L1112 330", stroke: "#F2EBE0", strokeWidth: "10", strokeLinecap: "round" })), [[250, 1.1], [470, 1.25], [1130, 1.25], [1350, 1.1], [690, 1], [910, 1]].map(([x, k]) => /* @__PURE__ */ React$1.createElement("g", { key: x, transform: `translate(${x} 470) scale(${k})` }, /* @__PURE__ */ React$1.createElement("path", { d: "M-66 -76 H66 L52 30 H-52Z", fill: "#328A88" }), /* @__PURE__ */ React$1.createElement("path", { d: "M-66 -76 L-30 30 L0 -76 L30 30 L66 -76", fill: "none", stroke: "#F2EBE0", strokeWidth: "5" }), /* @__PURE__ */ React$1.createElement("ellipse", { cy: "-76", rx: "66", ry: "17", fill: "#F2EBE0" })))));
+  const DelveScene = ({ open, onEnd }) => {
+    const [run, setRun] = useKept("run");
+    const [busy, setBusy] = React$1.useState(null);
+    const reply = React$1.useRef(null);
+    const timer = React$1.useRef(0);
+    React$1.useEffect(() => () => clearTimeout(timer.current), []);
+    const n = run.log.length;
+    const beat = S4_RUN.beats[n];
+    const last = run.log[n - 1];
+    const done = !beat;
+    const moved = React$1.useRef(false);
+    React$1.useEffect(() => {
+      if (!moved.current || busy) return;
+      moved.current = false;
+      if (reply.current) reply.current.focus({ preventScroll: true });
+    }, [run, busy]);
+    const toTop = () => window.scrollTo({ top: 0, behavior: glide() });
+    const say = (text) => {
+      if (busy) return;
+      const m = beat.moves.find((x) => x.say === text);
+      const roll = m.slip ? d20() : null;
+      const ok = roll == null || roll >= 10;
+      const next = { log: [...run.log, { place: beat.place, said: text, text: ok ? m.ok : m.slip, roll, ok }], last: null };
+      const land = () => {
+        setBusy(null);
+        moved.current = true;
+        setRun(next);
+        onEnd();
+      };
+      toTop();
+      if (roll == null || s4Still()) {
+        land();
+        return;
+      }
+      setBusy({ said: text });
+      timer.current = setTimeout(land, 1100);
+    };
+    const sayLast = (text) => {
+      moved.current = true;
+      setRun({ ...run, last: text });
+      onEnd();
+    };
+    const again = () => {
+      setRun(freshRun());
+      onEnd();
+      toTop();
+    };
+    const now = done ? S4_RUN.end : beat;
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "s4-view is-delve is-at-" + n }, /* @__PURE__ */ React$1.createElement("img", { className: "s4-view-ridge", src: "assets/home-block-delve.jpg", alt: n === 0 ? "A knight on a ridge, watching a tower burn above a village" : "", width: "1600", height: "512" }), [1, 2, 3].map((k) => /* @__PURE__ */ React$1.createElement(Scene, { key: k, n: k, on: k === n }))), /* @__PURE__ */ React$1.createElement("div", { className: "s4-panel gs-wrap" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-cols" + (n > 0 || busy ? " is-going" : "") + (busy ? " is-busy" : "") + (run.last ? " is-last" : ""), key: busy ? "b" + n : run.last ? "end" : n }, busy ? /* @__PURE__ */ React$1.createElement("div", { className: "s4-told" }, /* @__PURE__ */ React$1.createElement(S4Said, null, busy.said), /* @__PURE__ */ React$1.createElement("p", { className: "s4-rolled", role: "status" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-tumble" }, /* @__PURE__ */ React$1.createElement(DS.DelveDie, { kind: "strong", value: "?", size: 44 })), /* @__PURE__ */ React$1.createElement("b", null, "The die rolls"))) : run.last ? /* @__PURE__ */ React$1.createElement("div", { className: "s4-told", ref: reply, tabIndex: -1 }, /* @__PURE__ */ React$1.createElement(S4Said, null, run.last), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, "In the real game, your AI works out what you mean, the game decides how it goes, and you hear what Skarn does about it."), /* @__PURE__ */ React$1.createElement("div", { className: "s4-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => document.getElementById("s4-reveal").scrollIntoView({ behavior: glide() }) }, "Play the real game"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: again }, "Start again"))) : last ? /* @__PURE__ */ React$1.createElement("div", { className: "s4-told", ref: reply, tabIndex: -1 }, /* @__PURE__ */ React$1.createElement(S4Said, null, last.said), last.roll != null && /* @__PURE__ */ React$1.createElement("p", { className: "s4-rolled" }, /* @__PURE__ */ React$1.createElement(DS.DelveDie, { kind: last.ok ? "strong" : "miss", value: last.roll, size: 44 }), /* @__PURE__ */ React$1.createElement("b", null, last.ok ? "It works" : "A slip")), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, last.text)) : null, !busy && /* @__PURE__ */ React$1.createElement("div", { className: "s4-now" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s4-lead" }, now.lead), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, now.text), done && !run.last && /* @__PURE__ */ React$1.createElement(LastMove, { onSay: sayLast })), !busy && !done && /* @__PURE__ */ React$1.createElement("div", { className: "s4-do" }, /* @__PURE__ */ React$1.createElement(Lines, { lines: beat.moves.map((m) => m.say), onSay: say }), /* @__PURE__ */ React$1.createElement("p", { className: "s4-note" }, "A short sample with set lines, all answered in advance. In the real game you say whatever you like, and your AI and the game answer that.")))));
+  };
+  const CaseScene = ({ onEnd }) => {
+    const [acc, setAcc] = useKept("acc");
+    const { picks, state, asked } = acc;
+    const out = React$1.useRef(null);
+    const tried = React$1.useRef(acc.tries);
+    const slot = CASE.slots.find((s) => !picks[s.k]);
+    const right = state === "solved";
+    const wrong = state === "wrong";
+    React$1.useEffect(() => {
+      if (tried.current !== acc.tries && out.current) out.current.focus({ preventScroll: true });
+      tried.current = acc.tries;
+    }, [acc.tries]);
+    const answer = React$1.useRef(null);
+    const heard = React$1.useRef(asked.length);
+    const ask = React$1.useRef(null);
+    const was = React$1.useRef(slot && slot.k);
+    React$1.useEffect(() => {
+      if (heard.current !== asked.length && answer.current) answer.current.focus({ preventScroll: true });
+      heard.current = asked.length;
+    }, [asked]);
+    React$1.useEffect(() => {
+      const k = slot && slot.k;
+      if (k && was.current !== k && ask.current) ask.current.focus({ preventScroll: true });
+      was.current = k;
+    }, [slot]);
+    const put = (next) => {
+      if (!CASE.slots.every((s) => next[s.k])) {
+        setAcc({ ...acc, picks: next, state: "open" });
+        onEnd();
+        return;
+      }
+      const solved = CASE.slots.every((s) => next[s.k] === s.right);
+      setAcc({ ...acc, picks: next, state: solved ? "solved" : "wrong", tries: acc.tries + 1 });
+      onEnd();
+    };
+    const clear = (k) => setAcc({ ...acc, picks: { ...picks, [k]: void 0 }, state: "open" });
+    const left = CASE.talk.filter(([q]) => !asked.includes(q));
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "s4-view is-case" }, /* @__PURE__ */ React$1.createElement(S4Crop, { src: "assets/site/accuse-circus.jpg", w: 1800, h: 1004, phone: [0, 40, 1800, 964], wide: [0, 60, 1800, 560], alt: "A clown, an acrobat, a strongman and a fortune teller stare down at the ringmaster’s body, a cigarette still smoking beside him" })), /* @__PURE__ */ React$1.createElement("div", { className: "s4-panel gs-wrap" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-cols is-case" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-now" }, /* @__PURE__ */ React$1.createElement("h2", { className: "s4-lead" }, CASE.lead), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, CASE.text), /* @__PURE__ */ React$1.createElement("ol", { className: "s4-clues", "aria-label": "The clues" }, CASE.clues.map((c) => /* @__PURE__ */ React$1.createElement("li", { key: c }, c)))), /* @__PURE__ */ React$1.createElement("div", { className: "s4-do" }, !right && /* @__PURE__ */ React$1.createElement("section", { className: "s4-talk", "aria-labelledby": "s4-talk-h" }, /* @__PURE__ */ React$1.createElement("h3", { id: "s4-talk-h", className: "s4-q" }, "Talk it through"), asked.map((q, i) => /* @__PURE__ */ React$1.createElement("div", { key: q, className: "s4-turn", ref: i === asked.length - 1 ? answer : null, tabIndex: -1 }, /* @__PURE__ */ React$1.createElement(S4Said, null, q), /* @__PURE__ */ React$1.createElement("p", null, CASE.talk.find(([x]) => x === q)[1]))), left.length > 0 && /* @__PURE__ */ React$1.createElement(Lines, { ask: true, label: "Questions you can ask", lines: left.map(([q]) => q), onSay: (q) => {
+      setAcc({ ...acc, asked: [...asked, q] });
+      onEnd();
+    } }), /* @__PURE__ */ React$1.createElement("p", { className: "s4-note" }, "A short sample with set questions, all answered in advance. In the real game you ask whatever you like, and you do the solving.")), /* @__PURE__ */ React$1.createElement("section", { className: "s4-verdict", "aria-labelledby": "s4-acc-h" }, /* @__PURE__ */ React$1.createElement("h3", { id: "s4-acc-h", className: "s4-q" }, right ? "Your accusation" : "Make your accusation"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-accuse" }, CASE.slots.map((s) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: s.k }, s.pre, " ", picks[s.k] && !right ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s4-slot is-in", "aria-label": "Change " + picks[s.k], onClick: () => clear(s.k) }, picks[s.k]) : /* @__PURE__ */ React$1.createElement("span", { className: "s4-slot" + (picks[s.k] ? " is-in" : "") }, picks[s.k] || /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, "blank")), s.k === "where" ? "." : ", "))), slot && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", { className: "s4-body", ref: ask, tabIndex: -1 }, /* @__PURE__ */ React$1.createElement("b", null, slot.ask)), /* @__PURE__ */ React$1.createElement(Lines, { label: slot.ask, lines: slot.items, onSay: (t) => put({ ...picks, [slot.k]: t }) })), wrong && /* @__PURE__ */ React$1.createElement("div", { className: "s4-verdict", ref: out, tabIndex: -1 }, /* @__PURE__ */ React$1.createElement("h3", { className: "s4-q" }, "That doesn’t fit the clues."), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, CASE.hint, " The real game gives you one accusation. This is a sample, so have another go."), /* @__PURE__ */ React$1.createElement("div", { className: "s4-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => setAcc({ ...acc, picks: {}, state: "open" }) }, "Accuse again"), acc.tries > 1 && /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => put(Object.fromEntries(CASE.slots.map((s) => [s.k, s.right]))) }, "Show me who did it"))), right && /* @__PURE__ */ React$1.createElement("div", { className: "s4-verdict", ref: out, tabIndex: -1 }, /* @__PURE__ */ React$1.createElement("h3", { className: "s4-q is-ok" }, "Solved"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, CASE.solved), /* @__PURE__ */ React$1.createElement("div", { className: "s4-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => document.getElementById("s4-reveal").scrollIntoView({ behavior: glide() }) }, "Play today’s case"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => {
+      setAcc(freshCase());
+      onEnd();
+    } }, "Start again"))))))));
+  };
+  const REVEAL = {
+    delve: { h: "That was a bit of Delve", p: ["The sample gave you five lines a turn. In the real game there’s no list: you say what you do in your own words, and the story answers that.", "Your AI tells it. The game rolls the dice and keeps the secrets. A new Delve comes out every week, each in a world of its own."], free: "Your first Delve is free with a free account. You add After Pixels to your app once, and every game is there." },
+    accuse: { h: "That was an Accuse", p: ["In the real game you ask your own questions and argue your own theories. Your AI talks them over with you, but it doesn’t know who did it either.", "There’s a new case every day, and it’s free. Everyone gets the same one, so you can compare how you did."], free: "You need a free account. You add After Pixels to your app once, and every game is there." }
+  };
+  const Reveal = ({ scene, open }) => {
+    const r = REVEAL[scene];
+    const [, setApp] = useKept("app");
+    return /* @__PURE__ */ React$1.createElement("section", { id: "s4-reveal", className: "s4-reveal", "aria-labelledby": "s4-reveal-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s4-reveal-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-reveal-t" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-reveal-h", className: "s4-h" }, r.h), r.p.map((x) => /* @__PURE__ */ React$1.createElement("p", { key: x, className: "s4-body" }, x))), /* @__PURE__ */ React$1.createElement("div", { className: "s4-reveal-k" }, scene === "delve" ? /* @__PURE__ */ React$1.createElement(RunCard, { log: kept.run.log, mine: true }) : /* @__PURE__ */ React$1.createElement("section", { className: "lb-card s4-casecard", "aria-label": "The case you just solved" }, /* @__PURE__ */ React$1.createElement(S4Crop, { src: "assets/site/accuse-circus.jpg", w: 1800, h: 1004, phone: [560, 60, 1160, 580], alt: "" }), /* @__PURE__ */ React$1.createElement("div", { className: "lb-top" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-xs" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-label" }, "YOUR SAMPLE CASE"), /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "The Marvello Circus")), /* @__PURE__ */ React$1.createElement("p", { className: "gs-vd is-ok" }, "Solved")), /* @__PURE__ */ React$1.createElement("dl", { className: "s4-caserow" }, [["Suspect", "Madame Zara"], ["Weapon", "Brass bugle"], ["Place", "Big top"]].map(([k, v]) => /* @__PURE__ */ React$1.createElement("div", { key: k }, /* @__PURE__ */ React$1.createElement("dt", { className: "gs-small" }, k), /* @__PURE__ */ React$1.createElement("dd", null, v))))), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "In the real game, this is saved to your account.")), /* @__PURE__ */ React$1.createElement("div", { className: "s4-pick" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-sec" }, "Which app do you use?"), /* @__PURE__ */ React$1.createElement(AppTiles, { onPick: (id) => {
+      setApp(id);
+      open("setup-" + (scene === "delve" ? "delve" : "mystery"));
+    } }), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, r.free))));
+  };
+  const S4_DOORS = [
+    { id: "delve", name: "The burning tower", line: "Delve, a new adventure every week" },
+    { id: "accuse", name: "The dead ringmaster", line: "Accuse, a new murder every day" }
+  ];
+  const S4Front = ({ open }) => {
+    const [scene, setScene] = useKept("scene");
+    const [, tick] = React$1.useState(0);
+    const over = scene === "delve" ? playedRun() : kept.acc.state === "solved";
+    const bump = () => tick((x) => x + 1);
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s4-front is-" + scene + ((scene === "delve" ? kept.run.log.length : Object.keys(kept.acc.picks).length + kept.acc.asked.length + kept.acc.tries) ? " is-begun" : "") }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-stage" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s4-intro" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s4-h1" }, "Games you play in your own words"), /* @__PURE__ */ React$1.createElement("p", null, "Say what you do and the game answers, in ChatGPT, Claude, Muse or any other AI app. There’s a new adventure every week and new puzzles every day. Try one here, or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => open("more") }, "see what you get"), ".")), scene === "delve" ? /* @__PURE__ */ React$1.createElement(DelveScene, { key: "d", open, onEnd: bump }) : /* @__PURE__ */ React$1.createElement(CaseScene, { key: "c", onEnd: bump })), over && /* @__PURE__ */ React$1.createElement(Reveal, { key: scene, scene, open }), /* @__PURE__ */ React$1.createElement("section", { className: "s4-doors gs-wrap", "aria-labelledby": "s4-doors-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-doors-h", className: "mcp-t-card" }, "Pick another way in"), /* @__PURE__ */ React$1.createElement("ul", null, S4_DOORS.map((d) => /* @__PURE__ */ React$1.createElement("li", { key: d.id }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s4-door is-" + d.id, "aria-pressed": scene === d.id, onClick: () => {
+      setScene(d.id);
+      window.scrollTo(0, 0);
+    } }, d.id === "delve" ? /* @__PURE__ */ React$1.createElement(S4Crop, { src: "assets/home-block-delve.jpg", w: 1600, h: 512, phone: [740, 20, 560, 420], alt: "" }) : /* @__PURE__ */ React$1.createElement(S4Crop, { src: "assets/site/accuse-circus.jpg", w: 1800, h: 1004, phone: [690, 60, 980, 735], alt: "" }), /* @__PURE__ */ React$1.createElement("span", { className: "s4-door-t" }, /* @__PURE__ */ React$1.createElement("b", null, d.name), /* @__PURE__ */ React$1.createElement("span", null, d.line))))), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("div", { className: "s4-door is-soon" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: "escape", shape: "landscape" }), /* @__PURE__ */ React$1.createElement("span", { className: "s4-door-t" }, /* @__PURE__ */ React$1.createElement("b", null, "The locked room"), /* @__PURE__ */ React$1.createElement("span", null, "Escape, coming soon")))))), /* @__PURE__ */ React$1.createElement(OneMove, null), /* @__PURE__ */ React$1.createElement(S4Next, { open }), /* @__PURE__ */ React$1.createElement(Home, { open }));
+  };
+  const OneMove = () => {
+    const [ref, seen] = useS4Seen(0.4);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "gs-wrap s4-sec", "aria-labelledby": "s4-move-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-move-h", className: "s4-h" }, "You play by saying what you do"), /* @__PURE__ */ React$1.createElement("ol", { ref, className: "s4-move" + (seen ? " is-seen" : "") }, /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("div", { className: "s4-move-v" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-said" }, "I test every plank")), /* @__PURE__ */ React$1.createElement("b", null, "You make a move"), /* @__PURE__ */ React$1.createElement("p", null, "In your own words, in the AI app you already use.")), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("div", { className: "s4-move-v" }, /* @__PURE__ */ React$1.createElement(DS.DelveDie, { kind: "strong", value: 17, size: 88 })), /* @__PURE__ */ React$1.createElement("b", null, "The game decides"), /* @__PURE__ */ React$1.createElement("p", null, "It holds the rules, the dice and the answers.")), /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("div", { className: "s4-move-v" }, /* @__PURE__ */ React$1.createElement("p", { className: "s4-quote" }, "“Behind you, the last plank drops. You never hear it land.”")), /* @__PURE__ */ React$1.createElement("b", null, "Your AI tells you what happened"), /* @__PURE__ */ React$1.createElement("p", null, "It only knows what you’ve found so far."))));
+  };
+  const S4Next = ({ open }) => {
+    const [ref, seen] = useS4Seen(0.3);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "gs-wrap s4-sec s4-nextsec", "aria-label": "What there is to play" }, /* @__PURE__ */ React$1.createElement("div", { ref, className: "s4-next" + (seen ? " is-seen" : "") }, /* @__PURE__ */ React$1.createElement("article", { className: "s4-half is-week" }, /* @__PURE__ */ React$1.createElement(S4Crop, { src: "assets/site/griffins-roost.jpg", w: 1800, h: 1004, phone: [190, 185, 1e3, 600], alt: "A chained griffin on a ruined sea keep" }), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { className: "s4-title" }, "A new adventure every week"), /* @__PURE__ */ React$1.createElement("p", null, "Delve gives you a different world each time: a sea keep on a rising tide, or a ship adrift with something in its walls. Say anything, and the story goes on from what you said."), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open("more") }, "See two of the worlds"))), /* @__PURE__ */ React$1.createElement("article", { className: "s4-half is-day" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-chat", role: "img", "aria-label": "Common, being played: an egg and a tortoise both have a shell" }, /* @__PURE__ */ React$1.createElement("p", null, "Egg. Tortoise. What do they share?"), /* @__PURE__ */ React$1.createElement("span", { className: "s4-said" }, "They both have a shell"), /* @__PURE__ */ React$1.createElement("p", null, "Right, for 3 points. Here’s the next one.")), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { className: "s4-title" }, "New puzzles every day"), /* @__PURE__ */ React$1.createElement("p", null, "You do the working out, and you do it by talking: a hidden word, a murder, a missing country. Everyone gets the same ones, so you can compare."), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => {
+      kept.jump = "s4-day-h";
+      open("more");
+    } }, "See the puzzles")))));
+  };
+  const Home = ({ open }) => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    const [ref, seen] = useS4Seen(0.35);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("section", { className: "s4-keptband", "aria-labelledby": "s4-hk" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s4-sec s4-homekept" + (playedRun() ? " is-short" : "") }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-homekept-t" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-hk", className: "s4-h" }, "It’s all kept"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, "Stop halfway and your game waits where you left it. Finish one and it goes on your record, with your streak and your achievements.")), !playedRun() && /* @__PURE__ */ React$1.createElement(RunCard, { log: SAMPLE_LOG }), /* @__PURE__ */ React$1.createElement("div", { ref, className: "s4-homekept-c s4-grow s4-ach" + (seen ? " is-seen" : "") }, /* @__PURE__ */ React$1.createElement(DS.StreakCard, { streak: STREAK, headingId: "s4-streak-home" }), /* @__PURE__ */ React$1.createElement("section", { className: "lb-card", "aria-label": "Achievements in Delve" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-achs" }, ACH.slice(1, 3).map((x, i) => /* @__PURE__ */ React$1.createElement(DS.Achievement, { key: x.name, index: i + 1, ...x })))), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "The streak and achievements here are examples.")))), /* @__PURE__ */ React$1.createElement("section", { className: "s4-startband", "aria-labelledby": "s4-hs" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s4-start" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-hs", className: "s4-h" }, "Free to start"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, "A free account gets your first Delve and two of the daily puzzles. The Pass opens the rest, for ", plans.yearly.price, " or ", plans.monthly.price, ".")), /* @__PURE__ */ React$1.createElement("div", { className: "s4-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("setup-delve") }, "Play free"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => open("more") }, "See what you get")))));
+  };
+  const S4_WORLDS = [
+    {
+      id: "roost",
+      name: "Griffin’s Roost",
+      mark: "Free with an account",
+      lead: "“Half now. Half when it’s free.”",
+      pic: { src: "assets/site/griffins-roost.jpg", phone: [190, 185, 1e3, 640], wide: [0, 150, 1800, 640], alt: "A chained griffin on a ruined sea keep, a yellow moon behind it and a galley on the water" },
+      text: ["The herald asked the innkeeper for you by name. The crown’s griffin is taken, you’re the nearest sword the crown trusts, and he has just slid a purse across the table.", "Bandits hold it in a ruined sea keep, and a galley is coming for it on the high tide. You stand alone on the shingle below the walls. The tide is already rising."]
+    },
+    {
+      id: "sleep",
+      name: "Cold Sleep",
+      mark: "Comes with the Pass",
+      lead: "Your pod opens years too early.",
+      pic: { src: "assets/site/cold-sleep.jpg", phone: [150, 60, 1500, 880], wide: [90, 40, 1590, 940], alt: "A torn colony ship drifting in front of a yellow sun, a figure in a spacesuit on its hull and something pale crawling above" },
+      text: ["The ship’s computer woke the captain to set things right, and she has stopped answering. It had the power to thaw one more pod. It chose yours.", "The Long Hope is drifting off course with two thousand sleepers aboard. In the walls, something is tearing at the cables."]
+    }
+  ];
+  const S4World = ({ w, children }) => {
+    const [ref, seen] = useS4Seen(0.2);
+    return /* @__PURE__ */ React$1.createElement("article", { ref, className: "s4-world is-" + w.id + (seen ? " is-seen" : ""), "aria-labelledby": "s4-" + w.id }, /* @__PURE__ */ React$1.createElement(S4Crop, { ...w.pic, w: 1800, h: 1004 }), /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s4-world-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-world-h" }, /* @__PURE__ */ React$1.createElement("h3", { id: "s4-" + w.id, className: "s4-title" }, w.lead), /* @__PURE__ */ React$1.createElement("p", { className: "s4-world-n" }, /* @__PURE__ */ React$1.createElement("b", null, w.name), /* @__PURE__ */ React$1.createElement("span", null, w.mark))), /* @__PURE__ */ React$1.createElement("div", { className: "s4-world-t" }, w.text.map((t) => /* @__PURE__ */ React$1.createElement("p", { key: t }, t)), /* @__PURE__ */ React$1.createElement("div", { className: "s4-acts" }, children))));
+  };
+  const DAILIES = [
+    ["word", "Find the hidden word in six guesses.", "Spray", "R and A are in the word, both in other places."],
+    ["mystery", "Work out who, with what and where.", "Ivan, the tent peg, the truck", "You get one accusation. Is that it?"],
+    ["where", "Find a country by how far off you are.", "Is it Peru?", "No. You’re 1,240 km away, border to border."],
+    ["chain", "Find the words that join up.", "Snow, ball, then room", "Right. The next one starts with S."],
+    ["salvage", "Find five wrecks on the sea bed.", "Dive at B4", "A hit. Part of a wreck is down there."],
+    ["common", "Say what a few odd things share.", "They all have a shell", "Right. The sooner you see it, the more it scores."]
+  ];
+  const S4Puzzle = ({ k, line, said, back, open }) => {
+    const g = GS_GAMES[k];
+    return /* @__PURE__ */ React$1.createElement("li", null, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s4-puz is-" + k, onClick: () => open("setup-" + k) }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-chat" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-said" }, said), /* @__PURE__ */ React$1.createElement("span", null, back)), /* @__PURE__ */ React$1.createElement("span", { className: "s4-puz-t" }, /* @__PURE__ */ React$1.createElement("b", null, g.name), /* @__PURE__ */ React$1.createElement("span", null, line), /* @__PURE__ */ React$1.createElement("span", { className: "s4-puz-m" }, g.free ? "Free" : "With the Pass"))));
+  };
+  const S4Puzzles = ({ open }) => /* @__PURE__ */ React$1.createElement("section", { className: "gs-wrap s4-sec", "aria-labelledby": "s4-day-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-sec-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-day-h", className: "s4-h" }, "New puzzles for the days between"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, "You say your guess and the game answers. Talk it over with your AI if you like, but it can’t see the answer. Everyone gets the same puzzles, so you can compare.")), /* @__PURE__ */ React$1.createElement("ul", { className: "s4-six" }, DAILIES.map(([k, line, said, back]) => /* @__PURE__ */ React$1.createElement(S4Puzzle, { key: k, k, line, said, back, open }))), /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => {
+    kept.scene = "accuse";
+    open("front");
+  } }, "Try a sample Accuse")));
+  const STREAK = { play: 8, unit: "day", recent: [["2026-09-29", "won"], ["2026-09-30", "won"], ["2026-10-01", "won"], ["2026-10-02", "won"], ["2026-10-03", "won"], ["2026-10-04", "won"], ["2026-10-05", "won"], ["2026-10-06", "won"]].map(([day, mark], i) => ({ day, mark, now: i === 7 })) };
+  const ACH = [{ name: "Untouched", line: "Win a run without losing a hit point." }, { name: "Hot Streak", line: "Land three hits or successes in a row.", earnedAt: "2026-10-05" }, { name: "Know Thy Enemy", line: "Bring down a foe by what it fears.", earnedAt: "2026-10-05" }, { name: "Regular", line: "Complete four weeks in a row.", progress: 3, target: 4 }];
+  const S4Price = ({ open }) => {
+    const gs = useGs();
+    const plans = gsPlans(gs.review.cur);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "gs-wrap s4-sec", "aria-labelledby": "s4-price-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-price-h", className: "s4-h" }, "What it costs"), /* @__PURE__ */ React$1.createElement("div", { className: "s4-price" }, /* @__PURE__ */ React$1.createElement("section", { className: "s4-plan is-free", "aria-labelledby": "s4-free-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-plan-h" }, /* @__PURE__ */ React$1.createElement("h3", { id: "s4-free-h", className: "s4-title" }, "Free"), /* @__PURE__ */ React$1.createElement("p", null, "With an After Pixels account")), /* @__PURE__ */ React$1.createElement("ul", null, /* @__PURE__ */ React$1.createElement("li", null, "Your first Delve, Griffin’s Roost"), /* @__PURE__ */ React$1.createElement("li", null, "Guess and Accuse, every day")), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => open("setup-delve") }, "Play free")), /* @__PURE__ */ React$1.createElement("section", { className: "s4-plan is-pass", "aria-labelledby": "s4-pass-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-plan-h" }, /* @__PURE__ */ React$1.createElement("h3", { id: "s4-pass-h", className: "s4-title" }, "The Pass"), /* @__PURE__ */ React$1.createElement("p", { className: "gs-num-text" }, /* @__PURE__ */ React$1.createElement("b", null, plans.yearly.price), " or ", plans.monthly.price)), /* @__PURE__ */ React$1.createElement("ul", null, /* @__PURE__ */ React$1.createElement("li", null, "A new Delve every week, and every earlier one"), /* @__PURE__ */ React$1.createElement("li", null, "Every daily puzzle, and any day you missed"), /* @__PURE__ */ React$1.createElement("li", null, "New games as they come out")), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan"))), /* @__PURE__ */ React$1.createElement("div", { className: "gs-stack-sm" }, /* @__PURE__ */ React$1.createElement("p", null, "Free or not, your streaks, achievements and saved games are kept."), /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, GS.tax, ". Cancel any time. Ask within 30 days of a payment and we refund it in full. ", GS.purchase)));
+  };
+  const More = ({ open }) => {
+    const gs = useGs();
+    React$1.useEffect(() => {
+      const id = kept.jump;
+      kept.jump = null;
+      if (!id) return void 0;
+      const t = setTimeout(() => {
+        const h = document.getElementById(id);
+        if (h) h.scrollIntoView({ block: "start" });
+      }, 60);
+      return () => clearTimeout(t);
+    }, []);
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s4-more" }, /* @__PURE__ */ React$1.createElement("header", { className: "gs-wrap s4-more-h" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s4-h1" }, "A new adventure every week. New puzzles every day."), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, "You play them by saying what you do, in ChatGPT, Claude, Muse or any other AI app. Your streaks, achievements and saved games build up as you go."), /* @__PURE__ */ React$1.createElement("div", { className: "s4-acts" }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("setup-delve") }, "Play free"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => {
+      kept.scene = "delve";
+      open("front");
+    } }, "Try a sample first"))), /* @__PURE__ */ React$1.createElement("section", { "aria-labelledby": "s4-week-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s4-sec-h s4-week-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-week-h", className: "s4-h" }, "Delve: a different world every week"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, "Everyone gets the same world. The hero you pick, what you say and how it ends are yours.")), /* @__PURE__ */ React$1.createElement(S4World, { w: S4_WORLDS[0] }, /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => open("setup-delve") }, "Make your first move")), /* @__PURE__ */ React$1.createElement(S4World, { w: S4_WORLDS[1] }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go(GS_GAMES.delve.route) }, "More about Delve"))), /* @__PURE__ */ React$1.createElement(S4Puzzles, { open }), /* @__PURE__ */ React$1.createElement("section", { className: "s4-soon", "aria-labelledby": "s4-soon-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s4-soon-in" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-soon-art" }, /* @__PURE__ */ React$1.createElement(GsArt, { art: "escape", shape: "landscape" })), /* @__PURE__ */ React$1.createElement("div", { className: "s4-soon-t" }, /* @__PURE__ */ React$1.createElement("p", { className: "gs-label" }, "Coming soon"), /* @__PURE__ */ React$1.createElement("h2", { id: "s4-soon-h", className: "s4-title" }, "Escape"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, gsKeepLast(GS_GAMES.escape.blurb))))), /* @__PURE__ */ React$1.createElement(S4Price, { open }), /* @__PURE__ */ React$1.createElement("section", { className: "gs-wrap s4-sec", "aria-labelledby": "s4-start-h" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-sec-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-start-h", className: "s4-h" }, "Set up once, then just ask for a game"), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, "You need a free After Pixels account and an AI app. You connect the two once, and every game is there from then on.")), /* @__PURE__ */ React$1.createElement(S4Film, { app: "claude", game: "Delve" }), /* @__PURE__ */ React$1.createElement("div", { className: "s4-pick" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Which app do you use?"), /* @__PURE__ */ React$1.createElement(AppTiles, { onPick: (id) => {
+      kept.app = id;
+      open("setup-delve");
+    } }))));
+  };
+  const FILM = [["Sign in", "Use your After Pixels account, or make one there."], ["Ask for a game", "Every chat can play now."]];
+  const S4Film = ({ app, game }) => {
+    const [ref, seen] = useS4Seen(0.5);
+    const [i, setI] = React$1.useState(0);
+    const [auto, setAuto] = React$1.useState(() => !s4Still());
+    const shots = [["Add it", S4_APPS[app].shot], ...FILM];
+    React$1.useEffect(() => {
+      if (!seen || !auto) return void 0;
+      if (i === shots.length - 1) {
+        setAuto(false);
+        return void 0;
+      }
+      const t = setTimeout(() => setI(i + 1), 2600);
+      return () => clearTimeout(t);
+    }, [seen, auto, i]);
+    const { name, how } = S4_APPS[app];
+    return /* @__PURE__ */ React$1.createElement("figure", { ref, className: "s4-film", "aria-label": "What connecting looks like" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-film-v", key: i, role: "img", "aria-label": shots[i][1] }, i === 0 && how === "message" && /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-scr-bar" }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: app, size: 16 }), name), /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr-chat" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-said" }, S4_APPS[app].copy), /* @__PURE__ */ React$1.createElement("p", null, "Sign in to After Pixels to finish."))), i === 0 && how === "paste" && /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-scr-bar" }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: app, size: 16 }), name), /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr-sign" }, /* @__PURE__ */ React$1.createElement("b", null, "Add your own"), /* @__PURE__ */ React$1.createElement("span", { className: "s4-scr-in" }, GS.link), /* @__PURE__ */ React$1.createElement("em", { className: "s4-scr-btn is-tap" }, "Connect"))), i === 0 && how === "listed" && /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-scr-bar" }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: app, size: 16 }), name), /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr-row" }, /* @__PURE__ */ React$1.createElement(GsMark, { size: 32 }), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, "After Pixels"), /* @__PURE__ */ React$1.createElement("i", null)), /* @__PURE__ */ React$1.createElement("em", { className: "s4-scr-btn is-tap" }, "Add")), /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr-row is-ghost" }, /* @__PURE__ */ React$1.createElement("u", null), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("i", null), /* @__PURE__ */ React$1.createElement("i", null)))), i === 1 && /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-scr-bar" }, "After Pixels"), /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr-sign" }, /* @__PURE__ */ React$1.createElement("b", null, "Sign in"), /* @__PURE__ */ React$1.createElement("span", { className: "s4-scr-in" }, "you@example.com"), /* @__PURE__ */ React$1.createElement("em", { className: "s4-scr-btn is-tap" }, "Continue"), /* @__PURE__ */ React$1.createElement("small", null, "New here? Make a free account"))), i === 2 && /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-scr-bar" }, /* @__PURE__ */ React$1.createElement(GsAiLogo, { ai: app, size: 16 }), name), /* @__PURE__ */ React$1.createElement("div", { className: "s4-scr-chat" }, /* @__PURE__ */ React$1.createElement("span", { className: "s4-said" }, "Play ", game, " on After Pixels"), /* @__PURE__ */ React$1.createElement("p", null, game === "Delve" ? "Pick your hero: the fighter, the rogue or the wizard." : "Today’s " + game + " is ready. Make your first move.")))), /* @__PURE__ */ React$1.createElement("figcaption", { className: "s4-film-c" }, shots.map(([t, l], k) => /* @__PURE__ */ React$1.createElement("button", { key: t, type: "button", "aria-pressed": k === i, onClick: () => {
+      setAuto(false);
+      setI(k);
+    } }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-num" }, k + 1), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement("b", null, t), /* @__PURE__ */ React$1.createElement("span", null, l))))));
+  };
+  const GOAL = {
+    delve: { h: "Play Griffin’s Roost free", p: "The crown’s griffin is chained in a ruined sea keep, and a galley is coming for it on the high tide. It’s your first Delve.", after: "Pick your hero, then say what you do.", pic: { ...S4_WORLDS[0].pic, wide: [190, 185, 1e3, 640] } },
+    mystery: { h: "Play today’s Accuse free", p: "Four suspects, four weapons, four places, and a new case every day. You get one accusation.", after: "Read the clues, then name your killer.", pic: { src: "assets/site/accuse-circus.jpg", phone: [560, 60, 1160, 640], alt: "A clown, an acrobat, a strongman and a fortune teller, all staring" } }
+  };
+  const goalOf = (gid) => {
+    const g = GS_GAMES[gid];
+    return GOAL[gid] || { h: "Play today’s " + g.name + (g.free ? " free" : ""), p: g.blurb, after: "Then make your first guess." };
+  };
+  const S4Setup = ({ gid, open }) => {
+    const gs = useGs();
+    const game = GS_GAMES[gid];
+    const g = goalOf(gid);
+    const [app, setApp] = useKept("app");
+    const a = S4_APPS[app];
+    const plans = gsPlans(gs.review.cur);
+    const pass = game.access === "pass";
+    const steps = [
+      pass && ["Get the Pass", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", null, game.name, " comes with it, for ", plans.yearly.price, " or ", plans.monthly.price, ". You make your account on the way. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => open("setup-mystery") }, "Play Accuse free instead")), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go("subscribe") }, "Choose a plan"))],
+      ["Add After Pixels to " + a.name, a.copy ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", null, a.find), /* @__PURE__ */ React$1.createElement("p", { className: "s4-phrase" }, /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { copy: true, wrap: true, onCopy: (t) => lbCopy([t]) }, a.copy)), /* @__PURE__ */ React$1.createElement("p", null, "Tap it to copy. You do this once, for every game.")) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", null, a.find, " You do this once, for every game."), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: pass ? "secondary" : "main", onClick: () => gs.go(a.listing) }, "Open it in ", a.name))],
+      ["Sign in when it asks", pass ? /* @__PURE__ */ React$1.createElement("p", null, "Use the account that has your Pass.") : /* @__PURE__ */ React$1.createElement("p", null, "Playing needs a free After Pixels account. Make one there, or ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signup") }, "sign up here first"), ".")],
+      ["In any chat, say", /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", { className: "s4-phrase" }, /* @__PURE__ */ React$1.createElement(DS.SpeechBubble, { copy: true, wrap: true, onCopy: (t) => lbCopy([t]) }, gsPromptText({ kind: "game", gid }))), /* @__PURE__ */ React$1.createElement("p", null, "Tap it to copy. ", g.after))]
+    ].filter(Boolean);
+    return /* @__PURE__ */ React$1.createElement("main", { className: "s4-setup" }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-setup-game is-" + gid }, /* @__PURE__ */ React$1.createElement("div", { className: "s4-setup-stay" }, g.pic ? /* @__PURE__ */ React$1.createElement(S4Crop, { ...g.pic, w: 1800, h: 1004 }) : /* @__PURE__ */ React$1.createElement(GsArt, { art: game.art, shape: "landscape" }), /* @__PURE__ */ React$1.createElement("header", { className: "s4-setup-h" }, /* @__PURE__ */ React$1.createElement("h1", { className: "s4-h1" }, g.h), /* @__PURE__ */ React$1.createElement("p", { className: "s4-body" }, g.p), !g.pic && /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go(game.route) }, "More about ", game.name))))), /* @__PURE__ */ React$1.createElement("div", { className: "s4-setup-in" }, /* @__PURE__ */ React$1.createElement("section", { className: "s4-setup-w", "aria-labelledby": "s4-which" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-which", className: "mcp-t-card" }, "Which app do you use?"), /* @__PURE__ */ React$1.createElement(AppTiles, { value: app, onPick: setApp })), /* @__PURE__ */ React$1.createElement("ol", { className: "s4-steps" }, steps.map(([t, body], i) => /* @__PURE__ */ React$1.createElement("li", { key: i }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-num" }, i + 1), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, t), body)))), /* @__PURE__ */ React$1.createElement("section", { className: "s4-setup-f", "aria-labelledby": "s4-film-h" }, /* @__PURE__ */ React$1.createElement("h2", { id: "s4-film-h", className: "mcp-t-card" }, "What it looks like"), /* @__PURE__ */ React$1.createElement(S4Film, { key: app, app, game: game.name })), a.how === "paste" && /* @__PURE__ */ React$1.createElement("p", { className: "gs-small" }, "Can’t see ", /* @__PURE__ */ React$1.createElement("b", null, "Add custom MCP server"), "? Your plan may not have it. ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => {
+      setApp("claude");
+      window.scrollTo(0, 0);
+    } }, "Use Claude instead"))));
+  };
+  const SETUPS = ["delve", ...DAILIES.map(([k]) => k)];
+  const SiteFirstMove = () => {
+    const [at, open] = useSitePage("front");
+    const gid = at.startsWith("setup-") && SETUPS.includes(at.slice(6)) ? at.slice(6) : null;
+    const page = gid ? "setup" : at === "more" ? "more" : "front";
+    React$1.useEffect(() => () => {
+      const u = new URL(window.location.href);
+      if (u.searchParams.has("at")) {
+        u.searchParams.delete("at");
+        window.history.replaceState(window.history.state, "", u);
+      }
+    }, []);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s4 is-" + page }, /* @__PURE__ */ React$1.createElement(S4Bar, { at: page, open }), page === "setup" ? /* @__PURE__ */ React$1.createElement(S4Setup, { key: at, gid, open }) : page === "more" ? /* @__PURE__ */ React$1.createElement(More, { open }) : /* @__PURE__ */ React$1.createElement(S4Front, { open }));
+  };
   const DESIGNS = { 1: SiteMembership, 2: SiteDelveFirst, 3: SiteTheWeek, 4: SiteFirstMove };
   const publicSiteOn = () => {
     const d = pgActive();
@@ -13818,8 +15238,8 @@ How it works
   let GS_ROUTES;
   const gsWithout = (list, r) => list.includes(r.name) && r.page !== "record";
   const GsScreen = ({ name }) => {
-    const More = GS_MORE_SCREENS && GS_MORE_SCREENS[name];
-    if (More) return /* @__PURE__ */ React$1.createElement(More, null);
+    const More2 = GS_MORE_SCREENS && GS_MORE_SCREENS[name];
+    if (More2) return /* @__PURE__ */ React$1.createElement(More2, null);
     switch (name) {
       case "home":
         return publicSiteOn() ? /* @__PURE__ */ React$1.createElement(PublicSite, null) : /* @__PURE__ */ React$1.createElement(GsHome, null);
@@ -13901,11 +15321,11 @@ How it works
   const GsArrival = ({ name, quick }) => {
     const gs = useGs();
     const r = gs.route;
-    const held = r.hold === "page";
+    const held2 = r.hold === "page";
     const skip = quick || !GS_ARRIVES.includes(name) || name === "games" && !!r.load;
-    const [ready, setReady] = useState(skip && !held);
+    const [ready, setReady] = useState(skip && !held2);
     useEffect(() => {
-      if (ready || held) return void 0;
+      if (ready || held2) return void 0;
       const t = setTimeout(() => setReady(true), GS_LOAD_MS);
       return () => clearTimeout(t);
     }, []);
