@@ -13737,6 +13737,30 @@ How it works
       ] }
     ] });
   }
+  const SiteMembership = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 1"));
+  const SiteDelveFirst = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 2"));
+  const SiteTheWeek = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 3"));
+  const SiteFirstMove = () => /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, "Design 4"));
+  const DESIGNS = { 1: SiteMembership, 2: SiteDelveFirst, 3: SiteTheWeek, 4: SiteFirstMove };
+  const publicSiteOn = () => {
+    const d = pgActive();
+    return !!d && d.id === "public-site";
+  };
+  const PublicSite = () => {
+    const n = usePgSetting("design") || "1";
+    const D = DESIGNS[n];
+    return /* @__PURE__ */ React$1.createElement(D, { key: n });
+  };
+  function initPlaygroundPublicSite() {
+    pgRegister("public-site", { id: "public-site", title: "Public site", settings: [
+      { key: "design", kind: "concept", label: "Design", options: [
+        { value: "1", label: "1. The membership", state: "home" },
+        { value: "2", label: "2. Delve first", state: "home" },
+        { value: "3", label: "3. The week", state: "home" },
+        { value: "4", label: "4. The first move", state: "home" }
+      ] }
+    ] });
+  }
   const WH_NOW_RESULT = { ok: { kind: "ok", label: "Solved" }, bad: { kind: "bad", label: "Failed" }, live: { kind: "live", label: "In progress" } };
   const WH_FRESH = { g: [], hint: null, live: true };
   const WhNow = ({ c, done, none, children }) => {
@@ -13798,7 +13822,7 @@ How it works
     if (More) return /* @__PURE__ */ React$1.createElement(More, null);
     switch (name) {
       case "home":
-        return /* @__PURE__ */ React$1.createElement(GsHome, null);
+        return publicSiteOn() ? /* @__PURE__ */ React$1.createElement(PublicSite, null) : /* @__PURE__ */ React$1.createElement(GsHome, null);
       case "signup":
         return /* @__PURE__ */ React$1.createElement(GsSignUp, null);
       case "signin":
@@ -14135,7 +14159,7 @@ How it works
     }, [forcedMobile, showIndex]);
     const Cand = window.KitCandidate || null;
     if (Cand && Cand.bind) Cand.bind(gs);
-    const appTree = /* @__PURE__ */ React$1.createElement(GsCtx.Provider, { value: gs }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-root" + (fitted ? " fitted" : ""), ref: rootRef }, GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, !isDemoHidden() && /* @__PURE__ */ React$1.createElement(PgBar, null), passPagePgOn() && !fitted && /* @__PURE__ */ React$1.createElement(GsTopBar, null)) : !fitted && /* @__PURE__ */ React$1.createElement(GsTopBar, null)), fitted ? /* @__PURE__ */ React$1.createElement(FitView, null) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, Cand && Cand.Screen ? /* @__PURE__ */ React$1.createElement(Cand.Screen, { api: gs }) : /* @__PURE__ */ React$1.createElement(GsArrival, { key: idx.current, name: route.name, quick: backNav.current }), (GS_FOOTER.includes(route.name) || !GS_ROUTES.includes(route.name)) && /* @__PURE__ */ React$1.createElement(GsFooter, null), /* @__PURE__ */ React$1.createElement("div", { id: "gs-announce", className: "gs-vh", role: "status", "aria-live": "polite" }), !gsWithout(GS_LISTING, route) && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsPlayPopup, null), !isDemoHidden() && /* @__PURE__ */ React$1.createElement(GsDemoBar, null)))));
+    const appTree = /* @__PURE__ */ React$1.createElement(GsCtx.Provider, { value: gs }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-root" + (fitted ? " fitted" : ""), ref: rootRef }, GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, !isDemoHidden() && /* @__PURE__ */ React$1.createElement(PgBar, null), (passPagePgOn() || publicSiteOn() && route.name !== "home") && !fitted && /* @__PURE__ */ React$1.createElement(GsTopBar, null)) : !fitted && /* @__PURE__ */ React$1.createElement(GsTopBar, null)), fitted ? /* @__PURE__ */ React$1.createElement(FitView, null) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, Cand && Cand.Screen ? /* @__PURE__ */ React$1.createElement(Cand.Screen, { api: gs }) : /* @__PURE__ */ React$1.createElement(GsArrival, { key: idx.current, name: route.name, quick: backNav.current }), (GS_FOOTER.includes(route.name) || !GS_ROUTES.includes(route.name)) && /* @__PURE__ */ React$1.createElement(GsFooter, null), /* @__PURE__ */ React$1.createElement("div", { id: "gs-announce", className: "gs-vh", role: "status", "aria-live": "polite" }), !gsWithout(GS_LISTING, route) && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(GsPlayPopup, null), !isDemoHidden() && /* @__PURE__ */ React$1.createElement(GsDemoBar, null)))));
     return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, showIndex ? /* @__PURE__ */ React$1.createElement(StatesIndexView, { reason: landing, groups: STATE_GROUPS, onGo: goState, onDismiss: () => {
       setLanding(null);
       setShown(null);
@@ -14242,4 +14266,5 @@ How it works
   initGsCommon();
   initGsSalvage();
   initPlaygroundPassPage();
+  initPlaygroundPublicSite();
 })(React, ReactDOM);

@@ -90,6 +90,7 @@ import { registerEscape } from './gs-escape.jsx';
 import { registerWord } from './gs-word.jsx';
 import { registerDelve } from './gs-delve.jsx';
 import { PassPagePlayground, passPagePgOn, initPlaygroundPassPage } from './playground-pass-page.jsx';
+import { PublicSite, publicSiteOn, initPlaygroundPublicSite } from './playground-public-site.jsx';
 import { PgBar, pgActive, pgTabName, pgSubscribe } from './playground.jsx';
 import { initGsSalvage } from './gs-salvage.jsx';
 import { initGsAccuse } from './gs-accuse.jsx';
@@ -125,7 +126,7 @@ const GsScreen = ({ name }) => {
   const More = GS_MORE_SCREENS && GS_MORE_SCREENS[name]; // the games in app/gs-more-games.jsx
   if (More) return <More />;
   switch (name) {
-    case 'home': return <GsHome />;
+    case 'home': return publicSiteOn() ? <PublicSite /> : <GsHome />;
     case 'signup': return <GsSignUp />;
     case 'signin': return <GsSignIn />;
     case 'verify': return <GsVerify />;
@@ -396,7 +397,7 @@ const KitApp = () => {
   const appTree = (
     <GsCtx.Provider value={gs}>
       <div className={'gs-root' + (fitted ? ' fitted' : '')} ref={rootRef}>
-        {GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? <>{!isDemoHidden() && <PgBar />}{passPagePgOn() && !fitted && <GsTopBar />}</> : !fitted && <GsTopBar />)}
+        {GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? <>{!isDemoHidden() && <PgBar />}{(passPagePgOn() || (publicSiteOn() && route.name !== 'home')) && !fitted && <GsTopBar />}</> : !fitted && <GsTopBar />)}
         {fitted ? <FitView /> : <>
         {Cand && Cand.Screen
           ? <Cand.Screen api={gs} />
@@ -506,3 +507,4 @@ initGsWhere();
 initGsCommon();
 initGsSalvage();
 initPlaygroundPassPage();
+initPlaygroundPublicSite();
