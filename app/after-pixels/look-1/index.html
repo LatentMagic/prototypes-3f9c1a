@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1A0D16">
+<title>After Pixels · Torchlight</title>
+<link rel="icon" href="../design-system/assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<!-- canon's built stylesheet and the design system's bundle: the sheet and the session head below are the real parts -->
+<link rel="stylesheet" href="../canon/build/canon.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<header class="tl-bar">
+  <a class="tl-brand" href="#top" aria-label="After Pixels, back to the top"><img src="../design-system/assets/logo.svg" alt="" width="22" height="22">After Pixels</a>
+  <nav class="tl-links" id="tl-menu" aria-label="Main">
+    <a href="#" data-dead>Games</a>
+    <a href="#" data-dead>The Pass</a>
+    <a href="../canon/index.html?state=connect&amp;fast&amp;nodemo">How to play</a>
+    <a class="tl-signin" href="#" data-dead>Sign in</a>
+  </nav>
+  <a class="tl-up" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></a>
+  <button class="tl-menubtn" type="button" aria-expanded="false" aria-controls="tl-menu">Menu</button>
+</header>
+
+<main id="top">
+<section class="tl-open" aria-labelledby="tl-h1">
+  <div class="tl-scene" role="img" aria-label="A knight climbs steps cut from the sea towards a ruined keep where a griffin perches">
+    <div class="tl-layer tl-night"><img src="../canon/assets/site/griffins-roost-sea-stair.jpg" alt=""></div>
+    <div class="tl-layer tl-moon"><img src="../canon/assets/site/griffins-roost-sea-stair.jpg" alt=""></div>
+    <div class="tl-layer tl-lit"><img src="../canon/assets/site/griffins-roost-sea-stair.jpg" alt=""></div>
+    <div class="tl-glow"></div>
+  </div>
+  <div class="tl-shade"></div>
+  <div class="tl-lede">
+    <h1 id="tl-h1">The tide is<br><em>coming in.</em></h1>
+    <p>An adventure you play by talking. Say what you do, and find out what happens.</p>
+    <div class="tl-cta">
+      <a class="tl-btn" href="#heroes">Play free</a>
+      <span>In ChatGPT, Claude,<br>Muse or any AI app</span>
+    </div>
+  </div>
+</section>
+
+<section class="tl-roost" id="roost" aria-labelledby="tl-h2">
+  <div class="tl-story">
+    <div>
+      <p class="tl-tag">Delve, the free first adventure</p>
+      <h2 id="tl-h2">Griffin’s Roost</h2>
+    </div>
+    <div>
+      <p class="tl-quote">“Half now. Half when it’s free.”</p>
+      <p class="tl-blurb">Bandits hold the crown’s griffin in a ruined sea keep. A galley sails for it on the high tide.</p>
+    </div>
+  </div>
+  <figure class="tl-tower"><img src="../canon/assets/site/griffins-roost-mage.jpg" alt="The chained griffin on top of the keep, a hooded figure casting at it"></figure>
+</section>
+
+<div class="tl-hall">
+  <section class="tl-choose" id="heroes" aria-labelledby="tl-h3">
+    <h2 class="tl-h" id="tl-h3">Who climbs the stair?</h2>
+    <div class="tl-roster" role="radiogroup" aria-label="Choose your hero"></div>
+    <a class="tl-btn tl-play" href="#start"></a>
+  </section>
+
+  <section class="tl-sheet" id="sheet" aria-labelledby="tl-h4">
+    <h2 class="tl-h" id="tl-h4"></h2>
+    <p class="tl-hint">Check it any time while you play.</p>
+    <!-- the session page's own sheet, on the session page's own ground -->
+    <div class="tl-screen">
+      <p class="tl-screen-top"><img src="../design-system/assets/logo.svg" alt="" width="16" height="16">After Pixels<span>Griffin’s Roost</span></p>
+      <div id="tl-real"></div>
+    </div>
+    <p class="tl-real-link"><a href="../canon/index.html?state=session-delve-in-progress&amp;fast&amp;nodemo">See a whole session page, from another adventure</a></p>
+  </section>
+</div>
+
+<section class="tl-start" id="start" aria-labelledby="tl-h5">
+  <figure class="tl-galley"><img src="../canon/assets/site/griffins-roost.jpg" alt="The griffin chained to the keep’s tower as a galley sails towards it"></figure>
+  <div class="tl-start-in">
+    <h2 class="tl-h" id="tl-h5">The galley is<br><em>on its way.</em></h2>
+    <ol class="tl-steps">
+      <li><span>Add After Pixels to ChatGPT, Claude, Muse or another AI app. You do it once.</span><a class="tl-btn" href="../canon/index.html?state=connect&amp;fast&amp;nodemo">Add it to your AI app</a></li>
+      <li><span>Then say</span><div id="tl-say"></div></li>
+      <li><span class="tl-pick"></span></li>
+    </ol>
+  </div>
+  <footer class="tl-end">
+    <p><b>New puzzles every day.</b><br>With the Pass, a new adventure every week.</p>
+  </footer>
+</section>
+</main>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="../design-system/_ds_bundle.js"></script>
+<script src="look.js"></script>
+</body>
+</html>

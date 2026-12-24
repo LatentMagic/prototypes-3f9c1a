@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels · 1 The door</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.art{display:block;width:100%;height:100%}button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;position:relative}
+header{position:fixed;z-index:9;top:12px;left:12px;right:12px;max-width:456px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px}
+header .logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:700 17px 'Bricolage Grotesque'}header .logo img{width:24px;height:24px}
+.menu{height:44px;border:0;padding:0 16px;font-weight:600;font-size:15px}
+nav.drop{position:fixed;z-index:8;top:76px;left:12px;right:12px;max-width:456px;margin:0 auto;padding:8px 20px}nav.drop[hidden]{display:none}nav.drop a{display:block;padding:12px 0;text-decoration:none;font:600 20px 'Bricolage Grotesque'}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+p{text-wrap:pretty}
+.sheet{background:#262320;border:1px solid #37332E;box-shadow:0 2px 6px rgba(0,0,0,.55);color:#F0EEE8;font-family:'Hanken Grotesk',sans-serif;padding:20px 16px 22px;text-align:left}
+.sheet h4{margin:0 0 12px;font:700 20px/1.2 'Bricolage Grotesque',sans-serif;display:flex;gap:8px;align-items:baseline}
+.sheet h4 small{font:600 14px 'Hanken Grotesk';color:#ABA79E}
+.sheet .row{display:flex;justify-content:space-between;font:600 13px/1.3 'Hanken Grotesk';margin-top:10px}
+.sheet .row span+span{color:#ABA79E}
+.sheet .bar{height:8px;background:#4a463f;margin-top:4px}.sheet .bar i{display:block;height:100%;background:#EDE8DF;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.gamehead{display:flex;gap:16px;text-align:left;color:#F0EEE8;font-family:'Hanken Grotesk';margin-bottom:20px}
+.gamehead img{width:96px;height:110px;object-fit:cover}
+.gamehead p{margin:0;font:600 13px/1.3 'Hanken Grotesk';letter-spacing:.06em;text-transform:uppercase;color:#ABA79E}
+.gamehead h3{margin:6px 0 14px;font:700 18px/1.2 'Bricolage Grotesque';text-transform:none;letter-spacing:0}
+.gamehead a{display:inline-flex;align-items:center;height:48px;padding:0 17px;background:#EDE8DF;color:#1B1917;font:600 16px 'Hanken Grotesk';text-decoration:none}
+
+body{background:#EBE8EF;color:#1D1B3A}
+header{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-radius:28px;box-shadow:0 1px 2px rgba(29,27,58,.08),0 10px 30px rgba(29,27,58,.10)}
+.menu{background:#EBE8EF;border-radius:22px}
+nav.drop{background:#fff;border-radius:24px;box-shadow:0 20px 40px rgba(29,27,58,.16)}
+.open{padding:104px 20px 0;text-align:center}
+h1{margin:0;font:600 43px/1 'Bricolage Grotesque';letter-spacing:-.035em;text-wrap:balance}
+.open>p{text-wrap:balance;margin:14px auto 26px;max-width:300px;font-size:16px;line-height:1.45;color:#56526F}
+.portal{height:520px;border-radius:175px 175px 20px 20px;overflow:hidden;position:relative;background:#421A28;box-shadow:0 0 0 7px #fff,0 30px 60px -20px rgba(66,26,40,.55)}
+.portal .art{position:absolute;inset:0;transform:scale(var(--z,1)) translate(var(--x,0),var(--y,0));transform-origin:50% 55%;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.go{position:absolute;left:14px;right:14px;bottom:14px;height:56px;border-radius:12px;background:#F2EBE0;color:#1D1B3A;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;text-decoration:none;font-weight:600}
+.go i{font-style:normal;background:#1D1B3A;color:#F2EBE0;border-radius:8px;height:40px;padding:0 16px;display:flex;align-items:center}
+.who{position:absolute;left:0;right:0;bottom:92px;text-align:center;color:#F2EBE0}
+.who b{display:block;font:600 34px/1.05 'Bricolage Grotesque';letter-spacing:-.02em}.who span{font-size:14px;color:#E3D8E6}
+.tale{padding:72px 28px 0;text-align:center}
+.tale h2{margin:0;font:600 31px/1.1 'Bricolage Grotesque';letter-spacing:-.025em;text-wrap:balance}
+.tale p{margin:14px 0 0;color:#56526F;font-size:17px;line-height:1.5}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:34px 20px 0;align-items:end}
+.door{border:0;background:none;padding:0;text-align:center}
+.door .arch{display:flex;align-items:flex-end;justify-content:center;height:170px;border-radius:60px 60px 8px 8px;padding:0 14px 16px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.door svg{width:100%;height:auto}
+.door b{display:block;margin-top:12px;font:600 18px 'Bricolage Grotesque'}.door small{display:block;font-size:13px;color:#56526F}
+.door[aria-pressed=true] .arch{transform:translateY(-10px);box-shadow:0 0 0 4px #fff,0 0 0 6px #1D1B3A,0 22px 30px -14px rgba(29,27,58,.6)}
+.chosen{margin:22px 28px 0;text-align:center;min-height:74px}.chosen p{margin:0;font-size:17px;line-height:1.45}.chosen small{display:block;margin-top:6px;color:#56526F;font-size:14px}
+.through{margin-top:40px;background:#1B1917;border-radius:195px 195px 0 0;padding:92px 16px 40px}
+.through h2{margin:0 0 30px;text-align:center;color:#F0EEE8;font:600 24px/1.15 'Bricolage Grotesque'}
+</style></head><body data-hero="wren">
+<header><a class="logo" href="#top"><img src="../../design-system/assets/logo.svg" alt="">After Pixels</a><button class="menu" aria-expanded="false">Menu</button></header>
+<nav class="drop" hidden><a href="#">Delve</a><a href="#">Puzzles</a><a href="#">Free and the Pass</a></nav>
+<main id="top"><div class="wrap">
+<section class="open"><h1>Games you play<br>by talking.</h1><p>In ChatGPT, Claude, Muse or any other AI app.</p>
+<div class="portal"><svg class="art " viewBox="435 130 570 870" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A griffin chained to the tower of a ruined sea keep"><image href="../../canon/assets/site/griffins-roost.jpg" width="1800" height="1004"/></svg>
+<div class="who"><b>Griffin’s Roost</b><span>A Delve adventure</span></div>
+<a class="go" href="#roost">First adventure free<i>Enter</i></a></div></section>
+<section class="tale" id="roost"><h2>The crown’s griffin is taken.</h2><p>Free it before the galley sails on the high tide. Who goes in?</p></section>
+<div class="doors"><button class="door" data-pick="halvard" aria-pressed="false"><span class="arch" style="background:#421A28"><svg viewBox="0 0 100 120" aria-hidden="true"><path d="M10 34 H90 V62 C90 92 72 108 50 118 C28 108 10 92 10 62Z" fill="#A390B2"/><path d="M19 43 H81 V62 C81 85 68 99 50 108 C32 99 19 85 19 62Z" fill="#D66847"/><path d="M50 43 H81 V62 C81 85 68 99 50 108Z" fill="#E5A63B"/><path d="M45 14 L50 4 L55 14 V76 H45Z" fill="#F2EBE0"/><path d="M50 4 L55 14 V76 H50Z" fill="#CFC3D6"/><rect x="33" y="76" width="34" height="7" fill="#421A28"/><rect x="46" y="83" width="8" height="14" fill="#F2EBE0"/><circle cx="50" cy="99" r="5" fill="#421A28"/></svg></span><b>Halvard</b><small>Fighter</small></button><button class="door" data-pick="wren" aria-pressed="true"><span class="arch" style="background:#163328"><svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="62" cy="46" r="30" fill="#E5A63B"/><circle cx="62" cy="46" r="20" fill="none" stroke="#163328" stroke-width="2.5"/><g transform="rotate(38 46 66)"><path d="M46 14 L55 34 V76 H37 V34Z" fill="#F2EBE0"/><path d="M46 14 L55 34 V76 H46Z" fill="#A390B2"/><rect x="28" y="76" width="36" height="7" fill="#D66847"/><rect x="41" y="83" width="10" height="24" fill="#4CC38A"/><circle cx="46" cy="110" r="6" fill="#D66847"/></g></svg></span><b>Wren</b><small>Rogue</small></button><button class="door" data-pick="isolde" aria-pressed="false"><span class="arch" style="background:#1D1B3A"><svg viewBox="0 0 100 120" aria-hidden="true"><g fill="none" stroke="#F2EBE0" stroke-width="1.2" opacity=".75"><circle cx="50" cy="66" r="45"/><circle cx="50" cy="66" r="38"/></g><path d="M50 12 C58 36 82 48 78 76 C76 96 64 106 50 106 C36 106 24 96 22 76 C20 58 32 50 36 36 C40 48 44 52 48 54 C52 40 46 28 50 12Z" fill="#D66847"/><path d="M52 52 C56 66 68 72 65 86 C63 96 57 101 50 101 C42 101 34 94 35 83 C36 74 42 72 44 64 C47 70 49 72 52 72 C55 66 53 60 52 52Z" fill="#E5A63B"/><circle cx="50" cy="89" r="8" fill="#F2EBE0"/></svg></span><b>Isolde</b><small>Fire mage</small></button></div>
+<div class="chosen" aria-live="polite"><p data-line>Fights close and quick, knife low.</p><small data-kit>Dagger · lockpicks</small></div>
+</div><div class="through"><div class="wrap"><h2><span data-n>Wren</span> stands on the shingle.</h2><div class="gamehead"><img src="../../design-system/assets/covers/delve.svg" alt=""><div><p>Delve · Free</p><h3>Griffin’s Roost</h3><a href="../../canon/index.html?state=session-delve&fast">Play</a></div></div>
+<div class="sheet" aria-live="polite"><h4><span data-n>Wren</span><small data-c>Rogue</small></h4>
+<div class="row"><span>Hit points</span><span data-hp>22/22</span></div><div class="bar"><i style="width:100%"></i></div>
+<div class="row"><span>Threat</span><span>0/18</span></div><div class="bar"><i style="width:0"></i></div></div></div></div></main><script>
+const H={"halvard": {"n": "Halvard", "c": "Fighter", "hp": 24, "line": "Bright plate, a shield, and a name for finishing the job.", "kit": "Longsword · pry bar"}, "wren": {"n": "Wren", "c": "Rogue", "hp": 22, "line": "Fights close and quick, knife low.", "kit": "Dagger · lockpicks"}, "isolde": {"n": "Isolde", "c": "Fire mage", "hp": 20, "line": "Knows Cyrus by reputation, and doesn’t think much of it.", "kit": "Fire at the fingertips · cantrips"}};
+function pick(id){const h=H[id];document.body.dataset.hero=id;
+document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===id));
+for(const [k,v] of Object.entries({n:h.n,c:h.c,line:h.line,kit:h.kit,hp:h.hp+'/'+h.hp}))document.querySelectorAll('[data-'+k+']').forEach(e=>e.textContent=v)}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
+const m=document.querySelector('.menu'),nav=document.querySelector('nav.drop');
+m.onclick=()=>{nav.hidden=!nav.hidden;m.setAttribute('aria-expanded',!nav.hidden)};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still){const a=document.querySelector('.portal .art'),p=a.parentElement;
+p.onpointermove=e=>{const r=p.getBoundingClientRect();a.style.setProperty('--x',((.5-(e.clientX-r.left)/r.width)*14)+'px');a.style.setProperty('--y',((.5-(e.clientY-r.top)/r.height)*10)+'px');a.style.setProperty('--z',1.05)};
+p.onpointerleave=()=>a.removeAttribute('style');
+addEventListener('scroll',()=>a.style.setProperty('--z',1+Math.min(scrollY/1400,.18)),{passive:true})}
+</script></body></html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>After Pixels — look 2, the tide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#551e37;--deep:#221d3a;--foam:#f2e3d3;--lilac:#c3b2d0;--amber:#e5a63b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--deep)}
+body{font:400 16px/1.5 'Hanken Grotesk',sans-serif;color:var(--lilac);overflow-x:hidden}
+main{max-width:430px;margin:0 auto}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;font-weight:600;color:var(--foam)}
+nav{position:fixed;z-index:9;top:10px;left:50%;transform:translateX(-50%);width:min(406px,calc(100% - 20px));height:52px;display:flex;align-items:center;background:var(--deep);padding:0 4px 0 12px;border:1px solid #453b63}
+nav a{color:var(--foam);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center;padding:0 10px}
+nav .brand{padding:0;gap:9px;margin-right:auto;font:700 17px 'Bricolage Grotesque'}
+nav .brand img{width:28px;height:28px}
+nav .play{background:var(--foam);color:var(--deep);padding:0 18px}
+.sea{display:block;width:100%;height:100%;position:absolute;left:0;top:0;touch-action:pan-y}
+.scene{position:relative;overflow:hidden}
+.open{height:760px;background:var(--wine)}
+.open .words{position:absolute;z-index:2;top:96px;left:20px;right:20px;text-align:center;pointer-events:none}
+h1{font-size:50px;line-height:1}
+.words p{margin:14px auto 0;max-width:300px;color:#e6cfd8}
+.open .art{position:absolute;left:0;right:0;top:262px;height:380px;overflow:hidden}
+.open .art img{position:absolute;height:520px;top:-92px;left:-110px}
+.under{position:absolute;z-index:2;left:20px;right:20px;top:680px;text-align:center}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--foam);color:var(--deep);font-weight:600;text-decoration:none}
+.roost{padding:28px 20px 0;position:relative}
+.meta{font-size:14px;font-weight:600;color:var(--amber)}
+h2{font-size:42px;line-height:1;margin:6px 0 14px}
+.lede{font:500 20px/1.4 'Bricolage Grotesque';color:var(--lilac)}
+.lede b{font-weight:500;color:var(--foam)}
+.stair{height:420px;margin-top:20px;background:var(--deep)}
+.stair .art{position:absolute;left:0;right:0;top:0;height:370px;overflow:hidden;background:#4c1b31}
+.stair .art img{position:absolute;height:400px;top:-6px;left:-224px}
+.heroes{padding:12px 20px 40px}
+h3{font-size:28px;text-align:center}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;position:relative;height:190px}
+.posts canvas{position:absolute;inset:0;width:100%;height:100%}
+.posts button{position:relative;z-index:2;background:none;border:0;cursor:pointer;color:var(--lilac);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:600 19px/1.2 'Bricolage Grotesque'}
+.posts button small{font:500 13px 'Hanken Grotesk'}
+.posts button[aria-pressed=true]{color:var(--foam)}
+.desc{text-align:center;font-size:17px;color:var(--foam);margin:20px auto 0;max-width:320px;min-height:52px}
+.sheet{margin-top:22px;background:#1b1917;padding:14px;color:#f0eee8}
+.card{background:#262320;border:1px solid #37332e;padding:16px}
+.card strong{font:700 20px 'Bricolage Grotesque'}.card i{font-style:normal;color:#aba79e;font-size:14px;margin-left:6px}
+.m{display:flex;justify-content:space-between;font-size:13px;margin-top:10px}.m span:last-child{color:#aba79e}
+.bar{height:8px;background:#4a463f;margin-top:4px}.bar div{height:100%;background:#ede8df;width:0}
+dl{margin-top:12px;display:grid;grid-template-columns:76px 1fr;gap:6px 10px;font-size:14px}dt{color:#aba79e}
+.go{display:flex;justify-content:center;align-items:center;min-height:48px;background:#ede8df;color:#1b1917;font-weight:600;text-decoration:none;margin-top:12px}
+.foot{font-size:14px;margin-top:20px;text-align:center}
+</style></head><body>
+<nav aria-label="Site"><a class="brand" href="#top"><img src="../../design-system/assets/logo.svg" alt="">After Pixels</a><a href="#roost">Delve</a><a href="#">Puzzles</a><a class="play" href="#heroes">Play</a></nav>
+<main id="top">
+<section class="scene open">
+  <div class="art"><img src="../../canon/assets/site/griffins-roost.jpg" alt="A griffin chained on a ruined sea keep"></div>
+  <canvas class="sea" id="s1" data-level="556" data-art="642" aria-hidden="true"></canvas>
+  <div class="words"><h1>Talk your<br>way in.</h1><p>Adventures and puzzles, played by talking to ChatGPT, Claude, Muse or any AI app.</p></div>
+  <div class="under"><a class="cta" href="#roost">Play the first adventure free</a></div>
+</section>
+<section class="roost" id="roost">
+  <div class="meta">Delve · first adventure, free</div>
+  <h2>Griffin’s Roost</h2>
+  <p class="lede"><b>The crown’s griffin is taken.</b> A galley is coming for it, and the tide is already rising.</p>
+</section>
+<section class="scene stair">
+  <div class="art"><img src="../../canon/assets/site/griffins-roost-sea-stair.jpg" alt="A knight climbing a sea stair to the keep"></div>
+  <canvas class="sea" id="s2" data-level="312" data-art="370" aria-hidden="true"></canvas>
+</section>
+<section class="heroes" id="heroes">
+  <h3>Who climbs?</h3>
+  <div class="posts"><canvas id="p"></canvas>
+    <button data-h="0">Halvard<small>Fighter</small></button><button data-h="1">Wren<small>Rogue</small></button><button data-h="2">Isolde<small>Fire mage</small></button></div>
+  <p class="desc" id="desc"></p>
+  <div class="sheet"><div class="card"><strong id="nm"></strong><i id="cl"></i>
+    <div class="m"><span>The tide</span><span>0/18</span></div><div class="bar"><div></div></div><dl id="dl"></dl></div>
+  <a class="go" id="go" href="../../canon/index.html?state=session-delve&fast"></a></div>
+  <p class="foot">A new adventure every week with the Pass.<br>New puzzles every day.</p>
+</section>
+</main>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* one sea: a row of sprung points; every band is drawn from the same water, so a touch runs through all of them */
+function sea(cv){
+ const c=cv.getContext('2d'),N=80;let W,H,h=new Float32Array(N),v=new Float32Array(N),t=0,vis=true,px=null,py=null,rise=0;
+ const level=+cv.dataset.level,artEnd=+cv.dataset.art;
+ function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}
+ const y=(i,o,amp,sp,ph,k)=>{const x=i/(N-1)*W;return level-rise+o+Math.sin(x*.019+t*sp+ph)*amp+Math.sin(x*.041-t*sp*.7+ph*2)*amp*.45+h[i]*k};
+ function band(o,amp,sp,ph,k,fill,foam,fw){
+  c.beginPath();for(let i=0;i<N;i++){const X=i/(N-1)*W,Y=y(i,o,amp,sp,ph,k);i?c.lineTo(X,Y):c.moveTo(X,Y)}
+  c.lineTo(W,H);c.lineTo(0,H);c.fillStyle=fill;c.fill();
+  if(foam){c.beginPath();for(let i=0;i<N;i++)c.lineTo(i/(N-1)*W,y(i,o,amp,sp,ph,k));for(let i=N-1;i>=0;i--){const X=i/(N-1)*W;const th=Math.max(.6,fw*(.55+.45*Math.sin(X*.027+t*sp+ph*3)));c.lineTo(X,y(i,o,amp,sp,ph,k)+th)}c.fillStyle=foam;c.fill()}}
+ function draw(){c.clearRect(0,0,W,H);
+  band(0,11,.9,0,1,'#63294a','#f2e3d3',8);
+  band(30,12,.7,2.1,.8,'#471c38','#f2e3d3',5);
+  band(64,10,1.1,4.2,.55,'#2e1d3c','#8d6f96',3);
+  band(Math.max(88,artEnd-level+4),6,.6,1,.3,'#221d3a',null,0)}
+ function step(){t+=.016;
+  for(let i=0;i<N;i++){v[i]+=-h[i]*.018;const l=h[i-1]??h[i],r=h[i+1]??h[i];v[i]+=(l+r-2*h[i])*.22;v[i]*=.975}
+  for(let i=0;i<N;i++)h[i]+=v[i];
+  const b=cv.getBoundingClientRect();const goal=Math.max(0,Math.min(44,(120-b.top)*.14));rise+=(goal-rise)*.08}
+ function push(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,Y=e.clientY-b.top;if(Y<level-90){px=null;return}
+  const i=Math.round(x/W*(N-1)),f=px===null?14:Math.max(-16,Math.min(16,(Y-py)*.8+Math.abs(x-px)*.35));for(let k=-4;k<=4;k++)if(v[i+k]!==undefined)v[i+k]+=f*(1-Math.abs(k)/5)*.45;px=x;py=Y}
+ const host=cv.parentElement;host.addEventListener('pointermove',push);host.addEventListener('pointerdown',push);host.addEventListener('pointerleave',()=>px=null);
+ size();addEventListener('resize',()=>{size();draw()});
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+ let ly=scrollY;addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;if(!still&&vis){const i=8+Math.random()*(N-16)|0;v[i]+=Math.max(-8,Math.min(8,d*.12))}},{passive:true});
+ t=1.4;draw();if(!still)(function loop(){if(vis){step();draw()}requestAnimationFrame(loop)})();
+}
+sea(document.getElementById('s1'));sea(document.getElementById('s2'));
+/* three mooring posts; the chosen one is lit and the water laps it */
+const cv=document.getElementById('p'),c=cv.getContext('2d');let sel=0,up=[1,0,0],T=0,W,H=190;
+function psize(){const d=Math.min(devicePixelRatio||1,3);W=cv.getBoundingClientRect().width;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}
+function mooring(){T+=.016;c.clearRect(0,0,W,H);const col=(W-20)/3;
+ for(let i=0;i<3;i++){up[i]+=((i===sel?1:0)-up[i])*(still?1:.1);const u=up[i],x=col*i+10*i+col/2,top=46-u*34,base=112;
+  c.fillStyle=u>.5?'#e5a63b':'#6d5a86';c.fillRect(x-14,top,28,base-top);c.fillStyle=u>.5?'#f2e3d3':'#a390b2';c.fillRect(x-18,top,36,9);
+  emblem(i,x,top+34);
+  for(let r=0;r<3;r++){c.strokeStyle=r?'#6d5a86':'#f2e3d3';c.lineWidth=r?1.5:3;c.beginPath();const w=(26+r*12)*(.75+u*.25);for(let k=-w;k<=w;k+=3){const Y=base+r*7+Math.sin(k*.14+T*2.4+i*2+r)*(1+u*2)*(1-r*.2);k===-w?c.moveTo(x+k,Y):c.lineTo(x+k,Y)}c.stroke()}}}
+function emblem(i,x,y){c.save();c.translate(x,y);c.fillStyle='#221d3a';c.beginPath();
+ if(i===0){c.moveTo(-9,-11);c.lineTo(9,-11);c.lineTo(9,1);c.quadraticCurveTo(7,10,0,14);c.quadraticCurveTo(-7,10,-9,1)}
+ else if(i===1){c.moveTo(0,-15);c.lineTo(4,-8);c.lineTo(3,5);c.lineTo(9,5);c.lineTo(9,8);c.lineTo(2,8);c.lineTo(2,15);c.lineTo(-2,15);c.lineTo(-2,8);c.lineTo(-9,8);c.lineTo(-9,5);c.lineTo(-3,5);c.lineTo(-4,-8)}
+ else{c.moveTo(1,-15);c.bezierCurveTo(4,-6,12,-3,10,5);c.bezierCurveTo(9,11,5,13,0,13);c.bezierCurveTo(-7,13,-11,8,-9,1);c.bezierCurveTo(-7,-2,-5,-3,-5,-7);c.bezierCurveTo(-3,-5,-2,-3,-2,-1);c.bezierCurveTo(1,-5,3,-10,1,-15)}
+ c.fill();c.restore()}
+psize();addEventListener('resize',()=>{psize();mooring()});mooring();if(!still)(function l(){mooring();requestAnimationFrame(l)})();
+const H_=[['Halvard','Fighter','Bright guild plate, a shield, and a reputation for finishing the job.',['Weapon','Longsword'],['Heavy','Hew'],['Once','Master stroke']],
+['Wren','Rogue','A cutpurse who went straight, mostly. Royal coin is clean coin.',['Weapon','Dagger'],['Heavy','Needle'],['Once','Alley gambit']],
+['Isolde','Fire mage','Fire at her fingertips, and no armour to speak of.',['Heavy','Fire bolt'],['Once','Inferno']]];
+function hero(i){sel=i;const h=H_[i];desc.textContent=h[2];nm.textContent=h[0];cl.textContent=h[1];dl.innerHTML=h.slice(3).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');go.textContent='Play as '+h[0];document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==i));mooring()}
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hero(+b.dataset.h));hero(0);
+</script></body></html>

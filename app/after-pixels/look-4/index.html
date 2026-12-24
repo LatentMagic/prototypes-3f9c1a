@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>After Pixels — the door</title>
+<link rel="icon" href="../design-system/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="look.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="After Pixels, back to top"><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#4CC38A" d="M20 20h32v32H20zM20 68h32v32H20zM68 68h32v32H68z"/><circle cx="94" cy="26" r="16" fill="#D66847"/></svg><span>After Pixels</span></a>
+  <nav class="links" aria-label="Site"><a href="#roost">Delve</a><a href="javascript:void 0">Puzzles</a><a href="javascript:void 0">The Pass</a></nav>
+  <a class="up" href="#top" aria-label="Back to top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/></svg></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="play" data-go href="session.html?h=0">Play free</a>
+  <div class="menu" id="menu" hidden><a href="#roost">Delve</a><a href="javascript:void 0">Puzzles</a><a href="javascript:void 0">The Pass</a><a href="#top">Back to top</a></div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+<section class="open wrap">
+  <div class="intro">
+    <h1><span>Say what</span> <span>you do.</span></h1>
+    <p>Adventures and puzzles you play by talking, in ChatGPT, Claude, Muse or any AI app.</p>
+  </div>
+  <div class="door" id="door">
+    <div class="view"><img id="scene" src="../canon/assets/site/griffins-roost-sea-stair.jpg" width="1800" height="1004" alt="A knight climbs a stair cut into a sea cliff, towards a ruined keep and a huge yellow sun">
+      <div class="leaf" aria-hidden="true"><i></i></div></div>
+  </div>
+  <div class="talk">
+    <div class="log" aria-live="polite">
+      <p class="you" id="you">Griffin’s Roost</p>
+      <p class="game" id="game">You stand alone on the shingle below the keep’s broken walls.</p>
+    </div>
+    <div class="says" role="group" aria-label="Say something">
+      <button type="button" data-s="wrack">“Search the tideline”</button>
+      <button type="button" data-s="cave">“Into the cave”</button>
+      <button type="button" data-s="up">“Look up”</button>
+    </div>
+  </div>
+</section>
+
+<section class="roost wrap" id="roost">
+  <div class="tale">
+    <p class="meta">Delve · first adventure, free</p>
+    <h2>Griffin’s Roost</h2>
+    <p class="lede">The crown’s griffin is taken. <span>Free it before the galley sails on the high&nbsp;tide.</span></p>
+  </div>
+  <figure id="fig"><img id="art" src="../canon/assets/site/griffins-roost.jpg" width="1800" height="1004" alt="A griffin chained to a ruined sea keep at dusk, a galley waiting offshore"></figure>
+  <div class="call">
+    <blockquote><span>“Half now.</span> <span>Half when it’s free.”</span></blockquote>
+    <p>The herald slides you a purse: you’re the nearest sword the crown trusts. The tide is already rising, and the longer you take, the harder the bandits’ hired wizard is to beat.</p>
+  </div>
+</section>
+
+<section class="heroes wrap" id="heroes">
+  <div class="choose">
+    <h2>Who goes in?</h2>
+    <div class="pick" role="group" aria-label="Heroes">
+      <button type="button" aria-pressed="true" data-h="0"><b>Halvard</b><small>Fighter</small></button>
+      <button type="button" aria-pressed="false" data-h="1"><b>Wren</b><small>Rogue</small></button>
+      <button type="button" aria-pressed="false" data-h="2"><b>Isolde</b><small>Fire mage</small></button>
+    </div>
+    <div class="who" aria-live="polite"><p id="desc"></p><p class="move" id="move"></p></div>
+  </div>
+  <div class="screen">
+    <p class="cue">Your sheet, open while you play</p>
+    <iframe id="sheet" src="sheet.html" title="Your character sheet, as on the session page" scrolling="no"></iframe>
+    <a class="go" data-go href="session.html?h=0"><span>Go in as <span id="name">Halvard</span></span></a>
+    <p class="how">Then say “Play Delve on After Pixels” in your AI app.</p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p class="again"><span>A new adventure every week with the Pass.</span> <span>New puzzles every day.</span></p>
+  <div class="end"><a href="#top">Back to top</a></div>
+</footer>
+</main>
+<script src="page.js"></script>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Griffin’s Roost — After Pixels</title>
+<link rel="icon" href="../design-system/assets/logo.svg" type="image/svg+xml">
+<!-- Today's session page for a run just begun, drawn for Griffin's Roost and the chosen hero from canon's stylesheet and the design system's own parts. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../canon/build/canon.css">
+<style>
+  /* placement only */
+  .gs-brand,.gs-top-end a,.lb-back{text-decoration:none;color:inherit}
+  .ap-how{display:grid;gap:var(--space-3);justify-items:start;border:1px solid var(--line);padding:var(--space-4)}
+  .ap-how[hidden]{display:none}
+  .ap-more{color:inherit;min-height:44px;display:inline-flex;align-items:center}
+</style></head><body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../design-system/_ds_bundle.js"></script>
+<script src="heroes.js"></script>
+<script>
+const h = React.createElement;
+const DS = window.MCPGameStoreDesignSystem_ef1abd;
+const i = Number(new URLSearchParams(location.search).get('h')) || 0;
+const c = AP_HEROES[i] || AP_HEROES[0];
+const run = { live:true, result:'In progress', hero:c.name, hpMax:c.hpMax, threat:0, threatMax:18, lines:[['Room','Entered the shingle']] };
+const m = DS.DelveSession.read(run);
+const cover = `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#421A28"/><rect x="50" y="40" width="60" height="80" fill="#A390B2"/><circle cx="80" cy="40" r="30" fill="#A390B2"/><rect x="64" y="52" width="32" height="68" fill="#1D1B3A"/><circle cx="80" cy="52" r="16" fill="#1D1B3A"/><rect x="64" y="88" width="32" height="8" fill="#E5A63B"/><rect x="68" y="100" width="24" height="8" fill="#E5A63B"/><rect x="72" y="112" width="16" height="8" fill="#E5A63B"/><rect x="29" y="46" width="6" height="30" fill="#F2EBE0"/><circle cx="32" cy="38" r="8" fill="#D66847"/><rect x="125" y="46" width="6" height="30" fill="#F2EBE0"/><circle cx="128" cy="38" r="8" fill="#D66847"/></svg>`;
+const SAY = 'Play Delve on After Pixels';
+const back = h('svg', { className:'mcp-ico', viewBox:'0 0 24 24', width:20, height:20, 'aria-hidden':true }, h('g', { fill:'none', stroke:'currentColor', strokeWidth:1.75, strokeLinecap:'square' }, h('path', { d:'M20 12H5' }), h('path', { d:'M11 5L4 12L11 19' })));
+function Page() {
+  const [how, setHow] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
+  return h('div', { className:'gs-root' },
+    h('header', { className:'gs-top' }, h('div', { className:'gs-wrap gs-top-in' },
+      h('a', { className:'gs-brand', href:'index.html', 'aria-label':'After Pixels, home' },
+        h('span', { className:'gs-brand-mark', 'aria-hidden':true, style:{ width:32, height:32 } }, h('span', { className:'mcp-loader-m', style:{ transform:'scale(0.266667)', transformOrigin:'0px 0px' } }, ['tl','tr','br','bl'].map(k => h('i', { key:k, className:k })))),
+        h('span', null, 'After Pixels')),
+      h('div', { className:'gs-top-end' }, h('a', { className:'mcp-btn mcp-btn-secondary', href:'index.html' }, 'Menu')))),
+    h('div', { className:'gs-wrap gs-backbar', style:{ paddingTop:24 } }, h('div', null, h('a', { className:'lb-back', href:'index.html#roost' }, back, 'Delve'))),
+    h('main', { className:'gs-wrap gs-main' },
+      h('section', { className:'gs-sess-head' },
+        h('figure', { className:'mcp-cover is-fill is-wine from-bottom' }, h('div', { className:'mcp-cover-art', 'aria-hidden':true }, h('span', { style:{ display:'block' }, dangerouslySetInnerHTML:{ __html:cover } }))),
+        h('div', { className:'gs-sess-text' }, h('span', { className:'gs-sess-label' }, 'Delve · Free'), h('h1', { className:'gs-h1 gs-sess-title' }, 'Griffin’s Roost'),
+          h('div', { className:'gs-sess-acts' }, h('button', { type:'button', className:'mcp-btn mcp-btn-main', 'aria-expanded':how, onClick:() => setHow(!how) }, 'Play')))),
+      h('div', { className:'ap-how', role:'status', hidden:!how },
+        h('span', null, 'In your AI app, with After Pixels added, say:'),
+        h('strong', null, '“' + SAY + '”'),
+        h('button', { type:'button', className:'mcp-btn mcp-btn-secondary', onClick:() => { navigator.clipboard?.writeText(SAY); setCopied(true); } }, copied ? 'Copied' : 'Copy')),
+      h('div', { className:'dv4-lay' }, h(DS.DelveSheet, { c })),
+      h(DS.DelveRunCard, { s:run, m, phone:innerWidth < DS.DelveSession.phoneWidth }),
+      h('a', { className:'ap-more', href:'../canon/index.html?state=session-delve-in-progress&fast' }, 'See today’s page part-way through another adventure')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Page));
+</script></body></html>

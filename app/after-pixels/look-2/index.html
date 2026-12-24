@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Pixels · Griffin’s Roost</title>
+<link rel="icon" href="../design-system/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../design-system/styles.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<a class="skip" href="#adventure">Skip to the adventure</a>
+<div class="scrim" id="scrim" hidden></div>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="After Pixels, back to top"><img src="../design-system/assets/logo.svg" alt="" width="22" height="22"><span>After Pixels</span></a>
+  <nav class="bar-links" aria-label="Site">
+    <a href="#">Delve</a><a href="#">Puzzles</a><a href="#">The Pass</a><a href="#">How it works</a>
+  </nav>
+  <div class="bar-end">
+    <a class="bar-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12l7-7 7 7M12 6v14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></a>
+    <button class="bar-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="bar-play" href="#start">Play free</a>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a class="menu-big" href="#adventure">Griffin’s Roost</a>
+    <a class="menu-big" href="#heroes">Choose your hero</a>
+    <a class="menu-big" href="#start">Start playing</a>
+    <div class="menu-site"><a href="#">Delve</a><a href="#">Puzzles</a><a href="#">The Pass</a><a href="#">How it works</a><a href="#">Sign in</a></div>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="open wrap">
+  <div class="portal">
+    <div class="frame">
+      <div class="opening" role="img" aria-label="Through an arched door: a griffin chained to the tower of a ruined sea keep, a low sun behind it">
+        <div class="art" id="art"></div>
+      </div>
+    </div>
+    <div class="threshold" aria-hidden="true"></div>
+  </div>
+  <div class="invite">
+    <h1>Free the griffin <span>before high tide</span></h1>
+    <p class="sub">An adventure you play by talking. You say what you do.</p>
+    <a class="btn" href="#start">Play free</a>
+    <p class="apps">In ChatGPT, Claude, Muse or any AI app</p>
+  </div>
+</section>
+
+<section class="roost wrap" id="adventure">
+  <figure class="stair rise">
+    <img src="../canon/assets/site/griffins-roost-sea-stair.jpg" alt="An armoured adventurer climbs the sea stair towards the keep" loading="lazy">
+  </figure>
+  <div class="words">
+    <p class="kicker">Your first adventure, free</p>
+    <h2>Griffin’s Roost</h2>
+    <p class="lead">Bandits hold the crown’s griffin in a ruined sea keep, with Cyrus, a hired wizard, at their side.</p>
+    <p class="stake">A galley is coming for it. The tide is already rising.</p>
+  </div>
+</section>
+
+<section class="play wrap" aria-labelledby="play-h">
+  <div class="play-head">
+    <h2 id="play-h">Say what you do.<br>The dice decide.</h2>
+    <p class="lead">Search too long and the tide wins. Miss, and it can hurt.</p>
+  </div>
+  <div class="chat rise" id="chat"></div>
+  <figure class="tower rise">
+    <img src="../canon/assets/site/griffins-roost-mage.jpg" alt="The griffin strains against its chains as a hooded wizard raises his staff" loading="lazy">
+  </figure>
+</section>
+
+<section class="yours" id="heroes" aria-labelledby="heroes-h">
+  <div class="wrap">
+    <div class="pick">
+      <h2 id="heroes-h">Choose who goes in</h2>
+      <div class="heroes" role="radiogroup" aria-labelledby="heroes-h">
+        <button class="hero" type="button" role="radio" aria-checked="true" data-hero="0"><strong>Halvard</strong><small>Fighter</small></button>
+        <button class="hero" type="button" role="radio" aria-checked="false" tabindex="-1" data-hero="1"><strong>Wren</strong><small>Rogue</small></button>
+        <button class="hero" type="button" role="radio" aria-checked="false" tabindex="-1" data-hero="2"><strong>Isolde</strong><small>Fire mage</small></button>
+      </div>
+      <p class="hero-line" id="hero-line" aria-live="polite">Bright plate, a shield, and a reputation for finishing the job.</p>
+    </div>
+
+    <p class="beside">Your sheet and every roll stay open here while you talk.</p>
+    <div id="session" class="session"></div>
+    <p class="real"><a href="../canon/index.html?state=session-delve-in-progress&fast">See a longer adventure’s page</a></p>
+
+    <div class="start" id="start" aria-labelledby="start-h">
+      <h2 id="start-h">Start in your AI app</h2>
+      <ol>
+        <li><p>Add After Pixels as a connector with this address, then sign in or sign up.</p><div id="address"></div></li>
+        <li><p>Then say this. Tap to copy it.</p><p class="line" id="line"></p></li>
+      </ol>
+      <p class="apps">ChatGPT, Claude, Muse or any AI app. <a href="#">Steps for yours</a></p>
+    </div>
+
+    <footer>
+      <ul>
+        <li><a href="#"><span>A new adventure every week</span><b>The Pass</b></a></li>
+        <li><a href="#"><span>New puzzles every day</span><b>Puzzles</b></a></li>
+      </ul>
+      <a class="brand" href="#top"><img src="../design-system/assets/logo.svg" alt="" width="20" height="20"><span>Back to the top</span></a>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="../design-system/_ds_bundle.js"></script>
+<script src="look.js"></script>
+</body>
+</html>

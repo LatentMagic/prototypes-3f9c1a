@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>After Pixels — look 3, the line</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--page:#1b1917;--card:#262320;--line:#37332e;--edge:#918b80;--text:#f0eee8;--muted:#aba79e;--off:#ede8df;--orange:#d66847}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--page)}
+body{font:400 16px/1.5 'Hanken Grotesk',sans-serif;color:var(--muted);overflow-x:hidden}
+main{max-width:390px;margin:0 auto;position:relative}
+#cord{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;color:var(--off);letter-spacing:-.03em;font-weight:500}
+nav{position:fixed;z-index:9;top:10px;left:50%;transform:translateX(-50%);width:min(370px,calc(100% - 20px));height:52px;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -12px #000a;padding:0 4px 0 12px}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center;padding:0 10px}
+nav .brand{padding:0;gap:9px;margin-right:auto;color:var(--text);font:700 17px 'Bricolage Grotesque'}
+nav .brand img{width:28px;height:28px}
+nav .play{background:var(--off);color:var(--page);padding:0 16px}
+section,header{position:relative;z-index:1}
+header{height:752px;padding:104px 24px 0}
+h1{font-size:60px;line-height:.98}
+header p{font-size:17px;margin-top:16px;max-width:290px}
+header p b{color:var(--text);font-weight:500}
+.cta{position:absolute;left:24px;right:24px;top:666px;display:flex;justify-content:center;align-items:center;min-height:50px;background:var(--off);color:var(--page);font-weight:600;text-decoration:none}
+.roost{padding:24px 0 0}
+.head{padding:0 24px 0 68px}
+.meta{font-size:14px;font-weight:600}
+h2{font-size:40px;line-height:1;margin:6px 0 12px}
+.roost figure{height:330px;margin-top:24px;overflow:hidden;position:relative;background:#531f37}
+.roost figure img{position:absolute;height:430px;top:-72px;left:-82px}
+.room{padding:36px 24px 0 68px;min-height:170px}
+.room q{display:block;quotes:none;font:400 24px/1.3 'Bricolage Grotesque';letter-spacing:-.015em;color:var(--off)}
+.room small{display:block;font-weight:600;margin-bottom:8px;font-size:14px}
+.heroes{padding:30px 0 40px}
+h3{font-size:30px;text-align:center}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);margin-top:96px}
+.pick button{background:none;border:0;cursor:pointer;color:var(--muted);font:500 19px/1.25 'Bricolage Grotesque';min-height:92px;display:flex;flex-direction:column;align-items:center}
+.pick i{display:block;width:30px;height:30px;border:1.5px solid var(--edge);background:var(--page);margin-bottom:12px;transition:.16s}
+.pick button[aria-pressed=true]{color:var(--text)}
+.pick button[aria-pressed=true] i{background:var(--orange);border-color:var(--orange);border-radius:50%}
+.pick small{font:500 13px 'Hanken Grotesk';color:var(--muted)}
+.sheet{margin:64px 16px 0;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -14px #000;padding:18px 16px 16px}
+.sheet strong{font:700 20px 'Bricolage Grotesque';color:var(--text)}.sheet em{font-style:normal;font-size:14px;margin-left:6px}
+.sheet p{margin-top:8px;color:var(--text)}
+dl{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:76px 1fr;gap:6px 10px;font-size:14px}dd{color:var(--text)}
+.go{display:flex;justify-content:center;align-items:center;min-height:48px;background:var(--off);color:var(--page);font-weight:600;text-decoration:none;margin-top:16px}
+.foot{font-size:14px;margin-top:22px;text-align:center}
+</style></head><body>
+<nav aria-label="Site"><a class="brand" href="#top"><img src="../../design-system/assets/logo.svg" alt="">After Pixels</a><a href="#roost">Delve</a><a href="#">Puzzles</a><a class="play" href="#heroes">Play</a></nav>
+<main id="top">
+<canvas id="cord" aria-hidden="true"></canvas>
+<header>
+  <h1>Say the<br>word.</h1>
+  <p><b>Every move is yours.</b> Adventures and puzzles, played by talking to ChatGPT, Claude, Muse or any AI app.</p>
+  <a class="cta" href="#roost">Play the first adventure free</a>
+</header>
+<section class="roost" id="roost">
+  <div class="head"><div class="meta">Delve · first adventure, free</div><h2 id="t">Griffin’s Roost</h2><p>The crown’s griffin is taken. Free it before the galley sails on the high tide.</p></div>
+  <figure><img src="../../canon/assets/site/griffins-roost.jpg" alt="A griffin chained on a ruined sea keep, a galley waiting offshore"></figure>
+  <div class="room" id="room"><small>Where you start</small><q>The shingle below the cliff, wet and black under the stars.</q></div>
+</section>
+<section class="heroes" id="heroes">
+  <h3>Who goes in?</h3>
+  <div class="pick"><button data-h="0"><i></i>Halvard<small>Fighter</small></button><button data-h="1"><i></i>Wren<small>Rogue</small></button><button data-h="2"><i></i>Isolde<small>Fire mage</small></button></div>
+  <div class="sheet" id="sheet"><strong id="nm"></strong><em id="cl"></em><p id="desc"></p><dl id="dl"></dl><a class="go" id="go" href="../../canon/index.html?state=session-delve&fast"></a></div>
+  <p class="foot">A new adventure every week with the Pass.<br>New puzzles every day.</p>
+</section>
+</main>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const main=document.getElementById('top'),cv=document.getElementById('cord'),c=cv.getContext('2d');
+let W,H,paths=[],sel=0,T=0,drawn=still?1:0,bead=0,pm={x:-999,y:-999,vx:0,vy:0};
+/* a path is a row of points on springs, so a pluck runs along it as a wave */
+function path(){const pts=[];let x=0,y=0;const add=(nx,ny)=>pts.push({x:nx,y:ny,ox:0,oy:0,vx:0,vy:0});
+ const api={pts,at(a,b){x=a;y=b;add(a,b);return api},
+  to(a,b){const n=Math.ceil(Math.hypot(a-x,b-y)/6);for(let i=1;i<=n;i++)add(x+(a-x)*i/n,y+(b-y)*i/n);x=a;y=b;return api},
+  arc(cx,cy,r,a0,a1){const n=Math.ceil(Math.abs(a1-a0)*r/6);for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;add(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x=pts.at(-1).x;y=pts.at(-1).y;return api},
+  curve(a,b,d,e,f,g){const x0=x,y0=y,n=Math.ceil(Math.hypot(f-x0,g-y0)/5);for(let i=1;i<=n;i++){const t=i/n,u=1-t;add(u*u*u*x0+3*u*u*t*a+3*u*t*t*d+t*t*t*f,u*u*u*y0+3*u*u*t*b+3*u*t*t*e+t*t*t*g)}x=f;y=g;return api}};
+ return api}
+const top_=e=>e.getBoundingClientRect().top-main.getBoundingClientRect().top;
+function build(){
+ W=main.clientWidth;H=main.offsetHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';c.setTransform(d,0,0,d,0,0);
+ const s=W/390,m=W/2,base=594,crown=360;
+ /* the door, in one stroke */
+ const a=path().at(-12,base).to(52*s,base).to(52*s,base-92).arc(52*s,base-104,12,Math.PI/2,Math.PI*2.5).to(52*s,base)
+  .to(m-92,base).to(m-92,crown+92).arc(m,crown+92,92,Math.PI,Math.PI*2).to(m+92,base)
+  .to(338*s,base).to(338*s,base-92).arc(338*s,base-104,12,Math.PI/2,Math.PI*2.5).to(338*s,base)
+  .to(m+56,base).to(m+56,crown+100).arc(m,crown+100,56,0,-Math.PI).to(m-56,base)
+  .to(m-32,base).to(m-32,base+14).to(m+32,base+14).to(m+32,base+28).to(m-22,base+28).to(m-22,base+42).to(m,base+42);
+ const door=a.pts.length;
+ const t=top_(document.getElementById('t')),room=top_(document.getElementById('room')),btn=[...document.querySelectorAll('.pick i')].map(i=>{const r=i.getBoundingClientRect(),M=main.getBoundingClientRect();return[r.left-M.left+15,r.top-M.top+15]});
+ const sheet=top_(document.getElementById('sheet')),h3=top_(document.querySelector('.heroes h3'));
+ const fork=h3+74;
+ a.to(m,base+58).curve(m,base+68,m,base+62,m,base+66).to(m,744).curve(m,780,34,t-60,34,t+20).to(34,room+40).to(34,h3-40).curve(34,h3+20,34,h3+58,m,fork);
+ const strands=btn.map(([x,y])=>{const p=path().at(m,fork).curve(x,fork+6,x,y-44,x,y);return p.pts});
+ const tails=btn.map(([x,y])=>path().at(x,y+84).curve(x,y+124,m,sheet-40,m,sheet).pts);
+ paths=[{pts:a.pts,main:true,door},...strands.map((pts,i)=>({pts,h:i})),...tails.map((pts,i)=>({pts,h:i,tail:true}))];
+ paths.nodes=[[34,t+20,'1'],[34,room+40,'2']];
+}
+function step(){T+=.016;drawn=Math.min(1,drawn+.009);
+ for(const P of paths){const p=P.pts;for(let i=0;i<p.length;i++){const q=p[i],l=p[i-1]||q,r=p[i+1]||q;
+   const dx=q.x+q.ox-pm.x,dy=q.y+q.oy-pm.y,dist=Math.hypot(dx,dy);
+   if(dist<46&&dist>0){const f=(46-dist)/46;q.vx+=dx/dist*f*1.3+pm.vx*f*.06;q.vy+=dy/dist*f*1.3+pm.vy*f*.06}
+   q.vx+=(l.ox+r.ox-2*q.ox)*.3-q.ox*.02;q.vy+=(l.oy+r.oy-2*q.oy)*.3-q.oy*.02;q.vx*=.93;q.vy*=.93}
+  for(const q of p){q.ox+=q.vx;q.oy+=q.vy}}
+ pm.vx*=.8;pm.vy*=.8}
+const pos=(q,i)=>[q.x+q.ox+(still?0:Math.sin(T*1.3+i*.09)*.9),q.y+q.oy+(still?0:Math.cos(T*1.1+i*.07)*.9)];
+function stroke(p,n,col,w){c.beginPath();for(let i=0;i<n;i++){const[x,y]=pos(p[i],i);i?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle=col;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';c.stroke()}
+function draw(){c.clearRect(0,0,W,H);const M=paths[0];
+ for(const P of paths.slice(1)){const on=P.h===sel;if(P.tail&&!on)continue;stroke(P.pts,P.pts.length,on?'#d66847':'#524d46',on?3:1.5)}
+ const n=still?M.pts.length:Math.max(2,drawn<1?Math.floor(drawn*M.door):M.pts.length);
+ stroke(M.pts,Math.min(n,M.door),'#ede8df',2.5);if(n>M.door)stroke(M.pts.slice(M.door-1),n-M.door+1,'#918b80',1.5);
+ for(const[x,y,l]of paths.nodes){c.fillStyle='#ede8df';c.fillRect(x-13,y-13,26,26);c.fillStyle='#1b1917';c.font="700 14px 'Bricolage Grotesque'";c.textAlign='center';c.textBaseline='middle';c.fillText(l,x,y+1)}
+ /* you: at the threshold until you move on, then as far down the line as you have scrolled */
+ let goal=M.door-1;if(drawn<1)goal=n-1;else if(scrollY>60){const want=scrollY+innerHeight*.5;goal=M.door;while(goal<M.pts.length-1&&M.pts[goal].y<want)goal++}
+ bead+=(goal-bead)*(drawn<1||still?1:.08);const i=Math.round(bead),[x,y]=pos(M.pts[i],i);c.fillStyle='#d66847';c.beginPath();c.arc(x,y,9,0,7);c.fill()}
+function move(x,y){const M=main.getBoundingClientRect(),nx=x-M.left,ny=y-M.top;if(pm.x>-900){pm.vx=nx-pm.x;pm.vy=ny-pm.y}pm.x=nx;pm.y=ny}
+addEventListener('pointermove',e=>move(e.clientX,e.clientY));addEventListener('pointerdown',e=>move(e.clientX,e.clientY));
+addEventListener('touchmove',e=>move(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+for(const ev of['touchend','mouseleave'])document.addEventListener(ev,()=>pm.x=pm.y=-999);
+let ly=scrollY;addEventListener('scroll',()=>{const d=Math.max(-20,Math.min(20,scrollY-ly));ly=scrollY;if(still){draw();return}for(const P of paths)P.pts.forEach((q,i)=>q.vx+=Math.sin(i*.11)*d*.012)},{passive:true});
+const H_=[['Halvard','Fighter','Bright guild plate, a shield, and a reputation for finishing the job.',['Weapon','Longsword'],['Heavy','Hew'],['Once','Master stroke'],['Pack','A healing draught, a guild pry bar']],
+['Wren','Rogue','A cutpurse who went straight, mostly. Royal coin is clean coin.',['Weapon','Dagger'],['Heavy','Needle'],['Once','Alley gambit'],['Pack','A healing draught, a roll of lockpicks']],
+['Isolde','Fire mage','Fire at her fingertips, and no armour to speak of.',['Heavy','Fire bolt'],['Once','Inferno'],['Pack','A healing draught, a book of fire cantrips']]];
+function hero(i){sel=i;const h=H_[i];desc.textContent=h[2];nm.textContent=h[0];cl.textContent=h[1];dl.innerHTML=h.slice(3).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');go.textContent='Play as '+h[0];document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==i));const p=paths.find(p=>p.h===i);if(p&&!still)p.pts[p.pts.length>>1].vx+=14}
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hero(+b.dataset.h));hero(0);
+document.fonts.ready.then(()=>{build();draw();new ResizeObserver(()=>{if(main.offsetHeight!==H||main.clientWidth!==W){build();draw()}}).observe(main);if(!still)(function loop(){step();draw();requestAnimationFrame(loop)})()});
+</script></body></html>

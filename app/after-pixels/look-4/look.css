@@ -1,0 +1,138 @@
+/* One paper ground for the words, the games' own art for the colour, and the platform's near-black only where the session page's parts stand. */
+:root{--paper:#EDE8DF;--raise:#F7F4EE;--ink:#1B1917;--soft:#575149;--rule:#CFC7B8;--wine:#6A2238;--text:#F0EEE8;--muted:#ABA79E;--line:#37332E;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--pad:16px;--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.5 var(--body);color:var(--ink);overflow-x:clip}
+h1,h2,blockquote{font-family:var(--head);font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--ink);color:var(--paper);padding:12px}
+.wrap{width:100%;max-width:1184px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+#roost,#heroes{scroll-margin-top:74px}
+
+/* the bar: the session page's own header, lifted off the page */
+.bar{position:fixed;z-index:20;top:max(8px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(1152px,calc(100% - 16px));height:56px;display:flex;align-items:center;gap:2px;padding:0 6px 0 10px;background:var(--ink);color:var(--text)}
+.bar a,.bar .menu-btn{text-decoration:none;font-weight:600;font-size:14px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0 11px;white-space:nowrap}
+.bar .brand{padding:0;margin-right:auto;gap:8px;font:700 17px var(--head);letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+.bar .play{background:var(--paper);color:var(--ink);padding:0 13px}
+.bar .up{width:36px;padding:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.bar.scrolled .up{opacity:1;visibility:visible}
+.up svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75}
+.bar .menu-btn{display:none;margin-right:4px}
+.menu{position:absolute;right:0;top:56px;min-width:200px;background:var(--ink);border-top:1px solid var(--line);display:grid;padding:4px}
+.menu[hidden]{display:none}
+.bar .menu a{justify-content:flex-start;font-size:16px;height:48px}
+@media (max-width:639px){.links{display:none}.bar .menu-btn{display:inline-flex}}
+@media (max-width:359px){.bar{padding-left:8px}.bar .up{display:none}.bar .brand{font-size:15px;gap:5px}.brand svg{width:26px;height:26px}.bar .menu-btn,.bar .play{padding:0 8px}}
+@media (max-width:299px){.bar .brand span{display:none}}
+
+/* 1. opening: the door */
+.open{padding-top:84px;display:flex;flex-direction:column}
+h1{font-size:clamp(46px,13.6vw,60px);line-height:.96}
+h1 span{display:block}
+.intro p{color:var(--soft);margin-top:10px;max-width:36ch;text-wrap:pretty}
+.door{position:relative;margin:18px auto 0;width:100%;max-width:440px;height:clamp(280px,calc(100svh - 484px),460px);background:var(--ink);padding:7px 7px 0;border-radius:50% 50% 0 0/150px 150px 0 0}
+.door::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-8px;height:8px;background:var(--ink)}
+.view{position:relative;width:100%;height:100%;overflow:hidden;border-radius:50% 50% 0 0/144px 144px 0 0;perspective:1400px;background:#421a28}
+.view img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.view img.move{transition:transform 1.5s var(--ease)}
+.leaf{position:absolute;inset:0;background:#2b111c;transform-origin:0 50%;backface-visibility:hidden;transition:transform 1.8s cubic-bezier(.65,0,.25,1)}
+.leaf::before{content:"";position:absolute;inset:18px 18px 0;border:2px solid #E5A63B;border-bottom:0;border-radius:50% 50% 0 0/130px 130px 0 0}
+.leaf i{position:absolute;right:38px;top:58%;width:14px;height:14px;background:#E5A63B}
+.door.opened .leaf{transform:rotateY(-104deg)}
+.talk{margin-top:22px}
+.log{min-height:100px}
+.you{font-size:13px;font-weight:600;color:var(--wine);min-height:20px}
+.game{font:600 18px/1.36 var(--head);letter-spacing:-.005em;margin-top:2px;text-wrap:pretty}
+.game span{opacity:0;animation:word .3s ease forwards}
+@keyframes word{to{opacity:1}}
+.says{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.says button{flex:auto;min-height:48px;padding:0 8px;white-space:nowrap;font-weight:600;font-size:clamp(13px,3.55vw,15px);background:none;border:1.5px solid var(--ink);transition:background .16s,color .16s,translate .12s}
+.says button:active{translate:0 1px;background:var(--ink);color:var(--paper)}
+@media (hover:hover){.says button:hover{background:var(--ink);color:var(--paper)}}
+
+/* 2. Griffin's Roost */
+.roost{padding-top:72px}
+.meta{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--wine)}
+h2{font-size:clamp(34px,10vw,56px);line-height:1.02}
+.roost h2{font-size:clamp(40px,11.6vw,72px);margin:8px 0 14px}
+.lede{font:600 clamp(20px,5.6vw,26px)/1.32 var(--head);letter-spacing:-.012em;max-width:24em;text-wrap:pretty}
+.lede span{color:var(--soft)}
+figure{position:relative;margin:28px calc(var(--pad) * -1) 0;height:clamp(360px,106vw,500px);overflow:hidden;background:#451a2b}
+figure img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+.call{padding-top:30px}
+blockquote span{display:block}
+blockquote span+span{text-indent:0}
+blockquote{font-size:clamp(31px,9vw,50px);line-height:1.04;color:var(--wine);text-indent:-.42em}
+.call p{margin-top:14px;color:var(--soft);max-width:38ch;font-size:17px;text-wrap:pretty}
+
+/* 3. heroes and your sheet */
+.heroes{padding-top:72px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:20px}
+.pick button{--c:#1D1B3A;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;background:none;border:1.5px solid var(--rule);border-top:8px solid var(--c);transition:background .2s,color .2s,border-color .2s}
+.pick button:nth-child(2){--c:#163328}
+.pick button:nth-child(3){--c:#6A2238}
+.pick b{display:block;font:700 clamp(17px,5.4vw,26px)/1.15 var(--head);letter-spacing:-.015em}
+.pick small{display:block;font-size:13px;color:var(--soft)}
+.pick button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--paper)}
+.pick button[aria-pressed=true] small{color:#DDD6CA}
+.who{padding:18px 0 22px;min-height:136px}
+.who #desc{font:600 20px/1.35 var(--head);letter-spacing:-.008em;text-wrap:pretty;max-width:24em}
+.move{margin-top:8px;color:var(--soft);font-size:15px}
+.move b{color:var(--ink);font-weight:600}
+.screen{background:var(--ink);color:var(--text);margin:0 calc(var(--pad) * -1);padding:18px 16px 16px}
+.cue{color:var(--muted);font-size:14px;margin-bottom:12px}
+iframe{display:block;width:100%;height:136px;border:0;background:var(--ink);color-scheme:dark}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;background:var(--paper);color:var(--ink);font-weight:600;text-decoration:none}
+.how{margin-top:10px;color:var(--muted);font-size:14px;text-align:center;text-wrap:balance}
+
+footer{padding-top:72px;padding-bottom:32px}
+.again{font:700 clamp(28px,8vw,44px)/1.12 var(--head);letter-spacing:-.022em}
+.again span{display:block;text-wrap:balance}
+.again span+span{color:var(--wine);margin-top:.35em}
+.end{margin-top:36px;border-top:1px solid var(--rule);padding-top:8px;font-size:14px;font-weight:600}
+.end a{min-height:44px;display:inline-flex;align-items:center}
+
+@media (min-width:640px){
+  :root{--pad:32px}
+  h1{font-size:88px}
+  .intro p{font-size:19px;margin-top:18px}
+  .screen{margin:0;padding:24px}
+  .go,.how{max-width:420px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:640px) and (max-width:899px){
+  .door{max-width:560px;height:520px}
+  .talk{max-width:560px;width:100%;align-self:center}
+  figure{height:500px}
+}
+@media (min-width:900px){
+  .bar{top:14px;width:min(1120px,calc(100% - 64px));height:60px;padding:0 8px 0 18px}
+  .links{display:flex;margin-right:10px;gap:6px}
+  .menu{top:60px}
+  #roost,#heroes{scroll-margin-top:96px}
+  .open{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,13fr);grid-template-rows:1fr auto auto 1fr;column-gap:56px;min-height:clamp(660px,100svh,900px);padding-top:100px;padding-bottom:36px}
+  .intro{grid-area:2/1;align-self:end}
+  h1{font-size:clamp(64px,6.5vw,94px);line-height:.95}
+  h1 span{white-space:nowrap}
+  .talk{grid-area:3/1;margin-top:40px;max-width:460px}
+  .log{min-height:122px}
+  .game{font-size:22px}
+  .door{grid-area:1/2/-1/3;max-width:none;height:100%;max-height:720px;align-self:end;margin:0;border-radius:50% 50% 0 0/250px 250px 0 0}
+  .view{border-radius:50% 50% 0 0/244px 244px 0 0}
+  .leaf::before{border-radius:50% 50% 0 0/226px 226px 0 0}
+  .roost{padding-top:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}
+  .tale{grid-area:1/1}
+  .call{grid-area:1/2;align-self:end;padding:0}
+  figure{grid-area:2/1/3/3;margin:44px 0 0;height:clamp(440px,42vw,540px)}
+  .heroes{padding-top:128px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  .pick{margin-top:28px}
+  .pick button{min-height:128px;padding:14px}
+  .who{padding-bottom:0}
+  .screen{min-height:100%}
+  footer{padding-top:128px}
+  .again span+span{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}}

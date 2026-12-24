@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After Pixels · 2 The commission</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.art{display:block;width:100%;height:100%}button{font:inherit;cursor:pointer;color:inherit}a{color:inherit}:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;position:relative}
+header{position:fixed;z-index:9;top:12px;left:12px;right:12px;max-width:456px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px}
+header .logo{display:flex;gap:10px;align-items:center;text-decoration:none;font:700 17px 'Bricolage Grotesque'}header .logo img{width:24px;height:24px}
+.menu{height:44px;border:0;padding:0 16px;font-weight:600;font-size:15px}
+nav.drop{position:fixed;z-index:8;top:76px;left:12px;right:12px;max-width:456px;margin:0 auto;padding:8px 20px}nav.drop[hidden]{display:none}nav.drop a{display:block;padding:12px 0;text-decoration:none;font:600 20px 'Bricolage Grotesque'}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+p{text-wrap:pretty}
+.sheet{background:#262320;border:1px solid #37332E;box-shadow:0 2px 6px rgba(0,0,0,.55);color:#F0EEE8;font-family:'Hanken Grotesk',sans-serif;padding:20px 16px 22px;text-align:left}
+.sheet h4{margin:0 0 12px;font:700 20px/1.2 'Bricolage Grotesque',sans-serif;display:flex;gap:8px;align-items:baseline}
+.sheet h4 small{font:600 14px 'Hanken Grotesk';color:#ABA79E}
+.sheet .row{display:flex;justify-content:space-between;font:600 13px/1.3 'Hanken Grotesk';margin-top:10px}
+.sheet .row span+span{color:#ABA79E}
+.sheet .bar{height:8px;background:#4a463f;margin-top:4px}.sheet .bar i{display:block;height:100%;background:#EDE8DF;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.gamehead{display:flex;gap:16px;text-align:left;color:#F0EEE8;font-family:'Hanken Grotesk';margin-bottom:20px}
+.gamehead img{width:96px;height:110px;object-fit:cover}
+.gamehead p{margin:0;font:600 13px/1.3 'Hanken Grotesk';letter-spacing:.06em;text-transform:uppercase;color:#ABA79E}
+.gamehead h3{margin:6px 0 14px;font:700 18px/1.2 'Bricolage Grotesque';text-transform:none;letter-spacing:0}
+.gamehead a{display:inline-flex;align-items:center;height:48px;padding:0 17px;background:#EDE8DF;color:#1B1917;font:600 16px 'Hanken Grotesk';text-decoration:none}
+
+body{background:#FCFBF8;color:#24131A}
+header{top:auto;bottom:14px;left:20px;right:20px;transform:translateY(90px);visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility .35s;background:#24131A;color:#FCFBF8;border-radius:14px;box-shadow:0 12px 30px rgba(36,19,26,.28)}
+.menu{background:rgba(252,251,248,.12);border-radius:8px}
+nav.drop{top:auto;bottom:78px;left:20px;right:20px;background:#24131A;color:#FCFBF8;border-radius:14px}
+header.up{transform:none;visibility:visible}
+.mast{display:flex;justify-content:space-between;align-items:center;margin:0 24px;padding:10px 0;border-bottom:1px solid #24131A;font-size:14px;font-weight:600}
+.mast span:first-child{display:flex;gap:8px;align-items:center}.mast img{width:20px}.mast button{height:44px;border:0;background:none;padding:0;font-weight:600}
+.open{padding:26px 24px 0}
+h1{margin:0;font:400 58px/.98 'Newsreader',serif;letter-spacing:-.025em}
+h1 .q{margin-left:-.4em}
+.by{margin:18px 0 0;font:italic 400 19px/1.35 'Newsreader';color:#6B545D}
+.plate{margin:20px 0 0;height:320px;position:relative;overflow:hidden}
+.plate .art{transform:translate(var(--x,0),var(--y,0)) scale(1.04);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.cap{display:flex;justify-content:space-between;gap:16px;padding:12px 24px 0;font-size:13px;color:#6B545D}
+.what{padding:20px 24px 0}
+.what p{margin:0;font:400 20px/1.35 'Newsreader'}
+.cta{display:flex;gap:18px;align-items:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;background:#421A28;color:#FCFBF8;border-radius:8px;text-decoration:none;font-weight:600}
+.cta span{font-size:14px;color:#6B545D;max-width:180px;line-height:1.35}
+.roost{padding:76px 24px 0}
+.roost h2{margin:0;font:400 46px/1 'Newsreader';letter-spacing:-.02em}
+.roost>p{margin:16px 0 0;font:400 20px/1.42 'Newsreader';color:#4A343D}
+.stair{height:300px;margin:28px 0 0}
+.ask{margin:44px 24px 6px;font:italic 400 24px 'Newsreader'}
+.names{margin:0 24px;border-top:1px solid #24131A}
+.name{display:grid;grid-template-columns:52px 1fr 24px;column-gap:16px;align-items:center;width:100%;border:0;border-bottom:1px solid #DDD5D2;background:none;text-align:left;padding:16px 0}
+.em{width:52px;height:64px;padding:6px;border-radius:26px 26px 4px 4px;display:block}.em svg{width:100%;height:100%}
+.t b{display:block;font:400 32px/1 'Newsreader'}.t small{font-size:14px;color:#6B545D}
+.mark{width:22px;height:22px;border-radius:50%;border:1.5px solid #8d7a81}
+.name[aria-pressed=true] .mark{border:7px solid #421A28}
+.more{grid-column:2/4;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.16,1,.3,1)}
+.more>span{overflow:hidden;font:400 18px/1.4 'Newsreader'}.more em{display:block;font:500 13px 'Hanken Grotesk';color:#6B545D;padding-top:8px}
+.name[aria-pressed=true] .more{grid-template-rows:1fr}.name[aria-pressed=true] .more>span{padding-top:12px}
+.signed{margin:44px 12px 0;background:#1B1917;border-radius:16px;padding:28px 12px 16px}
+.signed h3.s{margin:0 4px 24px;color:#F0EEE8;font:italic 400 30px/1.1 'Newsreader'}
+.signed .gamehead{margin-left:4px}
+.end{height:110px}
+</style></head><body data-hero="wren">
+<header><a class="logo" href="#top"><img src="../../design-system/assets/logo.svg" alt="">After Pixels</a><button class="menu" aria-expanded="false">Menu</button></header>
+<nav class="drop" hidden><a href="#">Delve</a><a href="#">Puzzles</a><a href="#">Free and the Pass</a></nav>
+<main id="top"><div class="wrap">
+<div class="mast"><span><img src="../../design-system/assets/logo.svg" alt="">After Pixels</span><button class="menu2">Menu</button></div>
+<section class="open"><h1><span class="q">“</span>Half now.<br>Half when<br>it’s free.”</h1><p class="by">The herald, sliding a purse across the table.</p></section>
+<figure class="plate" style="margin-left:0;margin-right:0"><svg class="art " viewBox="105 75 950 828" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A chained griffin rears on the keep roof"><image href="../../canon/assets/site/griffins-roost-mage.jpg" width="1800" height="1004"/></svg></figure>
+
+<section class="what"><p>An adventure you play by talking, in ChatGPT, Claude, Muse or any other AI app.</p>
+<div class="cta"><a class="btn" href="#roost">Take the job</a><span>Your first adventure is free.</span></div></section>
+<section class="roost" id="roost"><h2>Griffin’s Roost</h2><p>The crown’s griffin is taken, and you’re the nearest sword the crown trusts. The galley sails on the high tide, and the tide is already rising.</p></section>
+<div class="stair"><svg class="art " viewBox="440 0 1200 1004" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A knight climbs the sea stair to the keep"><image href="../../canon/assets/site/griffins-roost-sea-stair.jpg" width="1800" height="1004"/></svg></div>
+<p class="ask">Sign for it as</p><div class="names"><button class="name" data-pick="halvard" aria-pressed="false"><span class="em" style="background:#421A28"><svg viewBox="0 0 100 120" aria-hidden="true"><path d="M10 34 H90 V62 C90 92 72 108 50 118 C28 108 10 92 10 62Z" fill="#A390B2"/><path d="M19 43 H81 V62 C81 85 68 99 50 108 C32 99 19 85 19 62Z" fill="#D66847"/><path d="M50 43 H81 V62 C81 85 68 99 50 108Z" fill="#E5A63B"/><path d="M45 14 L50 4 L55 14 V76 H45Z" fill="#F2EBE0"/><path d="M50 4 L55 14 V76 H50Z" fill="#CFC3D6"/><rect x="33" y="76" width="34" height="7" fill="#421A28"/><rect x="46" y="83" width="8" height="14" fill="#F2EBE0"/><circle cx="50" cy="99" r="5" fill="#421A28"/></svg></span><span class="t"><b>Halvard</b><small>Fighter</small></span><span class="mark" aria-hidden="true"></span><span class="more"><span>Bright plate, a shield, and a name for finishing the job.<em>Longsword · pry bar</em></span></span></button><button class="name" data-pick="wren" aria-pressed="true"><span class="em" style="background:#163328"><svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="62" cy="46" r="30" fill="#E5A63B"/><circle cx="62" cy="46" r="20" fill="none" stroke="#163328" stroke-width="2.5"/><g transform="rotate(38 46 66)"><path d="M46 14 L55 34 V76 H37 V34Z" fill="#F2EBE0"/><path d="M46 14 L55 34 V76 H46Z" fill="#A390B2"/><rect x="28" y="76" width="36" height="7" fill="#D66847"/><rect x="41" y="83" width="10" height="24" fill="#4CC38A"/><circle cx="46" cy="110" r="6" fill="#D66847"/></g></svg></span><span class="t"><b>Wren</b><small>Rogue</small></span><span class="mark" aria-hidden="true"></span><span class="more"><span>Fights close and quick, knife low.<em>Dagger · lockpicks</em></span></span></button><button class="name" data-pick="isolde" aria-pressed="false"><span class="em" style="background:#1D1B3A"><svg viewBox="0 0 100 120" aria-hidden="true"><g fill="none" stroke="#F2EBE0" stroke-width="1.2" opacity=".75"><circle cx="50" cy="66" r="45"/><circle cx="50" cy="66" r="38"/></g><path d="M50 12 C58 36 82 48 78 76 C76 96 64 106 50 106 C36 106 24 96 22 76 C20 58 32 50 36 36 C40 48 44 52 48 54 C52 40 46 28 50 12Z" fill="#D66847"/><path d="M52 52 C56 66 68 72 65 86 C63 96 57 101 50 101 C42 101 34 94 35 83 C36 74 42 72 44 64 C47 70 49 72 52 72 C55 66 53 60 52 52Z" fill="#E5A63B"/><circle cx="50" cy="89" r="8" fill="#F2EBE0"/></svg></span><span class="t"><b>Isolde</b><small>Fire mage</small></span><span class="mark" aria-hidden="true"></span><span class="more"><span>Knows Cyrus by reputation, and doesn’t think much of it.<em>Fire at the fingertips · cantrips</em></span></span></button></div>
+<div class="signed"><h3 class="s">Signed, <span data-n>Wren</span>.</h3><div class="gamehead"><img src="../../design-system/assets/covers/delve.svg" alt=""><div><p>Delve · Free</p><h3>Griffin’s Roost</h3><a href="../../canon/index.html?state=session-delve&fast">Play</a></div></div>
+<div class="sheet" aria-live="polite"><h4><span data-n>Wren</span><small data-c>Rogue</small></h4>
+<div class="row"><span>Hit points</span><span data-hp>22/22</span></div><div class="bar"><i style="width:100%"></i></div>
+<div class="row"><span>Threat</span><span>0/18</span></div><div class="bar"><i style="width:0"></i></div></div></div><div class="end"></div></div></main><script>
+const H={"halvard": {"n": "Halvard", "c": "Fighter", "hp": 24, "line": "Bright plate, a shield, and a name for finishing the job.", "kit": "Longsword · pry bar"}, "wren": {"n": "Wren", "c": "Rogue", "hp": 22, "line": "Fights close and quick, knife low.", "kit": "Dagger · lockpicks"}, "isolde": {"n": "Isolde", "c": "Fire mage", "hp": 20, "line": "Knows Cyrus by reputation, and doesn’t think much of it.", "kit": "Fire at the fingertips · cantrips"}};
+function pick(id){const h=H[id];document.body.dataset.hero=id;
+document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===id));
+for(const [k,v] of Object.entries({n:h.n,c:h.c,line:h.line,kit:h.kit,hp:h.hp+'/'+h.hp}))document.querySelectorAll('[data-'+k+']').forEach(e=>e.textContent=v)}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
+const m=document.querySelector('.menu'),nav=document.querySelector('nav.drop');
+m.onclick=()=>{nav.hidden=!nav.hidden;m.setAttribute('aria-expanded',!nav.hidden)};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hd=document.querySelector('header'),m2=document.querySelector('.menu2');
+addEventListener('scroll',()=>hd.classList.toggle('up',scrollY>300),{passive:true});
+m2.onclick=()=>{hd.classList.add('up');m.click()};
+if(!still){const p=document.querySelector('.plate'),a=p.firstElementChild;
+const set=(x,y)=>{a.style.setProperty('--x',x+'px');a.style.setProperty('--y',y+'px')};
+p.onpointermove=e=>{const r=p.getBoundingClientRect();set((.5-(e.clientX-r.left)/r.width)*12,(.5-(e.clientY-r.top)/r.height)*12)};p.onpointerleave=()=>set(0,0);
+addEventListener('scroll',()=>{const r=p.getBoundingClientRect();set(0,Math.max(-8,Math.min(8,(r.top+r.height/2-innerHeight/2)/40)))},{passive:true})}
+</script></body></html>
