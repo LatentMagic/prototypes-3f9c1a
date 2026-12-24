@@ -61,10 +61,8 @@ const Door = ({ world }) => {
 const MiniDoor = ({ world }) => <span className="s1-mini" aria-hidden="true"><S1Crop {...S1_WORLDS[world]} alt="" /></span>;
 const Sq = ({ id }) => <span className="s1-sq" aria-hidden="true"><GsArt art={GS_GAMES[id].art} shape="square" /></span>;
 
-// The daily games, free ones first, and their number in words, both read from the catalogue so a new puzzle needs no copy edit.
-const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+// The daily games, free ones first, read from the catalogue. The page never says how many there are.
 const dailies = () => Object.keys(GS_GAMES).filter((k) => GS_GAMES[k].real && GS_GAMES[k].daily).sort((a, b) => Number(!!GS_GAMES[b].free) - Number(!!GS_GAMES[a].free));
-const word = (n) => NUM[n] || String(n);
 const minutes = (size) => { const t = DS.TIME_CHIPS[size].replace('–', ' to ').replace('min', 'minutes'); return t; };
 const S1Said = ({ children }) => <p className="s1-say-so">{children}</p>;
 const playable = (id) => id === 'delve' || dailies().includes(id);
@@ -115,7 +113,7 @@ const S1Hero = ({ open }) => {
           <p className="gs-label">THE FIRST WORLD, FREE</p>
           <h2 className="s1-h2">{S1_WORLDS.griffin.name}</h2>
           <p>A herald slides a purse across the table. “Half now. Half when it’s free.”</p>
-          <p>Bandits have taken the crown’s griffin and chained it in a ruined keep above the sea. A galley is coming for it on the high tide, and the tide is already rising.</p>
+          <p>Bandits have taken the crown’s griffin and chained it in a ruined keep above the sea. A galley is coming for it and sails on the high tide, and the tide is already rising.</p>
           <p className="s1-turn">You stand alone on the shingle below the walls. What do you do?</p>
           <div className="s1-ideas"><S1Said>I look for a way in round the back</S1Said><S1Said>I wait for the tide to hide me</S1Said></div>
           <p className="s1-fine">Or anything else you can think of.</p>
@@ -214,19 +212,20 @@ const PuzzleTile = ({ id, open }) => {
       <div className="s1-tile-t"><Access id={id} /><h3 className="mcp-t-card"><button type="button" className="mcp-art-link" onClick={() => open('game-' + id)}>{g.name}</button></h3><p>{g.blurb}</p></div></li>
   );
 };
-// A puzzle answering what somebody said, in the words of that game's own example chat (gs-chats.jsx, gs-where-chain-salvage.jsx).
+// A puzzle answering what somebody said, on the board of that game's own example chat (gs-chats.jsx, gs-where-chain-salvage.jsx).
+// [what they say, what comes back, what the puzzle showed first]: the third only where the reply means nothing without it.
 const TALK = {
-  word: ['Guard', <>A is in place now.</>], mystery: ['A hint, please', <>Madame Zara was not in the costume tent.</>],
-  where: ['France', <>France is <b>140 km</b> away.</>], chain: ['Word', <><b>CROSS</b>, <b>WORD</b>. Next: <b>P…</b></>],
-  salvage: ['Dragnet along row 1, from the left', <>The dragnet snagged at <b>D1</b>, a hit.</>], common: ['Things that hold water', <>That wasn’t it. A river, a bottle and <b>a cave</b>.</>],
+  word: ['Guard', <>A is in place now.</>], mystery: ['Could it be Coco?', <>A clue puts Coco in the <b>cook tent</b>. Where was the killer?</>],
+  where: ['France', <>France is <b>140 km</b> away.</>], chain: ['Word', <>Right, <b>crossword</b>. The next one starts with <b>P</b>.</>, <><b>CROSS</b>, then a word starting with <b>W</b>.</>],
+  salvage: ['Dragnet along row 1, from the left', <>The dragnet snagged at <b>D1</b>, a hit.</>], common: ['Things that hold water', <>That wasn’t it. Here’s another: <b>a cave</b>.</>, <><b>A river</b>. <b>A bottle</b>. What do they share?</>],
 };
 const TalkTile = ({ id, open }) => {
-  const [ref, seen] = useS1Seen(0.7); const [n] = useSteps(seen, 2, 650); const g = GS_GAMES[id]; const [say, back] = TALK[id];
+  const [ref, seen] = useS1Seen(0.7); const [n] = useSteps(seen, 2, 650); const g = GS_GAMES[id]; const [say, back, ask] = TALK[id];
   return (
     <li ref={ref} className="s1-tile s1-talk">
       <div className="s1-talk-h"><Sq id={id} /><div><Access id={id} /><h3 className="mcp-t-card"><button type="button" onClick={() => open('game-' + id)}>{g.name}</button></h3></div></div>
       <p className="s1-talk-l">{g.blurb}</p>
-      <div className={'s1-talk-x at-' + n}><S1Said>{say}</S1Said><p className="s1-back">{back}</p></div>
+      <div className={'s1-talk-x at-' + n}>{ask && <p className="s1-ask">{ask}</p>}<S1Said>{say}</S1Said><p className="s1-back">{back}</p></div>
     </li>
   );
 };
@@ -235,8 +234,8 @@ const Daily = ({ open }) => {
   return (
     <section className="s1-band is-forest" aria-labelledby="s1-day-h">
       <div className="gs-wrap s1-stack">
-        <div className="s1-head"><h2 className="s1-h2" id="s1-day-h">{word(all.length)} new puzzles every day</h2>
-          <p>Each takes {minutes('tiny')}. Make your move and the game tells you how close you are. Everyone gets the same puzzle, so you can compare how you did.</p></div>
+        <div className="s1-head"><h2 className="s1-h2" id="s1-day-h">New puzzles every day</h2>
+          <p>Each takes {minutes('tiny')}. Say your answer and the game tells you if you’re right. Everyone gets the same puzzle, so you can compare how you did.</p></div>
         <div className="s1-day">
           <article className="s1-case">
             <img src="assets/site/accuse-circus.jpg" alt="A clown, an acrobat, a strongman and a fortune teller stare down at a body in a circus ring" />
@@ -255,10 +254,11 @@ const Daily = ({ open }) => {
 };
 
 // ---- 6. What your play leaves: the library's own parts, filled with a sample record. The streak counts up as it comes on screen. ----
-const DAYS = ['won', 'not-played', 'won', 'won', 'won', 'won', 'won', 'won', 'won', 'won'];
-const streakOf = (n) => ({ play: Math.max(1, Math.min(8, n)), unit: 'day', recent: DAYS.map((mark, i) => ({ day: new Date(Date.UTC(2026, 8, 27 + i)).toISOString().slice(0, 10), mark: i < 2 + n ? mark : 'not-played', now: i === DAYS.length - 1 })) });
+// Five days after a missed one: a phone shows only the last six, so the count and the days agree at every width.
+const DAYS = ['won', 'won', 'won', 'won', 'not-played', 'won', 'won', 'won', 'won', 'won'];
+const streakOf = (n) => ({ play: Math.max(1, n), unit: 'day', recent: DAYS.map((mark, i) => ({ day: new Date(Date.UTC(2026, 8, 27 + i)).toISOString().slice(0, 10), mark: i < 5 + Math.max(1, n) ? mark : 'not-played', now: i === DAYS.length - 1 })) });
 const SHARE = 'Guess No. 198 · 3/6\n\n⬛⬛🟨🟨⬛\n⬛⬛🟩🟨⬛\n🟩🟩🟩🟩🟩';
-const Streak = () => { const [ref, seen] = useS1Seen(0.5); const [n] = useSteps(seen, 8, 170); return <div ref={ref} className="s1-grow"><DS.StreakCard streak={streakOf(n)} headingId="s1-streak" /></div>; };
+const Streak = () => { const [ref, seen] = useS1Seen(0.5); const [n] = useSteps(seen, 5, 270); return <div ref={ref} className="s1-grow"><DS.StreakCard streak={streakOf(n)} headingId="s1-streak" /></div>; };
 // The run's stops light in order and the achievements land one by one, each when its own card is seen.
 const Fig = ({ cap, className = '', children }) => { const [ref, seen] = useS1Seen(0.4); return <figure ref={ref} className={className + (seen ? ' is-seen' : '')}><figcaption>{cap}</figcaption>{children}</figure>; };
 // A five-room example run: short enough that a phone and a desktop show the same trail, from room 1.
@@ -283,16 +283,16 @@ const S1Record = () => {
   return (
     <section className="s1-band is-indigo" aria-labelledby="s1-rec-h">
       <div className="gs-wrap s1-stack">
-        <div className="s1-head"><h2 className="s1-h2" id="s1-rec-h">It all adds up</h2>
-          <p>Every session is saved to your account, down to the roll that won it. Streaks grow, achievements collect, and you can stop a run and pick it up later.</p></div>
+        <div className="s1-head"><h2 className="s1-h2" id="s1-rec-h">Everything you play is kept</h2>
+          <p>Every session is saved to your account, down to the roll that won it. So are your streaks and achievements. You can stop a run and pick it up later.</p></div>
         <div className="s1-rec">
           <Fig className="s1-rec-run" cap="An adventure, saved room by room"><DlNow s={{ title: 'The Orc Caves under Raven Hill', end: 'won' }} label="DELVE" sids={[run, run]} next={null} /></Fig>
           <figure><figcaption>A streak at Guess</figcaption><Streak /></figure>
           <Fig className="s1-rec-ach" cap="Achievements in Delve"><DS.Card className="s1-ach">
-            <DS.Achievement index={1} name="Hot Streak" line="Land three hits or successes in a row." earnedAt="2026-10-05" />
-            <DS.Achievement index={2} name="Know Thy Enemy" line="Bring down a foe by what it fears." earnedAt="2026-10-05" />
-            <DS.Achievement index={3} name="Regular" line="Complete four weeks in a row." progress={3} target={4} />
-            <DS.Achievement index={4} name="Ten Runs" line="Complete ten runs." progress={6} target={10} /></DS.Card></Fig>
+            <DS.Achievement index={1} name="Out Alive" line="Win for the first time." earnedAt="2026-10-05" />
+            <DS.Achievement index={2} name="Know Thy Enemy" line="Win a run after striking the final foe’s weakness." earnedAt="2026-10-05" />
+            <DS.Achievement index={3} name="Regular" line="Finish a run four weeks in a row." progress={3} target={4} />
+            <DS.Achievement index={4} name="Ten Runs" line="Win 10 times." progress={6} target={10} /></DS.Card></Fig>
           <figure><figcaption>A result to send a friend</figcaption><div className="s1-share"><pre>{SHARE}</pre></div></figure>
         </div>
         <p className="s1-fine">An example record.</p>
@@ -320,7 +320,7 @@ const S1Price = ({ open }) => {
               <h3 className="s1-h3">The Pass</h3>
               <ul>
                 <li><span className="s1-pics is-one"><MiniDoor world="cold" /></span><span><b>A new Delve every week</b><span>And every one already out</span></span></li>
-                <li><span className="s1-pics is-four">{all.filter(needsPass).map((k) => <Sq key={k} id={k} />)}</span><span><b>All {word(all.length).toLowerCase()} puzzles, every day</b><span>And any day you missed</span></span></li>
+                <li><span className="s1-pics is-four">{all.filter(needsPass).map((k) => <Sq key={k} id={k} />)}</span><span><b>Every puzzle, every day</b><span>And any day you missed</span></span></li>
                 <li><span className="s1-pics"><Sq id="escape" /></span><span><b>New games as they come out</b><span>Escape is next</span></span></li>
               </ul>
             </div>
@@ -344,11 +344,11 @@ const appName = (app) => (!app || app === 'other' ? 'your AI app' : S1_APPS.find
 // Muse is set up by a message in its chat (monorepo host-apps.ts, hostAppCopy and chatSteps), with the address the deployed site gives.
 const MUSE_ADD = 'Add https://play.afterpixels.com as an MCP server.';
 // Only Claude lists After Pixels today. When another app does, give it a line here and its own steps show.
-const LISTED = { claude: ['Choose Add in Plugins', 'Sign in', 'Type your game'] };
+const LISTED = { claude: ['Choose Add in Plugins', 'Sign in', 'Ask for your game'] };
 const S1Setup = ({ app = 'claude', game }) => {
   const [ref, seen] = useS1Seen(0.5); const [held, setHeld] = React.useState(null); const [n] = useSteps(seen && held === null, 2, 2200);
   const at = held === null ? n : held; const name = appName(app); const say = game ? 'Play ' + GS_GAMES[game].name + ' on After Pixels' : 'Play After Pixels';
-  const steps = LISTED[app] || [app === 'muse' ? 'Send the message' : 'Add After Pixels', 'Sign in', 'Type your game'];
+  const steps = LISTED[app] || [app === 'muse' ? 'Send the message' : 'Add After Pixels', 'Sign in', 'Ask for your game'];
   return (
     <figure ref={ref} className="s1-setup">
       <div className={'s1-stage at-' + at} aria-hidden="true">
@@ -373,7 +373,7 @@ const Begin = ({ open }) => {
   return (
     <section className="s1-band is-page" aria-labelledby="s1-set-h"><div className="gs-wrap s1-begin">
       <div className="s1-begin-t"><h2 className="s1-h2" id="s1-set-h">Set up once, then just ask</h2>
-        <p>In Claude, open Plugins, find After Pixels, choose Add and sign in with your free account. After that, type “Play After Pixels” in any chat.</p><p>Another app? You add After Pixels with its web address instead.</p>
+        <p>In Claude, open Plugins, find After Pixels, choose Add and sign in with your free account. After that, type “Play After Pixels” in any chat.</p><p>In other apps, you paste a web address or send one message.</p>
         <div className="s1-act"><DS.Button onClick={() => open('start-delve')}>Start free</DS.Button></div>
         <div><DS.TextLink onClick={gs.goHow}>Steps for each app</DS.TextLink></div></div>
       <S1Setup />
@@ -400,7 +400,7 @@ const Games = ({ open }) => (
           <div className="s1-act"><DS.Button onClick={() => open('start-delve')}>Play Griffin’s Roost free</DS.Button></div>
           <div><DS.TextLink onClick={() => open('game-delve')}>More about Delve</DS.TextLink></div></div>
         <ul className="s1-worlds">
-          <WorldRow id="griffin" tag="Free" line="Free the crown’s griffin before the galley comes on the high tide." />
+          <WorldRow id="griffin" tag="Free" line="Free the crown’s griffin before the galley sails on the high tide." />
           <WorldRow id="cold" tag="With the Pass" line="You wake years too early on a colony ship, and it’s drifting off course." />
         </ul>
       </div>

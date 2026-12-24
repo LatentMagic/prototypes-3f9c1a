@@ -114,6 +114,8 @@ button.s2-world-go, .s2-next { cursor: pointer; }
 /* ---- the record ---- */
 .s2-rec { background: var(--page); padding: var(--s2-band) 0; }
 .s2 .s2-sample { margin-bottom: -14px; }
+/* the streak card has no place for its game's name, so the frame is drawn round both */
+.s2-rec-streak { background: var(--card); border: 1px solid var(--line); padding: 16px; display: grid; gap: 12px; } .s2 .s2-rec-streak > .mcp-streak { background: none; border: 0; box-shadow: none; padding: 0; }
 .s2-rec-grid { display: grid; gap: 16px; min-width: 0; } .s2-rec-grid > div { display: grid; gap: 16px; align-content: start; min-width: 0; } .s2-rec-grid > div > * { min-width: 0; }
 .s2 .s2-rec-card { display: grid; gap: 16px; align-content: start; justify-items: stretch; }
 .s2 .s2-board { container: none; --t: 48px; --g: 6px; display: block; padding: 0; border: 0; background: none; box-shadow: none; max-width: 330px; }

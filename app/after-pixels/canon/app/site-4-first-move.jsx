@@ -83,7 +83,7 @@ const CASE = {
   talk: [
     ['Where do I start?', 'With whoever a clue puts somewhere. One of the four is easy. Then see which places are left for the others.'],
     ['Was Bella in the costume tent?', 'No clue says so outright. The sleeping draught was in there, though, so ask yourself who could have been holding it.'],
-    ['Can I trust the clues?', 'Yes. Every clue is true. It’s the suspects you want to watch.'],
+    ['Can I trust the clues?', 'Yes. Every clue is true, and together they leave one answer.'],
   ],
   solved: 'Madame Zara did it. Ivan was in the truck, Coco was in the cook tent, and the sleeping draught puts Bella in the costume tent. That leaves Zara in the ring, with the bugle.',
   hint: 'Look at the costume tent again. Someone had the sleeping draught in there, and you can work out who.',
@@ -250,7 +250,7 @@ const DelveScene = ({ open, onEnd }) => {
           {!busy && <div className="s4-now"><h2 className="s4-lead">{now.lead}</h2><p className="s4-body">{now.text}</p>
             {done && !run.last && <LastMove onSay={sayLast} />}</div>}
           {!busy && !done && <div className="s4-do"><Lines lines={beat.moves.map((m) => m.say)} onSay={say} />
-            <p className="s4-note">A short sample with set lines, all answered in advance. In the real game you say whatever you like, and your AI and the game answer that.</p></div>}
+            {n === 0 && <p className="s4-note">This is a short sample, so pick a line. In the real game you say whatever you like.</p>}</div>}
         </div>
       </div>
     </>
@@ -283,7 +283,7 @@ const CaseScene = ({ onEnd }) => {
             {!right && <section className="s4-talk" aria-labelledby="s4-talk-h"><h3 id="s4-talk-h" className="s4-q">Talk it through</h3>
               {asked.map((q, i) => <div key={q} className="s4-turn" ref={i === asked.length - 1 ? answer : null} tabIndex={-1}><S4Said>{q}</S4Said><p>{CASE.talk.find(([x]) => x === q)[1]}</p></div>)}
               {left.length > 0 && <Lines ask label="Questions you can ask" lines={left.map(([q]) => q)} onSay={(q) => { setAcc({ ...acc, asked: [...asked, q] }); onEnd(); }} />}
-              <p className="s4-note">A short sample with set questions, all answered in advance. In the real game you ask whatever you like, and you do the solving.</p></section>}
+              <p className="s4-note">This is a short sample, so pick a question. In the real game you ask whatever you like.</p></section>}
             <section className="s4-verdict" aria-labelledby="s4-acc-h"><h3 id="s4-acc-h" className="s4-q">{right ? 'Your accusation' : 'Make your accusation'}</h3>
               <p className="s4-accuse">{CASE.slots.map((s) => <React.Fragment key={s.k}>{s.pre} {picks[s.k] && !right ? <button type="button" className="s4-slot is-in" aria-label={'Change ' + picks[s.k]} onClick={() => clear(s.k)}>{picks[s.k]}</button> : <span className={'s4-slot' + (picks[s.k] ? ' is-in' : '')}>{picks[s.k] || <span className="gs-vh">blank</span>}</span>}{s.k === 'where' ? '.' : ', '}</React.Fragment>)}</p>
               {slot && <><p className="s4-body" ref={ask} tabIndex={-1}><b>{slot.ask}</b></p><Lines label={slot.ask} lines={slot.items} onSay={(t) => put({ ...picks, [slot.k]: t })} /></>}
@@ -300,8 +300,8 @@ const CaseScene = ({ onEnd }) => {
 
 // ---- After the last move: what this is, then which app. ----
 const REVEAL = {
-  delve: { h: 'That was a bit of Delve', p: ['The sample gave you five lines a turn. In the real game there’s no list: you say what you do in your own words, and the story answers that.', 'Your AI tells it. The game rolls the dice and keeps the secrets. A new Delve comes out every week, each in a world of its own.'], free: 'Your first Delve is free with a free account. You add After Pixels to your app once, and every game is there.' },
-  accuse: { h: 'That was an Accuse', p: ['In the real game you ask your own questions and argue your own theories. Your AI talks them over with you, but it doesn’t know who did it either.', 'There’s a new case every day, and it’s free. Everyone gets the same one, so you can compare how you did.'], free: 'You need a free account. You add After Pixels to your app once, and every game is there.' },
+  delve: { h: 'That was a bit of Delve', p: ['The sample gave you five lines a turn. In the real game there’s no list: you say what you do in your own words, and the story answers that.', 'Your AI tells it. The game rolls the dice and keeps the secrets. A new Delve comes out every week, each in a world of its own.'], free: 'Your first Delve is free with an account. You add After Pixels to your app once, whichever game you play.' },
+  accuse: { h: 'That was Accuse', p: ['In the real game you ask your own questions and argue your own theories. Your AI talks them over with you, but it doesn’t know who did it either.', 'There’s a new case every day, and it’s free. Your friends get the same one.'], free: 'You need a free account. You add After Pixels to your app once, whichever game you play.' },
 };
 const Reveal = ({ scene, open }) => {
   const r = REVEAL[scene]; const [, setApp] = useKept('app');
@@ -333,7 +333,7 @@ const S4Front = ({ open }) => {
     <main className={'s4-front is-' + scene + ((scene === 'delve' ? kept.run.log.length : Object.keys(kept.acc.picks).length + kept.acc.asked.length + kept.acc.tries) ? ' is-begun' : '')}>
       <div className="s4-stage">
         <div className="gs-wrap s4-intro"><h1 className="s4-h1">Games you play in your own words</h1>
-          <p>Say what you do and the game answers, in ChatGPT, Claude, Muse or any other AI app. There’s a new adventure every week and new puzzles every day. Try one here, or <button type="button" className="gs-inlink" onClick={() => open('more')}>see what you get</button>.</p></div>
+          <p>You make your move by talking, in ChatGPT, Claude, Muse or any other AI app, and the game takes it from there. There’s a new adventure every week and new puzzles every day. Try one here, or <button type="button" className="gs-inlink" onClick={() => open('more')}>see what you get</button>.</p></div>
         {scene === 'delve' ? <DelveScene key="d" open={open} onEnd={bump} /> : <CaseScene key="c" onEnd={bump} />}
       </div>
       {over && <Reveal key={scene} scene={scene} open={open} />}
@@ -357,7 +357,7 @@ const OneMove = () => {
   const [ref, seen] = useS4Seen(0.4);
   return (
     <section className="gs-wrap s4-sec" aria-labelledby="s4-move-h">
-      <h2 id="s4-move-h" className="s4-h">You play by saying what you do</h2>
+      <h2 id="s4-move-h" className="s4-h">How one move plays out</h2>
       <ol ref={ref} className={'s4-move' + (seen ? ' is-seen' : '')}>
         <li><div className="s4-move-v"><span className="s4-said">I test every plank</span></div><b>You make a move</b><p>In your own words, in the AI app you already use.</p></li>
         <li><div className="s4-move-v"><DS.DelveDie kind="strong" value={17} size={88} /></div><b>The game decides</b><p>It holds the rules, the dice and the answers.</p></li>
@@ -373,7 +373,7 @@ const S4Next = ({ open }) => {
     <section className="gs-wrap s4-sec s4-nextsec" aria-label="What there is to play">
       <div ref={ref} className={'s4-next' + (seen ? ' is-seen' : '')}>
         <article className="s4-half is-week"><S4Crop src="assets/site/griffins-roost.jpg" w={1800} h={1004} phone={[190, 185, 1000, 600]} alt="A chained griffin on a ruined sea keep" /><div><h2 className="s4-title">A new adventure every week</h2><p>Delve gives you a different world each time: a sea keep on a rising tide, or a ship adrift with something in its walls. Say anything, and the story goes on from what you said.</p><DS.TextLink onClick={() => open('more')}>See two of the worlds</DS.TextLink></div></article>
-        <article className="s4-half is-day"><div className="s4-chat" role="img" aria-label="Common, being played: an egg and a tortoise both have a shell"><p>Egg. Tortoise. What do they share?</p><span className="s4-said">They both have a shell</span><p>Right, for 3 points. Here’s the next one.</p></div><div><h2 className="s4-title">New puzzles every day</h2><p>You do the working out, and you do it by talking: a hidden word, a murder, a missing country. Everyone gets the same ones, so you can compare.</p><DS.TextLink onClick={() => { kept.jump = 's4-day-h'; open('more'); }}>See the puzzles</DS.TextLink></div></article>
+        <article className="s4-half is-day"><div className="s4-chat" role="img" aria-label="Common, being played: an egg and a tortoise both have a shell"><p>Egg. Tortoise. What do they share?</p><span className="s4-said">They both have a shell</span><p>Right, for 3 points. Here’s the next one.</p></div><div><h2 className="s4-title">New puzzles every day</h2><p>Find a hidden word, catch a murderer or track down a country. You say your guess in the chat, and the solving is up to you.</p><DS.TextLink onClick={() => { kept.jump = 's4-day-h'; open('more'); }}>See the puzzles</DS.TextLink></div></article>
       </div>
     </section>
   );
@@ -386,17 +386,17 @@ const Home = ({ open }) => {
       <section className="s4-keptband" aria-labelledby="s4-hk"><div className={'gs-wrap s4-sec s4-homekept' + (playedRun() ? ' is-short' : '')}>
         <div className="s4-homekept-t"><h2 id="s4-hk" className="s4-h">It’s all kept</h2><p className="s4-body">Stop halfway and your game waits where you left it. Finish one and it goes on your record, with your streak and your achievements.</p></div>
         {!playedRun() && <RunCard log={SAMPLE_LOG} />}
-        <div ref={ref} className={'s4-homekept-c s4-grow s4-ach' + (seen ? ' is-seen' : '')}><DS.StreakCard streak={STREAK} headingId="s4-streak-home" />
-          <section className="lb-card" aria-label="Achievements in Delve"><div className="s4-achs">{ACH.slice(1, 3).map((x, i) => <DS.Achievement key={x.name} index={i + 1} {...x} />)}</div></section><p className="gs-small">The streak and achievements here are examples.</p></div>
+        <div ref={ref} className={'s4-homekept-c s4-grow s4-ach' + (seen ? ' is-seen' : '')}><div className="s4-named"><p className="s4-cap">A streak in Guess</p><DS.StreakCard streak={STREAK} headingId="s4-streak-home" /></div>
+          <div className="s4-named"><p className="s4-cap" id="s4-ach-home">Achievements in Delve</p><section className="lb-card" aria-labelledby="s4-ach-home"><div className="s4-achs">{ACH.map((x, i) => <DS.Achievement key={x.name} index={i + 1} {...x} />)}</div></section></div><p className="gs-small">The streak and achievements here are examples.</p></div>
       </div></section>
-      <section className="s4-startband" aria-labelledby="s4-hs"><div className="gs-wrap s4-start"><div><h2 id="s4-hs" className="s4-h">Free to start</h2><p className="s4-body">A free account gets your first Delve and two of the daily puzzles. The Pass opens the rest, for {plans.yearly.price} or {plans.monthly.price}.</p></div><div className="s4-acts"><DS.Button onClick={() => open('setup-delve')}>Play free</DS.Button><DS.Button variant="secondary" onClick={() => open('more')}>See what you get</DS.Button></div></div></section>
+      <section className="s4-startband" aria-labelledby="s4-hs"><div className="gs-wrap s4-start"><div><h2 id="s4-hs" className="s4-h">Free to start</h2><p className="s4-body">A free account gets your first Delve, and Guess and Accuse every day. The Pass opens the rest, for {plans.yearly.price} or {plans.monthly.price}.</p></div><div className="s4-acts"><DS.Button onClick={() => open('setup-delve')}>Play free</DS.Button><DS.Button variant="secondary" onClick={() => open('more')}>See what you get</DS.Button></div></div></section>
     </>
   );
 };
 // Openings shortened from each edition's own premise and first room. Nothing past the first room is told.
 const S4_WORLDS = [
   { id: 'roost', name: 'Griffin’s Roost', mark: 'Free with an account', lead: '“Half now. Half when it’s free.”', pic: { src: 'assets/site/griffins-roost.jpg', phone: [190, 185, 1000, 640], wide: [0, 150, 1800, 640], alt: 'A chained griffin on a ruined sea keep, a yellow moon behind it and a galley on the water' },
-    text: ['The herald asked the innkeeper for you by name. The crown’s griffin is taken, you’re the nearest sword the crown trusts, and he has just slid a purse across the table.', 'Bandits hold it in a ruined sea keep, and a galley is coming for it on the high tide. You stand alone on the shingle below the walls. The tide is already rising.'] },
+    text: ['The herald asked the innkeeper for you by name. The crown’s griffin is taken, you’re the nearest sword the crown trusts, and he has just slid a purse across the table.', 'Bandits hold it in a ruined sea keep, and a galley is coming for it and sails on the high tide. You stand alone on the shingle below the walls. The tide is already rising.'] },
   { id: 'sleep', name: 'Cold Sleep', mark: 'Comes with the Pass', lead: 'Your pod opens years too early.', pic: { src: 'assets/site/cold-sleep.jpg', phone: [150, 60, 1500, 880], wide: [90, 40, 1590, 940], alt: 'A torn colony ship drifting in front of a yellow sun, a figure in a spacesuit on its hull and something pale crawling above' },
     text: ['The ship’s computer woke the captain to set things right, and she has stopped answering. It had the power to thaw one more pod. It chose yours.', 'The Long Hope is drifting off course with two thousand sleepers aboard. In the walls, something is tearing at the cables.'] },
 ];
@@ -424,14 +424,15 @@ const S4Puzzle = ({ k, line, said, back, open }) => { const g = GS_GAMES[k];
 };
 const S4Puzzles = ({ open }) => (
     <section className="gs-wrap s4-sec" aria-labelledby="s4-day-h">
-      <div className="s4-sec-h"><h2 id="s4-day-h" className="s4-h">New puzzles for the days between</h2><p className="s4-body">You say your guess and the game answers. Talk it over with your AI if you like, but it can’t see the answer. Everyone gets the same puzzles, so you can compare.</p></div>
+      <div className="s4-sec-h"><h2 id="s4-day-h" className="s4-h">New puzzles for the days between</h2><p className="s4-body">Talk a puzzle over with your AI if you like, but it can’t see the answer. Your friends get the same ones on the same day.</p></div>
       <ul className="s4-six">{DAILIES.map(([k, line, said, back]) => <S4Puzzle key={k} k={k} line={line} said={said} back={back} open={open} />)}</ul>
-      <p><DS.TextLink onClick={() => { kept.scene = 'accuse'; open('front'); }}>Try a sample Accuse</DS.TextLink></p>
+      <p><DS.TextLink onClick={() => { kept.scene = 'accuse'; open('front'); }}>Try a sample case</DS.TextLink></p>
     </section>
 );
 // SAMPLE: a made-up record, drawn with the parts a player's own game page uses.
 const STREAK = { play: 8, unit: 'day', recent: [['2026-09-29', 'won'], ['2026-09-30', 'won'], ['2026-10-01', 'won'], ['2026-10-02', 'won'], ['2026-10-03', 'won'], ['2026-10-04', 'won'], ['2026-10-05', 'won'], ['2026-10-06', 'won']].map(([day, mark], i) => ({ day, mark, now: i === 7 })) };
-const ACH = [{ name: 'Untouched', line: 'Win a run without losing a hit point.' }, { name: 'Hot Streak', line: 'Land three hits or successes in a row.', earnedAt: '2026-10-05' }, { name: 'Know Thy Enemy', line: 'Bring down a foe by what it fears.', earnedAt: '2026-10-05' }, { name: 'Regular', line: 'Complete four weeks in a row.', progress: 3, target: 4 }];
+// Names and lines as the deployed game has them (the monorepo's play-records.ts).
+const ACH = [{ name: 'Out Alive', line: 'Win for the first time.', earnedAt: '2026-10-05' }, { name: 'Know Thy Enemy', line: 'Win a run after striking the final foe’s weakness.', earnedAt: '2026-10-05' }];
 const S4Price = ({ open }) => {
   const gs = useGs(); const plans = gsPlans(gs.review.cur);
   return (
@@ -456,10 +457,10 @@ const More = ({ open }) => {
   React.useEffect(() => { const id = kept.jump; kept.jump = null; if (!id) return undefined; const t = setTimeout(() => { const h = document.getElementById(id); if (h) h.scrollIntoView({ block: 'start' }); }, 60); return () => clearTimeout(t); }, []);
   return (
     <main className="s4-more">
-      <header className="gs-wrap s4-more-h"><h1 className="s4-h1">A new adventure every week. New puzzles every day.</h1><p className="s4-body">You play them by saying what you do, in ChatGPT, Claude, Muse or any other AI app. Your streaks, achievements and saved games build up as you go.</p>
+      <header className="gs-wrap s4-more-h"><h1 className="s4-h1">A new adventure every week. New puzzles every day.</h1><p className="s4-body">You play them by talking, in ChatGPT, Claude, Muse or any other AI app. Your streaks, achievements and saved games build up as you go.</p>
         <div className="s4-acts"><DS.Button onClick={() => open('setup-delve')}>Play free</DS.Button><DS.Button variant="secondary" onClick={() => { kept.scene = 'delve'; open('front'); }}>Try a sample first</DS.Button></div></header>
       <section aria-labelledby="s4-week-h">
-        <div className="gs-wrap s4-sec-h s4-week-h"><h2 id="s4-week-h" className="s4-h">Delve: a different world every week</h2><p className="s4-body">Everyone gets the same world. The hero you pick, what you say and how it ends are yours.</p></div>
+        <div className="gs-wrap s4-sec-h s4-week-h"><h2 id="s4-week-h" className="s4-h">Delve: a different world every week</h2><p className="s4-body">Your friends get the same world. The hero you pick, what you say and how it ends are yours.</p></div>
         <S4World w={S4_WORLDS[0]}><DS.Button onClick={() => open('setup-delve')}>Make your first move</DS.Button></S4World>
         <S4World w={S4_WORLDS[1]}><DS.TextLink onClick={() => gs.go(GS_GAMES.delve.route)}>More about Delve</DS.TextLink></S4World>
       </section>
@@ -467,7 +468,7 @@ const More = ({ open }) => {
       <section className="s4-soon" aria-labelledby="s4-soon-h"><div className="gs-wrap s4-soon-in"><div className="s4-soon-art"><GsArt art="escape" shape="landscape" /></div><div className="s4-soon-t"><p className="gs-label">Coming soon</p><h2 id="s4-soon-h" className="s4-title">Escape</h2><p className="s4-body">{gsKeepLast(GS_GAMES.escape.blurb)}</p></div></div></section>
       <S4Price open={open} />
       <section className="gs-wrap s4-sec" aria-labelledby="s4-start-h">
-        <div className="s4-sec-h"><h2 id="s4-start-h" className="s4-h">Set up once, then just ask for a game</h2><p className="s4-body">You need a free After Pixels account and an AI app. You connect the two once, and every game is there from then on.</p></div>
+        <div className="s4-sec-h"><h2 id="s4-start-h" className="s4-h">Connect your app, then ask for a game</h2><p className="s4-body">Make a free After Pixels account, then connect it to your AI app. You connect the two once, whichever game you play.</p></div>
         <S4Film app="claude" game="Delve" />
         <div className="s4-pick"><h3 className="mcp-t-card">Which app do you use?</h3><AppTiles onPick={(id) => { kept.app = id; open('setup-delve'); }} /></div>
       </section>
@@ -479,7 +480,7 @@ const More = ({ open }) => {
 // THE VIDEO'S PLACE. When a connection video exists (one for Claude, one for the other apps) it takes this 16:10 frame, in place of the
 // three drawn pictures. They play through once and stop on the last; each can be opened from its button. The screens are drawn plain and
 // carry no app's own look or logo.
-const FILM = [['Sign in', 'Use your After Pixels account, or make one there.'], ['Ask for a game', 'Every chat can play now.']];
+const FILM = [['Sign in', 'Use your After Pixels account.'], ['Ask for a game', 'You can ask in any chat.']];
 const S4Film = ({ app, game }) => {
   const [ref, seen] = useS4Seen(0.5); const [i, setI] = React.useState(0); const [auto, setAuto] = React.useState(() => !s4Still()); const shots = [['Add it', S4_APPS[app].shot], ...FILM];
   React.useEffect(() => { if (!seen || !auto) return undefined; if (i === shots.length - 1) { setAuto(false); return undefined; } const t = setTimeout(() => setI(i + 1), 2600); return () => clearTimeout(t); }, [seen, auto, i]);
@@ -490,7 +491,7 @@ const S4Film = ({ app, game }) => {
         {i === 0 && how === 'message' && <div className="s4-scr"><span className="s4-scr-bar"><GsAiLogo ai={app} size={16} />{name}</span><div className="s4-scr-chat"><span className="s4-said">{S4_APPS[app].copy}</span><p>Sign in to After Pixels to finish.</p></div></div>}
         {i === 0 && how === 'paste' && <div className="s4-scr"><span className="s4-scr-bar"><GsAiLogo ai={app} size={16} />{name}</span><div className="s4-scr-sign"><b>Add your own</b><span className="s4-scr-in">{GS.link}</span><em className="s4-scr-btn is-tap">Connect</em></div></div>}
         {i === 0 && how === 'listed' && <div className="s4-scr"><span className="s4-scr-bar"><GsAiLogo ai={app} size={16} />{name}</span><div className="s4-scr-row"><GsMark size={32} /><span><b>After Pixels</b><i /></span><em className="s4-scr-btn is-tap">Add</em></div><div className="s4-scr-row is-ghost"><u /><span><i /><i /></span></div></div>}
-        {i === 1 && <div className="s4-scr"><span className="s4-scr-bar">After Pixels</span><div className="s4-scr-sign"><b>Sign in</b><span className="s4-scr-in">you@example.com</span><em className="s4-scr-btn is-tap">Continue</em><small>New here? Make a free account</small></div></div>}
+        {i === 1 && <div className="s4-scr"><span className="s4-scr-bar">After Pixels</span><div className="s4-scr-sign"><b>Sign in</b><span className="s4-scr-in">you@example.com</span><em className="s4-scr-btn is-tap">Continue</em></div></div>}
         {i === 2 && <div className="s4-scr"><span className="s4-scr-bar"><GsAiLogo ai={app} size={16} />{name}</span><div className="s4-scr-chat"><span className="s4-said">Play {game} on After Pixels</span><p>{game === 'Delve' ? 'Pick your hero: the fighter, the rogue or the wizard.' : 'Today’s ' + game + ' is ready. Make your first move.'}</p></div></div>}
       </div>
       <figcaption className="s4-film-c">{shots.map(([t, l], k) => <button key={t} type="button" aria-pressed={k === i} onClick={() => { setAuto(false); setI(k); }}><span className="gs-num">{k + 1}</span><span><b>{t}</b><span>{l}</span></span></button>)}</figcaption>
@@ -500,17 +501,19 @@ const S4Film = ({ app, game }) => {
 
 // ---- Setup, with the game carried through it. A Pass game gets one more step, so nobody connects and then finds it locked. ----
 const GOAL = {
-  delve: { h: 'Play Griffin’s Roost free', p: 'The crown’s griffin is chained in a ruined sea keep, and a galley is coming for it on the high tide. It’s your first Delve.', after: 'Pick your hero, then say what you do.', pic: { ...S4_WORLDS[0].pic, wide: [190, 185, 1000, 640] } },
+  delve: { h: 'Play Griffin’s Roost free', p: 'The crown’s griffin is chained in a ruined sea keep, and a galley is coming for it and sails on the high tide. It’s your first Delve.', after: 'Pick your hero, then say what you do.', pic: { ...S4_WORLDS[0].pic, wide: [190, 185, 1000, 640] } },
   mystery: { h: 'Play today’s Accuse free', p: 'Four suspects, four weapons, four places, and a new case every day. You get one accusation.', after: 'Read the clues, then name your killer.', pic: { src: 'assets/site/accuse-circus.jpg', phone: [560, 60, 1160, 640], alt: 'A clown, an acrobat, a strongman and a fortune teller, all staring' } },
 };
 const goalOf = (gid) => { const g = GS_GAMES[gid]; return GOAL[gid] || { h: 'Play today’s ' + g.name + (g.free ? ' free' : ''), p: g.blurb, after: 'Then make your first guess.' }; };
 const S4Setup = ({ gid, open }) => {
   const gs = useGs(); const game = GS_GAMES[gid]; const g = goalOf(gid); const [app, setApp] = useKept('app'); const a = S4_APPS[app]; const plans = gsPlans(gs.review.cur); const pass = game.access === 'pass';
+  // The account comes before the app: someone who signs in from an app with no account is sent back here, and no game starts (MCPG-021 AF-07).
   const steps = [
+    !pass && ['Make your free account', <><p>You need one to play. If you already have one, go to the next step.</p><DS.Button onClick={() => gs.go('signup')}>Sign up</DS.Button></>],
     pass && ['Get the Pass', <><p>{game.name} comes with it, for {plans.yearly.price} or {plans.monthly.price}. You make your account on the way. <button type="button" className="gs-inlink" onClick={() => open('setup-mystery')}>Play Accuse free instead</button></p><DS.Button onClick={() => gs.go('subscribe')}>Choose a plan</DS.Button></>],
-    ['Add After Pixels to ' + a.name, a.copy ? <><p>{a.find}</p><p className="s4-phrase"><DS.SpeechBubble copy wrap onCopy={(t) => lbCopy([t])}>{a.copy}</DS.SpeechBubble></p><p>Tap it to copy. You do this once, for every game.</p></>
-      : <><p>{a.find} You do this once, for every game.</p><DS.Button variant={pass ? 'secondary' : 'main'} onClick={() => gs.go(a.listing)}>Open it in {a.name}</DS.Button></>],
-    ['Sign in when it asks', pass ? <p>Use the account that has your Pass.</p> : <p>Playing needs a free After Pixels account. Make one there, or <button type="button" className="gs-inlink" onClick={() => gs.go('signup')}>sign up here first</button>.</p>],
+    ['Add After Pixels to ' + a.name, a.copy ? <><p>{a.find}</p><p className="s4-phrase"><DS.SpeechBubble copy wrap onCopy={(t) => lbCopy([t])}>{a.copy}</DS.SpeechBubble></p><p>Tap it to copy. You do this once, whichever game you play.</p></>
+      : <><p>{a.find} You do this once, whichever game you play.</p><DS.Button variant="secondary" onClick={() => gs.go(a.listing)}>Open it in {a.name}</DS.Button></>],
+    ['Sign in when it asks', <p>Use {pass ? 'the account that has your Pass' : 'your After Pixels account'}.</p>],
     ['In any chat, say', <><p className="s4-phrase"><DS.SpeechBubble copy wrap onCopy={(t) => lbCopy([t])}>{gsPromptText({ kind: 'game', gid })}</DS.SpeechBubble></p><p>Tap it to copy. {g.after}</p></>],
   ].filter(Boolean);
   return (

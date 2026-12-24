@@ -148,6 +148,8 @@ button.s4-door { cursor: pointer; }
 .s4-half > .s4-chat { background: var(--cover-bg-wine); color: var(--cover-cream); padding: 22px 18px; font-size: 18px; }
 .s4-homekept, .s4-homekept-t, .s4-homekept-c { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; justify-items: stretch; }
 .s4-homekept { gap: 24px; }
+.s4-named { display: grid; gap: 8px; min-width: 0; }
+.s4-cap { font: 700 17px/1.25 var(--font-heading); }
 .s4 + .gs-ft { padding-top: 28px; }
 .s4-homekept-t { justify-items: start; }
 .s4-startband { background: var(--cover-amber); color: var(--s4-ink); }

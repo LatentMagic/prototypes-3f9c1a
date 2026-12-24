@@ -201,7 +201,7 @@ const S2World = ({ id }) => {
       <div className="s2-world-t">
         <h3 className="s2-h3">{e.name}</h3>
         <p>{e.call}</p>
-        <p className="s2-access">{e.free ? 'Free with an account' : 'Comes with the Pass'}</p>
+        <p className="s2-access">{e.free ? 'Free with an account' : 'Comes with the Pass, our subscription'}</p>
         <DS.Button variant="secondary" onClick={() => open(id)}>Step inside</DS.Button>
       </div>
     </article>
@@ -262,14 +262,14 @@ const LiveChat = ({ turns, label }) => {
 const Run = () => (
   <section className="s2-run" aria-labelledby="s2-run-h">
     <div className="gs-wrap s2-run-in">
-      <h2 className="s2-h2" id="s2-run-h">You say it. The story answers.</h2>
+      <h2 className="s2-h2" id="s2-run-h">Nothing happens until you say so</h2>
       <div className="s2-run-chat"><LiveChat turns={S2_RUN} label="The first minutes of Griffin’s Roost, played in a chat" /></div>
       <div className="s2-run-copy">
         <ol className="s2-beats">
           <li><b>Hear the opening</b><span>Your AI tells it, and you pick who to be.</span></li>
           <li><b>Say what you do</b><span>Any way you like. There’s no list of commands to learn.</span></li>
           <li><b>Live with the dice</b><span>The game rolls them. Your AI doesn’t know what’s coming either.</span></li>
-          <li><b>Reach the end</b><span>You win, you fall, or the danger gets there first. Until then, it can still be won.</span></li>
+          <li><b>Reach the end</b><span>You win, you fall, or the danger gets there first. Until then, you can still win.</span></li>
         </ol>
         <p className="s2-aside">Everyone gets the same world. Ask a friend who they went in as, and whether they made it out.</p>
       </div>
@@ -294,8 +294,8 @@ const PuzzleBand = () => {
   return (
     <section className="s2-pz" aria-labelledby="s2-pz-h">
       <div className="gs-wrap s2-pz-in">
-        <div className="s2-pz-copy"><h2 className="s2-h2" id="s2-pz-h">The puzzles answer you too</h2>
-          <p className="s2-lead">After Pixels has new ones every day, for the time between runs. Say your guess, and work out the rest from what comes back.</p>
+        <div className="s2-pz-copy"><h2 className="s2-h2" id="s2-pz-h">Puzzles for the days between runs</h2>
+          <p className="s2-lead">After Pixels has new ones every day. Say a guess or name a killer, and the game tells you if you’re right.</p>
           <div className="s2-acts"><DS.Button variant="secondary" onClick={() => open('puzzles')}>See the daily puzzles</DS.Button></div>
           <div className="s2-pz-chat"><DS.ChatPicture start="top" height="auto" composer={false} mark={GS_CHAT_MARK} toolBy={GS_CHAT_BY} turns={GS_CHATS.word[1].turns.slice(0, 2)} label="A guess in Guess, and the game’s answer" /></div></div>
         <Mosaic />
@@ -323,10 +323,10 @@ const S2Record = () => {
     <section className="s2-rec" aria-labelledby="s2-rec-h">
       <div className="gs-wrap s2-stack">
         <div className="s2-head"><h2 className="s2-h2" id="s2-rec-h">Leave halfway, and it waits for you</h2>
-          <p className="s2-lead">After Pixels keeps your sessions, streaks and achievements. They’re free, and they stay yours.</p></div>
+          <p className="s2-lead">After Pixels keeps your sessions, streaks and achievements, and it costs nothing.</p></div>
         <p className="gs-label s2-sample">A SAMPLE PLAYER’S RECORD</p>
         <div className={'s2-rec-grid is-' + phase} ref={ref}>
-          <div><div className="s2-rec-streak"><DS.StreakCard headingId="s2-streak" streak={{ play: streakAt(n), unit: 'day', recent: S2_MARKS.map((m, i) => ({ day: DAY(i), mark: i < n ? m : 'not-played', now: i === S2_MARKS.length - 1 })) }} /></div>
+          <div><div className="s2-rec-streak"><h3 className="mcp-t-card">Streak in Guess</h3><DS.StreakCard headingId="s2-streak" streak={{ play: streakAt(n), unit: 'day', recent: S2_MARKS.map((m, i) => ({ day: DAY(i), mark: i < n ? m : 'not-played', now: i === S2_MARKS.length - 1 })) }} /></div>
           <DS.Card className="s2-rec-card s2-rec-list"><h3 className="mcp-t-card">Sessions</h3>
             <ul className="s2-kept">{KEPT.map((k) => (
               <li key={k.gid + k.title} className={n >= k.day ? '' : 'is-off'}><span className="s2-kept-art"><GsArt art={GS_GAMES[k.gid].art} shape="square" /></span>
@@ -431,7 +431,7 @@ const S2Next = ({ to, tone, label, name, line }) => {
     </button>
   );
 };
-const ToDelve = () => <S2Next to="front" tone="griffins-roost" label="GOT LONGER?" name="Delve" line="A whole adventure, and a new world every week." />;
+const ToDelve = () => <S2Next to="front" tone="griffins-roost" label="FOR A LONGER GAME" name="Delve" line="A whole adventure, and a new world every week." />;
 
 // ---- An edition: inside the doorway ----
 const Edition = ({ id }) => {
@@ -444,7 +444,7 @@ const Edition = ({ id }) => {
         <div className="s2-poster-pic"><img src={IMG + e.hero.src} alt={e.hero.alt} /></div>
         <div className="gs-wrap s2-poster-t">
           <h1 className="s2-title">{e.name}</h1>
-          <div className="s2-poster-acts">{act}<span>{e.free ? 'Free with an account' : 'Comes with the Pass'}</span><button type="button" className="gs-inlink" onClick={() => open('front')}>Back to Delve</button></div>
+          <div className="s2-poster-acts">{act}<span>{e.free ? 'Free with an account' : 'Comes with the Pass, our subscription'}</span><button type="button" className="gs-inlink" onClick={() => open('front')}>Back to Delve</button></div>
           <div className="s2-tell">{first.text.map((t) => <p key={t}>{t}</p>)}</div>
         </div>
       </section>
@@ -483,7 +483,7 @@ const S2Puzzles = () => {
     <Doors at="puzzles" />
     <section className="s2-day">
       <div className="gs-wrap s2-day-in"><div><h1 className="s2-h1">New puzzles every day</h1>
-        <p className="s2-lead">Say your guess in {S2_APPS}, and work out the rest from what comes back. Everyone gets the same ones, so you can compare how you did.</p></div>
+        <p className="s2-lead">Say a guess or name a killer in {S2_APPS}, and the game tells you if you’re right. Everyone gets the same ones, so you can compare how you did.</p></div>
         <div className="s2-day-art" aria-hidden="true" ref={ref}>{S2_PUZZLES.map((k, n) => <span key={k} className={phase === 'play' && (n === i - 1 || n === i - 2) ? 'is-awake' : ''}><GsArt art={GS_GAMES[k].art} shape="square" /></span>)}</div></div>
     </section>
     <section className="s2-guess"><div className="gs-wrap s2-duo">
@@ -499,7 +499,7 @@ const S2Puzzles = () => {
       <figure className="s2-duo-pic"><S2Crop src="accuse-circus.jpg" x={0.02} w={0.98} ar={1.75} alt="A ringmaster lies dead under the big top while a clown, an acrobat, a strongman and a fortune teller look on" /><figcaption className="s2-note">A sample case: the ringmaster is dead, and four of the circus were there.</figcaption></figure>
     </div></section>
     <section className="s2-more" aria-labelledby="s2-more-h"><div className="gs-wrap s2-stack">
-      <div className="s2-head"><h2 className="s2-h2" id="s2-more-h">The Pass adds these, every day</h2><p className="s2-lead">It also lets you go back and play any day you missed.</p></div>
+      <div className="s2-head"><h2 className="s2-h2" id="s2-more-h">The Pass adds these, every day</h2><p className="s2-lead">The Pass is our subscription. It also lets you go back and play any day you missed.</p></div>
       <ul className="s2-four">{S2_PUZZLES.filter((k) => !isFree(k)).map((k) => <li key={k}><button type="button" className="mcp-art-host" onClick={() => open('game-' + k)}><GsArt art={GS_GAMES[k].art} shape="square" /><b>{GS_GAMES[k].name}</b><span>{S2_SAY[k]}</span></button></li>)}</ul>
       <div className="s2-acts"><DS.Button variant="secondary" onClick={() => open('pass')}>See the Pass</DS.Button></div>
     </div></section>
@@ -527,7 +527,7 @@ const Game = ({ id }) => {
 const S2_ASKS = [
   ['Can I stop?', 'Yes, any time. You keep the Pass to the end of the time you paid for.'],
   ['What if it isn’t for me?', 'Ask within 30 days of paying and you get a full refund.'],
-  ['Does it work in every app?', 'Yes. It’s on your account, so it goes with you to any app you connect.'],
+  ['Can I use it in more than one app?', 'Yes. It’s on your account, so it goes with you to any app you connect.'],
   ['Where do I pay?', 'Only on this site. Your AI will never ask you to pay.'],
 ];
 const Two = ({ free, pass }) => <dl className="s2-two"><div><dt>Free</dt><dd>{free}</dd></div><div><dt>With the Pass</dt><dd>{pass}</dd></div></dl>;
@@ -547,7 +547,7 @@ const PassPage = () => {
       <div className="s2-open is-griffins-roost"><h3 className="s2-h3">Delve, every week</h3><Two free="The first run, Griffin’s Roost." pass="Every other run: Cold Sleep now, and each new world the week it opens." /></div>
       <div className="s2-open is-pz"><h3 className="s2-h3">Puzzles, every day</h3><Two free="Today’s Guess and Accuse." pass="Where, Chain, Salvage and Common too, and any past day of any of them." /></div>
       <div className="s2-open is-new"><h3 className="s2-h3">New games</h3><Two free="Some have a free part." pass="All of every new game, at no extra cost." /></div>
-      <div className="s2-open is-rec"><h3 className="s2-h3">Your record</h3><p>Your streaks, achievements and sessions are free either way. If you ever stop the Pass, you keep them all.</p></div>
+      <div className="s2-open is-rec"><h3 className="s2-h3">Your record</h3><p>Your sessions, achievements and streaks cost nothing. If you ever stop the Pass, you keep your sessions and the achievements you’ve earned. Streaks in Pass games pause until you come back.</p></div>
     </div></section>
     <section className="s2-asks" aria-labelledby="s2-asks-h"><div className="gs-wrap s2-stack"><h2 className="s2-h2" id="s2-asks-h">Before you choose</h2>
       <dl>{S2_ASKS.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>

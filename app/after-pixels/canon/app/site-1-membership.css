@@ -95,7 +95,7 @@
 .s1-tile { display: grid; grid-template-rows: auto 1fr; } .s1-tile-t { display: grid; gap: 6px; padding: 12px; align-content: start; } .s1-tile p { font-size: 14px; line-height: 1.4; }
 
 .s1-talk.s1-talk { display: flex; flex-direction: column; gap: 12px; padding: 16px; } .s1-talk-h { display: flex; gap: 14px; align-items: center; } .s1-talk-h > div { display: grid; gap: 2px; } .s1-talk .s1-talk-l { font-size: 16px; line-height: 1.45; text-wrap: pretty; }
-.s1-talk-x { margin-top: auto; display: grid; gap: 8px; padding-top: 4px; } .s1-talk-x > * { transition: opacity 260ms ease, transform 260ms ease; } .s1-talk-x .s1-back { font-size: 16px; line-height: 1.45; }
+.s1-talk-x { margin-top: auto; display: grid; gap: 8px; padding-top: 4px; } .s1-talk-x > * { transition: opacity 260ms ease, transform 260ms ease; } .s1-talk-x .s1-back, .s1-talk-x .s1-ask { font-size: 16px; line-height: 1.45; text-wrap: balance; }
 .s1-talk-x.at-0 > *, .s1-talk-x.at-1 > .s1-back { opacity: 0; transform: translateY(6px); }
 
 /* the record */

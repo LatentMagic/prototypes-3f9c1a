@@ -1,7 +1,8 @@
 // ============================================================================
 // PLAYGROUND (public-site), design 3: the week is the site. One page in the order a week is lived: the week's Delve (Griffin's Roost), a word on
 // Tuesday, a case on Thursday, more puzzles on Saturday, then the week after in another world (Cold Sleep). The first screen is a game answering
-// what someone said, and every game after it answers too. A new Delve is called weekly, never "every Monday": the schedule can skip a week. What the visitor does on the way is
+// what someone said, and every game after it answers too. A day's label says its puzzle is that day's ("Thursday's case, with another tomorrow"),
+// because every puzzle is new daily and a bare weekday reads as a timetable. A new Delve is called weekly, never "every Monday": the schedule can skip a week. What the visitor does on the way is
 // kept in a strip at the foot of the window, and the strip becomes the record at the end of the week.
 // Real editions are told by their opening and first room only. The invented sample run (Raven Hill) is on Delve's own page, never beside them here.
 // Where the account is learned: every Play button goes to sign up (whose next step is connecting), and carries one line saying so (Way), which
@@ -92,14 +93,16 @@ const useStickAtFoot = () => {
   }, []);
   return ref;
 };
+// The griffin alone, cut from the edition's own picture: the rest of it shows the last fight, which this page never tells.
+const S3Griffin = ({ lazy }) => <span className="s3-griffin"><img loading={lazy ? 'lazy' : undefined} src={ART + 'griffins-roost-mage.jpg'} alt="A griffin straining against its chains, wings raised in front of a low yellow sun" /></span>;
 const S3Hero = () => {
   const gs = useGs(); const ref = useStickAtFoot();
   return (
     <section ref={ref} className="s3-hero" aria-labelledby="s3-h1">
       <div className="gs-wrap s3-hero-copy">
-        <h1 id="s3-h1" className="s3-h1"><span>Say what you do.</span> <span>The game answers.</span></h1>
+        <h1 id="s3-h1" className="s3-h1"><span>Something new to play</span> <span>every day of the week.</span></h1>
         <S3Said className="s3-hero-said" label="A moment from Griffin’s Roost" lines={[['game', 'Something long and iron glints in the weed.'], ['you', 'I check nobody’s watching, then see what it is.'], ['game', 'It’s a boat-hook, half buried. You work it loose.']]} />
-        <p className="s3-lead">A new world to step into every week, and new puzzles every day. Play in ChatGPT, Claude, Muse or any other AI app.</p>
+        <p className="s3-lead">Step into another world each week, and solve new puzzles each day. You play in your own words, in ChatGPT, Claude, Muse or any other AI app.</p>
         <div className="s3-acts"><DS.Button onClick={gs.startFree}>Play the first adventure free</DS.Button></div>
       </div>
       <img className="s3-hero-pic" src={ART + 'griffins-roost-sea-stair.jpg'} alt="A knight in an orange cape climbs a sea stair towards a ruined keep, with waves breaking below and a griffin on the highest tower" />
@@ -127,14 +130,14 @@ const Roost = ({ open }) => {
       <div className="s3-tide" aria-hidden="true"><i style={{ backgroundImage: 'linear-gradient(transparent 55%, #221e39 98%), url(' + ART + 'griffins-roost.jpg)' }} /></div>
       <div className="gs-wrap s3-roost-in">
         <div className="s3-text">
-          <p className="s3-day">This week’s adventure</p>
+          <p className="s3-day">Your first adventure</p>
           <h2 id="s3-roost-h" className="s3-h2">The crown’s griffin is in chains, and the tide is rising.</h2>
           <p>The herald asked for you by name. He slides a purse across the table.</p>
           <p className="s3-quote">“Half now. Half when it’s free.”</p>
           <p>Bandits hold the griffin in a ruined sea keep. A galley is coming to take it away, and it sails on the high tide.</p>
         </div>
-        <figure className="s3-fig"><img loading="lazy" src={ART + 'griffins-roost-mage.jpg'} alt="A chained griffin rears on the roof of a keep while a hooded wizard raises a staff" />
-          <figcaption>Cyrus, the hired wizard, always sides with whoever is winning.</figcaption></figure>
+        <figure className="s3-fig"><S3Griffin lazy />
+          <figcaption>The bandits have a hired wizard, Cyrus. He always sides with whoever is winning.</figcaption></figure>
       </div>
       <div className="gs-wrap s3-first">
         <div className="s3-text">
@@ -144,7 +147,7 @@ const Roost = ({ open }) => {
         </div>
         <div className="s3-text">
           <p>This is Delve, our adventure game. Try anything you can put into words, and the dice decide how it goes. You win or lose in about half an hour, and if you stop, your place is kept.</p>
-          <p>Everyone gets the same world that week. Who you went as, and whether you made it out, is yours to compare.</p>
+          <p>A friend who plays is in the same world as you. Ask who they went as, and whether they made it out.</p>
           <div className="s3-acts"><DS.Button onClick={gs.startFree}>Play Griffin’s Roost free</DS.Button><DS.TextLink onClick={() => open('delve')}>More about Delve</DS.TextLink></div>
           <Way />
         </div>
@@ -190,7 +193,7 @@ const Tuesday = ({ open }) => {
     <section ref={ref} className={'s3-tue' + (seen ? ' is-seen' : '')} id="s3-tuesday" aria-labelledby="s3-tue-h">
       <div className="gs-wrap s3-tue-in">
         <div className="s3-text s3-tue-head">
-          <p className="s3-day">Tuesday</p>
+          <p className="s3-day">Tuesday’s word, with another tomorrow</p>
           <h2 id="s3-tue-h" className="s3-h2">Two guesses in, and it’s your turn.</h2>
           <p>Green is in the right place. Amber is in the word, somewhere else. Say your guess.</p>
         </div>
@@ -226,7 +229,7 @@ const Thursday = ({ open }) => {
       </div>
       <div className="s3-thu-case">
         <div className="s3-text">
-          <p className="s3-day">Thursday</p>
+          <p className="s3-day">Thursday’s case, with another tomorrow</p>
           <h2 id="s3-thu-h" className="s3-h2">The ringmaster is dead. One of these four did it.</h2>
           <ol className="s3-clues">{CLUES.map((c) => <li key={c}>{c}</li>)}</ol>
           <p>Choose a name to accuse them. Accuse has a new case every day, free with an account. In the real game you get one accusation, so talk it through first.</p>
@@ -242,7 +245,7 @@ const Saturday = ({ open }) => {
   return (
     <section className="s3-sat" id="s3-saturday" aria-labelledby="s3-sat-h">
       <div className="gs-wrap s3-sat-head s3-light"><p className="s3-day">Saturday</p>
-        <h2 id="s3-sat-h" className="s3-h2">Four more puzzles, new every day.</h2>
+        <h2 id="s3-sat-h" className="s3-h2">More puzzles, new every day.</h2>
         <p className="s3-lead">These come with the Pass, our subscription, and so does any day you missed.</p></div>
       <ul className="s3-four" ref={ref}>{PASS_PUZZLES.map((k) => (
         <li key={k}><button type="button" className={'mcp-art-host gs-host' + (seen ? ' is-on' : '')} onClick={() => open(k)}><GsArt art={GS_GAMES[k].art} shape="landscape" /><b>{GS_GAMES[k].name}</b><span>{GS_GAMES[k].blurb}</span></button></li>))}</ul>
@@ -266,7 +269,7 @@ const NextMonday = ({ toPass }) => {
           <p className="s3-day">The week after</p>
           <h2 id="s3-sleep-h" className="s3-h2">You wake up on a ship, years too early.</h2>
           <p>Your pod opens in a breath of frost. The captain has stopped answering. The power is failing, two thousand people are still asleep, and something in the walls is tearing at the cables.</p>
-          <p className="s3-quote">Last week it was the tide. This week it’s your air.</p>
+          <p className="s3-quote">Every room you cross uses up your oxygen.</p>
         </div>
         <div className="s3-crew">
           <h3 className="s3-h3">Whose pod is it?</h3>
@@ -302,7 +305,7 @@ const Strip = ({ shown }) => {
   const gs = useGs(); const [w] = useWeek(); const got = S3_MARKS.filter((m) => w[m.k]);
   return (
     <div className={'s3-strip' + (shown ? ' is-in' : '')} inert={shown ? undefined : ''}><div className="gs-wrap s3-strip-in mcp-menu-wrap">
-      {got.length ? <button type="button" className="s3-kept" onClick={() => toPart('s3-kept')} aria-label={'Your week so far: ' + got.map((m) => m.name).join(', ') + '. See what is kept'}>
+      {got.length ? <button type="button" className="s3-kept" onClick={() => toPart('s3-kept')} aria-label={'Your week so far: ' + got.map((m) => m.name).join(', ') + '. See what an account keeps'}>
         <span className="s3-marks">{got.map((m) => <Mark key={m.k} m={m} on who={w[m.k]} />)}</span><span className="s3-kept-t">Your week</span></button>
         : <span className="s3-kept">Your first adventure is free</span>}
       <DS.Button onClick={gs.startFree}>Start free</DS.Button>
@@ -322,14 +325,14 @@ const Kept = () => {
   return (
     <section className="s3-keptpart" id="s3-kept" aria-labelledby="s3-kept-h">
       <div className="gs-wrap s3-kept-in">
-        <div className="s3-text"><h2 id="s3-kept-h" className="s3-h2">{rows.some(Boolean) ? 'That was your week, and it’s kept.' : 'Everything you play is kept.'}</h2>
-          <p>Each game is saved as a page you can open again, and what you win earns achievements. It all comes with a free account.</p>
+        <div className="s3-text"><h2 id="s3-kept-h" className="s3-h2">{rows.some(Boolean) ? 'This is what your account would keep.' : 'Everything you play is kept.'}</h2>
+          <p>With a free account, each game is saved as a page you can open again, and what you win earns achievements.{rows.some(Boolean) && ' These were samples, so they go when you close this page.'}</p>
           <ul className="s3-yours">{S3_MARKS.map((m, i) => <li key={m.k}><Mark m={m} on later={!rows[i]} who={w[m.k]} />
             <span><b>{m.name}</b>{rows[i] ? <span>{rows[i]}</span> : <DS.TextLink onClick={() => toPart(m.to)} aria-label={'Go back and play ' + m.name}>Play it above</DS.TextLink>}</span>
-            <span className={'s3-feat' + (won[m.k] ? ' is-got' : '')}><AchievementBadge index={i} earned={!!won[m.k]} size={36} /><span><b>{FEATS[m.k][0]}</b><small>{won[m.k] ? 'Earned' : FEATS[m.k][1]}</small></span></span></li>)}</ul></div>
+            <span className={'s3-feat' + (won[m.k] ? ' is-got' : '')}><AchievementBadge index={i} earned={!!won[m.k]} size={36} /><span><b>{FEATS[m.k][0]}</b><small>{won[m.k] ? 'You’d earn this' : FEATS[m.k][1]}</small></span></span></li>)}</ul></div>
         <div className="s3-later">
-          {played && <div><h3 className="s3-h3">Your Guess, as it’s saved</h3><DS.GuessSession s={{ lines, answer: WORD, live: !w.word, loss: w.word === 'Not found' }} /></div>}
-          <div><h3 className="s3-h3">Come back tomorrow and a streak begins</h3><DS.StreakCard headingId="s3-st" streak={{ play: 8, unit: 'day', recent: S3_RUN }} /><p className="s3-fine">A sample streak in Guess. Delve counts in weeks.</p></div>
+          {played && <div><h3 className="s3-h3">Your Guess, as a saved session looks</h3><DS.GuessSession s={{ lines, answer: WORD, live: !w.word, loss: w.word === 'Not found' }} /></div>}
+          <div><h3 className="s3-h3">Play today and your streak begins</h3><DS.StreakCard headingId="s3-st" streak={{ play: 8, unit: 'day', recent: S3_RUN }} /><p className="s3-fine">A sample streak in Guess. Delve counts in weeks.</p></div>
         </div>
       </div>
     </section>
@@ -344,7 +347,7 @@ const Offer = () => {
   const gs = useGs(); const plans = gsPlans(gs.review.cur);
   return (
     <section className="s3-offer" id="s3-pass" aria-labelledby="s3-offer-h">
-      <div className="s3-free s3-light"><div><h2 id="s3-offer-h" className="s3-h2">Your first adventure is free.</h2><p>So are two puzzles every day, with an account.</p><When rows={S3_FREE} />
+      <div className="s3-free s3-light"><div><h2 id="s3-offer-h" className="s3-h2">Your first adventure is free.</h2><p>So are a new word and a new case every day, with an account.</p><When rows={S3_FREE} />
         <div className="s3-acts"><DS.Button onClick={gs.startFree}>Start free</DS.Button></div></div></div>
       <div className="s3-paid s3-light"><div><h2 className="s3-h2">The Pass adds the rest.</h2><p>It’s a subscription, and it brings all of this on top of what’s free.</p><When rows={PASS} />
         <p className="s3-price">{plans.yearly.price}<span> or {plans.monthly.price}</span></p>
@@ -384,11 +387,11 @@ const S3Setup = ({ id }) => {
   const steps = [['Make a free account', 'With Google, Apple or your email.'],
     how === 'listed' ? ['Add it in ' + name, 'Open Plugins, find After Pixels and choose Add. Sign in when it asks.']
       : how === 'message' ? ['Send ' + name + ' one message', 'In a chat, send the message below. Sign in when it asks.']
-      : ['Paste the address into ' + your, (app === 'chatgpt' ? 'Add a plugin, choose Add custom MCP server' : 'Find where you add a connector, plugin or MCP server') + ' and paste the address below. Then sign in.'],
+      : ['Paste the address into ' + your, (app === 'chatgpt' ? 'Add a plugin, choose Add custom MCP server' : 'Find where you add a connector, plugin or MCP server') + ', paste the address below and name it After Pixels. Then sign in.'],
     ['Ask to play', 'Type “' + ask + '” in any chat.']];
   return (
     <section className="s3-setup" id="s3-setup" aria-labelledby="s3-setup-h"><div className="gs-wrap s3-setup-in">
-      <div className="s3-text s3-setup-head"><h2 id="s3-setup-h" className="s3-h2">Set up once, then just ask to play.</h2>
+      <div className="s3-text s3-setup-head"><h2 id="s3-setup-h" className="s3-h2">Set up on day one. After that, just ask.</h2>
         <div className="s3-ages" role="group" aria-label="Which app do you use?">{S3_APPS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === app} onClick={() => setApp(k)}><GsAiLogo ai={k} size={18} />{l}</button>)}</div>
         <p aria-live="polite">{{ claude: 'You’ll find After Pixels in Claude’s Plugins.', chatgpt: 'You add After Pixels to ChatGPT by pasting its address. If you can’t find Add custom MCP server, your plan or country may not offer it yet.', muse: 'You add After Pixels to Muse by sending it one message.', other: 'Many AI apps can add After Pixels by its address. If yours has nowhere to paste one, it can’t yet.' }[app]}</p></div>
         <div className="s3-film" ref={ref}><div className="s3-film-in" key={step + app}><S3Film step={step} app={app} name={name} how={how} ask={ask} reply={reply} /></div></div>
@@ -445,7 +448,7 @@ const Delve = ({ open, bar }) => {
         <img src={ART + 'cold-sleep.jpg'} alt="A torn starship drifts in front of a yellow sun, an astronaut tethered to its hull" />
       </section>
       <section className="s3-worlds" aria-label="Two of its worlds">
-        <article className="is-roost"><img src={ART + 'griffins-roost-mage.jpg'} alt="A chained griffin and a hooded wizard on the roof of a keep" />
+        <article className="is-roost"><S3Griffin />
           <div className="s3-text"><p className="s3-day">Free with an account</p><h2 className="s3-h2">Griffin’s Roost</h2>
             <p>Bandits have taken the crown’s griffin and chained it in a ruined sea keep. A galley sails with it on the high tide. You stand alone on the shingle below the walls, with half your pay in your pocket.</p>
             <p>Go as Halvard the fighter, Wren the rogue or Isolde the fire mage.</p></div></article>

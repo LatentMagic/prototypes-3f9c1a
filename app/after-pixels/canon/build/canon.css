@@ -4104,7 +4104,7 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .s1-tile { display: grid; grid-template-rows: auto 1fr; } .s1-tile-t { display: grid; gap: 6px; padding: 12px; align-content: start; } .s1-tile p { font-size: 14px; line-height: 1.4; }
 
 .s1-talk.s1-talk { display: flex; flex-direction: column; gap: 12px; padding: 16px; } .s1-talk-h { display: flex; gap: 14px; align-items: center; } .s1-talk-h > div { display: grid; gap: 2px; } .s1-talk .s1-talk-l { font-size: 16px; line-height: 1.45; text-wrap: pretty; }
-.s1-talk-x { margin-top: auto; display: grid; gap: 8px; padding-top: 4px; } .s1-talk-x > * { transition: opacity 260ms ease, transform 260ms ease; } .s1-talk-x .s1-back { font-size: 16px; line-height: 1.45; }
+.s1-talk-x { margin-top: auto; display: grid; gap: 8px; padding-top: 4px; } .s1-talk-x > * { transition: opacity 260ms ease, transform 260ms ease; } .s1-talk-x .s1-back, .s1-talk-x .s1-ask { font-size: 16px; line-height: 1.45; text-wrap: balance; }
 .s1-talk-x.at-0 > *, .s1-talk-x.at-1 > .s1-back { opacity: 0; transform: translateY(6px); }
 
 /* the record */
@@ -4365,6 +4365,8 @@ button.s2-world-go, .s2-next { cursor: pointer; }
 /* ---- the record ---- */
 .s2-rec { background: var(--page); padding: var(--s2-band) 0; }
 .s2 .s2-sample { margin-bottom: -14px; }
+/* the streak card has no place for its game's name, so the frame is drawn round both */
+.s2-rec-streak { background: var(--card); border: 1px solid var(--line); padding: 16px; display: grid; gap: 12px; } .s2 .s2-rec-streak > .mcp-streak { background: none; border: 0; box-shadow: none; padding: 0; }
 .s2-rec-grid { display: grid; gap: 16px; min-width: 0; } .s2-rec-grid > div { display: grid; gap: 16px; align-content: start; min-width: 0; } .s2-rec-grid > div > * { min-width: 0; }
 .s2 .s2-rec-card { display: grid; gap: 16px; align-content: start; justify-items: stretch; }
 .s2 .s2-board { container: none; --t: 48px; --g: 6px; display: block; padding: 0; border: 0; background: none; box-shadow: none; max-width: 330px; }
@@ -4510,7 +4512,7 @@ button.s2-list-row { cursor: pointer; } .s2-list-art { grid-row: span 2; } .s2-l
 :where(.s3) :where(p) { text-wrap: pretty; }
 .s3-h1 { margin: 0; font: 700 clamp(38px, 11cqi, 76px)/1 var(--font-heading); letter-spacing: -.025em; text-wrap: balance; }
 .s3-h2 { margin: 0; font: 700 clamp(30px, 8.4cqi, 52px)/1.04 var(--font-heading); letter-spacing: -.02em; text-wrap: balance; }
-.s3-h3 { margin: 0; font: 700 22px/1.2 var(--font-heading); letter-spacing: -.01em; }
+.s3-h3 { margin: 0; font: 700 22px/1.2 var(--font-heading); letter-spacing: -.01em; text-wrap: balance; }
 .s3-lead { font: 400 18px/1.45 var(--font-text); text-wrap: pretty; }
 .s3-day { font: 700 18px/1.2 var(--font-heading); color: var(--s3-day, var(--cover-amber)); }
 .s3-text { display: grid; gap: 16px; align-content: start; min-width: 0; font-size: 17px; line-height: 1.5; }
@@ -4540,7 +4542,7 @@ button.s2-list-row { cursor: pointer; } .s2-list-art { grid-row: span 2; } .s2-l
 /* the bar leaves with the page, so the rising sea never crosses it */
 .s3-sea > .s3-bar { position: absolute; inset: 0 0 auto; z-index: 5; }
 .s3-hero { padding-top: 64px; }
-.s3-hero .s3-h1 { font-size: clamp(30px, 9.6cqi, 60px); } .s3-hero .s3-h1 span { display: block; }
+.s3-hero .s3-h1 { font-size: clamp(26px, 8.5cqi, 60px); } .s3-hero .s3-h1 span { display: block; }
 /* words spoken on the page's own ground */
 .s3-said { display: grid; gap: 8px; }
 .s3-said p { max-width: 30em; font-size: 17px; line-height: 1.4; }
@@ -4554,6 +4556,9 @@ button.s2-list-row { cursor: pointer; } .s2-list-art { grid-row: span 2; } .s2-l
 .s3-roost-in { display: grid; gap: 32px; padding-top: 24px; }
 .s3-fig { display: grid; gap: 12px; margin-inline: -16px !important; }
 .s3-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; }
+/* 48% of the picture's width, from 5.5% in and 17% down, which ends short of the figure on the right */
+.s3-griffin { display: block; overflow: hidden; aspect-ratio: 1.2; }
+.s3 .s3-griffin > img { width: 208.3%; max-width: none; height: auto; aspect-ratio: auto; margin: -19.75% 0 0 -11.46%; }
 .s3-fig figcaption { padding-inline: 16px; font-size: 15px; line-height: 1.45; }
 .s3-first { display: grid; gap: 24px; padding-block: 48px 64px; }
 .s3-chat { min-width: 0; align-self: start; } .s3-chat .mcp-chat-body { padding-bottom: 20px; }
@@ -4761,7 +4766,7 @@ button.s2-list-row { cursor: pointer; } .s2-list-art { grid-row: span 2; } .s2-l
   /* the copy ends above the knight on the stair, and the button stands to his left */
   .s3-hero-pic { object-position: 0 100%; } .s3-hero { padding-top: 80px; } .s3-hero-copy { padding-top: 24px; gap: 16px; position: static; } .s3-hero-copy > * { max-width: 540px; position: relative; z-index: 2; }
   /* the moment is played out on the dark rock under the keep */
-  .s3-hero-copy > .s3-hero-said { position: absolute; right: max(24px, calc((100cqi - 1152px) / 2)); bottom: calc(9cqi + 11svh); width: min(396px, 34cqi); gap: 12px; } .s3-hero-said p { font-size: 18px; } /* wide */ .s3-hero-copy > .s3-h1 { max-width: none; } .s3-hero .s3-h1 { font-size: clamp(42px, min(4.7cqi, 8svh), 84px); max-width: none; } .s3-hero .s3-h1 span { display: block; text-wrap: balance; }
+  .s3-hero-copy > .s3-hero-said { position: absolute; right: max(24px, calc((100cqi - 1152px) / 2)); bottom: calc(9cqi + 11svh); width: min(396px, 34cqi); gap: 12px; } .s3-hero-said p { font-size: 18px; } /* wide */ .s3-hero-copy > .s3-h1 { max-width: none; } .s3-hero .s3-h1 { font-size: clamp(38px, min(4.35cqi, 8svh), 78px); max-width: none; } .s3-hero .s3-h1 span { display: block; text-wrap: balance; }
   .s3-bar .mcp-btn-secondary { background: #1B1917; }
   .s3-tide { margin-top: -9cqi; }
   .s3-roost-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; padding-top: 0; }
@@ -4789,7 +4794,7 @@ button.s2-list-row { cursor: pointer; } .s2-list-art { grid-row: span 2; } .s2-l
   .s3-end { position: relative; } .s3-end > .gs-wrap { position: absolute; inset: 0; margin-inline: auto; align-content: start; justify-content: end; padding-top: 5cqi; } .s3-end-pic { aspect-ratio: 2.4; } .s3-end-pic img { object-position: 50% 0; }
   .s3-end .s3-h1 { max-width: 6em; }
   .s3-dv { min-height: max(520px, 38cqi); } .s3-dv-copy { padding-top: 56px; } .s3-dv-copy > * { max-width: min(400px, 34cqi); }
-  .s3-worlds { grid-template-columns: 1fr 1fr; } .s3-worlds img { aspect-ratio: 1.35; } .s3-worlds .s3-text { padding: 40px 48px 72px max(24px, calc((100cqi - 1152px) / 2)); } .s3-worlds article + article .s3-text { padding-inline: 48px max(24px, calc((100cqi - 1152px) / 2)); }
+  .s3-worlds { grid-template-columns: 1fr 1fr; } .s3-worlds img, .s3-worlds .s3-griffin { aspect-ratio: 1.35; } .s3-worlds .s3-text { padding: 40px 48px 72px max(24px, calc((100cqi - 1152px) / 2)); } .s3-worlds article + article .s3-text { padding-inline: 48px max(24px, calc((100cqi - 1152px) / 2)); }
   .s3-run-pic { height: 380px; object-position: 50% 45%; } .s3-run-in { grid-template-columns: 1fr 1fr; gap: 64px; padding-block: 64px 88px; }
   .s3-pz-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } .s3-pz-duo > .s3-text { padding: 48px 48px 72px max(24px, calc((100cqi - 1152px) / 2)); } .s3-pz-duo > img { height: 100%; min-height: 560px; aspect-ratio: auto; } .s3-pz-duo > .mcp-art { max-width: 520px; }
   .s3-pz-ps { grid-template-columns: 1fr 1fr; gap: 48px; max-width: none; }
@@ -4949,6 +4954,8 @@ button.s4-door { cursor: pointer; }
 .s4-half > .s4-chat { background: var(--cover-bg-wine); color: var(--cover-cream); padding: 22px 18px; font-size: 18px; }
 .s4-homekept, .s4-homekept-t, .s4-homekept-c { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; justify-items: stretch; }
 .s4-homekept { gap: 24px; }
+.s4-named { display: grid; gap: 8px; min-width: 0; }
+.s4-cap { font: 700 17px/1.25 var(--font-heading); }
 .s4 + .gs-ft { padding-top: 28px; }
 .s4-homekept-t { justify-items: start; }
 .s4-startband { background: var(--cover-amber); color: var(--s4-ink); }
