@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Games you play by talking, in your AI chat: ChatGPT, Claude, Muse and more.">
+<meta name="theme-color" content="#1B1917">
+<link rel="icon" href="../../design-system/assets/logo/logo-32.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<main id="runway">
+<div id="stage">
+  <header>
+    <a class="brand" href="./">
+      <svg viewBox="20 10 94 90" width="22" height="21" aria-hidden="true"><path fill="#4CC38A" d="M20 20h32v32H20zM20 68h32v32H20zM68 68h32v32H68z"/><circle cx="94" cy="26" r="16" fill="#D66847"/></svg>
+      After Pixels
+    </a>
+    <a class="signin" href="../../canon/index.html">Sign in</a>
+  </header>
+
+  <div class="intro">
+    <h1>Games you play <span>by talking.</span></h1>
+    <p>In your AI chat: ChatGPT, Claude, Muse and&nbsp;more.</p>
+  </div>
+
+  <div class="field">
+    <ul id="book">
+      <li class="say"><p><span class="vh">You say: </span>Play After Pixels</p></li>
+
+      <li class="t delve"><a href="../../canon/index.html"><span class="name">Delve<small>Griffin’s Roost, free</small></span>
+        <svg viewBox="20 6 120 114" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="#A390B2" d="M50 40a30 30 0 0 1 60 0v80H50z"/><path fill="#1D1B3A" d="M64 52a16 16 0 0 1 32 0v68H64z"/><path fill="#E5A63B" d="M64 88h32v8H64zM68 100h24v8H68zM72 112h16v8H72z"/><path class="leaf l" fill="#6E3446" d="M64 52a16 16 0 0 1 16-16v84H64z"/><path class="leaf r" fill="#6E3446" d="M80 36a16 16 0 0 1 16 16v68H80z"/><path fill="#F2EBE0" d="M29 46h6v30h-6zM125 46h6v30h-6z"/><g fill="#D66847"><circle cx="32" cy="38" r="8"/><circle cx="128" cy="38" r="8"/></g></svg></a></li>
+
+      <li class="t guess"><a href="../../canon/index.html"><span class="name">Guess<small>New daily</small></span>
+        <svg viewBox="18 24 124 72" aria-hidden="true"><path fill="#4CC38A" d="M24 44h32v32H24z"/><path fill="#E5A63B" d="M64 44h32v32H64z"/><path fill="none" stroke="#918B80" stroke-width="2" d="M110 50h20v20h-20z"/></svg></a></li>
+
+      <li class="t escape"><div><span class="name">Escape<small>Coming soon</small></span>
+        <svg viewBox="24 24 112 96" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="44" cy="52" r="8" fill="#F2EBE0"/><path fill="#328A88" d="M66 70a22 22 0 0 1 44 0v50H66z"/><path fill="#E5A63B" d="M96 82h9v9h-9z"/></svg></div></li>
+
+      <li class="t accuse"><a href="../../canon/index.html"><span class="name">Accuse<small>New daily</small></span>
+        <svg viewBox="30 8 106 104" aria-hidden="true"><circle cx="72" cy="60" r="30" fill="none" stroke="#D66847" stroke-width="12"/><path fill="#F2EBE0" d="M114 24h10v72h-10z"/><path fill="#E5A63B" d="M114 24h10v20h-10z"/></svg></a></li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <a class="start" href="../../canon/index.html">Start free</a>
+  </div>
+</div>
+</main>
+<script>
+/* One scroll: Delve's door and Accuse's ring wait whole, above and below the line you say. They move aside as
+   the other two come in from the edges, sideways only. When the four lock, Delve takes colour and opens. */
+(() => {
+  const root = document.documentElement, stage = document.getElementById('stage'), runway = document.getElementById('runway'),
+    book = document.getElementById('book');
+  const tiles = [...book.querySelectorAll('.t')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let geo = [], locked = false, queued = false;
+
+  const left = el => { let x = 0; for (; el && el !== stage; el = el.offsetParent) x += el.offsetLeft; return x; };
+
+  function measure() {
+    root.classList.toggle('gather', !still.matches && innerHeight >= 500);
+    const W = stage.clientWidth, mid = left(book) + book.offsetWidth / 2;
+    geo = tiles.map(el => {
+      const x = left(el), w = el.offsetWidth, onRight = x + w / 2 > mid;
+      /* the door and the ring start on the centre line; the others start just off the screen */
+      const x0 = el.matches('.delve, .accuse') ? mid - w / 2 - x : onRight ? W - x : -(x + w);
+      return { el, x: x0 };
+    });
+    paint();
+  }
+
+  function paint() {
+    queued = false;
+    const on = root.classList.contains('gather'), run = runway.offsetHeight - stage.offsetHeight;
+    const p = on && run > 0 ? Math.min(1, Math.max(0, scrollY / (run * .85))) : 1;
+    const away = 1 - p * p * (3 - 2 * p);
+    geo.forEach(g => g.el.style.transform = on && away ? `translate3d(${g.x * away}px,0,0)` : '');
+    const now = on && (locked ? p > .9 : p >= .985);
+    if (now !== locked) { locked = now; stage.classList.toggle('locked', now); }
+  }
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+
+  addEventListener('scroll', later, { passive: true });
+  addEventListener('resize', measure);
+  still.addEventListener('change', measure);
+  /* a keyboard or screen reader that reaches a game gets the whole book */
+  book.addEventListener('focusin', () => { if (root.classList.contains('gather') && !locked) scrollTo(0, runway.offsetHeight); });
+  measure();
+  if (document.fonts) document.fonts.ready.then(measure);
+})();
+</script>
+</body>
+</html>

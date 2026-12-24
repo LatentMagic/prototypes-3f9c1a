@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Games you play by talking, in ChatGPT, Claude, Muse or any AI app. Free to start.">
+<meta name="theme-color" content="#1B1917">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%234CC38A' d='M20 20h32v32H20zM20 68h32v32H20zM68 68h32v32H68z'/%3E%3Ccircle cx='94' cy='26' r='16' fill='%23D66847'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('live')</script>
+<script src="home.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div>
+    <span class="brand"><svg viewBox="20 10 100 90" width="22" height="20" aria-hidden="true"><path fill="#4CC38A" d="M20 20h32v32H20zM20 68h32v32H20zM68 68h32v32H68z"/><circle cx="94" cy="26" r="16" fill="#D66847"/></svg>After Pixels</span>
+    <a class="go" href="../../canon/index.html">Start free</a>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="intro">
+    <h1>Say what you&nbsp;do.</h1>
+    <p>Games you play by talking, in ChatGPT, Claude, Muse or any AI app. Free to start.</p>
+  </div>
+
+  <div class="door">
+    <div class="arch">
+      <img src="roost.jpg" width="1800" height="710" alt="Through an arched doorway, a griffin is chained to the tower of a ruined sea keep, against a low yellow sun." fetchpriority="high" decoding="async">
+      <span class="leaf l" aria-hidden="true"></span><span class="leaf r" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="who">
+    <fieldset>
+      <legend>Who goes into Griffin’s&nbsp;Roost?</legend>
+      <div class="heroes">
+        <label><input type="radio" name="hero" value="halvard"><span><b>Halvard</b><small>Fighter</small></span></label>
+        <label><input type="radio" name="hero" value="wren"><span><b>Wren</b><small>Rogue</small></span></label>
+        <label><input type="radio" name="hero" value="isolde"><span><b>Isolde</b><small>Fire mage</small></span></label>
+      </div>
+    </fieldset>
+    <div class="answer" aria-live="polite">
+      <p data-for="">Free with an account. A new Delve adventure every week.</p>
+      <p data-for="halvard" hidden>Halvard, in bright guild plate. Start free, then say “Play Delve on After Pixels”.</p>
+      <p data-for="wren" hidden>Wren, a cutpurse who went straight, mostly. Start free, then say “Play Delve on After Pixels”.</p>
+      <p data-for="isolde" hidden>Isolde, with fire at your fingertips. Start free, then say “Play Delve on After Pixels”.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+:root{--page:#1B1917;--popup:#322E2A;--text:#F0EEE8;--muted:#ABA79E;--off-white:#EDE8DF;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
+p,h1{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--off-white);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bar{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 max(20px,calc((100% - 1120px)/2))}
+.brand,.signin{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+.brand{font:700 18px/1 var(--head)}
+.signin{color:var(--muted);font-size:15px;font-weight:600}
+.first{padding:20px 20px 24px;max-width:1160px;margin:0 auto}
+h1{font:700 clamp(32px,10vw,40px)/1.04 var(--head);letter-spacing:-.025em;text-wrap:balance}
+.pitch p{margin-top:12px;color:var(--muted);font-size:17px;line-height:1.45;max-width:30ch;text-wrap:pretty}
+.start{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;padding:0 32px;background:var(--off-white);color:var(--page);font-weight:600;text-decoration:none}
+.play{margin-top:36px;max-width:520px}
+.said{width:max-content;max-width:100%;margin-left:auto;padding:10px 16px;border-radius:18px 18px 4px 18px;background:var(--popup);font-size:15px;font-weight:600}
+.stage{position:relative;margin-top:20px}
+.words{font-size:clamp(17px,5vw,20px);line-height:1.55;color:#CFCBC2;text-wrap:pretty}
+canvas{display:none}
+.still{display:block;width:100%;height:auto;margin-top:24px}
+.caption{margin-top:16px;color:var(--muted);font-size:15px;line-height:1.45;text-wrap:pretty}
+.caption strong{color:var(--text);font-weight:600}
+
+/* moving version: the words and the picture share one box */
+.soon .still{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.live canvas{display:block;position:absolute;left:0;top:0;pointer-events:none;visibility:hidden}
+.live .moving canvas{visibility:visible}
+.live .moving .words{opacity:0}
+.live .pin{position:sticky;top:0}
+
+@media (max-width:639px) and (max-height:700px){
+  .bar{height:56px}
+  .first{padding-top:4px;padding-bottom:12px}
+  h1{font-size:29px}
+  .pitch p{font-size:15px;margin-top:8px}
+  .start{margin-top:12px;min-height:44px}
+  .play{margin-top:16px}
+  .stage{margin-top:12px}
+  .words{font-size:17px;line-height:1.5}
+  .caption{margin-top:10px;font-size:14px}
+}
+@media (min-width:900px), (min-width:640px) and (max-height:520px){
+  .pin{display:flex;flex-direction:column;min-height:100vh}
+  .first{flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:80px;align-content:center;align-items:start;padding-top:0;padding-bottom:48px}
+  h1{font-size:64px}
+  .pitch p{font-size:19px;margin-top:20px}
+  .start{margin-top:32px}
+  .play{margin-top:0;width:var(--cover,440px)}
+  .words{font-size:26px;line-height:1.5}
+}
+@media (min-width:640px) and (max-height:520px){
+  .first{gap:40px;padding-bottom:12px}
+  h1{font-size:36px}
+  .pitch p{font-size:16px;margin-top:12px}
+  .start{margin-top:20px}
+  .stage{margin-top:12px}
+  .words{font-size:16px}
+  .caption{margin-top:10px;font-size:13px}
+}

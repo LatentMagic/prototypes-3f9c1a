@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Games you play by talking, in your AI chat. Free to start.">
+<link rel="icon" href="../../design-system/assets/logo/logo-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="home.css">
+<!-- the still picture is for a page that will not move: keep it from flashing on the way to one that will -->
+<script>if (!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) document.documentElement.classList.add('soon')</script>
+<link rel="preload" as="image" href="roost.svg">
+<script src="page.js" defer onerror="document.documentElement.classList.remove('soon')"></script>
+</head>
+<body>
+<div class="scroll">
+  <div class="pin">
+    <header class="bar">
+      <a class="brand" href="./" aria-label="After Pixels, home"><img src="../../design-system/assets/logo.svg" alt="" width="24" height="24">After Pixels</a>
+      <a class="signin" href="../../canon/index.html?state=sign-in">Sign in</a>
+    </header>
+    <main class="first">
+      <div class="pitch">
+        <h1>Games you play by talking.</h1>
+        <p>Say what you do in your AI chat: ChatGPT, Claude, Muse and more.</p>
+        <a class="start" href="../../canon/index.html?state=sign-up">Start free</a>
+      </div>
+      <div class="play">
+        <p class="said"><span class="vh">You say: </span>Play Delve on After Pixels</p>
+        <div class="stage">
+          <p class="words">A wide cave opens in the cliff’s foot and swallows the swell, and somewhere inside it a stair climbs to the keep. Far above the cliff, pale rings of light spin slowly against the stars.</p>
+          <canvas aria-hidden="true"></canvas>
+          <img class="still" src="roost.svg" width="320" height="320" alt="A keep on a dark cliff under pale rings of light, and a lit stair inside the cave at its foot.">
+        </div>
+        <p class="caption"><strong>Griffin’s Roost</strong>, a Delve adventure, is free with an account.</p>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

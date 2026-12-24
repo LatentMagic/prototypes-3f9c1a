@@ -1,0 +1,72 @@
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url(fonts/bricolage-700.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400 600;font-display:swap;src:url(fonts/hanken.woff2) format("woff2")}
+
+:root{
+  --page:#1B1917;--card:#262320;--line:#37332E;--edge:#918B80;
+  --text:#F0EEE8;--muted:#ABA79E;--off:#EDE8DF;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,p{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--off);outline-offset:3px}
+
+/* the platform's own header: a full-width band */
+.bar{position:sticky;top:0;z-index:5;height:64px;background:var(--page);border-bottom:1px solid var(--line)}
+.bar div{max-width:1184px;height:100%;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--head)}
+.go{display:flex;align-items:center;height:44px;padding:0 18px;background:var(--off);color:var(--page);font-weight:600;text-decoration:none;white-space:nowrap}
+.go:active{background:#b9b4ac}
+
+/* one column, in order. min-height keeps enough page to scroll, so the door can always open */
+.stage{display:flex;flex-direction:column;align-items:center;min-height:calc(100svh + 96px);padding:40px 20px 64px}
+.intro{max-width:440px;text-align:center}
+h1{font:700 clamp(32px,10.4vw,44px)/1.05 var(--head);letter-spacing:-.02em;text-wrap:balance}
+.intro p{margin:16px auto 0;max-width:30ch;color:var(--muted);text-wrap:balance}
+
+/* at rest the door ends 68px above the fold: the question under it shows, the heroes do not */
+.door{--h:clamp(360px,calc(100svh - 340px),600px);width:min(100% - 24px,calc(var(--h) * .66),400px);height:var(--h);margin-top:32px}
+.arch{position:relative;height:100%;overflow:hidden;border-radius:999px 999px 0 0;perspective:1400px;perspective-origin:50% 0;isolation:isolate}
+.arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:37.6% 50%}
+/* the one line drawn: it also hides the picture's fringe round the curve */
+.arch::after{content:"";position:absolute;inset:0;border:1px solid #4A453F;border-radius:inherit;pointer-events:none}
+
+/* two leaves hinged at the jambs, swinging away from you. Nothing else moves */
+.leaf{position:absolute;top:0;bottom:0;width:50.2%;background:var(--card);--a:88deg}
+.leaf.l{left:0;transform-origin:0 50%;transform:rotateY(var(--a));box-shadow:inset -1px 0 #6A645B}
+.leaf.r{right:0;transform-origin:100% 50%;transform:rotateY(calc(var(--a) * -1));box-shadow:inset 1px 0 #6A645B}
+.live .leaf{--a:40deg;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.live .open .leaf{--a:88deg}
+
+.who{width:100%;max-width:400px;margin-top:32px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{width:100%;padding:0;margin-bottom:16px;font:700 20px/1.2 var(--head);text-align:center;text-wrap:balance}
+.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.heroes label{position:relative;-webkit-tap-highlight-color:transparent}
+.heroes input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.heroes span{display:grid;justify-items:center;padding:12px 4px;background:var(--card);border:1px solid transparent;color:var(--muted)}
+.heroes b{font:700 18px/1.25 var(--head);color:var(--text)}
+.heroes small{font-size:13px}
+.heroes input:checked + span{border-color:var(--off)}
+.heroes input:focus-visible + span{outline:2px solid var(--off);outline-offset:-2px}
+/* every answer shares one cell, so choosing never moves anything */
+.answer{display:grid;margin-top:16px;color:var(--muted);text-align:center;text-wrap:pretty}
+.answer p{grid-area:1/1}
+.answer p[hidden]{display:block!important;visibility:hidden}
+
+/* wide: the door stays put while the words scroll past it, then the heroes arrive in their place */
+@media (min-width:900px) and (min-height:560px){
+  .bar div{padding:0 16px}
+  .stage{display:grid;grid-template-columns:minmax(0,400px) minmax(0,440px);grid-template-rows:calc(100svh - 64px) calc(100svh - 64px);justify-content:center;column-gap:clamp(48px,8vw,144px);min-height:0;padding:0 24px}
+  .intro{grid-area:1/1;align-self:center;text-align:left}
+  h1{font-size:76px}
+  .intro p{margin:24px 0 0;max-width:34ch;font-size:19px;text-wrap:pretty}
+  .door{--h:min(calc(100svh - 160px),640px);grid-area:1/2/span 2;position:sticky;top:calc(64px + (100svh - 64px - var(--h)) / 2);align-self:start;justify-self:center;width:min(100%,calc(var(--h) * .66));height:var(--h);margin:calc((100svh - 64px - var(--h)) / 2) 0}
+  .who{grid-area:2/1;align-self:center;margin:0}
+  legend,.answer{text-align:left}
+}
