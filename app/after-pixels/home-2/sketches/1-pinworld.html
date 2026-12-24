@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sketch 1: the pin world</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--page:#1b1917;--card:#262320;--line:#37332e;--text:#f0eee8;--muted:#aba79e;--off:#ede8df;--ok:#4cc38a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--page);color:var(--text);font:400 16px/1.5 'Hanken Grotesk',system-ui,sans-serif}
+  #track{height:760svh;position:relative}
+  #stage{position:sticky;top:0;height:100svh;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+  canvas.drag{cursor:grabbing}
+  #say{position:absolute;left:0;right:0;bottom:0;padding:48px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(27,25,23,.95) 34%,var(--page));pointer-events:none}
+  #say>*{pointer-events:auto;max-width:560px;margin-inline:auto}
+  #where{font:600 13px/1.3 'Hanken Grotesk';color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:12px}
+  #line{font-size:16px;min-height:72px}
+  #moves{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  button{font:600 15px/1.2 'Hanken Grotesk';height:46px;border:1.5px solid #918b80;background:rgba(27,25,23,.7);color:var(--text);text-align:left;padding:0 14px;cursor:pointer;transition:background .12s,color .12s,transform .12s}
+  button:hover{background:var(--off);color:var(--page);border-color:var(--off)}
+  button:active{transform:scale(.985)}
+  #pack{color:var(--ok);font-weight:600}
+  @media(min-width:900px){#say>*{max-width:400px}#say{left:0;right:auto;bottom:0;width:760px;padding:150px 320px 40px 40px;background:radial-gradient(100% 100% at 0 100%,var(--page) 54%,transparent 99%)}#say>*{margin-inline:0}}
+</style>
+</head>
+<body>
+<div id="track"><div id="stage">
+  <canvas id="c" aria-label="Griffin's Roost, a sea keep at night built from thousands of square pins. Move across it and the water and ground answer."></canvas>
+  <div id="say">
+    <div id="where"><span id="name">Delve · Griffin's Roost</span><span id="pack"></span></div>
+    <p id="line" aria-live="polite">The shingle below the cliff, wet and black under the stars. The galley's empty mooring posts stand in the shallows, waiting.</p>
+    <div id="moves">
+      <button data-m="wrack">Search the wrack along the tideline</button>
+      <button data-m="cave">Take the sea cave</button>
+    </div>
+  </div>
+</div></div>
+<script src="pinworld.js"></script>
+</body>
+</html>

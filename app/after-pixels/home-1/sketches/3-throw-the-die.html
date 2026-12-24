@@ -1,0 +1,41 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sketch 3: throw the die</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap");
+*{margin:0;padding:0}html{background:#1b1917;color:#f0eee8;font-family:"Hanken Grotesk",sans-serif;overflow:hidden}canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+h1{position:fixed;left:20px;top:22px;font:700 32px/1.08 "Bricolage Grotesque";pointer-events:none}p{position:fixed;left:20px;right:20px;bottom:28px;font-size:17px;line-height:1.5;pointer-events:none}small{display:block;color:#aba79e;font-size:14px}</style></head><body>
+<h1>Say it, and the<br>world answers.</h1><p id="say"><small>Search the wrack along the tideline</small>Pick up the die and throw it.</p>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;document.body.prepend(R.domElement);
+const sc=new T.Scene();sc.background=new T.Color(0x1b1917);const cam=new T.PerspectiveCamera(38,1,.1,100);cam.position.set(0,13,7);cam.lookAt(0,0,0);
+sc.add(new T.HemisphereLight(0xb9b6ff,0x201810,1.1));const sun=new T.DirectionalLight(0xfff1dd,2.6);sun.position.set(-4,10,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sc.add(sun);
+const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({color:0x1b1917,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+const geo=new T.IcosahedronGeometry(1.15,0);const die=new T.Mesh(geo,new T.MeshStandardMaterial({color:0x4cc38a,roughness:.35,metalness:.15,flatShading:true}));die.castShadow=true;sc.add(die);
+die.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:0xede8df})));
+const pos=geo.attributes.position,normals=[];
+for(let f=0;f<20;f++){const v=[0,1,2].map(i=>new T.Vector3().fromBufferAttribute(pos,f*3+i));const c=v[0].clone().add(v[1]).add(v[2]).divideScalar(3),n=c.clone().normalize();normals.push(n);
+ const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');x.font='700 64px "Bricolage Grotesque",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#08140e';x.fillText(f+1+(f===5||f===8?'.':''),64,68);
+ const m=new T.Mesh(new T.PlaneGeometry(.8,.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true}));m.position.copy(c).addScaledVector(n,.012);m.lookAt(c.clone().addScaledVector(n,2));die.add(m)}
+const verts=[];for(let i=0;i<pos.count;i++)verts.push(new T.Vector3().fromBufferAttribute(pos,i));
+let v=new T.Vector3(),w=new T.Vector3(1,.6,.3),held=false,rest=false,bx=3,bz=5,target=new T.Vector3(0,3,0),hist=[];die.position.set(0,5,0);v.set(1,0,.5);
+function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<700?44:36;cam.updateProjectionMatrix();bx=innerWidth<700?2.2:7;bz=innerWidth<700?3.4:4}size();addEventListener('resize',size);
+const ray=new T.Raycaster(),pl=new T.Plane(new T.Vector3(0,1,0),-2.6);
+function hit(e){ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);return ray.ray.intersectPlane(pl,new T.Vector3())}
+addEventListener('pointerdown',e=>{held=true;rest=false;hist=[];target.copy(hit(e))});
+addEventListener('pointermove',e=>{if(!held)return;const p=hit(e);if(p){target.copy(p);hist.push([p.clone(),performance.now()])}});
+addEventListener('pointerup',()=>{if(!held)return;held=false;const n=performance.now(),h=hist.filter(x=>n-x[1]<90);if(h.length>1){v.copy(h.at(-1)[0]).sub(h[0][0]).divideScalar(Math.max(.02,(h.at(-1)[1]-h[0][1])/1000)).clampLength(0,22)}else v.set((Math.random()-.5)*4,4,-5);v.y=3;w.set(v.z,Math.random()*6-3,-v.x).multiplyScalar(.9)});
+const q=new T.Quaternion(),tmp=new T.Vector3();
+function step(dt){if(held){const d=target.clone().sub(die.position);v.copy(d).multiplyScalar(12);die.position.addScaledVector(d,Math.min(1,dt*12));w.set(v.z*.3+1,1.5,-v.x*.3)}
+ else if(!rest){v.y-=30*dt;die.position.addScaledVector(v,dt);
+  for(const a of ['x','z']){const lim=a==='x'?bx:bz;if(Math.abs(die.position[a])>lim){die.position[a]=Math.sign(die.position[a])*lim;v[a]*=-.6}}
+  let low=0,cnt=0;const off=new T.Vector3();for(const p of verts){tmp.copy(p).applyQuaternion(die.quaternion);if(tmp.y<low){low=tmp.y}}
+  const gy=-low;if(die.position.y<gy){die.position.y=gy;
+   for(const p of verts){tmp.copy(p).applyQuaternion(die.quaternion);if(tmp.y<low+.06){off.add(tmp);cnt++}}off.divideScalar(cnt);
+   if(v.y<0)v.y*=-.3;v.x*=.9;v.z*=.9;w.x+=-off.z*dt*40+v.z*.08;w.z+=off.x*dt*40-v.x*.08;w.multiplyScalar(.93);
+   if(v.length()<.5&&w.length()<1.2){ /* settle on the lowest face */let best=0,bd=9;normals.forEach((n,i)=>{const y=tmp.copy(n).applyQuaternion(die.quaternion).y;if(y<bd){bd=y;best=i}});
+     if(bd<-.995){rest=true;done()}else{const n=tmp.copy(normals[best]).applyQuaternion(die.quaternion);const fix=new T.Quaternion().setFromUnitVectors(n,new T.Vector3(0,-1,0));die.quaternion.premultiply(new T.Quaternion().slerp(fix,.2));w.multiplyScalar(.5)}}}}
+ const s=w.length();if(s>1e-3&&!rest){q.setFromAxisAngle(tmp.copy(w).divideScalar(s),s*dt);die.quaternion.premultiply(q)}}
+function done(){let best=0,bd=-9;normals.forEach((n,i)=>{const y=tmp.copy(n).applyQuaternion(die.quaternion).y;if(y>bd){bd=y;best=i}});const r=best+1;
+ document.getElementById('say').innerHTML='<small>Rolled '+r+'</small>'+(r>=12?"Wedged in the wrack, half buried, is a boat-hook from the galley's last visit. You work it loose.":r>=8?"The shingle slides as you pull it free, and you bark a shin on a rock.":"You wade into the wrack after a glint, and the weed rolls under your boot and drops you hard on the stones. It was a broken bottle.")}
+let last=performance.now();R.setAnimationLoop(now=>{const dt=Math.min(.033,(now-last)/1000);last=now;for(let i=0;i<3;i++)step(dt/3);R.render(sc,cam)});
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch C · a sea made of the story's words</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#1b1917}.h{height:220vh}canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;touch-action:pan-y}</style>
+<canvas id="c"></canvas><div class="h"></div>
+<script>
+// Every mark is a word of the first room. A field in perspective; its swell is the tide, your hand lifts it, a tap drops a stone in.
+const text="The shingle below the cliff, wet and black under the stars. The galley's empty mooring posts stand in the shallows, waiting. A wide cave opens in the cliff's foot and swallows the swell, and somewhere inside it a stair climbs to the keep. Far above the cliff, pale rings of light spin slowly against the stars. ".split(' ');
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H,D,T=0;
+function size(){D=Math.min(devicePixelRatio,2);W=innerWidth;H=c.clientHeight;c.width=W*D;c.height=H*D}size();addEventListener('resize',size);
+let drops=[],mx=-999,my=-999;
+c.onpointermove=e=>{mx=e.clientX;my=e.clientY;if(Math.random()<.18)drops.push({x:mx,y:my,t:T,a:8})};c.onpointerdown=e=>drops.push({x:e.clientX,y:e.clientY,t:T,a:30});
+const COL=32,ROW=46;
+function draw(){requestAnimationFrame(draw);T+=.016;g.setTransform(D,0,0,D,0,0);g.fillStyle='#1b1917';g.fillRect(0,0,W,H);drops=drops.filter(d=>T-d.t<3);
+ let n=0;const hz=H*.3,sc=Math.min(1,scrollY/H);
+ for(let r=0;r<ROW;r++){const z=r/ROW,p=.25+z*z*1.6,y0=hz+z*z*(H*.75);let x=W/2-W*p*.9-((r*53)%90)*p;
+  while(x<W/2+W*p*.9){const w=text[n%text.length];n++;const fs=14*p;let lift=Math.sin(x*.018+T*1.4+r*.5)*5*p+Math.sin(r*.3-T)*4*p;
+   let hot=0;for(const d of drops){const dist=Math.hypot(x-d.x,(y0-d.y)*2.2),front=(T-d.t)*240,k=Math.exp(-Math.pow((dist-front)/34,2))*d.a*Math.exp(-(T-d.t)*1.4);lift-=k;hot+=k/14}
+   const near=Math.max(0,1-Math.hypot(x+fs*2-mx,(y0-my)*1.6)/90);lift-=near*26*p;
+   g.font=`${near>.4?600:400} ${fs*(1+near*.3)}px "Hanken Grotesk"`;
+   const sea=r>8;g.fillStyle=near>.15?'#f0eee8':hot>.4?'#cfeeea':sea?(r%5<2?'#328a88':'#2b6670'):'#a390b2';g.globalAlpha=Math.min(1,.25+z*.8+near+hot*.4);
+   g.fillText(w,x,y0+lift);x+=g.measureText(w).width+fs*.35}}
+ g.globalAlpha=1;g.fillStyle='#f2ebe0';g.beginPath();g.arc(W*.74,H*(.14+sc*.1),26,0,7);g.fill();
+}
+draw();
+</script>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The moment: the words become the world</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap");
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#1b1917;color:#f0eee8;font-family:"Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.scroll{height:300svh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;display:block}
+h1{position:absolute;left:20px;top:22px;font:700 30px/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;pointer-events:none}
+.words{position:absolute;left:20px;right:20px;bottom:88px;font-size:17px;line-height:1.55;color:#f0eee8;max-width:30em}
+.words .s{cursor:pointer;color:#8c887f;transition:color .5s}
+.words .s.on{color:#f0eee8}
+.words,.reply{touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .4s}
+.words.hush .s.on{color:#6f6b64}.words.hush .s.hot{color:#f0eee8}
+.words.gone{opacity:0;pointer-events:none}
+.reply{position:absolute;left:20px;right:20px;bottom:88px;font-size:17px;line-height:1.55;max-width:30em;opacity:0;pointer-events:none}
+.reply small{display:block;color:#aba79e;font-size:14px;font-weight:600;margin-bottom:6px}
+.reply.on{opacity:1;pointer-events:auto;cursor:pointer}
+.hint{position:absolute;left:20px;bottom:34px;font-size:14px;font-weight:600;color:#aba79e;transition:opacity .4s;pointer-events:none}
+.hint.off{opacity:0}
+.moves{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:8px}
+.moves button{flex:1;min-height:52px;background:#1b1917;color:#f0eee8;border:1.5px solid #918b80;font:600 14px/1.2 "Hanken Grotesk",sans-serif;padding:8px 10px;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.moves.show button{opacity:1;transform:none}
+.moves button:active{background:#ede8df;color:#1b1917}
+@media(min-width:900px){
+ h1{left:6vw;top:12vh;font-size:56px}
+ .words{left:6vw;right:auto;width:30vw;bottom:24vh;font-size:19px}
+ .moves{left:6vw;right:auto;width:30vw;bottom:10vh}
+ .reply{left:6vw;right:auto;width:30vw;bottom:24vh;font-size:19px}
+ .hint{left:6vw;bottom:13vh}
+}
+</style>
+</head>
+<body>
+<div class="scroll" id="scroll"><div class="stick" id="stick">
+<canvas id="c" aria-label="A sea cliff, a keep and pale rings, made from the words of the opening of a game"></canvas>
+<h1>Say it, and the<br>world answers.</h1>
+<p class="words" id="words"><span class="s" data-s="0">The shingle below the cliff, wet and black under the stars.</span> <span class="s" data-s="1">The galley's empty mooring posts stand in the shallows, waiting.</span> <span class="s" data-s="2">A wide cave opens in the cliff's foot and swallows the swell,</span> <span class="s" data-s="3">and somewhere inside it a stair climbs to the keep.</span> <span class="s" data-s="4">Far above the cliff, pale rings of light spin slowly against the stars.</span></p>
+<p class="reply" id="reply" aria-live="polite"></p>
+<p class="hint" id="hint">Run your finger along the words.</p>
+<div class="moves" id="moves"><button id="search">Search the wrack along the tideline</button><button id="cave">Into the sea cave at the cliff's foot</button></div>
+</div></div>
+<script>
+"use strict";
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:true,alpha:false});
+const stick=document.getElementById('stick'),words=document.getElementById('words'),spans=[...words.querySelectorAll('.s')];
+let W=0,H=0,DPR=1;
+/* ---------- glyph atlas ---------- */
+const CHARS=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.,'-:!0123456789*·";
+const CELL=64,COLS=10,ROWS=Math.ceil(CHARS.length/COLS);
+function atlas(){const a=document.createElement('canvas');a.width=CELL*COLS;a.height=CELL*ROWS;const x=a.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='600 46px "Hanken Grotesk",system-ui';
+ [...CHARS].forEach((ch,i)=>x.fillText(ch,(i%COLS)*CELL+32,Math.floor(i/COLS)*CELL+32));return a;}
+/* ---------- GL ---------- */
+const vs=`attribute vec2 p;attribute float s,g;attribute vec4 col;uniform vec2 r;uniform float d;varying vec4 v;varying vec2 o;
+void main(){gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0,1);gl_PointSize=s*d;o=vec2(mod(g,${COLS}.),floor(g/${COLS}.));v=col;}`;
+const fs=`precision mediump float;uniform sampler2D t;varying vec4 v;varying vec2 o;
+void main(){vec2 uv=(o+gl_PointCoord)/vec2(${COLS}.,${ROWS}.);float a=texture2D(t,uv,-.4).a*v.a;gl_FragColor=vec4(v.rgb*a,a);}`;
+function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+const pr=gl.createProgram();gl.attachShader(pr,sh(35633,vs));gl.attachShader(pr,sh(35632,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+const F=8;[['p',2,0],['s',1,2],['g',1,3],['col',4,4]].forEach(([n,k,o])=>{const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,F*4,o*4)});
+const uR=gl.getUniformLocation(pr,'r'),uD=gl.getUniformLocation(pr,'d');
+function tex(){const t=gl.createTexture();gl.bindTexture(3553,t);const a=atlas();
+ const p=document.createElement('canvas');p.width=p.height=1024;p.getContext('2d').drawImage(a,0,0,1024,1024);
+ gl.texImage2D(3553,0,6408,6408,5121,p);gl.generateMipmap(3553);gl.texParameteri(3553,10241,9985);}
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+/* ---------- the world, in a unit box: x right, y up, z toward you ---------- */
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const SEA=-.46;
+const pts=[];
+const texts=spans.map(s=>s.textContent.toLowerCase().replace(/[^a-z]/g,''));
+const RING='pale rings of light spin slowly against the stars   ';
+let ci=[0,0,0,0,0];
+function add(s,x,y,z,col,size,kind,extra){const t=texts[s];const ch=t[ci[s]++%t.length];pts.push(Object.assign({s,x,y,z,c:hex(col),size,kind:kind||0,g:CHARS.indexOf(ch),d:R(),px:0,py:0,vx:0,vy:0,ph:R()*6.28},extra||{}))}
+/* noise */
+const N=(x,y)=>Math.sin(x*7.1+y*3.3)*.5+Math.sin(x*13.7-y*11.9)*.3+Math.sin(x*29+y*23)*.2;
+/* cliff face: from x=.0 to 1.25, top ragged, cave hole */
+const ridge=x=>x<.02?SEA+.0:.3+.09*Math.sin(x*9)+.05*Math.sin(x*23)-(x<.22?(.22-x)*2.6:0);
+const inCave=(x,y)=>{const dx=(x-.36)/.2,dy=(y-SEA)/.34;return dx*dx+dy*dy<1};
+const faceZ=(x,y)=>-.12+.13*N(x,y*1.7)+(x-.4)*.12-(y-SEA)*.18;
+function build(){
+ pts.length=0;seed=7;ci=[0,0,0,0,0];
+ /* cliff: strata in rows so it reads as rock */
+ for(let row=0;row<40;row++){const y=SEA+row*.022;for(let x=.02;x<1.3;x+=.0215){const xx=x+rr(-.008,.008),yy=y+rr(-.007,.007)+.018*N(x*1.3,row*.13);
+   if(yy>ridge(xx)||inCave(xx,yy))continue;const edge=ridge(xx)-yy<.035;const lit=.5+.5*N(xx*2.2,yy*3.1);
+   add(2,xx,yy,faceZ(xx,yy),edge?'#fbf7ff':lit>.66?'#cdbbdd':lit>.4?'#a292b8':'#71668a',edge?.04:.035,0)}}
+ /* cave: rim and depth */
+ for(let i=0;i<90;i++){const a=Math.PI*(i/89),x=.36+Math.cos(a)*.205,y=SEA+Math.sin(a)*.345;add(2,x,y,faceZ(x,y)+.05,'#e9e2f2',.031,0)}
+ for(let i=0;i<150;i++){const a=Math.PI*R(),k=R(),x=.36+Math.cos(a)*.19*(1-k*.6),y=SEA+Math.sin(a)*.32*(1-k*.55);add(2,x,y,faceZ(x,y)-.12-k*.35,'#2f4a63',.027,0)}
+ /* stair: climbs from inside the cave, out and up the face */
+ const legs=[[.36,SEA+.05,.55,-.2],[.55,-.2,.31,.02],[.31,.02,.62,.3]];
+ legs.forEach(([x0,y0,x1,y1],n)=>{const k=13;for(let i=0;i<k;i++){const u=i/k,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,z=faceZ(x,y)+.12-(n==0&&u<.4?.22*(1-u/.4):0);
+   for(let j=0;j<5;j++)add(3,x+(x1-x0)/k*(j/5),y+(y1-y0)/k+rr(-.004,.004),z+rr(-.015,.015),j<4?'#ffcf6b':'#e5a63b',.031,3,{n:n*k+i})}});
+ /* keep: a broken tower and a wall */
+ const tower=(cx,cz,rad,y0,h,broken)=>{for(let row=0;row<h/.026;row++){const y=y0+row*.026;for(let a=0;a<6.28;a+=.026/rad){const br=broken?.07*Math.max(0,Math.sin(a*2+1))+.02*Math.sin(a*9):0;if(y>y0+h-br)continue;const win=Math.abs(y-(y0+h*.55))<.03&&Math.abs(a-1.5)<.3;
+     const l=Math.cos(a-2.4);add(3,cx+Math.cos(a)*rad,y,cz+Math.sin(a)*rad,win?'#ffd23a':l>.5?'#f2ebe0':l>-.2?'#b9b1a6':'#6e675f',win?.038:.028,0)}}
+   for(let a=0;a<6.28;a+=.55)for(let j=0;j<4;j++){const br=broken&&Math.sin(a*2+1)>0;if(!br)add(3,cx+Math.cos(a+j*.04)*rad,y0+h+.012+(j>>1)*.024,cz+Math.sin(a+j*.04)*rad,'#f2ebe0',.028,0)}};
+ tower(.72,-.3,.15,.26,.48,true);tower(1.01,-.22,.09,.22,.3,false);
+ for(let row=0;row<6;row++)for(let x=.47;x<.6;x+=.026)add(3,x,.26+row*.026,-.22,'#8d857b',.028,0);
+ /* shingle: a curved beach in front */
+ for(let i=0;i<900;i++){const x=rr(-1.3,1.25),edge=.62+.14*Math.sin(x*2.4)-x*.18,z=edge+R()*R()*.5;const wet=(z-edge)<.12;
+   add(0,x,SEA+.012+R()*.022,z,wet?'#8fa6b4':R()<.5?'#8a847b':'#5d5851',rr(.022,.04),0)}
+ /* wrack */
+ for(let i=0;i<110;i++){const a=R()*6.28,k=Math.sqrt(R());add(0,-.3+Math.cos(a)*k*.22,SEA+.04+R()*.05*(1-k),.82+Math.sin(a)*k*.09,R()<.5?'#4f8a6a':'#8a6a46',.033,5)}
+ /* stars */
+ for(let i=0;i<190;i++)add(0,rr(-2.1,2.1),rr(.05,1.45),rr(-1.9,-1.1),R()<.15?'#ffffff':'#b9b6d6',rr(.022,.05),2);
+ /* posts */
+ [[-.62,.22,.3],[-.4,-.02,.22],[-.52,.42,.36],[-.16,.3,.26],[-.24,-.18,.18]].forEach(([x,z,h],p)=>{for(let y=SEA;y<SEA+h;y+=.021)for(let k=0;k<4;k++){const a=k*1.57+y*4;add(1,x+Math.cos(a)*.02+(y-SEA)*(p%2?.05:-.04),y,z+Math.sin(a)*.02,y>SEA+h-.04?'#f0c48a':k<2?'#b88655':'#7a5938',.032,0)}});
+ /* sea: swallows toward the cave */
+ for(let j=0;j<34;j++)for(let i=0;i<72;i++){const x=-1.35+i*2.7/71+(j%2)*.019,z=-.1+j*.92/33;const edge=.62+.14*Math.sin(x*2.4)-x*.18;if(z>edge-.02)continue;if(x>.02&&z<faceZ(x,SEA)+.03&&!inCave(x,SEA+.01))continue;
+   add(2,x+rr(-.006,.006),SEA,z+rr(-.008,.008),'#3a9d9a',.033,1)}
+ /* rings above the keep */
+ [[.3,0,'#ffffff'],[.56,1,'#d3c8f6']].forEach(([rad,k,col])=>{{const step=.046/rad*(1+k*.1);let i=k*17;for(let a=0;a<6.28-step/2;a+=step,i++){const ch=RING[i%RING.length];add(4,0,0,0,col,.052-k*.002,4,{a:-a,rad,k});const q=pts[pts.length-1];q.g=CHARS.indexOf(ch)}}});
+}
+/* ---------- water ---------- */
+const GW=80,GH=40;let h0=new Float32Array(GW*GH),h1=new Float32Array(GW*GH);
+const cell=(x,z)=>{const i=Math.round((x+1.4)/2.8*(GW-1)),j=Math.round((z+.2)/1.3*(GH-1));return i>0&&j>0&&i<GW-1&&j<GH-1?j*GW+i:-1};
+function splash(x,z,f){const c=cell(x,z);if(c<0)return;h1[c]-=f;h1[c-1]-=f*.5;h1[c+1]-=f*.5;h1[c-GW]-=f*.5;h1[c+GW]-=f*.5}
+function water(){for(let j=1;j<GH-1;j++)for(let i=1;i<GW-1;i++){const c=j*GW+i;h0[c]=((h1[c-1]+h1[c+1]+h1[c-GW]+h1[c+GW])*.5-h0[c])*.975}const t=h0;h0=h1;h1=t}
+/* ---------- view ---------- */
+let yaw=-.16,pitch=.21,tyaw=-.16,tpitch=.21,stage={x:0,y:0,s:1};
+const D=3.4;let cy_,sy_,cp_,sp_;
+function proj(x,y,z,o){const X=x*cy_-z*sy_,Z=x*sy_+z*cy_,Y=y*cp_-Z*sp_,Z2=y*sp_+Z*cp_,k=D/(D-Z2);o.x=stage.x+X*k*stage.s;o.y=stage.y-Y*k*stage.s;o.k=k;o.z=Z2}
+/* screen point -> water plane */
+function unproj(mx,my){const u=(mx-stage.x)/stage.s,v=-(my-stage.y)/stage.s;
+ /* solve for x,z on y=SEA */
+ const y=SEA;const Z=(v*D-y*cp_*D-v*y*sp_)/(v*cp_-sp_*D);const Z2=y*sp_+Z*cp_,k=D/(D-Z2),X=u/k;return{x:X*cy_+Z*sy_,z:-X*sy_+Z*cy_}}
+/* ---------- layout ---------- */
+let homes=[[],[],[],[],[]],floor=1e9,lastW_=0;
+function layout(){
+ DPR=Math.min(devicePixelRatio||1,2);W=stick.clientWidth;H=stick.clientHeight;cv.width=W*DPR;cv.height=H*DPR;gl.viewport(0,0,cv.width,cv.height);
+ const sr=stick.getBoundingClientRect();
+ homes=spans.map(sp=>{const out=[],n=sp.firstChild,r=document.createRange();for(let i=0;i<n.length;i++){if(!/[a-z]/i.test(n.data[i]))continue;r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();out.push([b.left+b.width/2-sr.left,b.top+b.height/2-sr.top])}return out});
+ const wide=W>=900;const wt=words.getBoundingClientRect().top-sr.top;
+ stage=wide?{x:W*.665,y:H*.6,s:Math.min(W*.25,H*.49)}:{x:W*.405,y:(110+wt)/2+40,s:Math.min(W*.57,(wt-120)*.64)};
+ floor=wide?1e9:wt-8;
+ const hi=[0,0,0,0,0];
+ for(const p of pts){const hs=homes[p.s];const j=hi[p.s]++;p.home=hs[j%hs.length];if(W!==lastW_)p.placed=false}
+ lastW_=W;
+}
+/* ---------- state ---------- */
+const lift=[0,0,0,0,0],want=[0,0,0,0,0];
+function say(s){want[s]=1;spans[s].classList.add('on')}
+function hop(s){for(const p of pts)if(p.s===s&&p.placed){p.vy-=4+p.d*9;p.vx+=(p.d-.5)*4}}
+const moves=document.getElementById('moves');
+let ptr={x:-999,y:-999,vx:0,vy:0,down:false,type:'mouse'},drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:tyaw};onMove(e);const w=unproj(ptr.x,ptr.y);if(want[2])splash(w.x,w.z,.09)});
+const letGo=()=>{if(drag){drag=null;setTimeout(()=>{if(!drag)tyaw=-.16},900)}};addEventListener('pointerup',letGo);addEventListener('pointercancel',letGo);
+let lastW=null;
+function onMove(e){const r=stick.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ptr={x,y,type:e.pointerType,vx:x-ptr.x,vy:y-ptr.y,t:performance.now()}}
+cv.addEventListener('pointermove',e=>{onMove(e);const w=unproj(ptr.x,ptr.y),sp=Math.min(Math.hypot(ptr.vx,ptr.vy),30);
+ if(sp>.5&&lift[2]>.5){if(lastW&&Math.hypot(w.x-lastW.x,w.z-lastW.z)<.5){for(let i=0;i<=4;i++)splash(lastW.x+(w.x-lastW.x)*i/4,lastW.z+(w.z-lastW.z)*i/4,.006+sp*.0011)}lastW=w}
+ if(drag){tyaw=Math.max(-.75,Math.min(.45,drag.yaw+(e.clientX-drag.x)/W*1.6))}
+ else if(e.pointerType==='mouse'){tyaw=-.16+(e.clientX/innerWidth-.5)*.34;tpitch=.21+(e.clientY/innerHeight-.5)*.12}});
+const hint=document.getElementById('hint'),reply=document.getElementById('reply');
+let ran=false;
+const under=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.classList.contains('s')?+el.dataset.s:-1};
+words.addEventListener('pointermove',e=>{const i=under(e);if(i>=0){say(i);hot(i);ran=true}});
+words.addEventListener('pointerdown',()=>ran=false);
+words.addEventListener('pointerleave',()=>hot(-1));
+spans.forEach((sp,i)=>sp.addEventListener('click',()=>{if(lift[i]>=1&&!ran){hop(i);hot(i);setTimeout(()=>hot(-1),1600)}else say(i)}));
+reply.addEventListener('click',()=>{reply.classList.remove('on');words.classList.remove('gone');zoomT=0;hook=0});
+function hot(i){words.classList.toggle('hush',i>=0&&want.every(v=>v));spans.forEach((sp,j)=>sp.classList.toggle('hot',j===i))}
+/* the other way round: touch a thing, and the words that made it light up */
+function whose(x,y){let best=-1,bd=22*22;for(let k=0;k<pts.length;k+=3){const p=pts[k];if(!p.placed||lift[p.s]<.9||p.kind===2)continue;const d=(p.px-x)**2+(p.py-y)**2;if(d<bd){bd=d;best=p.s}}return best}
+/* a tap strikes the world: letters fly, and come home */
+function strike(x,y,f){for(const p of pts){if(!p.placed||lift[p.s]<.9)continue;const dx=p.px-x,dy=p.py-y,q=dx*dx+dy*dy;if(q<8100&&q>.1){const r=Math.sqrt(q),k=(1-r/90)*f*(.6+p.d*.8);p.vx+=dx/r*k;p.vy+=dy/r*k-k*.35}}}
+let downAt=null;
+cv.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY,performance.now()]});
+cv.addEventListener('pointerup',e=>{if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<10){strike(ptr.x,ptr.y,26);const w=unproj(ptr.x,ptr.y);if(lift[2]>.5)splash(w.x,w.z,.16);hot(whose(ptr.x,ptr.y));if(e.pointerType!=='mouse')setTimeout(()=>hot(-1),1800)}downAt=null});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!drag)hot(whose(ptr.x,ptr.y))});
+addEventListener('scroll',()=>{const sc=document.getElementById('scroll'),p=scrollY/(sc.offsetHeight-innerHeight);for(let i=0;i<5;i++)if(p>.02+i*.13)say(i)},{passive:true});
+let said=[],hookAt=0,hook=0;
+function speak(btn,aim){const r=document.createRange(),n=btn.firstChild,sr=stick.getBoundingClientRect();said=[];const now=performance.now();
+ for(let i=0;i<n.length;i++){if(n.data[i]===' ')continue;r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();said.push({x:b.left+b.width/2-sr.left,y:b.top+b.height/2-sr.top,g:CHARS.indexOf(n.data[i]),at:now+i*16,aim})}
+ [0,1,2,3,4].forEach(say);words.classList.add('gone')}
+function answer(move,text){reply.innerHTML='<small>'+move+'</small>'+text;reply.classList.add('on')}
+document.getElementById('search').onclick=e=>{hook=0;reply.classList.remove('on');zoomT=0;tyaw=-.16;const b=e.currentTarget;speak(b,[-.3,SEA+.08,.82]);const end=said.length*16+800;
+ setTimeout(()=>{proj(-.3,SEA+.08,.82,o);strike(o.x,o.y,20);splash(-.3,.55,.24);hook=1;hookAt=performance.now()},end);
+ setTimeout(()=>answer('Search the wrack along the tideline',"Wedged in the wrack, half buried, is a boat-hook from the galley's last visit. You work it loose."),end+500)};
+document.getElementById('cave').onclick=e=>{hook=0;reply.classList.remove('on');speak(e.currentTarget,[.36,SEA+.12,faceZ(.36,SEA+.1)]);const end=said.length*16+800;
+ setTimeout(()=>{proj(.36,SEA+.12,0,o);strike(o.x,o.y,14);splash(.2,.1,.2);tyaw=.02;zoomT=1},end-200);
+ setTimeout(()=>answer("Into the sea cave at the cliff's foot","The next room is yours to find. Play it free in your AI chat."),end+700)};
+let zoom=0,zoomT=0;
+/* ---------- frame ---------- */
+const out=new Float32Array(14000*F),o={},om={};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let t0=performance.now(),acc=0,last=t0;
+function frame(now){
+ const dt=Math.min((now-last)/1000,.05);last=now;const T=(now-t0)/1000;
+ yaw+=(tyaw-yaw)*.06;pitch+=(tpitch-pitch)*.06;zoom+=(zoomT*.6-zoom)*.04;document.querySelector('h1').style.opacity=1-Math.min(1,zoom*3);cy_=Math.cos(yaw);sy_=Math.sin(yaw);cp_=Math.cos(pitch);sp_=Math.sin(pitch);
+ for(let i=0;i<5;i++)if(want[i])lift[i]=Math.min(1,lift[i]+dt/2.2);
+ if(want.every(v=>v)){moves.classList.add('show');hint.classList.add('off')}
+ acc+=dt;let steps=0;while(acc>1/60&&steps<3){water();acc-=1/60;steps++;
+   if(lift[2]>.6&&Math.random()<.05)splash(-1.2+Math.random()*1.3,Math.random()*.6,.012)}
+ const base=stage.s;stage.s=base*(1+zoom*.9);const sx=stage.x,syy=stage.y;stage.x=sx-zoom*base*.45;stage.y=syy-zoom*base*.25;
+ let n=0;const mouse=ptr.type==='mouse';
+ for(const p of pts){
+  const L=lift[p.s];const d=p.kind===3?p.n/39*.65:p.d*.65;let u=(L-d)/(1-d*1);u=u<0?0:u>1?1:u;
+  if(u<=0){p.placed=false;continue}
+  let x=p.x,y=p.y,z=p.z,a=1,cr=p.c[0],cg=p.c[1],cb=p.c[2],sz=p.size;
+  if(p.kind===1){const c=cell(x,z);const hh=c<0?0:h1[c],sl=c<0?0:(h1[c+1]-h1[c-1])+(h1[c+GW]-h1[c-GW]);
+    const sw=.014*Math.sin(x*7+z*5-T*1.6)+.008*Math.sin(x*3-z*13-T*2.3);y+=sw+hh*1.3;
+    /* moonlight on the slopes */
+    let g=Math.max(0,sw*26+Math.abs(sl)*16+Math.abs(hh)*7-.16);const dm=(x+.25+z*.1);g+=Math.max(0,1-dm*dm*22)*(.25+.35*Math.sin(T*3+p.ph*3));g=g>1?1:g<0?0:g;
+    cr+=(.85-cr)*g;cg+=(.95-cg)*g;cb+=(.93-cb)*g;a=.72+.28*g;sz=p.size*(1+g*.35)}
+  else if(p.kind===2){a=.45+.55*Math.abs(Math.sin(T*.7+p.ph*3))}
+  else if(p.kind===4){const k=p.k,aa=p.a+T*(k===1?-.16:.11+k*.03),tilt=.42+k*.12+Math.sin(T*.23+k)*.1,rot=(k?-.2:.16)+Math.sin(T*.11+k*2)*.14;
+    let X=Math.cos(aa)*p.rad,Y=Math.sin(aa)*p.rad*Math.cos(tilt),Z=Math.sin(aa)*p.rad*Math.sin(tilt);
+    x=.72+X*Math.cos(rot)-Z*Math.sin(rot);z=-.3+X*Math.sin(rot)+Z*Math.cos(rot);y=.94+Y*.6+X*.12*(k-1);a=(.7+.3*Math.pow(.5+.5*Math.sin(aa*2-T*1.4+k*2),2))*(Math.sin(aa)>0?1.15:.3)}
+  else if(p.kind===3){const g=Math.max(0,Math.sin(p.n*.35-T*2.2));sz=p.size*(1+g*.25)}
+  else if(p.kind===5){y+=.012*Math.sin(T*1.7+p.ph)}
+  proj(x,y,z,o);
+  const e=ease(u),h=p.home;
+  let tx=h[0]+(o.x-h[0])*e,ty=h[1]+(o.y-h[1])*e-Math.sin(e*Math.PI)*(40+p.d*90);
+  if(!p.placed){p.px=h[0];p.py=h[1];p.vx=p.vy=0;p.placed=true}
+  p.vx+=(tx-p.px)*.2;p.vy+=(ty-p.py)*.2;
+  if(e>.9&&p.kind!==1){const dx=p.px-ptr.x,dy=p.py-ptr.y,q=dx*dx+dy*dy,rad=mouse?64:54;if(q<rad*rad&&q>.1&&(mouse||drag)){const r=Math.sqrt(q),f=(1-r/rad)*(p.kind===2?2.4:5);p.vx+=dx/r*f;p.vy+=dy/r*f}}
+  p.vx*=.6;p.vy*=.6;p.px+=p.vx;p.py+=p.vy;
+  const fog=Math.max(.5,Math.min(1,.9+o.z*.4));
+  const size=13+((sz*stage.s*o.k*.92+3)-13)*e;
+  const fo=p.kind===2?1:fog;
+  const m=n*F;out[m]=p.px;out[m+1]=p.py;out[m+2]=size;out[m+3]=p.g;out[m+4]=.94+(cr*fo-.94)*e;out[m+5]=.93+(cg*fo-.93)*e;out[m+6]=.91+(cb*fo-.91)*e;out[m+7]=a*Math.min(1,u*u*7)*(e>.92?Math.max(0,Math.min(1,(floor-p.py)/28)):1);n++;
+  /* what stands over the sea shows in it, and breaks when the sea is stirred */
+  if(p.s>0&&p.kind!==1&&e>.6&&lift[2]>.6&&(p.s!==2||y>SEA+.12&&p.d<.34)){
+    const ry=SEA-(y-SEA)*.7, rz=z+(y-SEA)*.55;
+    if(rz<.66&&rz>-.1&&Math.abs(x)<1.35){const c=cell(x,rz),hh=c<0?0:h1[c],sl=c<0?0:h1[c+1]-h1[c-1];
+      proj(x+sl*1.6+.014*Math.sin(ry*46+T*2.2),SEA+hh+.004,rz,om);
+      const q=n*F;out[q]=om.x;out[q+1]=om.y+Math.sin(x*30+T*2+p.ph)*1.2;out[q+2]=size*.95;out[q+3]=p.g;out[q+4]=cr;out[q+5]=cg;out[q+6]=cb;out[q+7]=(p.s===4?.55:p.s===3?.75:.3)*(e-.6)*2.5*(.65+.35*Math.sin(T*3+p.ph*5));n++}}
+ }
+ /* what you said, on its way */
+ for(const q of said){const u=(now-q.at)/800;if(u>=1)continue;const t=Math.max(0,u),k=ease(t);proj(q.aim[0],q.aim[1],q.aim[2],o);
+   const m=n*F;out[m]=q.x+(o.x-q.x)*k+Math.sin(t*3.14)*(q.g%5-2)*9;out[m+1]=q.y+(o.y-q.y)*k-Math.sin(t*3.14)*70;out[m+2]=17-6*k;out[m+3]=q.g;out[m+4]=1;out[m+5]=.95;out[m+6]=.82;out[m+7]=u>.85?(1-u)/.15:1;n++}
+ /* the boat-hook, drawn from the answer's letters */
+ if(hook){hook=Math.min(60,hook+dt*60);const k=Math.floor(hook),txt="aboathookfromthegalleyslastvisit";const rise=ease(Math.min(1,(now-hookAt)/1400));
+   proj(-.3,SEA+.1,.82,o);const u=stage.s*.009,bx=o.x-u*16,by=o.y-rise*stage.s*.22+Math.sin(T*1.4)*2;
+   for(let i=0;i<Math.min(k,52);i++){let x,y;if(i<36){x=i*u*.82;y=-i*u*.7}else{const g=(i-36)/15*4.3;x=36*u*.82+Math.sin(g)*u*5.5;y=-36*u*.7-u*.5+(1-Math.cos(g))*u*5.5}
+     const m=n*F;out[m]=bx+x;out[m+1]=by+y;out[m+2]=u*3.6+5;out[m+3]=CHARS.indexOf(txt[i%txt.length]);out[m+4]=1;out[m+5]=.84;out[m+6]=.3;out[m+7]=1;n++}}
+ stage.s=base;stage.x=sx;stage.y=syy;
+ gl.clearColor(27/255,25/255,23/255,1);gl.clear(16384);
+ gl.uniform2f(uR,W,H);gl.uniform1f(uD,DPR);gl.bufferData(gl.ARRAY_BUFFER,out.subarray(0,n*F),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,n);
+ requestAnimationFrame(frame);
+}
+document.fonts.load('600 46px "Hanken Grotesk"').then(()=>document.fonts.ready).then(()=>{
+ tex();build();layout();window.__n=pts.length;addEventListener('resize',layout);requestAnimationFrame(frame);
+ setTimeout(()=>say(0),900);
+ /* left alone, the rest rises by itself, one sentence at a time */
+ let idle=performance.now();['pointerdown','pointermove','scroll'].forEach(v=>addEventListener(v,()=>idle=performance.now(),{passive:true}));
+ let auto=setInterval(()=>{if(performance.now()-idle<3200)return;const i=want.indexOf(0);if(i<0){clearInterval(auto);return}say(i);idle=performance.now()-1500},400);
+});
+</script>
+</body>
+</html>

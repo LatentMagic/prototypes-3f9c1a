@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sketch A · the field that stands up</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+ html,body{margin:0;background:#1b1917;color:#f0eee8;font:400 16px/1.5 "Hanken Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+ .hero{height:300vh}
+ .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+ .say{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:460px;margin:auto;pointer-events:none}
+ .say p{margin:0}
+ .you{font:700 20px/1.2 "Bricolage Grotesque",sans-serif}
+ .ans{color:#aba79e;margin-top:6px!important;min-height:72px}
+ .moves{display:flex;gap:8px;margin-top:12px;pointer-events:auto;overflow-x:auto}
+ button{font:600 14px "Hanken Grotesk",sans-serif;color:#f0eee8;background:#1b1917cc;border:1.5px solid #918b80;border-radius:0;height:44px;padding:0 14px;white-space:nowrap;cursor:pointer}
+ button[aria-pressed=true]{background:#ede8df;color:#1b1917;border-color:#ede8df}
+ h1{position:absolute;left:20px;right:20px;top:24px;margin:0;font:700 34px/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;text-align:center;pointer-events:none}
+ h1 small{display:block;font:400 16px/1.5 "Hanken Grotesk";letter-spacing:0;color:#aba79e;margin-top:8px}
+ .weeks{position:absolute;right:16px;top:132px;display:flex;flex-direction:column;gap:6px}
+ .weeks button{width:44px;padding:0}
+</style>
+<div class="hero"><div class="pin">
+<canvas id="c"></canvas>
+<h1>Say what you do.<small id="hint">Drag across the dark.</small></h1>
+<div class="weeks" id="weeks"><button aria-pressed="true" aria-label="Sea keep">1</button><button aria-pressed="false" aria-label="Starship">2</button><button aria-pressed="false" aria-label="Forest shrine">3</button></div>
+<div class="say"><p class="you" id="you"></p><p class="ans" id="ans"></p><div class="moves" id="moves"></div></div>
+</div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module" src="a-rise.js"></script>

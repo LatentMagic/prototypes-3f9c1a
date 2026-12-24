@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch 2: the living cover</title>
+<style>html,body{margin:0;background:#1b1917}#t{height:240svh}#s{position:sticky;top:0;height:100svh}canvas{display:block;width:100%;height:100%;touch-action:pan-y}</style></head>
+<body><div id="t"><div id="s"><canvas id="c" aria-label="Griffin's Roost as a painted sea scene whose water answers your finger"></canvas></div></div>
+<script>
+// Griffin's Roost's cover taken apart into layers, with a real ripple sim under it.
+const cv=document.getElementById('c'), gl=cv.getContext('webgl');
+const W=1024,H=640;
+function layer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'));return c;}
+const P=(g,col,pts)=>{g.fillStyle=col;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();};
+const sky=layer(g=>{g.fillStyle='#4f1d33';g.fillRect(0,0,W,H);for(let i=0;i<90;i++){g.fillStyle='rgba(242,235,224,'+(.3+Math.random()*.6)+')';const s=1+Math.random()*3;g.fillRect(Math.random()*W,Math.random()*300,s,s);}
+  g.fillStyle='#e5a63b';g.beginPath();g.arc(560,400,190,0,7);g.fill();g.strokeStyle='rgba(242,235,224,.55)';g.lineWidth=1.5;for(const r of[210,240,272]){g.beginPath();g.arc(560,300,r*.62,0,7);g.stroke();}});
+const keep=layer(g=>{const s='#a390b2';
+  P(g,s,[[330,400],[330,280],[350,280],[350,262],[372,262],[372,280],[392,280],[392,262],[412,262],[412,400]]);
+  P(g,s,[[412,400],[412,330],[440,322],[455,340],[480,318],[520,330],[520,400]]);
+  P(g,s,[[560,400],[564,232],[552,232],[552,214],[572,214],[572,224],[594,224],[594,214],[616,214],[616,232],[606,232],[610,400]]);
+  g.fillStyle='#2a1230';for(const[x,y]of[[364,300],[580,252],[436,358],[486,350]]){g.fillRect(x,y,12,24);g.beginPath();g.arc(x+6,y,6,0,7);g.fill();}
+  P(g,'#c9603f',[[566,214],[558,180],[520,150],[566,168],[570,130],[590,176],[600,160],[616,150],[640,156],[620,164],[614,214]]);P(g,'#f2ebe0',[[598,164],[616,146],[642,156],[618,168],[612,196]]);
+  P(g,'#2a1230',[[0,370],[120,360],[260,392],[420,398],[640,398],[700,430],[660,470],[0,470]]);P(g,'#3c1a2c',[[0,390],[180,384],[300,420],[240,470],[0,470]]);});
+const ship=layer(g=>{P(g,'#241a3a',[[800,400],[900,404],[886,424],[816,424]]);g.fillStyle='#241a3a';g.fillRect(852,320,4,84);P(g,'#d66847',[[850,328],[808,398],[850,398]]);P(g,'#f2ebe0',[[858,334],[892,392],[858,392]]);});
+const tex=(c,u)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);if(c)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);return t;};
+tex(sky,0);tex(keep,1);tex(ship,2);const rt=tex(null,3);
+const NX=200,NY=120;let a=new Float32Array(NX*NY),b=new Float32Array(NX*NY);const px=new Uint8Array(NX*NY);
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+const fs=`precision highp float;uniform vec2 R;uniform float T,SC;uniform vec2 LOOK;uniform sampler2D S,K,B,Hm;
+const float HOR=.66;
+vec4 scene(vec2 uv){vec3 c=texture2D(S,uv+LOOK*.006).rgb;vec4 k=texture2D(K,uv+LOOK*.03+vec2(0,-SC*.03));c=mix(c,k.rgb/max(k.a,.001),k.a);vec4 s=texture2D(B,uv+LOOK*.05+vec2(SC*.28,-.02+sin(T*1.3)*.004));c=mix(c,s.rgb/max(s.a,.001),s.a);return vec4(c,1);}
+void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R;float asp=R.x/R.y,ta=1.6;
+ vec2 uv=f;if(asp<ta)uv.x=.55+(f.x-.55)*asp/ta;else uv.y=HOR+(f.y-HOR)*ta/asp;
+ float hor=HOR-SC*.06;vec3 col;
+ if(uv.y<hor){col=scene(uv).rgb;}else{
+  float d=(uv.y-hor)/(1.-hor);vec2 w=vec2(f.x,d);vec2 e=vec2(1./200.,1./120.);
+  float hx=texture2D(Hm,w+vec2(e.x,0)).r-texture2D(Hm,w-vec2(e.x,0)).r, hy=texture2D(Hm,w+vec2(0,e.y)).r-texture2D(Hm,w-vec2(0,e.y)).r;
+  float sw=sin(uv.x*30.+T*1.2+d*40.)*.5+sin(uv.x*71.-T*1.7+d*90.)*.3;
+  vec2 r=vec2(uv.x+hx*.55+sw*.004*(.3+d),hor-(uv.y-hor)*.9+hy*.7+sw*.003);
+  vec3 refl=scene(r).rgb;col=mix(refl,vec3(.11,.09,.22),.35+d*.45);
+  float crest=smoothstep(.82,1.,sin(d*46.-T*1.1+sin(uv.x*9.+d*7.)*1.4));col=mix(col,vec3(.95,.92,.88),crest*(.10+.5*smoothstep(.5,1.,d)*.3));
+  col+=vec3(1.,.82,.55)*max(0.,hy*5.+hx*2.)*.5;}
+ col=mix(col,vec3(.106,.098,.09),smoothstep(.86,1.,f.y));
+ gl_FragColor=vec4(col,1);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);['S','K','B','Hm'].forEach((n,i)=>gl.uniform1i(U(n),i));
+let look=[0,0],goal=[0,0],last=null;
+function drop(x,y,f,r){const cx=x*NX|0,cy=y*NY|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const X=cx+i,Y=cy+j,q=Math.hypot(i,j)/r;if(q<=1&&X>1&&Y>1&&X<NX-2&&Y<NY-2)a[Y*NX+X]-=f*(1-q);}}
+function at(e){const x=e.clientX/innerWidth,y=e.clientY/innerHeight;goal=[x-.5,y-.5];const hor=.66;return{x,y:(y-hor)/(1-hor)};}
+cv.onpointermove=e=>{const p=at(e);if(p.y>0){const s=last?Math.hypot(p.x-last.x,p.y-last.y):0;drop(p.x,p.y,Math.min(.5,s*9),3);}last=p;};
+cv.onpointerdown=e=>{const p=at(e);if(p.y>0)drop(p.x,p.y,1.6,6);last=p;};
+function frame(now){requestAnimationFrame(frame);const t=now/1000;
+ const d=Math.min(devicePixelRatio,1.75),w=cv.clientWidth*d|0,h=cv.clientHeight*d|0;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
+ for(let y=1;y<NY-1;y++)for(let x=1,i=y*NX+1;x<NX-1;x++,i++)b[i]=((a[i-1]+a[i+1]+a[i-NX]+a[i+NX])*.5-b[i])*.985;[a,b]=[b,a];
+ if(Math.random()<.04)drop(Math.random(),Math.random(),.3,2);
+ for(let i=0;i<px.length;i++)px[i]=Math.max(0,Math.min(255,128+a[i]*200));
+ gl.activeTexture(gl.TEXTURE3);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,NX,NY,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,px);
+ look[0]+=(goal[0]-look[0])*.06;look[1]+=(goal[1]-look[1])*.06;
+ gl.uniform2f(U('R'),w,h);gl.uniform1f(U('T'),t);gl.uniform1f(U('SC'),Math.min(1,scrollY/(innerHeight*1.4)));gl.uniform2f(U('LOOK'),look[0],look[1]*.3);
+ gl.drawArrays(gl.TRIANGLES,0,3);}
+requestAnimationFrame(frame);
+</script></body></html>

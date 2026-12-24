@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch B · pull the moon</title>
+<style>html,body{margin:0;background:#1b1917}.h{height:220vh}canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;touch-action:pan-y;cursor:grab}</style>
+<canvas id="c"></canvas><div class="h"></div>
+<script>
+// Flat brand shapes in depth layers. Drag the moon: the tide follows. Stir the sea. Scroll: dawn comes.
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H,D;
+function size(){D=Math.min(devicePixelRatio,2);W=innerWidth;H=c.clientHeight;c.width=W*D;c.height=H*D}size();addEventListener('resize',size);
+const N=90,y=new Float32Array(N),v=new Float32Array(N);let moon={x:.74,y:.2},tx=.74,ty=.2,px=0,drag=0,T=0;
+function p(e){return{x:e.clientX,y:e.clientY}}
+c.onpointerdown=e=>{const m=p(e);if(Math.hypot(m.x-moon.x*W,m.y-moon.y*H)<60){drag=1;c.setPointerCapture(e.pointerId)}else splash(m,9)};
+c.onpointermove=e=>{const m=p(e);px=m.x/W-.5;if(drag){tx=m.x/W;ty=Math.max(.08,Math.min(.55,m.y/H))}else if(e.movementX||e.pointerType=='touch')splash(m,2.4)};
+addEventListener('pointerup',()=>drag=0);
+function splash(m,f){const i=Math.round(m.x/W*(N-1));if(m.y>sea()-90&&i>0&&i<N-1){v[i]+=f;v[i-1]+=f/2;v[i+1]+=f/2}}
+const sea=()=>H*(.82-(.55-moon.y)*.42);
+function layer(par,fn){g.save();g.translate(-px*par,-scrollY*par*.004);fn();g.restore()}
+const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},O=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+function arch(x,b,w,h,col){g.fillStyle=col;g.beginPath();g.moveTo(x-w/2,b);g.lineTo(x-w/2,b-h);g.arc(x,b-h,w/2,Math.PI,0);g.lineTo(x+w/2,b);g.fill()}
+function draw(){requestAnimationFrame(draw);T+=.016;moon.x+=(tx-moon.x)*.08;moon.y+=(ty-moon.y)*.08;
+ g.setTransform(D,0,0,D,0,0);const dawn=Math.min(1,scrollY/H);R(0,0,W,H,`rgb(${27+dawn*40},${25+dawn*8},${23+dawn*22})`);
+ for(let i=0;i<60;i++){const a=(Math.sin(T+i*7)+1)/2*(1-dawn);g.globalAlpha=.15+a*.5;R((i*137.5)%W,(i*71.3)%(H*.5),2,2,'#f2ebe0')}g.globalAlpha=1;
+ layer(6,()=>O(moon.x*W,moon.y*H,30,'#f2ebe0'));
+ const base=H*.74;
+ layer(14,()=>{g.fillStyle='#1d1b3a';g.beginPath();g.moveTo(-40,base);g.lineTo(W*.2,H*.46);g.lineTo(W*.55,base);g.lineTo(W*.75,H*.52);g.lineTo(W+40,base);g.fill()});
+ layer(30,()=>{const cx=W*.42,cl=H*.57;R(-40,cl,W*.72+40,H,'#2c2431');R(cx-90,cl-90,180,90,'#8b7b98');R(cx-100,cl-140,40,140,'#a390b2');R(cx+60,cl-124,40,124,'#a390b2');
+  for(let k=0;k<6;k++)R(cx-90+k*32,cl-102,18,12,'#8b7b98');arch(cx,cl,56,40,'#c3afd4');arch(cx,cl,32,34,'#1d1b3a');
+  for(const s of [-1,1]){R(cx+s*46-3,cl-42,6,42,'#f2ebe0');O(cx+s*46,cl-50,9+Math.sin(T*11+s)*1.2,'#d66847')}
+  for(let k=0;k<2;k++){g.strokeStyle='#a390b2';g.globalAlpha=.6;g.beginPath();g.ellipse(cx,cl-200,70-k*24,(16-k*5)*(1+.3*Math.sin(T+k)),Math.sin(T*.4)*.15,0,7);g.stroke();g.globalAlpha=1}});
+ for(let i=1;i<N-1;i++)v[i]+=(y[i-1]+y[i+1]-2*y[i])*.22-y[i]*.012;for(let i=0;i<N;i++){v[i]*=.975;y[i]+=v[i]}
+ const S=sea();
+ [['#328a88',0,46,1],['#24606a',34,60,1.3],['#1d1b3a',80,80,1.7]].forEach(([col,off,par,sp],l)=>layer(par,()=>{
+  g.fillStyle=col;g.beginPath();g.moveTo(-60,H+80);for(let i=0;i<N;i++){const x=-40+i*(W+80)/(N-1);g.lineTo(x,S+off+y[(i+l*7)%N]*(1-l*.25)+Math.sin(i*.28+T*sp+l*2)*5)}g.lineTo(W+60,H+80);g.fill();
+  if(l==0){const i=Math.round(.74*(N-1)),sx=W*.74,sy=S+y[i]-2,a=(y[i+3]-y[i-3])*.012;g.save();g.translate(sx,sy);g.rotate(a);g.fillStyle='#7d3b2c';g.beginPath();g.moveTo(-42,-10);g.lineTo(46,-10);g.quadraticCurveTo(20,14,-10,10);g.fill();R(-1,-76,2,66,'#f2ebe0');g.fillStyle='#f2ebe0';g.beginPath();g.moveTo(3,-74);g.lineTo(38,-20);g.lineTo(3,-20);g.fill();g.restore()}
+ }));
+}
+draw();
+</script>

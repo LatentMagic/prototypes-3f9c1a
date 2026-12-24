@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Adventures and daily puzzles you play by talking, in your AI chat. Free to start.">
+<meta name="theme-color" content="#1b1917">
+<link rel="icon" href="../design-system/assets/logo/logo-32.png" sizes="32x32">
+<link rel="stylesheet" href="../design-system/styles.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to how you start</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#main"><span class="mark" aria-hidden="true"><i></i><i class="tr"></i><i></i><i></i></span><span class="word">After Pixels</span></a>
+  <nav class="links" aria-label="Site"><a href="#games">Games</a><a href="#pricing">Pricing</a><a href="#help">Help</a></nav>
+  <div class="top-end">
+    <button type="button" class="pause" id="pause" aria-label="Pause motion" title="Pause motion"><span aria-hidden="true" class="pause-ico"></span></button>
+    <a class="signin" href="#signin">Sign in</a>
+    <a class="mcp-btn mcp-btn-main start-top" id="startTop" href="#start">Start free</a>
+    <span class="mcp-menu-wrap">
+      <button type="button" class="mcp-btn mcp-btn-secondary" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="mcp-menu is-end" id="menu">
+        <a class="mcp-menu-item" href="#games">Games</a>
+        <a class="mcp-menu-item" href="#pricing">Pricing</a>
+        <a class="mcp-menu-item" href="#help">Help</a>
+        <a class="mcp-menu-item" href="#signin">Sign in</a>
+      </div>
+    </span>
+  </div>
+</header>
+
+<main id="main">
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <canvas id="bed" tabindex="0" role="application" aria-label="Griffin's Roost: a ruined sea keep at night, built from thousands of square pins, with a chained griffin." aria-describedby="bedHelp"></canvas>
+    <p class="sr" id="bedHelp">The griffin follows your pointer, your finger or your keys, as far as its chain lets it. Arrow keys move a marker over the world. Enter touches what is under it. G calls the griffin. Everything on this page also works without touching the world.</p>
+    <p class="sr" id="caption" role="status"></p>
+    <div class="tags" id="tags" aria-hidden="true"></div>
+
+    <section class="slide hero on" data-beat="0" aria-labelledby="h1">
+      <div class="lead">
+        <h1 id="h1"><span>Say what you do.</span> <span>The world answers.</span></h1>
+        <p>Adventures and daily puzzles you play by talking, in your AI chat. Free to start.</p>
+      </div>
+      <div class="panel" id="play">
+        <p class="eyebrow">Griffin's Roost <em>Free</em></p>
+        <p class="line" id="line" aria-live="polite">The shingle below the cliff, wet and black under the stars. The galley's empty mooring posts stand in the shallows, waiting.</p>
+        <div id="roll" aria-live="polite"></div>
+        <p class="pack" id="pack" hidden></p>
+        <div class="mcp-cb mcp-cb-choices" id="moves" role="group" aria-label="What you say">
+          <button type="button" class="mcp-cb-choice" data-move="search">Search the wrack along the tideline</button>
+          <button type="button" class="mcp-cb-choice" data-move="cave">Take the sea cave</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-beat="1" aria-labelledby="h-week">
+      <div class="panel">
+        <h2 id="h-week">A new world every week.</h2>
+        <p>Delve's adventure changes each week. The first, Griffin's Roost, is free, and the Pass adds every one after it.</p>
+        <p class="next"><b>Week two: Cold Sleep</b> Your pod opens in a breath of frost. You wake on the colony ship Long Hope, years too early, and the power is failing.</p>
+        <p class="soon">Escape is coming soon.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-beat="2" aria-labelledby="h-today">
+      <div class="panel">
+        <h2 id="h-today">A new puzzle every day.</h2>
+        <p>Six of them. Guess and Accuse are free; Where, Salvage, Chain and Common come with the Pass.</p>
+        <form class="guess" id="guess" autocomplete="off" novalidate>
+          <label class="sr" for="word">Your five letter word</label>
+          <input id="word" name="word" maxlength="5" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Your word" enterkeyhint="go">
+          <button type="submit" class="mcp-btn mcp-btn-main" id="guessGo">Say it</button>
+        </form>
+        <p class="result" id="result" role="status">Try one. SPRAY has been said: P, R and A are in the word, each somewhere else.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-beat="3" aria-labelledby="h-yours">
+      <div class="panel">
+        <h2 id="h-yours">It's all still here.</h2>
+        <p id="yoursLine">Your worlds, your puzzles and the days you came back. Leave tonight, and tomorrow it's where you left it.</p>
+        <div class="sheet" aria-label="An example of a hero's sheet">
+          <p class="who"><b>Halvard</b> Fighter <span class="ex">An example</span></p>
+          <div class="mcp-prog"><div class="mcp-prog-top"><span>Hit points</span><span>21/24</span></div><div class="mcp-track" role="meter" aria-label="Hit points" aria-valuenow="21" aria-valuemin="0" aria-valuemax="24"><i style="width:87.5%"></i></div></div>
+          <p id="carry">Carrying a healing draught and a guild pry bar.</p>
+          <p class="earned"><b>5 weeks in a row</b><span id="achs">Achievements: Out Alive, Regular</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-beat="4" aria-labelledby="h-start">
+      <div class="panel">
+        <h2 id="h-start">Start in the AI app you already use.</h2>
+        <p>ChatGPT, Claude, Muse and more. Add After Pixels once, then say <button type="button" class="mcp-say is-copy" id="copy" aria-label="Copy: Play After Pixels">Play After Pixels</button> <span class="copied" id="copied" role="status"></span></p>
+        <p class="cta"><a class="mcp-btn mcp-btn-main" href="#signup">Start free</a></p>
+        <div class="films" role="group" aria-label="Watch how to add it">
+          <button type="button" data-film="claude"><i aria-hidden="true"></i><span><b>Add it to Claude</b>Watch, 20 seconds</span></button>
+          <button type="button" data-film="any-app"><i aria-hidden="true"></i><span><b>Any other app</b>Watch, 25 seconds</span></button>
+        </div>
+        <p class="pass" id="pricing">Delve's first adventure and the Guess and Accuse puzzles are free with an account. The Pass adds the rest. <a class="mcp-lnk" href="#pass">What's included</a></p>
+      </div>
+    </section>
+  </div>
+  <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i id="start"></i></div>
+</div>
+</main>
+
+<dialog class="film" id="film" aria-label="How to add After Pixels">
+  <video id="filmVideo" controls playsinline width="1080" height="1350"></video>
+  <form method="dialog"><button class="mcp-btn mcp-btn-secondary">Close</button></form>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="brand"><span class="mark" aria-hidden="true"><i></i><i class="tr"></i><i></i><i></i></span><span class="word">After Pixels</span></span>
+    <nav aria-label="Footer"><a href="#games">Games</a><a href="#pricing">Pricing</a><a href="#help">Help</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
+  </div>
+</footer>
+
+<script src="words.js"></script>
+<script src="worlds.js"></script>
+<script src="engine.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+/* The page round the moment: quiet, square, one type family for reading and one for headings. Tokens from the design system. */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#sky{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block}
+main,footer{position:relative;z-index:1}
+.still #sky{display:none}
+.board .wd-t{text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.skip{position:fixed;left:12px;top:-80px;z-index:20;background:var(--off-white);color:var(--page);padding:12px 16px;font-weight:600}
+.skip:focus{top:12px}
+
+/* the floating bar */
+.bar{position:fixed;z-index:10;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));margin:0 auto;max-width:1120px;display:flex;align-items:center;gap:8px;padding:5px 5px 5px 14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card)}
+.brand{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:var(--text);font:700 18px/1 var(--font-heading);letter-spacing:-.01em;margin-right:auto}
+.brand svg{width:24px;height:24px;flex:none}
+.menu{min-height:44px;padding:0 12px;background:none;border:1px solid var(--line);color:var(--text);font:600 14px/1 var(--font-text);cursor:pointer}
+.nav{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);padding:8px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card)}
+.nav.open{display:grid}
+.bar nav{display:grid}
+.bar nav a,.hold{display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--text);text-decoration:none;font:600 15px/1 var(--font-text)}
+.hold{gap:10px;background:none;border:0;border-top:1px solid var(--line);color:var(--muted);cursor:pointer}
+.hold:hover{color:var(--text)}
+.hold svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+.hold .i-play{display:none}.hold[aria-pressed=true] .i-play{display:block}.hold[aria-pressed=true] .i-pause{display:none}
+.hold[hidden]{display:none}
+.bar a.mcp-btn.cta{width:auto!important;margin:0;display:inline-flex!important;flex:none;min-height:44px;text-decoration:none}
+.bar .cta:hover{color:var(--page)}
+
+h1,h2,h3{font-family:var(--font-heading);font-weight:700;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,10.2vw,44px);line-height:1.02}
+h2{font-size:clamp(32px,9vw,42px);line-height:1.04}
+p{margin:0;text-wrap:pretty}
+
+.stage{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab;outline-offset:-4px}
+.stage:active{cursor:grabbing}
+.print{position:absolute;inset:0;width:100%;height:100%;animation:print .5s ease both}
+@keyframes print{from{opacity:0}}
+
+/* the first screen: a headline, and a chat whose reply stands up */
+.hero{display:flex;flex-direction:column;height:100svh;min-height:640px;padding:0 0 max(12px,env(safe-area-inset-bottom))}
+.lede{padding:80px 20px 0}
+.lede h1{max-width:9.4em}
+.lede p{margin-top:8px;color:var(--muted);font-size:16px;line-height:1.4}
+.chat{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 20px 0}
+.chat .you{display:flex;justify-content:flex-end}
+.chat .you .mcp-say{margin:0;font-size:15px;max-width:92%}
+.from-game{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.from-game p{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.from-game b{color:var(--text);font-weight:600}
+.from-game svg{width:18px;height:18px;flex:none}
+.again{min-height:44px;padding:0;background:none;border:0;color:var(--muted);font:600 13px/1 var(--font-text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.again:hover{color:var(--text)}
+.scene{flex:1 1 0;min-height:150px;display:grid}
+.scene>*{grid-area:1/1;min-width:0;min-height:0}
+.words{align-self:center;font:600 clamp(19px,5.6vw,25px)/1.42 var(--font-text);color:var(--text);position:relative;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.words .s{cursor:pointer}
+.words .w{display:inline-block;white-space:nowrap}
+.words .w>span{transition:color .25s var(--ease)}
+.words .gone{color:transparent}
+/* once it starts to go, what has not left yet steps back so the letters in flight read clearly */
+.words:has([aria-pressed=true]) .s[aria-pressed=false]{color:var(--muted)}
+.chat:not(.built) .words:has([aria-pressed=true]) .s[aria-pressed=true]{color:#6b665f}
+.words .p{transition:opacity .5s var(--ease)}
+.words .s[aria-pressed=true] .p{opacity:0}
+.built .words{pointer-events:none;opacity:0;transition:opacity .4s var(--ease) 1.3s}
+/* tabbing through the finished world: each sentence lights its part, and is read out under it */
+.built .words .s:focus-visible{outline:0}
+.chat.built:has(.s:focus-visible) .line{outline:2px solid var(--off-white);outline-offset:4px}
+.line{font-size:15px;line-height:1.45;min-height:4.35em;padding-top:4px;color:var(--text);text-wrap:pretty}
+.chat:not(.built) .line{color:var(--muted)}
+.line .more{color:var(--muted)}
+.line .roll{display:inline-block;margin-right:8px;padding:0 6px;background:#4CC38A;color:#08140E;font-weight:600;font-size:12px}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.moves [hidden]{display:none!important}
+.moves .mcp-btn{white-space:normal;font-size:14px;line-height:1.25;padding:8px 10px;min-height:52px;margin:0;width:auto!important;background:var(--page);display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.moves a.mcp-btn-main{background:var(--off-white);color:var(--page)}
+@media(max-height:720px) and (max-width:899px){.lede{padding-top:74px}h1{font-size:31px}.lede p{margin-top:4px;font-size:14px}.chat{padding-top:6px}.from-game{min-height:36px}.again{min-height:36px}.words{font-size:17px;line-height:1.36}.line{font-size:13px}.moves .mcp-btn{min-height:46px;font-size:13px}}
+
+/* the beats after it */
+.beat{padding:104px 0 0;display:flex;flex-direction:column}
+.copy{padding:0 20px}
+.copy p{margin-top:14px;color:var(--muted);max-width:30em;font-size:16px;line-height:1.55}
+.copy p.big{font-size:19px;line-height:1.4}
+.tail{padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:start}
+.week .stage{height:min(100vw,440px);margin:8px 0}
+.soon{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;width:100%;max-width:420px;padding:12px}
+.soon img,.puzzles img{display:block;width:96px;height:72px;object-fit:cover}
+.soon h3,.puzzles h3{font-size:18px}
+.soon p,.puzzles p{font-size:14px;line-height:1.4;color:var(--muted);margin:2px 0 8px}
+
+.board{--t:min(52px,14vw);--g:6px;margin:28px 20px 20px}
+.board .turn{animation:turn .4s var(--ease) both}
+@keyframes turn{from{transform:rotateX(90deg)}}
+.guess{display:grid;gap:8px;width:100%;max-width:420px;justify-self:center}
+.guess label{font:600 14px/1.2 var(--font-text)}
+.guess .row{display:flex;gap:8px}
+.guess [hidden]{display:none!important}
+.guess input{flex:1;min-width:0;width:0;height:48px;background:var(--page);border:1.5px solid var(--control-edge);border-radius:0;color:var(--text);font:600 18px/1 var(--font-text);letter-spacing:.14em;text-transform:uppercase;padding:0 14px}
+.guess input::placeholder{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400;font-size:16px}
+.guess .mcp-btn.mcp-btn-main{flex:none;width:auto!important;min-width:112px;margin:0}
+.guess a.mcp-btn{flex:1!important;display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;color:var(--page)}
+.answer{font-size:14px;color:var(--muted);min-height:2.8em;line-height:1.4}
+.puzzles{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px;justify-self:center}
+.puzzles img{width:100%;height:auto;aspect-ratio:4/3;margin-bottom:10px}
+.puzzles p{margin-bottom:0}
+
+.place{order:0}
+.kept .copy{order:-2}
+.place{order:-1;margin-bottom:24px}
+.kept .stage{height:min(84vw,400px);margin-top:12px}
+.left-as{text-align:center;padding:4px 20px 0;font:600 14px/1.3 var(--font-text);color:var(--muted)}
+.record{display:grid;gap:12px;padding:0 20px;width:100%;max-width:440px;margin:0 auto;align-content:start;min-height:380px}
+.record>*{min-width:0}
+.record .sheet{display:grid;grid-template-columns:minmax(0,1fr)}
+.record .awards{justify-items:stretch}
+.record .awards h3{font-size:20px}
+
+.start{padding-bottom:88px;gap:56px}
+.how-h{font:600 14px/1.3 var(--font-text);color:var(--muted);margin-bottom:12px}
+.how{padding:0 20px;width:100%;max-width:400px;margin:0 auto}
+.tabs{display:flex;gap:4px;margin-bottom:8px}
+.tabs button{flex:1;min-height:44px;background:none;border:1px solid var(--line);border-radius:0;color:var(--muted);font:600 14px/1 var(--font-text);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--text);border-color:var(--control-edge)}
+.film{position:relative}
+.film video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--card);cursor:pointer}
+.play{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;white-space:nowrap;background:var(--off-white);color:var(--page);border:0;border-radius:0;font:600 15px/1 var(--font-text);cursor:pointer;box-shadow:var(--shadow-card)}
+.play svg{width:14px;height:14px;fill:currentColor}
+.play.playing{position:static;translate:none;width:44px;min-height:44px;margin:8px 0 0 auto;padding:0;justify-content:center;background:none;color:var(--muted);box-shadow:none}
+.play.playing span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.play.playing svg path{d:path('M4 3h3v10H4zM9 3h3v10H9z')}
+.start .copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+.phrase{margin-top:22px!important;font-size:clamp(24px,7.4vw,34px)!important;line-height:1.3!important;color:var(--page)!important}
+.phrase .mcp-say{margin:0;font-weight:600;padding:.5em .85em;border-radius:1em 1em .2em 1em}
+.copied{font-size:13px!important;font-weight:600;margin-top:10px!important}
+.copy p.pass{margin-top:32px;font-size:15px}
+.copy p.links{display:flex;gap:24px;margin-top:4px}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+
+footer{border-top:1px solid var(--line);padding:28px 20px 40px;font-size:13px;color:var(--muted);max-width:1120px;margin:0 auto}
+footer .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+footer .brand{color:var(--text);margin:0}
+footer .legal{margin-bottom:12px}
+footer .legal a{display:inline-block;padding:8px 2px}
+footer .fine{font-size:var(--size-2xs)}
+
+/* reduced motion, or no WebGL: the finished world, and the words one press away, by a soft fade */
+.still .words{font-size:clamp(17px,4.8vw,30px)}
+.still .stage .print{transition:opacity .5s}
+.still .chat:not(.built) .stage{opacity:0;pointer-events:none}
+.still .built .words{transition:opacity .4s}
+.still .words .s,.still .words .s[aria-pressed]{color:var(--text)!important}
+.still .words .p{opacity:1!important}
+
+@media(max-width:359px){.bar{gap:6px;padding-left:10px}.bar .brand{font-size:16px;gap:6px}.menu{padding:0 8px}}
+
+@media (min-width:640px){
+  .hero .chat{width:600px;margin:0 auto}
+  .lede{text-align:center}.lede h1{margin:0 auto}
+  .record{max-width:520px}
+}
+
+@media (min-width:900px){
+  .bar{top:16px;left:32px;right:32px;padding:6px 6px 6px 20px}
+  .menu{display:none}
+  .nav{display:contents}
+  .bar nav{display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
+  .bar nav a{min-height:44px;padding:0 14px;color:var(--muted);font-size:14px}
+  .bar nav a:hover{color:var(--text)}
+  .hold{border:0;min-height:44px;font-size:14px;gap:8px}
+  .hero,.beat{--edge:max(32px,calc((100vw - 1120px)/2))}
+
+  .hero{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:40px;height:100svh;min-height:720px;padding:96px var(--edge) 28px}
+  .lede{align-self:center;padding:0 0 40px;text-align:left}
+  .lede h1{font-size:clamp(56px,5.7vw,82px);line-height:.98;letter-spacing:-.035em;max-width:6em;margin:0}
+  .lede p{font-size:20px;margin-top:24px;max-width:19em}
+  .hero .chat{width:auto;margin:0;padding:0}
+  .print{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent)}
+  .chat .you .mcp-say{font-size:17px}
+  .from-game p{font-size:16px}
+  .words{font-size:clamp(26px,2.5vw,34px);max-width:19em;justify-self:start}
+  .still .words{font-size:clamp(24px,2.2vw,30px)}
+  .line{font-size:18px;min-height:3em;max-width:34em}
+  .moves{grid-template-columns:repeat(2,minmax(0,300px))}
+
+  .beat{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:40px;padding:144px var(--edge) 0}
+  h2{font-size:56px;letter-spacing:-.03em;line-height:1.02}
+  .copy{grid-area:1/1;padding:0;align-self:end}
+  .copy p.big{font-size:21px}
+  .tail{grid-area:2/1;padding:32px 0 0;align-self:start}
+  .week{grid-template-rows:1fr 1fr}
+  .week .stage{grid-area:1/2/3/3;height:640px;margin:0}
+  .board{grid-area:1/2/3/3;--t:64px;--g:8px;margin:0;align-self:center;justify-self:center}
+  .guess,.puzzles{justify-self:start}
+  .kept{grid-template-rows:auto auto;row-gap:32px}
+  .kept .copy{align-self:start}
+  .record{grid-area:2/1;margin:0;padding:0;max-width:none}
+  .place{grid-area:1/2/3/3;margin:0;align-self:center}
+  .kept .stage{height:640px;margin:0}
+
+  .start{grid-template-columns:minmax(0,1fr) 400px;column-gap:80px;align-items:center;padding-bottom:144px}
+  .start .copy{grid-area:1/1;align-self:center;align-items:flex-start;text-align:left}
+  .start h2{font-size:clamp(64px,6.4vw,92px)}
+  .how{grid-area:1/2;padding:0;margin:0}
+  footer{padding:32px 0 48px;margin:0 max(32px,calc((100vw - 1120px)/2))}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}

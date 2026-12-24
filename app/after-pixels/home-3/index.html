@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Games you play by talking, in the AI app you already use. Free to start.">
+<link rel="icon" href="../design-system/assets/logo/logo-32.png" sizes="32x32">
+<link rel="stylesheet" href="../design-system/styles.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<a class="skip" href="#more">Skip to the rest of the page</a>
+<header class="bar is-bare">
+  <a class="brand" href="#top" aria-label="After Pixels, home"><img src="../design-system/assets/logo.svg" alt="" width="28" height="28"><span>After Pixels</span></a>
+  <nav aria-label="Main">
+    <a class="bar-link" href="../canon/index.html?state=games-signed-out">Games</a>
+    <a class="bar-link bar-how" href="#start">How it works</a>
+    <a class="mcp-btn mcp-btn-main bar-cta" href="../canon/index.html?state=sign-up">Play free</a>
+  </nav>
+</header>
+
+<main id="top">
+<div id="walk">
+  <section class="stage" data-world="0" aria-label="A door into a world">
+    <canvas id="world" tabindex="0" role="img" aria-label="A tall arched door between two torches. Behind it is a night cove: the sea, a black shingle beach and a keep on a cliff. Use the buttons to open the door and make moves. Left and right arrows look around."></canvas>
+    <img class="fallback" src="../design-system/assets/covers/delve.svg" alt="An arched doorway with stairs leading in and a torch either side.">
+
+    <div class="title">
+      <h1>Say what you do.</h1>
+      <p>Games you play by talking, in your AI chat. Free to start.</p>
+    </div>
+
+    <div class="week-head">
+      <h2>Delve: a new world<br>every week.</h2>
+      <p>Griffin’s Roost is the first, and it’s free.</p>
+      <div class="weeks" role="group" aria-label="Which world to look into">
+        <button type="button" data-week="0" aria-pressed="true">Griffin’s Roost</button>
+        <button type="button" data-week="1" aria-pressed="false">Sketch 1</button>
+        <button type="button" data-week="2" aria-pressed="false">Sketch 2</button>
+      </div>
+    </div>
+
+    <div class="dock">
+      <p id="kept" class="kept" hidden><span id="kept-text"></span> <button type="button" data-move="shut">Shut it and start again</button></p>
+      <div id="answer" class="talk" hidden>
+        <p class="you" id="you" aria-hidden="true"></p>
+        <div class="answer"><div id="roll"></div><p aria-hidden="true" id="answer-text"></p></div>
+      </div>
+      <div class="moves moves-closed">
+        <button type="button" class="bubble" data-move="open">Open the door</button>
+        <p class="hint">Tap it, or scroll</p>
+      </div>
+      <div class="moves moves-in">
+        <button type="button" class="bubble" data-move="look">Look around</button>
+        <button type="button" class="bubble" data-move="search">Search the wrack</button>
+        <p class="hint hint-cove">Griffin’s Roost. Touch the sea.</p>
+        <button type="button" class="bubble back" data-back>Back to Griffin’s Roost</button>
+        <p class="hint hint-other">A sketch of where a week could go, not a game.</p>
+      </div>
+    </div>
+    <button type="button" id="still" class="still" aria-pressed="false"><i aria-hidden="true"></i><span>Hold still</span></button>
+
+    <p id="live" class="sr" aria-live="polite"></p>
+  </section>
+</div>
+<div id="more">
+  <section class="beat" id="today" aria-labelledby="h-today">
+    <div class="beat-head">
+      <h2 id="h-today">New puzzles every day.</h2>
+      <p>Guess and Accuse are free. The Pass adds the rest.</p>
+      <p class="after"><a class="mcp-lnk" href="../canon/index.html?state=games-signed-out">See all games</a></p>
+    </div>
+    <div class="beat-body puzzles">
+      <div class="panel guess">
+        <p class="panel-name"><b>Guess</b><span>A practice word</span></p>
+        <p class="panel-line">Say a five-letter word. Two have been said already.</p>
+        <div class="board" id="board" role="group" aria-label="Guesses so far"></div>
+        <p class="reply" id="reply" aria-live="polite">A is in place now.</p>
+        <form class="ask" id="ask" autocomplete="off">
+          <label class="sr" for="word">Your five-letter word</label>
+          <input id="word" name="word" maxlength="5" placeholder="Your word" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send">
+          <button type="submit" class="bubble">Say it</button>
+        </form>
+        <p class="ask-more"><button type="button" class="text-btn" id="hint">Use your hint</button></p>
+      </div>
+      <div class="panel case">
+        <p class="panel-name"><b>Accuse</b><span>A new murder every day</span></p>
+        <p class="you-line"><span>Play Accuse on After Pixels</span></p>
+        <p class="case-story">The Marvello Circus has played its last show, and Signor Marvello, the ringmaster, is dead. The killer was in the big top.</p>
+        <ul class="clues">
+          <li>Madame Zara handled the brass bugle.</li>
+          <li>Whoever handled the brass bugle was not in the costume tent.</li>
+          <li>Coco was in the cook tent.</li>
+          <li>Ivan the Mighty was in the generator truck.</li>
+        </ul>
+        <div class="suspects" role="group" aria-label="Who do you accuse?">
+          <button type="button">Coco</button>
+          <button type="button">Bella Flint</button>
+          <button type="button">Ivan the Mighty</button>
+          <button type="button">Madame Zara</button>
+        </div>
+        <p class="reply" id="verdict" aria-live="polite">Who do you accuse?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="beat beat-kept" aria-labelledby="h-kept">
+    <div class="beat-head">
+      <h2 id="h-kept">It’s all still there.</h2>
+      <p>Your hero’s sheet to check as you play, your streaks and your achievements.</p>
+    </div>
+    <div class="beat-body record">
+      <div id="sheet" class="slot slot-sheet"></div>
+      <p class="note" id="sheet-note">A sample hero for Griffin’s Roost, with room in the pack.</p>
+      <div id="streak" class="slot slot-streak"></div>
+      <div id="badge" class="slot slot-badge"></div>
+    </div>
+  </section>
+
+  <section class="beat" id="start" aria-labelledby="h-start">
+    <div class="beat-head">
+      <h2 id="h-start">Start in the chat you already use.</h2>
+      <p>ChatGPT, Claude, Muse or another AI app.</p>
+    </div>
+    <div class="beat-body start">
+      <div class="start-words">
+        <ol class="steps">
+          <li>Add After Pixels once.</li>
+          <li>Sign in, or make an account.</li>
+          <li>Say <button type="button" class="say" id="copy" aria-label="Play After Pixels, copy these words">Play After Pixels</button></li>
+        </ol>
+        <p class="sr" aria-live="polite" id="copied"></p>
+        <a class="mcp-btn mcp-btn-main" href="../canon/index.html?state=sign-up">Play free</a>
+        <p class="free">Free with an account: Delve’s first adventure, and the daily puzzles Guess and Accuse. The Pass adds every weekly adventure after it, and all the puzzles.</p>
+        <p><a class="mcp-lnk" href="plans">What’s included</a></p>
+        <p class="soon"><b>Escape is coming soon.</b> The door’s locked and you’re on the wrong side of it.</p>
+      </div>
+      <figure class="film">
+        <div class="film-pick" role="group" aria-label="Which video">
+          <button type="button" data-film="claude" aria-pressed="true">In Claude</button>
+          <button type="button" data-film="any-app" aria-pressed="false">In any AI app</button>
+        </div>
+        <div class="screen">
+          <video id="film" playsinline preload="metadata" src="../home-videos/claude.mp4#t=1.2" aria-label="Video: connecting After Pixels in Claude"></video>
+          <button type="button" class="play" id="play"><i aria-hidden="true"></i><span>Watch it connect, 20 seconds</span></button>
+        </div>
+      </figure>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <a class="brand" href="#top"><img src="../design-system/assets/logo.svg" alt="" width="28" height="28"><span>After Pixels</span></a>
+  <nav aria-label="Footer"><a href="contact">Get in touch</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="refunds">Refunds</a></nav>
+  <p>© 2026 Harness Intent Ltd<br><small>Registered in England and Wales, No. 17277971</small></p>
+</footer>
+<script type="module" src="stage.js"></script>
+<script defer src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script defer src="../design-system/_ds_bundle.js"></script>
+<script defer src="page.js"></script>
+</body>
+</html>

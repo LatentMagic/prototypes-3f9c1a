@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1917">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Games you play by talking, in your AI chat. A new adventure every week and new puzzles every day. Free to start.">
+<link rel="icon" href="../canon/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../design-system/styles.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<a class="skip" href="#week">Skip the moving scene</a>
+
+<header class="bar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="20" width="32" height="32" fill="#4CC38A"/><rect x="20" y="68" width="32" height="32" fill="#4CC38A"/><rect x="68" y="68" width="32" height="32" fill="#4CC38A"/><circle cx="94" cy="26" r="16" fill="#D66847"/></svg>
+    <span>After Pixels</span>
+  </a>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <div class="nav" id="nav">
+    <nav aria-label="Main">
+      <a href="../canon/index.html?state=games-signed-out">Games</a>
+      <a href="#how">How it works</a>
+      <a href="../canon/index.html?state=pass-free">Plans</a>
+    </nav>
+    <button type="button" class="hold" id="hold" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M4.5 3l8 5-8 5z"/></svg>
+      <span>Pause motion</span>
+    </button>
+  </div>
+  <a class="mcp-btn mcp-btn-main cta" href="#start">Play free</a>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="lede">
+    <h1 id="h-hero">Say it, and the world answers.</h1>
+    <p>Games you play by talking, in the AI app you already use.</p>
+  </div>
+
+  <div class="chat" id="chat">
+    <p class="you"><span class="mcp-say is-wrap" id="you">Play Delve on After Pixels</span></p>
+    <div class="from-game">
+      <p><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="20" width="32" height="32" fill="#4CC38A"/><rect x="20" y="68" width="32" height="32" fill="#4CC38A"/><rect x="68" y="68" width="32" height="32" fill="#4CC38A"/><circle cx="94" cy="26" r="16" fill="#D66847"/></svg><span>Delve: <b>Griffin’s Roost</b></span></p>
+      <button type="button" class="again" id="again">Stand it up</button>
+    </div>
+    <div class="scene">
+      <div class="stage" id="stage-shore" tabindex="0" role="group" aria-label="The game's reply, standing up as a place: a shingle beach, mooring posts in the sea, a cave with a stair, a broken keep and pale rings. Arrow keys turn it. Press Enter to touch one thing in it."></div>
+      <p class="words" id="words"><span class="s" data-s="0" role="button" tabindex="0" aria-pressed="false">The shingle below the cliff, wet and black under the stars.</span> <span class="s" data-s="1" role="button" tabindex="0" aria-pressed="false">The galley's empty mooring posts stand in the shallows, waiting.</span> <span class="s" data-s="2" role="button" tabindex="0" aria-pressed="false">A wide cave opens in the cliff's foot and swallows the swell,</span> <span class="s" data-s="3" role="button" tabindex="0" aria-pressed="false">and somewhere inside it a stair climbs to the keep.</span> <span class="s" data-s="4" role="button" tabindex="0" aria-pressed="false">Far above the cliff, pale rings of light spin slowly against the stars.</span></p>
+    </div>
+    <p class="line" id="line" aria-live="polite">Run your finger along the words.</p>
+    <div class="moves" id="moves" role="group" aria-label="Say a move">
+      <button type="button" class="mcp-btn mcp-btn-secondary" id="m-search">Search the wrack along the tideline</button>
+      <button type="button" class="mcp-btn mcp-btn-secondary" id="m-cave">Into the sea cave at the cliff's foot</button>
+      <a class="mcp-btn mcp-btn-main" id="m-free" href="#start" hidden>Play it free</a>
+    </div>
+  </div>
+</section>
+
+<section class="beat week" id="week" aria-labelledby="h-week">
+  <div class="copy">
+    <h2 id="h-week">A new world every week.</h2>
+    <p class="big">Delve is a new adventure each week. The first, Griffin’s Roost, is free.</p>
+  </div>
+  <div class="stage" id="stage-hill" tabindex="0" role="group" aria-label="A second scene: a hill cut open, with lamp-lit tunnels, ladders, and a drum in the deepest hall. Arrow keys turn it. Press Enter to touch one thing in it."></div>
+  <div class="tail">
+    <div class="soon mcp-card">
+      <img src="escape.svg" alt="" width="96" height="72">
+      <div><h3>Escape</h3><p>Locked in a room, you work out the way out.</p><span class="mcp-tag mcp-tag-daily">Coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="beat daily" id="daily" aria-labelledby="h-day">
+  <div class="copy">
+    <h2 id="h-day">New puzzles every day.</h2>
+    <p class="big">Guess and Accuse are free. Try a Guess here.</p>
+  </div>
+  <div class="board wd-board" id="board" role="img" aria-label="A word board. The first guess, STAIR, has S in the right place and R in the word."></div>
+  <div class="tail">
+    <form class="guess" id="guess" autocomplete="off">
+      <label for="g">Guess the hidden word</label>
+      <div class="row">
+        <input id="g" name="g" maxlength="5" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Five letters" enterkeyhint="send">
+        <button type="submit" class="mcp-btn mcp-btn-main" id="g-say">Guess</button>
+        <a class="mcp-btn mcp-btn-main" id="g-more" href="#start" hidden>Get tomorrow’s free</a>
+      </div>
+      <p class="answer" id="g-out" role="status">Green is in its place. Amber is somewhere else in the word.</p>
+    </form>
+    <ul class="puzzles">
+      <li><img src="../design-system/assets/covers/guess.svg" alt="" width="96" height="72"><h3>Guess</h3><p>Close in on one hidden word.</p></li>
+      <li><img src="../design-system/assets/covers/accuse.svg" alt="" width="96" height="72"><h3>Accuse</h3><p>Name the killer from the clues.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="beat kept" id="kept" aria-labelledby="h-kept">
+  <div class="copy">
+    <h2 id="h-kept">It’s all still there.</h2>
+    <p>Your hero, your streaks and your achievements are kept. Open your hero’s sheet as you play, and see your game as it stood when you opened it.</p>
+  </div>
+  <div class="record" id="record"></div>
+  <div class="place">
+    <div class="stage" id="stage-kept" tabindex="0" role="group" aria-label="The shore again, as you left it."></div>
+    <p class="left-as" id="left-as">The shore, as you left it.</p>
+  </div>
+</section>
+
+<section class="beat start" id="start" aria-labelledby="h-start">
+  <div class="how" id="how">
+    <p class="how-h">Connecting it, start to finish:</p>
+    <div class="tabs" role="group" aria-label="Which AI app">
+      <button type="button" aria-pressed="true" data-v="claude">Claude</button>
+      <button type="button" aria-pressed="false" data-v="any-app">Any AI app</button>
+    </div>
+    <div class="film">
+      <video id="film" playsinline muted loop preload="none" poster="../home-videos/claude-still.png" src="../home-videos/claude.mp4" aria-label="Connecting After Pixels to Claude"></video>
+      <button type="button" class="play" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg><span>Watch it connect</span></button>
+    </div>
+  </div>
+  <div class="copy">
+    <h2 id="h-start">Start free.</h2>
+    <p class="big">Add After Pixels to your AI chat once. Then say this.</p>
+    <p class="phrase" id="phrase"><button type="button" class="mcp-say is-copy" id="copy" aria-label="Copy: Play After Pixels"><span class="t">Play After Pixels</span></button></p>
+    <p class="copied" role="status" id="copied">Tap to copy.</p>
+    <p>ChatGPT, Claude, Muse and more.</p>
+    <p class="pass" id="plans">The Pass adds every weekly adventure after the first, and every puzzle.</p>
+    <p class="links"><a class="mcp-lnk" href="../canon/index.html?state=pass-free">What’s included</a><a class="mcp-lnk" href="../canon/index.html?state=games-signed-out">All games</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="top">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="20" width="32" height="32" fill="#4CC38A"/><rect x="20" y="68" width="32" height="32" fill="#4CC38A"/><rect x="68" y="68" width="32" height="32" fill="#4CC38A"/><circle cx="94" cy="26" r="16" fill="#D66847"/></svg>
+      <span>After Pixels</span>
+    </a>
+    <a href="mailto:hello@afterpixels.com">Get in touch</a>
+  </div>
+  <p class="legal"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#refunds">Refunds</a></p>
+  <p>© 2026 Harness Intent Ltd</p>
+  <p class="fine">Registered in England and Wales, No. 17277971</p>
+</footer>
+
+<p class="sr" role="status" id="announce"></p>
+
+<script src="scene.js"></script>
+<script src="world.js"></script>
+<script src="page.js"></script>
+<script defer src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script defer src="../design-system/_ds_bundle.js"></script>
+<script defer src="record.js"></script>
+</body>
+</html>
