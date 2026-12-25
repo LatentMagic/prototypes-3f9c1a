@@ -6082,7 +6082,7 @@
       const x = socAll(gid)[back];
       const p = x && record.find((q) => q.gid === gid && q.ed === x.id && q.status.kind !== "live");
       const s = p && GS_SESSIONS[p.sid];
-      return s ? { done: true, play: p.late ? null : socRead(s) } : { done: false, play: null };
+      return s ? { done: true, play: p.late ? null : socRead(s), late: p.late ? socRead(s) : null } : { done: false, play: null, late: null };
     });
     const finishers = (gid, back) => once("fin " + gid + back, () => socFinishers(t, gid, back, own(gid, back).play).filter((f) => !gone(f.name)));
     const members = (who) => (!signed ? [] : who === "friends" ? [SOC_ME, ...SOC.friends.map((f) => f.name)] : (SOC.groups.find((g) => g.id === who) || { members: [] }).members).filter((n) => !gone(n));
@@ -6163,6 +6163,7 @@
           unplayed: who === "all" ? [] : members(who).filter((n) => n !== SOC_ME).map(show).filter((n) => !done.has(n)).sort((a, b) => az({ name: a }, { name: b })),
           mine: hidden ? null : cut(all).find((r) => r.me) || null,
           hidden,
+          late: own(gid, back).late ? { result: SOC_KIND[gid].say(own(gid, back).late), bin: SOC_KIND[gid].bin(own(gid, back).late) } : null,
           locked: signed && cprLocked(gs, gid)
         };
       });
@@ -6283,20 +6284,22 @@
   const SP_MISSED = { where: "Not found", salvage: "Not all found" };
   const spMissed = (gid) => SP_MISSED[gid] || "Not solved";
   const spSetName = (soc, who) => who === "friends" ? "Friends" : who === "all" ? "Everyone" : (soc.groups.find((g) => g.id === who) || { name: "" }).name;
+  const spDid = (b) => b.ranked ? "played" : "finished";
   const spStanding = (soc, gid, who, back = 0) => {
     const b = soc.board(gid, who, back);
-    const played = b.total ? spN(b.total) + " played" : "None yet";
+    const played = b.total ? spN(b.total) + " " + spDid(b) : "None yet";
+    const alone = back ? "Only you" : "First to finish";
     if (b.hidden || !b.total) return played;
     if (who === "friends" ? !soc.friends.length : who !== "all" && soc.groups.some((g) => g.id === who && g.members.length === 1)) return "Only you";
     if (!b.ranked) {
       if (who === "all" && b.total >= 20) {
         const won = soc.spread(gid, back).find((x) => x.bin === "won");
-        return Math.round(won.share * 100) + "% triumphed";
+        return Math.round(won.share * 100) + "% rescued";
       }
-      return b.total === 1 && b.mine ? "First to finish" : spN(b.total) + " finished";
+      return b.total === 1 && b.mine ? alone : played;
     }
     if (!b.mine) return played;
-    if (b.total === 1) return "First to finish";
+    if (b.total === 1) return alone;
     if (!b.mine.result.ok) return spMissed(gid);
     const st = soc.standing(gid, who, back);
     if (b.total < 100 || st.place <= 10) return (st.tied ? "Joint " : "") + spOrd(st.place) + " of " + spN(b.total);
@@ -6589,10 +6592,11 @@
     };
     return /* @__PURE__ */ React$1.createElement("form", { className: "sp-pform", onSubmit: make, noValidate: true }, /* @__PURE__ */ React$1.createElement(SpHead, { title: "New group" }), /* @__PURE__ */ React$1.createElement(DS.TextField, { label: "Name", value: name, inputRef: el, maxLength: 40, autoComplete: "off", error: bad && !name.trim() ? "Give the group a name." : void 0, onChange: (e) => setName(e.target.value) }), soc.friends.length > 0 && /* @__PURE__ */ React$1.createElement(SpTicks, { label: "Friends", names: soc.friends.map((f) => f.name), on, set: setOn }), /* @__PURE__ */ React$1.createElement("div", { className: "sp-pfoot" }, /* @__PURE__ */ React$1.createElement(DS.Button, { type: "submit" }, "Make group")));
   };
+  const spWhoTitle = (gid) => !gid ? "Your people" : gid === "delve" ? "How others fared" : "Leaderboards";
   const SpWho = ({ gid, back, who, onPick }) => {
     const soc = useSoc();
     const sets = ["friends", ...soc.groups.map((g) => g.id), "all"];
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(SpHead, { title: gid ? "Leaderboards" : "Your people" }), /* @__PURE__ */ React$1.createElement("div", { className: "sp-dos sp-who" }, sets.map((w) => /* @__PURE__ */ React$1.createElement("button", { key: w, type: "button", className: "sp-do" + (w === who ? " is-on" : ""), "aria-current": w === who || void 0, onClick: () => {
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(SpHead, { title: spWhoTitle(gid) }), /* @__PURE__ */ React$1.createElement("div", { className: "sp-dos sp-who" }, sets.map((w) => /* @__PURE__ */ React$1.createElement("button", { key: w, type: "button", className: "sp-do" + (w === who ? " is-on" : ""), "aria-current": w === who || void 0, onClick: () => {
       spClose();
       if (onPick) onPick(w);
     } }, /* @__PURE__ */ React$1.createElement("span", null, spSetName(soc, w)), gid && /* @__PURE__ */ React$1.createElement("span", { className: "sp-stand" }, spStanding(soc, gid, w, back))))), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.newGroup() }, "New group"));
@@ -6618,7 +6622,7 @@
     report: (soc, p) => p.sent ? "Report sent" : "Report " + p.name,
     invite: spInviteTitle,
     newGroup: () => "New group",
-    who: (soc, p) => p.gid ? "Leaderboards" : "Your people",
+    who: (soc, p) => spWhoTitle(p.gid),
     handOver: (soc, p) => "Hand over " + spSetName(soc, p.id)
   };
   const SpRename = ({ id }) => {
@@ -6729,34 +6733,37 @@
       setAll(true);
     } }, label) };
   };
+  const spMore = (onAll, link, first) => onAll === null ? null : onAll ? /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: onAll }, "All results") : link("All results", first);
   const SP_LONG = 10;
   const SP_TOP = 8;
   const spGroupOf = (who) => who === "friends" || who === "all" ? void 0 : who;
+  const SpNobody = ({ b }) => /* @__PURE__ */ React$1.createElement("p", { className: "sp-line gs-muted" }, "Nobody has " + spDid(b) + " this one yet.");
   const SpPlayed = ({ b, who }) => {
     const soc = useSoc();
     const n = b.total;
     const today = b.edition.back === 0 ? b.gid === "delve" ? " this week" : " today" : "";
-    if (!n) return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, b.locked && /* @__PURE__ */ React$1.createElement(SpPassLine, { gid: b.gid }), !b.locked && /* @__PURE__ */ React$1.createElement("p", { className: "sp-line gs-muted" }, "Nobody has finished this one yet."));
+    if (!n) return b.locked ? /* @__PURE__ */ React$1.createElement(SpPassLine, { gid: b.gid }) : /* @__PURE__ */ React$1.createElement(SpNobody, { b });
     const known = who === "all" ? b.rows.filter((r) => r.friend).length : 0;
-    const line = /* @__PURE__ */ React$1.createElement("p", { className: "sp-line" }, (who === "friends" ? spN(n) + (n === 1 ? " friend has" : " friends have") : spPeople(n) + (n === 1 ? " has" : " have")) + " finished" + today + (known && !b.locked ? ", " + (n === 1 ? "a friend" : known + " of them " + (known === 1 ? "a friend" : "friends")) : "") + ".");
+    const line = /* @__PURE__ */ React$1.createElement("p", { className: "sp-line" }, (who === "friends" ? spN(n) + (n === 1 ? " friend has" : " friends have") : spPeople(n) + (n === 1 ? " has" : " have")) + " " + spDid(b) + today + (known && !b.locked ? ", " + (n === 1 ? "a friend" : known + " of them " + (known === 1 ? "a friend" : "friends")) : "") + ".");
     if (b.locked || !soc.me) return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, line, b.locked && /* @__PURE__ */ React$1.createElement(SpPassLine, { gid: b.gid }));
     const names = b.rows.filter((r) => who !== "all" || r.friend);
     return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, line, names.length > 0 && /* @__PURE__ */ React$1.createElement(SpPeopleGrid, { people: names.map((r) => r.name), group: spGroupOf(who) }));
   };
-  const SpFates = ({ b, who }) => {
+  const SpFates = ({ b, who, limit, onAll }) => {
     const { all, box, link } = useSpAll(who);
-    const cut = !all && b.rows.length > SP_LONG;
-    const rows = cut ? b.rows.slice(0, SP_TOP) : b.rows;
+    const top = limit || (b.rows.length > SP_LONG ? SP_TOP : Infinity);
+    const cut = !all && b.rows.length > top;
+    const rows = cut ? b.rows.slice(0, top) : b.rows;
     const rest = b.total - rows.length;
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("ul", { ref: box, className: "sp-rows" + (rows.some((r) => !r.me) ? "" : " is-flat") }, rows.map((r) => /* @__PURE__ */ React$1.createElement("li", { key: r.name }, /* @__PURE__ */ React$1.createElement(SpRow, { others: r.me ? [] : [r.name], group: spGroupOf(who), className: "sp-fate" }, /* @__PURE__ */ React$1.createElement("span", { className: "sp-who1" }, r.me ? /* @__PURE__ */ React$1.createElement(SpYou, null) : /* @__PURE__ */ React$1.createElement(SpName, { name: r.name })), /* @__PURE__ */ React$1.createElement("span", { className: "sp-hero" }, r.hero), /* @__PURE__ */ React$1.createElement("span", { className: "sp-res" }, r.result.short))))), cut ? link("All results", SP_TOP) : rest > 0 && /* @__PURE__ */ React$1.createElement("p", { className: "sp-line gs-muted" }, "And " + spN(rest) + " more."));
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("ul", { ref: box, className: "sp-rows" + (rows.some((r) => !r.me) ? "" : " is-flat") }, rows.map((r) => /* @__PURE__ */ React$1.createElement("li", { key: r.name }, /* @__PURE__ */ React$1.createElement(SpRow, { others: r.me ? [] : [r.name], group: spGroupOf(who), className: "sp-fate" }, /* @__PURE__ */ React$1.createElement("span", { className: "sp-who1" }, r.me ? /* @__PURE__ */ React$1.createElement(SpYou, null) : /* @__PURE__ */ React$1.createElement(SpName, { name: r.name })), /* @__PURE__ */ React$1.createElement("span", { className: "sp-hero" }, r.hero), /* @__PURE__ */ React$1.createElement("span", { className: "sp-res" }, r.result.short))))), cut ? spMore(onAll, link, top) : rest > 0 && /* @__PURE__ */ React$1.createElement("p", { className: "sp-line gs-muted" }, "And " + spN(rest) + " more."));
   };
-  const SpPlaces = ({ gid, who = "friends", back = 0, limit, onAll }) => {
+  const SpPlaces = ({ gid, who = "friends", back = 0, limit, names: most, onAll }) => {
     const soc = useSoc();
     const b = soc.board(gid, who, back);
     const { all, box, link } = useSpAll([gid, who, back].join());
     if (b.hidden) return /* @__PURE__ */ React$1.createElement(SpPlayed, { b, who });
-    if (!b.total) return /* @__PURE__ */ React$1.createElement("p", { className: "sp-line gs-muted" }, "Nobody has finished this one yet.");
-    if (!b.ranked) return /* @__PURE__ */ React$1.createElement(SpFates, { b, who });
+    if (!b.total) return /* @__PURE__ */ React$1.createElement(SpNobody, { b });
+    if (!b.ranked) return /* @__PURE__ */ React$1.createElement(SpFates, { b, who, limit, onAll });
     const me = soc.me.name;
     const rows = [];
     const said = (r) => gid === "salvage" && !r.ok ? r.short + " found" : r.short;
@@ -6769,7 +6776,7 @@
         prev.names.push(...names);
         prev.count += p.count;
         prev.mine = prev.mine || mine;
-      } else rows.push({ key: p.place, place: p.place, miss, short: said(p.result), detail: miss || /^No /.test(p.result.detail) ? "" : p.result.detail, names, count: p.count, mine });
+      } else rows.push({ key: p.place, place: p.place, miss, short: said(p.result), detail: miss || /^No /.test(p.result.detail) ? "" : p.result.detail.replace(/ wrong guess(es)?$/, " wrong"), names, count: p.count, mine });
     });
     const isFriend = (n) => soc.friends.some((f) => f.name === n);
     rows.filter((r) => r.miss).forEach((r) => r.names.sort((x, y) => isFriend(y) - isFriend(x) || x.localeCompare(y, void 0, { sensitivity: "base" })));
@@ -6798,12 +6805,13 @@
       const gap = i - last > 1;
       last = i;
       const known = r.names.filter(isFriend).length;
-      const names = who === "all" ? r.names.slice(0, Math.max(3 - (r.mine ? 1 : 0), known)) : r.names;
-      const more = r.count - names.length - (r.mine ? 1 : 0);
+      const own = r.mine ? 1 : 0;
+      const names = r.names.slice(0, most ? Math.max(1, most - own) : who === "all" ? Math.max(3 - own, known) : void 0);
+      const more = r.count - names.length - own;
       const place = (r.count > 1 ? "Joint " : "") + spOrd(r.place);
       const title = numbered(r) ? place : r.short;
-      return /* @__PURE__ */ React$1.createElement("li", { key: r.key, className: gap ? "is-gap" : void 0 }, /* @__PURE__ */ React$1.createElement(SpRow, { others: r.names, more: r.count - r.names.length - (r.mine ? 1 : 0), title, group: spGroupOf(who), className: "sp-place", label: [title, r.short, r.detail, [...r.mine ? ["you"] : [], ...names].join(", ") + (more > 0 ? " and " + spN(more) + " more" : "")].filter((x, k, l) => x && l.indexOf(x) === k).join(", ") }, !crowd && !lone && /* @__PURE__ */ React$1.createElement("span", { className: "sp-n" }, numbered(r) ? spN(r.place) : ""), /* @__PURE__ */ React$1.createElement("span", { className: "sp-nms" }, r.mine && /* @__PURE__ */ React$1.createElement(SpYou, null), names.map((n) => /* @__PURE__ */ React$1.createElement("span", { key: n, className: "sp-who1" }, /* @__PURE__ */ React$1.createElement(SpName, { name: n }))), more > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "sp-more" }, names.length || r.mine ? "and " + spN(more) + " more" : spPeople(more))), /* @__PURE__ */ React$1.createElement("span", { className: "sp-res" + (r.miss ? " is-miss" : "") }, /* @__PURE__ */ React$1.createElement("span", null, r.short), r.detail && /* @__PURE__ */ React$1.createElement("small", null, r.detail))));
-    })), some && onAll !== null && (onAll ? /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: onAll }, "All results") : link("All results", first)));
+      return /* @__PURE__ */ React$1.createElement("li", { key: r.key, className: gap ? "is-gap" : void 0 }, /* @__PURE__ */ React$1.createElement(SpRow, { others: r.names, more: r.count - r.names.length - own, title, group: spGroupOf(who), className: "sp-place", label: [title, r.short, r.detail, [...r.mine ? ["you"] : [], ...names].join(", ") + (more > 0 ? " and " + spN(more) + " more" : "")].filter((x, k, l) => x && l.indexOf(x) === k).join(", ") }, !crowd && !lone && /* @__PURE__ */ React$1.createElement("span", { className: "sp-n" }, numbered(r) ? spN(r.place) : ""), /* @__PURE__ */ React$1.createElement("span", { className: "sp-nms" }, r.mine && /* @__PURE__ */ React$1.createElement(SpYou, null), names.map((n) => /* @__PURE__ */ React$1.createElement("span", { key: n, className: "sp-who1" }, /* @__PURE__ */ React$1.createElement(SpName, { name: n }))), more > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "sp-more" }, names.length || r.mine ? "and " + spN(more) + " more" : spPeople(more))), /* @__PURE__ */ React$1.createElement("span", { className: "sp-res" + (r.miss ? " is-miss" : "") }, /* @__PURE__ */ React$1.createElement("span", null, r.short), r.detail && /* @__PURE__ */ React$1.createElement("small", null, r.detail))));
+    })), some && spMore(onAll, link, first));
   };
   const SP_BAR = { won: "Rescued", ritual: "Too late", fell: "Fell", "No wrong guesses": "0 wrong", "5 or more wrong": "5+ wrong" };
   const spBarLabel = (x) => SP_BAR[x.bin] || SP_BAR[x.label] || (/^\d+$/.test(x.label) ? x.label + (x.label === "1" ? " guess" : " guesses") : x.label);
@@ -6820,18 +6828,36 @@
       return /* @__PURE__ */ React$1.createElement("li", { key: x.bin, className: x.me ? "is-me" : void 0 }, /* @__PURE__ */ React$1.createElement("span", { className: "sp-barlabel" }, spBarLabel(x)), /* @__PURE__ */ React$1.createElement("span", { className: "sp-bar" }, x.count > 0 && /* @__PURE__ */ React$1.createElement("i", { style: { "--w": x.count / most } }), x.me && /* @__PURE__ */ React$1.createElement(SpYou, null)), /* @__PURE__ */ React$1.createElement("span", { className: "sp-barsay" }, say));
     }));
   };
-  const SpMark = ({ gid, c }) => c.mark === "X" ? /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "close", size: 16, label: spMissed(gid) }) : gid === "mystery" ? /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check", size: 20, label: c.long }) : /* @__PURE__ */ React$1.createElement("span", { "aria-label": c.long, role: "img" }, c.mark);
-  const SpWeek = ({ gid, who, title }) => {
+  const spDays = (soc, gid, who, last = true) => {
+    const of = (n) => {
+      const w = soc.week(gid, who, n);
+      return w.days.map((d, i) => ({ back: d.back, name: d.label, future: d.future, cells: Object.fromEntries(w.rows.map((r) => [r.name, r.cells[i]])) }));
+    };
+    return last ? [...of(1), ...of(0)].filter((d) => d.back >= 0 && d.back < 7) : of(0);
+  };
+  const spRuled = (gid, c) => gid !== "mystery" && c.state === "done" && c.best;
+  const spOn = (c) => c.state === "done" || c.state === "hidden";
+  const SpMark = ({ gid, c, ruled }) => {
+    const say = (t) => t + (ruled ? ", the day’s best" : "");
+    return c.mark === "X" ? /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "close", size: 16, label: spMissed(gid), className: "is-miss" }) : gid === "mystery" ? /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check", size: 20, label: c.long }) : /* @__PURE__ */ React$1.createElement("span", { "aria-label": say(c.long), role: "img" }, c.mark);
+  };
+  const SpWeek = ({ gid, who, title, back = 0, days = "week" }) => {
     const soc = useSoc();
     const { all, box, link } = useSpAll([gid, who].join());
     if (gid === "delve" || !soc.me) return null;
-    const w = soc.week(gid, who);
+    const cols = spDays(soc, gid, who, days === "last");
     const b = soc.board(gid, who);
-    const on = w.rows.filter((r) => r.me || r.played);
+    const list = soc.week(gid, who).rows.map((r) => ({ name: r.name, me: r.me, played: cols.filter((d) => spOn(d.cells[r.name])).length }));
+    const on = list.filter((r) => r.me || r.played);
     const long = on.length > SP_LONG;
     if (b.locked || on.length < 2) return null;
     const rows = on.sort((a, c) => c.me - a.me || (long ? c.played - a.played : 0) || a.name.localeCompare(c.name, void 0, { sensitivity: "base" })).slice(0, long && !all ? SP_TOP : void 0);
-    const table = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "sp-weekbox" }, /* @__PURE__ */ React$1.createElement("table", { className: "sp-week" }, /* @__PURE__ */ React$1.createElement("thead", null, /* @__PURE__ */ React$1.createElement("tr", null, /* @__PURE__ */ React$1.createElement("td", null), w.days.map((d) => /* @__PURE__ */ React$1.createElement("th", { key: d.key, scope: "col", className: d.today ? "is-today" : void 0 }, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, d.label[0], /* @__PURE__ */ React$1.createElement("span", null, d.label.slice(1))), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, d.label))))), /* @__PURE__ */ React$1.createElement("tbody", { ref: box }, rows.map((r) => /* @__PURE__ */ React$1.createElement("tr", { key: r.name }, /* @__PURE__ */ React$1.createElement("th", { scope: "row" }, r.me ? /* @__PURE__ */ React$1.createElement(SpYou, null) : /* @__PURE__ */ React$1.createElement(SpName, { name: r.name })), r.cells.map((c, i) => /* @__PURE__ */ React$1.createElement("td", { key: i, className: c.best ? "is-best" : void 0 }, c.state === "done" ? /* @__PURE__ */ React$1.createElement("span", { className: "sp-mark" }, /* @__PURE__ */ React$1.createElement(SpMark, { gid, c })) : c.state === "hidden" ? /* @__PURE__ */ React$1.createElement("i", { className: "sp-face", role: "img", "aria-label": "Played" }) : null))))))), long && !all && link("Show all", SP_TOP));
+    const at = (d) => d.back === back && !d.future;
+    const table = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "sp-weekbox" }, /* @__PURE__ */ React$1.createElement("table", { className: "sp-week" }, /* @__PURE__ */ React$1.createElement("thead", null, /* @__PURE__ */ React$1.createElement("tr", null, /* @__PURE__ */ React$1.createElement("td", null), cols.map((d) => /* @__PURE__ */ React$1.createElement("th", { key: d.back, scope: "col", className: at(d) ? "is-today" : void 0, "aria-current": at(d) ? "date" : void 0 }, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, d.name[0], /* @__PURE__ */ React$1.createElement("span", null, d.name.slice(1))), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, d.name))))), /* @__PURE__ */ React$1.createElement("tbody", { ref: box }, rows.map((r) => /* @__PURE__ */ React$1.createElement("tr", { key: r.name }, /* @__PURE__ */ React$1.createElement("th", { scope: "row" }, r.me ? /* @__PURE__ */ React$1.createElement(SpYou, null) : /* @__PURE__ */ React$1.createElement(SpName, { name: r.name })), cols.map((d) => {
+      const c = d.cells[r.name];
+      const ruled = spRuled(gid, c);
+      return /* @__PURE__ */ React$1.createElement("td", { key: d.back, className: ruled ? "is-best" : void 0 }, c.state === "done" ? /* @__PURE__ */ React$1.createElement("span", { className: "sp-mark" }, /* @__PURE__ */ React$1.createElement(SpMark, { gid, c, ruled })) : c.state === "hidden" ? /* @__PURE__ */ React$1.createElement("i", { className: "sp-face", role: "img", "aria-label": "Played" }) : null);
+    })))))), long && !all && link("Show all", SP_TOP));
     return title ? /* @__PURE__ */ React$1.createElement(SpCard, { title }, table) : table;
   };
   const SpStepper = ({ gid, back = 0, onChange }) => {
@@ -6840,7 +6866,7 @@
     const e = l[Math.min(back, l.length - 1)];
     const arrow = (to, label) => l[to] ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-iconbtn" + (label === "Earlier" ? " is-back" : ""), "aria-label": label + ", " + l[to].day, onClick: () => onChange(to) }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next" })) : /* @__PURE__ */ React$1.createElement("span", { className: "gs-iconbtn-space" });
     if (l.length < 2) return /* @__PURE__ */ React$1.createElement("span", { className: "sp-step is-one" }, e.day);
-    return /* @__PURE__ */ React$1.createElement("div", { className: "sp-step", role: "group", "aria-label": "Edition", "data-sp-keep": "any" }, /* @__PURE__ */ React$1.createElement("span", { "aria-live": "polite" }, e.back < 2 ? e.day : e.short), arrow(e.back + 1, "Earlier"), arrow(e.back - 1, "Later"));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "sp-step", role: "group", "aria-label": "Edition", "data-sp-keep": "any" }, arrow(e.back + 1, "Earlier"), /* @__PURE__ */ React$1.createElement("span", { "aria-live": "polite" }, e.back < 2 ? e.day : e.short), arrow(e.back - 1, "Later"));
   };
   const useSpWide = () => {
     const [w, set] = React$1.useState(null);
@@ -6856,14 +6882,23 @@
     }, []);
     return [el, !!w];
   };
-  const SpRequests = ({ list, did, set }) => {
+  const useSpRequests = () => {
+    const soc = useSoc();
+    const [did, setDid] = React$1.useState({});
+    const seen = React$1.useRef([]);
+    soc.requestsIn.forEach((r) => {
+      if (!seen.current.includes(r.name)) seen.current.push(r.name);
+    });
+    return { list: seen.current.filter((n) => did[n] || soc.requestsIn.some((r) => r.name === n)), did, set: (n, v) => setDid((d) => ({ ...d, [n]: v })) };
+  };
+  const SpRequests = ({ list, did, set, quiet }) => {
     const soc = useSoc();
     return /* @__PURE__ */ React$1.createElement(SpCard, { className: "sp-reqs", "aria-label": "Friend requests" }, /* @__PURE__ */ React$1.createElement("ul", { className: "sp-rows" }, list.map((n) => {
       const d = did[n];
       return /* @__PURE__ */ React$1.createElement("li", { key: n, className: "sp-req", "data-sp-keep": "" }, /* @__PURE__ */ React$1.createElement("span", { className: "sp-reqname" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "sp-nm", onClick: () => spOpen.person(n) }, /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(SpName, { name: n }))), /* @__PURE__ */ React$1.createElement("span", { className: "sp-sub", role: "status", "data-sp-land": d && !d.undo ? "" : void 0 }, d ? d.done : "Wants to be friends")), d ? d.undo && /* @__PURE__ */ React$1.createElement(DS.TextLink, { "data-sp-land": "", "aria-label": "Undo declining " + n, onClick: () => {
         d.undo();
         set(n, null);
-      } }, "Undo") : /* @__PURE__ */ React$1.createElement("span", { className: "sp-reqacts mcp-menu-wrap" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { "data-sp-land": "", "aria-label": "Decline " + n, onClick: () => set(n, { done: "Declined", undo: soc.decline(n) }) }, "Decline"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: list.length > 1 ? "secondary" : "main", "aria-label": "Accept " + n, onClick: () => {
+      } }, "Undo") : /* @__PURE__ */ React$1.createElement("span", { className: "sp-reqacts mcp-menu-wrap" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { "data-sp-land": "", "aria-label": "Decline " + n, onClick: () => set(n, { done: "Declined", undo: soc.decline(n) }) }, "Decline"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: quiet || list.length > 1 ? "secondary" : "main", "aria-label": "Accept " + n, onClick: () => {
         soc.accept(n);
         set(n, { done: "You’re friends now" });
       } }, "Accept")));
@@ -6874,19 +6909,14 @@
     const soc = useSoc();
     const gs = useGs();
     const [el, wide] = useSpWide();
-    const [did, setDid] = React$1.useState({});
-    const seen = React$1.useRef([]);
-    soc.requestsIn.forEach((r) => {
-      if (!seen.current.includes(r.name)) seen.current.push(r.name);
-    });
-    const waiting = seen.current.filter((n) => did[n] || soc.requestsIn.some((r) => r.name === n));
+    const req = useSpRequests();
     const alone = !soc.friends.length && !soc.groups.length;
     const greet = spTakeGreeting("friend");
     const asked = soc.requestsOut.length > 0 && /* @__PURE__ */ React$1.createElement("ul", { className: "sp-asked" }, soc.requestsOut.map((r) => /* @__PURE__ */ React$1.createElement("li", { key: r.name }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, /* @__PURE__ */ React$1.createElement(SpName, { name: r.name }), ", asked " + spWhen(r.when)), /* @__PURE__ */ React$1.createElement(DS.TextLink, { "aria-label": "Cancel request to " + r.name, onClick: () => soc.cancel(r.name) }, "Cancel"))));
     const parts = {
       greet: greet && /* @__PURE__ */ React$1.createElement(SpGreet, { key: "greet", text: "You and " + greet + " are friends.", who: "friends" }),
       today,
-      req: waiting.length > 0 && /* @__PURE__ */ React$1.createElement(SpRequests, { key: "req", list: waiting, did, set: (n, v) => setDid((d) => ({ ...d, [n]: v })) }),
+      req: req.list.length > 0 && /* @__PURE__ */ React$1.createElement(SpRequests, { key: "req", ...req }),
       start: alone && /* @__PURE__ */ React$1.createElement(SpCard, { key: "start", title: "Compare with people you know" }, /* @__PURE__ */ React$1.createElement("p", { className: "sp-line" }, "Everyone plays the same puzzle. Add someone, and you’ll see how you both did."), /* @__PURE__ */ React$1.createElement("div", { className: "sp-pair" }, /* @__PURE__ */ React$1.createElement(SpLink, { label: "Your link", link: soc.link }), /* @__PURE__ */ React$1.createElement(SpAddName, null)), asked),
       groups: soc.groups.length > 0 && /* @__PURE__ */ React$1.createElement(SpCard, { key: "groups", title: soc.groups.length + (soc.groups.length === 1 ? " group" : " groups") }, /* @__PURE__ */ React$1.createElement(DS.RowList, { label: "Groups" }, soc.groups.map((g) => /* @__PURE__ */ React$1.createElement(DS.ListRow, { key: g.id, title: g.name, meta: spPeople(g.members.length), onClick: () => gs.go("group", { id: g.id }) })))),
       friends: !alone && (soc.friends.length > 0 || asked) && /* @__PURE__ */ React$1.createElement(SpCard, { key: "friends", title: soc.friends.length ? soc.friends.length + (soc.friends.length === 1 ? " friend" : " friends") : "Friends" }, soc.friends.length > 0 && /* @__PURE__ */ React$1.createElement(SpPeopleGrid, { people: soc.friends.map((f) => f.name) }), asked),
@@ -6956,80 +6986,838 @@
     if (v.joined) return page(/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "sp-joinhead" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, group ? name : /* @__PURE__ */ React$1.createElement(SpName, { name: v.from })), /* @__PURE__ */ React$1.createElement("p", null, group ? "You’re already in this group." : "You’re already friends.")), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: () => group ? gs.go("group", { id }) : gs.go("friends") }, group ? "Go to group" : "Go to Friends")));
     return page(/* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "sp-joinhead" }, group ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", { className: "sp-joinfrom" }, v.from ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, /* @__PURE__ */ React$1.createElement(SpName, { name: v.from })), " ", /* @__PURE__ */ React$1.createElement("span", null, "invited you to")) : "You’re invited to"), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, name), /* @__PURE__ */ React$1.createElement("p", null, spPeople(n) + " comparing how they did on the same puzzles.")) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("p", { className: "sp-joinfrom" }, "You’re invited by"), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, /* @__PURE__ */ React$1.createElement(SpName, { name: v.from })), /* @__PURE__ */ React$1.createElement("p", null, "See how you both did each day.")), out && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, "After Pixels is free to play in your AI chat. You’ll make an account first.")), /* @__PURE__ */ React$1.createElement(DS.Button, { block: true, onClick: join }, group ? "Join group" : "Be friends"), out && /* @__PURE__ */ React$1.createElement("p", { className: "sp-joinin" }, "Already have an account? ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("signin", { next: { name: "join", kind, id } }) }, "Sign in")), /* @__PURE__ */ React$1.createElement("p", { className: "sp-joinseen" }, (group ? "People in the group see" : "Friends see") + " your username and results. " + SP_SEEN)));
   };
-  const SpToday = ({ who, title = "Today" }) => {
-    const soc = useSoc();
-    const gs = useGs();
-    const list = SOC_GAMES.filter((g) => g === "word" || g === "mystery" || soc.board(g, who).total);
-    return /* @__PURE__ */ React$1.createElement(SpCard, { title }, /* @__PURE__ */ React$1.createElement(DS.RowList, { label: title }, list.map((g) => /* @__PURE__ */ React$1.createElement(DS.ListRow, { key: g, lead: /* @__PURE__ */ React$1.createElement(PhLead, { gid: g }), title: GS_GAMES[g].name, result: spStanding(soc, g, who), onClick: () => gs.go("board", { gid: g, who, back: 0 }) }))));
-  };
   const spNav = (soc) => {
     const n = soc.requestsIn.length;
-    return { links: [{ id: "friends", label: "Friends", routes: ["friends", "group"], go: (gs) => gs.go("friends"), count: n }], menuCount: n };
+    return { links: [{ id: "friends", label: "Friends", routes: ["friends", "group"], go: (gs) => gs.go("friends", ["friends", "group"].includes(gs.route.name) ? { set: "friends" } : {}), count: n }], menuCount: n };
   };
-  const Soc1Board = ({ gid, who, back }) => who === "all" ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(SpBars, { gid, back }), /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who: "all", back }), /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back })) : /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back });
-  const Soc1Card = ({ gid, back = 0, sid }) => {
+  const Soc1Stand = ({ text }) => {
+    const place = text.match(/^(Joint )?(\d\S*)( of .+)$/) || text.match(/^(Ahead of )(\d+%)()$/);
+    return /* @__PURE__ */ React$1.createElement("span", { className: "soc1-stand" }, place ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, place[1], /* @__PURE__ */ React$1.createElement("b", null, place[2]), place[3]) : text);
+  };
+  const soc1Finish = (gid, e) => {
+    const g = GS_GAMES[gid];
+    const ed = ["day", "sea"].includes(g.ed[0]) ? g.name : g.ed[0];
+    return gid === "delve" ? "this week’s " + ed : e.back ? "No. " + e.no : "today’s " + ed;
+  };
+  const Soc1Finish = ({ gid, e, go }) => /* @__PURE__ */ React$1.createElement("span", null, "Finish ", go ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: go }, soc1Finish(gid, e)) : soc1Finish(gid, e), " to see results.");
+  const soc1Left = (b) => {
+    const g = GS_GAMES[b.gid];
+    return b.edition.back === 0 && (g.free || g.first) && b.unplayed.length ? spN(b.unplayed.length) + " still to play" : null;
+  };
+  const soc1Bare = (b) => b.hidden && !b.total;
+  const soc1Sets = (soc) => [...soc.friends.length ? ["friends"] : [], ...soc.groups.filter((g) => g.members.length > 1).map((g) => g.id), "all"];
+  const useSoc1Wide = (from = 900) => {
+    const [wide, set] = React$1.useState(false);
+    React$1.useLayoutEffect(() => {
+      const root = document.querySelector(".gs-root");
+      if (!root) return void 0;
+      const f = () => set(root.offsetWidth >= from);
+      f();
+      const ro = new ResizeObserver(f);
+      ro.observe(root);
+      return () => ro.disconnect();
+    }, []);
+    return wide;
+  };
+  const Soc1Spread = ({ gid, back }) => {
+    const soc = useSoc();
+    const wide = useSoc1Wide(1e3);
+    const l = soc.spread(gid, back);
+    if (!wide || l.length <= 5) return /* @__PURE__ */ React$1.createElement(SpBars, { gid, back });
+    const total = soc.board(gid, "all", back).total;
+    const few = total < 20;
+    const most = Math.max(few ? 8 : 1, ...l.map((x) => x.count));
+    return /* @__PURE__ */ React$1.createElement("ul", { className: "soc1-cols" }, l.map((x) => {
+      const pc = Math.round(x.share * 100);
+      return /* @__PURE__ */ React$1.createElement("li", { key: x.bin, className: x.me ? "is-me" : void 0 }, /* @__PURE__ */ React$1.createElement("span", { className: "soc1-col" }, x.me && /* @__PURE__ */ React$1.createElement(SpYou, null), /* @__PURE__ */ React$1.createElement("span", { className: "soc1-colsay" }, few ? spN(x.count) : x.count && !pc ? "<1%" : pc + "%"), x.count > 0 && /* @__PURE__ */ React$1.createElement("i", { style: { "--h": x.count / most } })), /* @__PURE__ */ React$1.createElement("span", { className: "soc1-collabel" }, spBarLabel(x)));
+    }));
+  };
+  const soc1Total = (soc, b) => {
+    const t = spN(b.total) + (b.ranked ? " played" : " finished");
+    return spStanding(soc, b.gid, "all", b.edition.back) === t ? null : t;
+  };
+  const soc1Best = (gid, r) => gid === "mystery" ? "solved with " + (r.mark === "0" ? "no hint" : r.detail) : gid === "common" ? r.mark + " out of 15" : gid === "word" || gid === "where" ? r.mark + (r.mark === "1" ? " guess" : " guesses") : r.short;
+  const soc1Named = (b) => {
+    const p = b.places[0];
+    return b.ranked && p && p.result.ok && p.count <= 20 && !(b.mine && b.mine.place === 1) && p.names[0];
+  };
+  const Soc1First = ({ b }) => {
+    const n = soc1Named(b);
+    if (!n) return null;
+    const p = b.places[0];
+    const more = p.count - 1;
+    return /* @__PURE__ */ React$1.createElement("span", { className: "soc1-best" }, "Best, " + soc1Best(b.gid, p.result) + ": ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => spOpen.person(n) }, /* @__PURE__ */ React$1.createElement(SpName, { name: n })), more > 0 && " and " + spN(more) + " more");
+  };
+  const Soc1Open = ({ gid, who, back, wide, room = 7, from }) => {
     const gs = useGs();
     const soc = useSoc();
-    const who = soc.friends.length ? "friends" : "all";
-    return /* @__PURE__ */ React$1.createElement(SpCard, { title: spSetName(soc, who), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back }) }, "Leaderboard") }, /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back }), who === "all" && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back }), sid && /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => spOpen.invite({ sid }) }, "Invite a friend"));
+    const b = soc.board(gid, who, back);
+    const all = who === "all";
+    const rows = b.places.filter((p) => p.result.ok).length + (b.places.some((p) => !p.result.ok) ? 1 : 0);
+    const spread = all && !b.hidden && b.total > 1;
+    const left = b.hidden ? null : soc1Left(b);
+    const total = spread && soc1Total(soc, b);
+    const best = spread && soc1Named(b);
+    const link = !b.hidden && (b.total > 1 || left);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, (!b.hidden || !all || !b.total) && /* @__PURE__ */ React$1.createElement("div", { className: "soc1-body" }, spread ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, gid === "common" && !wide && /* @__PURE__ */ React$1.createElement("p", { className: "soc1-first" }, "Score out of 15"), /* @__PURE__ */ React$1.createElement(Soc1Spread, { gid, back }), best && !wide && /* @__PURE__ */ React$1.createElement("p", { className: "soc1-first" }, /* @__PURE__ */ React$1.createElement(Soc1First, { b }))) : /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back, limit: !b.ranked || rows > room ? room - 2 : void 0, names: 3, onAll: null })), (b.hidden || link) && /* @__PURE__ */ React$1.createElement("div", { className: "soc1-foot" }, b.hidden ? /* @__PURE__ */ React$1.createElement(Soc1Finish, { gid, e: b.edition }) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, total && /* @__PURE__ */ React$1.createElement("span", null, total), best && wide && /* @__PURE__ */ React$1.createElement(Soc1First, { b }), left && /* @__PURE__ */ React$1.createElement("span", null, left), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back, from }) }, b.ranked ? "Full leaderboard" : "Full results"))));
+  };
+  const Soc1Invite = ({ sid }) => /* @__PURE__ */ React$1.createElement("div", { className: "soc1-invite" }, /* @__PURE__ */ React$1.createElement("p", null, "Play with people you know"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => spOpen.invite(sid ? { sid } : {}) }, "Invite a friend"));
+  const soc1Scroller = (el) => {
+    for (let x = el.parentElement; x && x !== document.body; x = x.parentElement) if (/auto|scroll/.test(getComputedStyle(x).overflowY)) return x;
+    return document.scrollingElement;
+  };
+  const SOC1_MS = 240;
+  const useSoc1Fold = (open) => {
+    const [going, setGoing] = React$1.useState(null);
+    const held = React$1.useRef(null);
+    const box = React$1.useRef(null);
+    const stop = React$1.useRef(null);
+    const hold = (el, was) => {
+      if (stop.current) stop.current();
+      held.current = { el, top: el.getBoundingClientRect().top };
+      setGoing(was);
+    };
+    React$1.useLayoutEffect(() => {
+      const h = held.current;
+      held.current = null;
+      if (!h || !box.current) return void 0;
+      const pane = soc1Scroller(h.el);
+      const still = () => {
+        const d = h.el.getBoundingClientRect().top - h.top;
+        if (Math.abs(d) >= 0.5) pane.scrollTop += d;
+      };
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setGoing(null);
+        requestAnimationFrame(still);
+        return void 0;
+      }
+      const timing = { duration: SOC1_MS, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" };
+      const moves = [...box.current.querySelectorAll(".soc1-fold")].map((el) => {
+        const full = el.offsetHeight + "px";
+        const goes = el.hasAttribute("inert");
+        return el.animate(goes ? [{ height: full, opacity: 1 }, { height: "0px", opacity: 0 }] : [{ height: "0px", opacity: 0 }, { height: full, opacity: 1 }], timing);
+      });
+      pane.style.overflowAnchor = "none";
+      let frame = 0;
+      const end = () => {
+        cancelAnimationFrame(frame);
+        stop.current = null;
+        setGoing(null);
+        moves.forEach((m, i) => {
+          if (i >= 0 && !m.effect.target.hasAttribute("inert")) m.cancel();
+        });
+        requestAnimationFrame(() => {
+          still();
+          pane.style.overflowAnchor = "";
+        });
+      };
+      const tick = () => {
+        still();
+        if (moves.every((m) => m.playState === "finished")) end();
+        else frame = requestAnimationFrame(tick);
+      };
+      stop.current = () => {
+        cancelAnimationFrame(frame);
+        stop.current = null;
+        moves.forEach((m) => m.cancel());
+        pane.style.overflowAnchor = "";
+      };
+      still();
+      frame = requestAnimationFrame(tick);
+      return void 0;
+    }, [open]);
+    React$1.useEffect(() => () => stop.current && stop.current(), []);
+    return { going, hold, box };
+  };
+  let SOC1_PICK;
+  const Soc1Card = ({ gid, back = 0, sid }) => {
+    const soc = useSoc();
+    const wide = useSoc1Wide();
+    const [pick, setPick] = React$1.useState(SOC1_PICK);
+    const [more, setMore] = React$1.useState(false);
+    const [kept, setKept] = React$1.useState(pick);
+    const b = soc.board(gid, "all", back);
+    const sets = soc1Sets(soc);
+    const total = (w) => soc.board(gid, w, back).total;
+    const groups = sets.filter((w) => w !== "friends" && w !== "all");
+    const top = [...groups].sort((x, y) => total(y) - total(x)).slice(0, 3);
+    const lead = groups.filter((w) => top.includes(w) || w === kept);
+    const long = groups.length - lead.length > 1;
+    const shown = long && !more ? lead : groups;
+    const first = sets[0];
+    const before = b.hidden && !b.locked && back === 0 && soc.editions(gid)[1] && !soc.board(gid, first, 1).hidden ? "before" : null;
+    const rows = [...first === "friends" ? ["friends"] : [], ...shown, "all", ...before ? [before] : []];
+    const at = (w) => w === "before" ? { who: first, back: back + 1 } : { who: w, back };
+    const opens = (w) => !b.locked && (w === "before" || !b.hidden || w !== "all" && total(w) > 0);
+    const start = (b.hidden ? rows.find(opens) : sets.find((w) => total(w) > 1)) || first;
+    const open = b.locked ? null : rows.includes(pick) && opens(pick) ? pick : wide || sid && pick !== null ? start : null;
+    const fold = useSoc1Fold(open);
+    const less = React$1.useRef(null);
+    const press = (w, el) => {
+      const to = !wide && w === open ? null : w;
+      if (!wide) fold.hold(el, open);
+      if (w !== "before") SOC1_PICK = to;
+      setPick(to);
+    };
+    const toggle = (el) => {
+      if (more) {
+        less.current = { el, top: el.getBoundingClientRect().top };
+        setKept(open);
+      }
+      setMore(!more);
+    };
+    React$1.useLayoutEffect(() => {
+      const h = less.current;
+      less.current = null;
+      if (h) soc1Scroller(h.el).scrollTop += h.el.getBoundingClientRect().top - h.top;
+    }, [more]);
+    const name = (w) => spSetName(soc, at(w).who) + (w === "before" ? " yesterday" : "");
+    const bare = (w) => {
+      const x = at(w);
+      return soc1Bare(soc.board(gid, x.who, x.back));
+    };
+    const stand = (w) => /* @__PURE__ */ React$1.createElement(Soc1Stand, { text: spStanding(soc, gid, at(w).who, at(w).back) });
+    const solo = sets.length === 1 && !before;
+    const title = b.ranked ? "Leaderboard" : "How others fared";
+    const e = soc.editions(gid)[back];
+    const from = sid ? gid === "delve" ? e.label : "No. " + e.no : void 0;
+    const invite = /* @__PURE__ */ React$1.createElement(Soc1Invite, { sid });
+    const unit = gid === "common" && open === "all" && !b.hidden && b.total > 1;
+    const ask = /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite(sid ? { sid } : {}) }, "Invite a friend");
+    const row = (w, on) => {
+      const body = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "soc1-name" }, name(w)), (!wide || !on || bare(w)) && stand(w));
+      if (wide && !b.locked) return opens(w) ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc1-set" + (on ? " is-on" : ""), "aria-current": on || void 0, onClick: (x) => press(w, x.currentTarget) }, body) : /* @__PURE__ */ React$1.createElement("div", { className: "soc1-set" + (on ? " is-on" : "") }, body);
+      return opens(w) ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc1-set", "aria-expanded": on, onClick: (x) => press(w, x.currentTarget) }, body, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20 })) : /* @__PURE__ */ React$1.createElement("div", { className: "soc1-set" }, body, rows.some(opens) && /* @__PURE__ */ React$1.createElement("span", { className: "soc1-noicon" }));
+    };
+    const list = (each) => rows.flatMap((w) => [
+      /* @__PURE__ */ React$1.createElement("li", { key: w, className: (w === open ? "is-on" : "") + (w === "before" ? " is-before" : "") || void 0 }, each(w)),
+      ...long && w === shown[shown.length - 1] ? [/* @__PURE__ */ React$1.createElement("li", { key: "more" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc1-set is-more", "aria-expanded": more, onClick: (x) => toggle(x.currentTarget) }, /* @__PURE__ */ React$1.createElement("span", null, more ? "Fewer groups" : groups.length - lead.length + " more groups"), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20 })))] : []
+    ]);
+    if (wide && !b.locked) return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc1-card is-wide", "aria-label": title }, /* @__PURE__ */ React$1.createElement("div", { className: "soc1-left" }, /* @__PURE__ */ React$1.createElement("div", { className: "soc1-title" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, title + (unit ? ", score out of 15" : "")), /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card", "aria-live": "polite" }, name(open)), !bare(open) && stand(open)), /* @__PURE__ */ React$1.createElement("div", { className: "soc1-stack" }, rows.filter((w) => w === open || opens(w) && w !== "before").map((w) => /* @__PURE__ */ React$1.createElement("div", { key: w, className: "soc1-board" + (w === open ? " is-on" : ""), inert: w === open ? void 0 : "" }, /* @__PURE__ */ React$1.createElement(Soc1Open, { gid, ...at(w), wide: true, room: more ? rows.length + 1 : 7, from }))))), /* @__PURE__ */ React$1.createElement("div", { className: "soc1-right" }, solo ? invite : /* @__PURE__ */ React$1.createElement("ul", { className: "soc1-sets" }, list((w) => row(w, w === open))), !solo && (soc.friends.length ? /* @__PURE__ */ React$1.createElement("div", { className: "soc1-foot" }, ask) : invite)));
+    return /* @__PURE__ */ React$1.createElement(SpCard, { title: solo && !b.locked && b.ranked ? "Everyone" : title, action: solo && !b.locked && !bare("all") ? stand("all") : null, className: "soc1-card" + (b.locked ? " is-locked" : "") }, solo && !b.locked ? /* @__PURE__ */ React$1.createElement("div", { className: "soc1-solo" }, /* @__PURE__ */ React$1.createElement(Soc1Open, { gid, who: "all", back, from })) : /* @__PURE__ */ React$1.createElement("ul", { ref: fold.box, className: "soc1-sets" }, list((w) => {
+      const on = w === open;
+      return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, row(w, on), (on || w === fold.going) && /* @__PURE__ */ React$1.createElement("div", { className: "soc1-fold", inert: on ? void 0 : "" }, /* @__PURE__ */ React$1.createElement("div", { className: "soc1-board" }, /* @__PURE__ */ React$1.createElement(Soc1Open, { gid, ...at(w), from }))));
+    })), b.locked ? sid && /* @__PURE__ */ React$1.createElement(SpPassLine, { gid }) : !soc.friends.length ? invite : sid && /* @__PURE__ */ React$1.createElement("div", { className: "soc1-foot is-ask" }, ask));
   };
   const Soc1BoardPage = ({ gid, who, back }) => {
     const gs = useGs();
     const soc = useSoc();
+    const wide = useSoc1Wide();
     const g = GS_GAMES[gid];
     const e = soc.editions(gid)[back];
-    const to = (x) => gs.go("board", { gid, who, back, ...x, replace: true });
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBack, { label: g.name, onClick: () => gs.go(g.route, { page: "record" }) })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, g.name), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, gid === "delve" ? e.label : "No. " + e.no), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (b) => to({ back: b }) })), /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { title: spSetName(soc, who), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.who({ gid, back, who, onPick: (w) => to({ who: w }) }) }, "Change") }, /* @__PURE__ */ React$1.createElement(Soc1Board, { gid, who, back }))), /* @__PURE__ */ React$1.createElement("div", null, who !== "all" && /* @__PURE__ */ React$1.createElement(SpWeek, { gid, who, title: "This week" })))));
+    const b = soc.board(gid, who, back);
+    const sets = soc1Sets(soc);
+    const all = who === "all";
+    const { prev, from } = gs.route;
+    const library = () => gs.go(g.route, { page: "record" });
+    const came = prev && from && (prev.name === "session" ? from : prev.name === "group" && spSetName(soc, from));
+    const fromLib = prev && prev.name === g.route && prev.page === "record";
+    const to = (x) => gs.go("board", { gid, who, back, from, ...x, replace: true });
+    const name = spSetName(soc, who);
+    const left = b.hidden ? null : soc1Left(b);
+    const play = () => {
+      const x = back && edList(gs, gid).find((y) => y.n === e.no);
+      if (x) gs.go(g.route, { page: "record", list: true, pgeOpen: x.key });
+      else library();
+    };
+    const heading = wide || sets.length === 1 ? /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, name) : /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc1-pick", onClick: () => spOpen.who({ gid, back, who, onPick: (w) => to({ who: w }) }) }, /* @__PURE__ */ React$1.createElement("span", null, name), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20 })));
+    const said = !b.locked && !soc1Bare(b) && !(b.hidden && all);
+    const rule = !b.hidden && b.total > 1 && [b.ranked && soc.rule(gid), all && soc1Total(soc, b)].filter(Boolean);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBack, { label: came || g.name, onClick: came || fromLib ? gs.back : library })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, g.name + (b.ranked ? " leaderboard" : " results")), /* @__PURE__ */ React$1.createElement("div", { className: "sp-dayline" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, gid === "delve" ? e.label : "No. " + e.no), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (n) => to({ back: n }) }))), /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc1-page" + (all ? "" : " is-known") }, /* @__PURE__ */ React$1.createElement("div", { className: "soc1-pagehead" }, heading, said && /* @__PURE__ */ React$1.createElement(Soc1Stand, { text: spStanding(soc, gid, who, back) }), rule && rule.length > 0 && /* @__PURE__ */ React$1.createElement("p", { className: "soc1-rule" }, rule.map((x, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: x }, i > 0 && ". ", /* @__PURE__ */ React$1.createElement("span", null, x))))), all && !b.hidden && b.total > 1 && /* @__PURE__ */ React$1.createElement(Soc1Spread, { gid, back }), /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back }), left && /* @__PURE__ */ React$1.createElement("p", { className: "soc1-note" }, left), b.hidden && !b.locked && /* @__PURE__ */ React$1.createElement("p", { className: "soc1-note" }, /* @__PURE__ */ React$1.createElement(Soc1Finish, { gid, e, go: play })), all && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back })), !all && /* @__PURE__ */ React$1.createElement(SpWeek, { gid, who, back, days: "last", title: "Last seven days" })), sets.length === 1 && /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { "aria-label": "Invite a friend" }, /* @__PURE__ */ React$1.createElement(Soc1Invite, null))), wide && sets.length > 1 && /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc1-list", "aria-label": "Leaderboards" }, /* @__PURE__ */ React$1.createElement("ul", { className: "soc1-sets" }, sets.map((w) => /* @__PURE__ */ React$1.createElement("li", { key: w }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc1-set" + (w === who ? " is-on" : ""), "aria-current": w === who || void 0, onClick: () => to({ who: w }) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc1-name" }, spSetName(soc, w)), (w !== who || !said) && /* @__PURE__ */ React$1.createElement(Soc1Stand, { text: spStanding(soc, gid, w, back) }))))))))));
+  };
+  const Soc1Today = ({ id }) => {
+    const soc = useSoc();
+    const gs = useGs();
+    const list = SOC_GAMES.filter((g) => g === "word" || g === "mystery" || soc.board(g, id).total);
+    return /* @__PURE__ */ React$1.createElement(SpCard, { title: "Today", className: "soc1-today" }, /* @__PURE__ */ React$1.createElement(DS.RowList, { label: "Today" }, list.map((g) => {
+      const text = spStanding(soc, g, id) + (soc.ranked(g) ? "" : " this week");
+      return /* @__PURE__ */ React$1.createElement(DS.ListRow, { key: g, lead: /* @__PURE__ */ React$1.createElement(PhLead, { gid: g }), title: GS_GAMES[g].name, when: /* @__PURE__ */ React$1.createElement(Soc1Stand, { text }), label: GS_GAMES[g].name + ", " + text, onClick: () => gs.go("board", { gid: g, who: id, back: 0, from: id }) });
+    })));
   };
   const Soc1 = {
-    title: "1. Not built yet",
-    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc1Card, { gid }) : null,
-    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc1Card, { gid, back, sid }) : null,
-    screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(SpToday, { who: id }) }), board: Soc1BoardPage, join: SpJoin },
+    title: "1. Part of your result",
+    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc1Card, { key: gid, gid }) : null,
+    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc1Card, { key: sid, gid, back, sid }) : null,
+    screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(Soc1Today, { id }) }), board: Soc1BoardPage, join: SpJoin },
     nav: spNav
   };
-  const Soc2Board = ({ gid, who, back }) => who === "all" ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(SpBars, { gid, back }), /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who: "all", back }), /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back })) : /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back });
-  const Soc2Card = ({ gid, back = 0, sid }) => {
-    const gs = useGs();
-    const soc = useSoc();
-    const who = soc.friends.length ? "friends" : "all";
-    return /* @__PURE__ */ React$1.createElement(SpCard, { title: spSetName(soc, who), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back }) }, "Leaderboard") }, /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back }), who === "all" && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back }), sid && /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => spOpen.invite({ sid }) }, "Invite a friend"));
+  const SOC2_HEAD = { h0: "No hints", h1: "1 hint", h2: "2 hints", w5: "5+", won: "Rescued", ritual: "Too late", fell: "Fell" };
+  const SOC2_UNIT = { g1: " guess", w0: " wrong", d14: " dives", s13: " points" };
+  const soc2Head = (x) => SOC2_HEAD[x.bin] || (x.bin === "x" ? x.label : x.bin === "w0" ? "0" : x.label.replace(/ (dives|wrong)$/, "").replace(/(\d) (or|to) (\d)/, "$1–$3"));
+  const soc2Full = (x) => /^g/.test(x.bin) ? x.label + (x.label === "1" ? " guess" : " guesses") : /^s/.test(x.bin) ? x.label + " points" : /^(won|ritual|fell)$/.test(x.bin) ? SOC2_HEAD[x.bin] : x.label;
+  const soc2IsGroup = (who) => who !== "friends" && who !== "all";
+  const soc2Link = (gid) => gid === "delve" ? "Full results" : "Leaderboard";
+  const soc2Title = (gid) => gid === "delve" ? "How everyone fared" : "How everyone did";
+  const soc2Exact = (gid, r) => {
+    if (r.late) return "late";
+    if (gid === "salvage") return r.result.ok ? r.bin === "d20" ? "" : r.result.mark : r.result.short;
+    if (gid === "common") return r.result.mark;
+    if (gid === "chain") return r.result.ok ? r.bin === "w5" ? r.result.mark : "" : r.result.short;
+    if (gid === "word" || gid === "where") return r.result.ok && r.result.detail === "1 hint" ? "hint" : "";
+    return gid === "delve" ? r.hero : "";
   };
-  const Soc2BoardPage = ({ gid, who, back }) => {
+  const soc2Shape = (soc, gid, back) => {
+    const l = soc.spread(gid, back);
+    const { late } = soc.board(gid, "all", back);
+    const total = l.reduce((n, x) => n + x.count, 0);
+    const few = total < 20;
+    const most = Math.max(few ? 8 : 1, ...l.map((x) => x.count));
+    return l.map((x) => {
+      const pc = Math.round(x.share * 100);
+      const say = !x.count ? "" : few ? spN(x.count) : pc ? pc + "%" : "<1%";
+      const own = !!late && late.bin === x.bin;
+      return { ...x, me: x.me || own, drawn: x.count > 0 || own, head: soc2Head(x), unit: SOC2_UNIT[x.bin], full: soc2Full(x), w: x.count / most, say, said: !x.count ? "nobody" : few ? spPeople(x.count) : pc ? say : "under 1%" };
+    });
+  };
+  const soc2Vars = (l) => ({ "--n": l.length, "--top": Math.max(0, ...l.map((x) => x.w)) });
+  const SOC2_SEEN = /* @__PURE__ */ new Set();
+  const useSoc2Grow = (key, on) => {
+    const el = React$1.useRef(null);
+    React$1.useLayoutEffect(() => {
+      const box = el.current;
+      if (!box || !on || SOC2_SEEN.has(key)) return void 0;
+      const grow = () => {
+        SOC2_SEEN.add(key);
+        box.classList.add("is-first");
+        setTimeout(() => box.classList.remove("is-first"), 800);
+      };
+      if (box.getBoundingClientRect().top < window.innerHeight - 80) {
+        grow();
+        return void 0;
+      }
+      const io = new IntersectionObserver((e) => {
+        if (e.some((x) => x.isIntersecting)) {
+          grow();
+          io.disconnect();
+        }
+      });
+      io.observe(box);
+      return () => io.disconnect();
+    }, [key, on]);
+    return el;
+  };
+  const SOC2_NAMES = 8;
+  const SOC2_CROWD = 10;
+  const SOC2_LINE = 132;
+  const soc2Line = (people, gid) => {
+    let left = SOC2_LINE;
+    const wide = (r) => {
+      const x = soc2Exact(gid, r);
+      return (r.me ? 38 : r.name.length * 7) + (x ? 6 + x.length * 7 : 0) + 12;
+    };
+    const on = /* @__PURE__ */ new Set();
+    [...people].sort((a, b) => b.me - a.me).forEach((r, i) => {
+      if (on.size === i && (!i || wide(r) <= left)) {
+        on.add(r.name);
+        left -= wide(r);
+      }
+    });
+    return on;
+  };
+  const Soc2Person = ({ gid, r, past, last, bare, open, rest = 0 }) => {
+    const x = bare && !r.late ? "" : soc2Exact(gid, r);
+    const hero = gid === "delve" && / the /.test(x);
+    const says = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, r.me ? /* @__PURE__ */ React$1.createElement(SpYou, null) : /* @__PURE__ */ React$1.createElement("span", { className: "soc2-nm" }, /* @__PURE__ */ React$1.createElement(SpName, { name: r.name })), x && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-ex" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, ", "), hero ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-first" }, x.split(" the ")[0] + " the "), x.split(" the ")[1]) : x), rest > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-ex is-slim" }, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, "+" + spN(rest)), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, " and " + spN(rest) + " more")));
+    const end = !last && /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, "; ");
+    if (open && !r.me) return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc2-p soc2-open", onClick: () => open(r.name) }, /* @__PURE__ */ React$1.createElement("span", null, says), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20, className: "soc2-go" })), end);
+    return /* @__PURE__ */ React$1.createElement("span", { className: "soc2-p" + (past ? " is-past" : "") }, says, end);
+  };
+  const Soc2Names = ({ gid, people, whole, crowd, bare, open }) => {
+    const shown = !whole && people.length > SOC2_NAMES + 1 ? people.slice(0, SOC2_NAMES) : people;
+    const more = people.length - shown.length;
+    const line = !whole && crowd ? soc2Line(shown, gid) : null;
+    const rest = line ? people.length - line.size : more;
+    const end = shown.filter((r) => !line || line.has(r.name)).pop();
+    return /* @__PURE__ */ React$1.createElement("span", { className: "soc2-n" }, shown.map((r, i) => /* @__PURE__ */ React$1.createElement(Soc2Person, { key: r.name, gid, r, past: !!line && !line.has(r.name), last: i === shown.length - 1, bare, open, rest: r === end ? rest : 0 })), more > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-more" }, "and " + spN(more) + " more"));
+  };
+  const Soc2Pic = ({ gid, who, back = 0, whole, open }) => {
+    const soc = useSoc();
+    const l = soc2Shape(soc, gid, back);
+    const b = soc.board(gid, who, back);
+    const named = [...b.late ? [{ name: soc.me.name, me: true, late: true, ...b.late }] : [], ...b.rows.filter((r) => who !== "all" || r.me)];
+    const el = useSoc2Grow(gid + back, l.some((x) => x.me));
+    const known = named.some((r) => !r.me);
+    const inBin = (bin) => {
+      const r = named.filter((x) => x.bin === bin);
+      return bin === "x" && r.length && !r.some((x) => !x.late && soc2Exact(gid, x)) ? r.sort((a, c) => c.me - a.me || a.name.localeCompare(c.name, void 0, { sensitivity: "base" })) : r;
+    };
+    return /* @__PURE__ */ React$1.createElement("ul", { ref: el, className: "soc2-pic" + (who === "all" ? "" : " is-named") + (gid === "delve" ? " is-fates" : "") + (l.length < 6 ? " is-low" : "") + (l.length < 5 ? " is-few" : "") + (open ? " is-open" : ""), style: soc2Vars(l) }, l.map((x, i) => {
+      const people = inBin(x.bin);
+      return /* @__PURE__ */ React$1.createElement("li", { key: x.bin, className: "soc2-c" + (x.me ? " is-me" : ""), style: { "--w": x.w, "--i": i } }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, x.full + (who === "all" ? ", " + x.said : people.length ? "" : ", nobody") + (people.length ? ": " : "")), /* @__PURE__ */ React$1.createElement("span", { className: "soc2-l", "aria-hidden": "true" }, x.head, x.unit), /* @__PURE__ */ React$1.createElement("span", { className: "soc2-b", "aria-hidden": "true" }, x.drawn && /* @__PURE__ */ React$1.createElement("i", null)), /* @__PURE__ */ React$1.createElement("span", { className: "soc2-s", "aria-hidden": "true" }, x.say), people.length > 0 && /* @__PURE__ */ React$1.createElement(Soc2Names, { gid, people, whole, crowd: named.length > SOC2_CROWD, bare: !known && !open, open }));
+    }));
+  };
+  const Soc2Skyline = ({ gid, back = 0, labels, marks, className = "" }) => {
+    const soc = useSoc();
+    const l = soc2Shape(soc, gid, back);
+    const here = new Set(marks ? soc.board(gid, marks, back).rows.map((r) => r.bin) : []);
+    const lone = soc.board(gid, "all", back).total === 1;
+    const said = labels && { role: "img", "aria-label": l.map((x) => x.full + ", " + x.said + (x.me ? ", yours" : "")).join(". ") };
+    return /* @__PURE__ */ React$1.createElement("span", { className: ("soc2-sky " + (lone ? "is-lone " : "") + (l.length > 4 ? "is-many " : "") + (labels && gid === "chain" ? "is-units " : "") + className).trim(), style: soc2Vars(l), ...said || { "aria-hidden": true } }, l.map((x) => /* @__PURE__ */ React$1.createElement("span", { key: x.bin, className: "soc2-t" + (x.me ? " is-me" : here.has(x.bin) ? " is-here" : ""), style: { "--w": x.w } }, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-tb" }, (x.drawn || lone) && /* @__PURE__ */ React$1.createElement("i", null)), labels && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-tl" }, x.head, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-u" }, x.unit), x.bin === "s0" && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-u is-slim" }, " points")))));
+  };
+  let SOC2_GROUP = null;
+  const soc2Group = (soc) => soc.groups.find((g) => g.id === SOC2_GROUP) || soc.groups[0] || null;
+  const soc2First = (soc) => soc.friends.length ? "friends" : "all";
+  const soc2Sets = (soc) => {
+    const g = soc2Group(soc);
+    return ["all", ...soc.friends.length ? ["friends"] : [], ...g ? [g.id] : []];
+  };
+  const soc2Lone = (soc, gid, back) => {
+    const b = soc.board(gid, "all", back);
+    return b.total === 1 && !!b.mine;
+  };
+  const useSoc2Who = (start) => {
     const gs = useGs();
     const soc = useSoc();
+    const [who, set] = React$1.useState(start || soc2First(soc));
+    const ids = soc.groups.map((g) => g.id);
+    const had = React$1.useRef(ids);
+    const pick = (w) => {
+      if (soc2IsGroup(w)) SOC2_GROUP = w;
+      gs.keep({ who: w });
+      set(w);
+    };
+    React$1.useEffect(() => {
+      const made = ids.find((id) => !had.current.includes(id));
+      had.current = ids;
+      if (made) pick(made);
+    }, [ids.join()]);
+    const ok = who === "all" || (who === "friends" ? soc.friends.length : ids.includes(who));
+    const now = ok ? who : soc2First(soc);
+    if (soc2IsGroup(now)) SOC2_GROUP = now;
+    return [now, pick];
+  };
+  const Soc2Tabs = ({ gid, back = 0, who, onWho }) => {
+    const soc = useSoc();
+    const sets = soc2Sets(soc);
+    const lone = soc2Lone(soc, gid, back);
+    if (sets.length < 2) return null;
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc2-tabs" + (lone ? " is-lone" : ""), role: "group", "aria-label": "Whose results" }, sets.map((w) => {
+      const on = w === who;
+      const change = on && soc2IsGroup(w) && soc.groups.length > 1;
+      return /* @__PURE__ */ React$1.createElement("button", { key: soc2IsGroup(w) ? "group" : w, type: "button", className: "soc2-w" + (on ? " is-on" : ""), "aria-pressed": on, "aria-haspopup": change ? "dialog" : void 0, onClick: () => change ? spOpen.who({ gid, back, who, onPick: onWho }) : onWho(w) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-wn" }, /* @__PURE__ */ React$1.createElement("span", null, spSetName(soc, w)), change && /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 16 })), !lone && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-ws" }, spStanding(soc, gid, w, back)));
+    }));
+  };
+  const Soc2Late = () => /* @__PURE__ */ React$1.createElement("p", { className: "sp-line gs-muted" }, "Played late, so it isn’t ranked.");
+  const Soc2Invite = ({ gid, back, who, sid }) => {
+    const soc = useSoc();
+    const alone = soc2Sets(soc).length < 2;
+    const lone = soc2Lone(soc, gid, back);
+    const group = soc2IsGroup(who);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc2-foot" }, (alone || lone) && /* @__PURE__ */ React$1.createElement("span", null, spStanding(soc, gid, "all", back)), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite(group ? { kind: "group", id: who, sid } : { sid }) }, group ? "Invite" : sid ? "Invite a friend" : "Add a friend"), !alone && !soc.groups.length && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.newGroup() }, "New group"));
+  };
+  const Soc2Finished = ({ gid, back, sid }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const [who, setWho] = useSoc2Who(gs.route.who);
+    const b = soc.board(gid, "all", back);
+    if (b.hidden) return null;
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc2-card", title: soc2Title(gid), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back }) }, soc2Link(gid)) }, /* @__PURE__ */ React$1.createElement(Soc2Tabs, { gid, back, who, onWho: setWho }), soc2Lone(soc, gid, back) ? /* @__PURE__ */ React$1.createElement(Soc2Skyline, { gid, back, labels: true, className: "is-wide" }) : /* @__PURE__ */ React$1.createElement(Soc2Pic, { gid, who, back }), !b.mine && /* @__PURE__ */ React$1.createElement(Soc2Late, null), /* @__PURE__ */ React$1.createElement(Soc2Invite, { gid, back, who, sid }));
+  };
+  const Soc2Yesterday = ({ gid }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const who = soc2First(soc);
+    const e = soc.editions(gid)[1];
+    return /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc2-yest", onClick: () => gs.go("board", { gid, who, back: 1 }) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-yt" }, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-yn" }, "Yesterday, No. " + e.no), /* @__PURE__ */ React$1.createElement("span", { className: "soc2-ys" }, spStanding(soc, gid, who, 1))), /* @__PURE__ */ React$1.createElement(Soc2Skyline, { gid, back: 1, className: "is-small" }), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20, className: "soc2-go" }));
+  };
+  const Soc2Waiting = ({ gid }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const f = soc.board(gid, "friends");
+    const all = soc.board(gid, "all");
+    const n = f.total;
+    const past = !f.locked && soc.editions(gid).length > 1 && !soc.board(gid, "all", 1).hidden;
+    const did = gid === "delve" ? "finished" : "played";
+    const title = !all.total ? "Nobody has " + did + " yet" : (n ? spN(n) + (n === 1 ? " friend" : " friends") : spN(all.total)) + (gid === "delve" ? " finished" : " played today");
+    const names = f.rows.map((r) => r.name);
+    const shown = names.length > SOC2_NAMES + 1 ? names.slice(0, SOC2_NAMES) : names;
+    const alone = !soc.friends.length;
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc2-card soc2-wait" + (past ? " is-split" : f.locked ? " soc2-locked" : ""), title, action: !f.locked && all.total > 0 && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who: soc2First(soc), back: 0 }) }, soc2Link(gid)) }, f.locked ? /* @__PURE__ */ React$1.createElement(SpPassLine, { gid }) : names.length > 0 && /* @__PURE__ */ React$1.createElement("p", { className: "soc2-names" }, shown.map((x, i) => /* @__PURE__ */ React$1.createElement("span", { key: x, className: "soc2-nm" }, /* @__PURE__ */ React$1.createElement(SpName, { name: x }), i < shown.length - 1 && /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, ", "))), names.length > shown.length && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-more" }, "and " + (names.length - shown.length) + " more")), !f.locked && alone && /* @__PURE__ */ React$1.createElement("div", { className: "soc2-foot" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite() }, "Add a friend")), past && /* @__PURE__ */ React$1.createElement(Soc2Yesterday, { gid }));
+  };
+  const Soc2Library = ({ gid }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    if (soc.board(gid, "all").hidden) return /* @__PURE__ */ React$1.createElement(Soc2Waiting, { gid });
+    const sets = soc2Sets(soc);
+    const lone = soc2Lone(soc, gid, 0);
+    const open = (who) => gs.go("board", { gid, who, back: 0 });
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc2-card" + (sets.length > 1 ? " soc2-lib" : ""), title: soc2Title(gid), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open(soc2First(soc)) }, soc2Link(gid)) }, /* @__PURE__ */ React$1.createElement(Soc2Skyline, { gid, labels: true, className: "is-wide" }), lone && sets.length > 1 && /* @__PURE__ */ React$1.createElement("p", { className: "sp-line soc2-stands" }, spStanding(soc, gid, "all")), sets.length < 2 ? /* @__PURE__ */ React$1.createElement(Soc2Invite, { gid, back: 0, who: "all" }) : /* @__PURE__ */ React$1.createElement("div", { className: "soc2-sets", style: { "--n": sets.length } }, sets.map((w) => /* @__PURE__ */ React$1.createElement("button", { key: w, type: "button", className: "soc2-w", onClick: () => open(w) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-wn" }, /* @__PURE__ */ React$1.createElement("span", null, spSetName(soc, w))), !lone && /* @__PURE__ */ React$1.createElement("span", { className: "soc2-ws" }, spStanding(soc, gid, w))))));
+  };
+  const Soc2Board = ({ gid, who: asked, back }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const [who, pick] = useSoc2Who(asked);
     const g = GS_GAMES[gid];
     const e = soc.editions(gid)[back];
-    const to = (x) => gs.go("board", { gid, who, back, ...x, replace: true });
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBack, { label: g.name, onClick: () => gs.go(g.route, { page: "record" }) })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, g.name), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, gid === "delve" ? e.label : "No. " + e.no), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (b) => to({ back: b }) })), /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { title: spSetName(soc, who), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.who({ gid, back, who, onPick: (w) => to({ who: w }) }) }, "Change") }, /* @__PURE__ */ React$1.createElement(Soc2Board, { gid, who, back }))), /* @__PURE__ */ React$1.createElement("div", null, who !== "all" && /* @__PURE__ */ React$1.createElement(SpWeek, { gid, who, title: "This week" })))));
+    const b = soc.board(gid, who, back);
+    const group = soc2IsGroup(who);
+    const lone = soc2Lone(soc, gid, back);
+    const ed = b.hidden && !b.locked && (gid === "delve" ? edList(gs, gid)[0] : edList(gs, gid).find((x) => x.n === e.no));
+    const play = ed && !edNeedsPass(gs, ed);
+    const tabs = /* @__PURE__ */ React$1.createElement(Soc2Tabs, { gid, back, who, onWho: pick });
+    const places = /* @__PURE__ */ React$1.createElement(SpPlaces, { key: who, gid, who, back });
+    const link = group && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("group", { id: who }) }, "See the group");
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBack, { label: g.name, onClick: () => gs.go(g.route, { page: "record" }) })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main soc2-board" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, g.name), /* @__PURE__ */ React$1.createElement("div", { className: "sp-dayline" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, gid === "delve" ? e.label : "No. " + e.no), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (x) => gs.go("board", { gid, who, back: x, replace: true }) })), play && /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.playReq({ kind: "edition", e: ed }) }, "Play")), /* @__PURE__ */ React$1.createElement("div", { className: "soc2-stack" }, b.hidden ? /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc2-card", title: gid === "delve" ? soc2Title(gid) : "Leaderboard" }, tabs, places, link) : /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc2-card", title: soc2Title(gid) }, tabs, !b.ranked && who !== "all" && !lone ? /* @__PURE__ */ React$1.createElement(Soc2Pic, { gid, who, back, whole: true, open: (name) => spOpen.person(name, group ? { group: who } : {}) }) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc2Skyline, { gid, back, labels: true, className: "is-wide" }), !soc.board(gid, "all", back).mine && /* @__PURE__ */ React$1.createElement(Soc2Late, null), lone && /* @__PURE__ */ React$1.createElement("p", { className: "sp-line soc2-stands" }, spStanding(soc, gid, "all", back)), places, who === "all" && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back })), link), group && /* @__PURE__ */ React$1.createElement(SpWeek, { gid, who, back, days: "last", title: "Last seven days" }))));
   };
-  const Soc2 = {
-    title: "2. Not built yet",
-    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc2Card, { gid }) : null,
-    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc2Card, { gid, back, sid }) : null,
-    screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(SpToday, { who: id }) }), board: Soc2BoardPage, join: SpJoin },
-    nav: spNav
-  };
-  const Soc3Board = ({ gid, who, back }) => who === "all" ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(SpBars, { gid, back }), /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who: "all", back }), /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back })) : /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back });
-  const Soc3Card = ({ gid, back = 0, sid }) => {
+  const Soc2Today = ({ who }) => {
     const gs = useGs();
     const soc = useSoc();
-    const who = soc.friends.length ? "friends" : "all";
-    return /* @__PURE__ */ React$1.createElement(SpCard, { title: spSetName(soc, who), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back }) }, "Leaderboard") }, /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back }), who === "all" && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back }), sid && /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => spOpen.invite({ sid }) }, "Invite a friend"));
+    const list = SOC_GAMES.filter((g) => g === "word" || g === "mystery" || soc.board(g, who).total);
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc2-card", title: "Today" }, /* @__PURE__ */ React$1.createElement("ul", { className: "soc2-days" }, list.map((g) => /* @__PURE__ */ React$1.createElement("li", { key: g }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc2-day", onClick: () => gs.go("board", { gid: g, who, back: 0 }) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-cov", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement(PhLead, { gid: g })), /* @__PURE__ */ React$1.createElement("span", { className: "soc2-dt" }, /* @__PURE__ */ React$1.createElement("span", { className: "soc2-dn" }, GS_GAMES[g].name), /* @__PURE__ */ React$1.createElement("span", { className: "soc2-ds" }, spStanding(soc, g, who))), !soc.board(g, who).hidden && /* @__PURE__ */ React$1.createElement(Soc2Skyline, { gid: g, marks: who, className: "is-tiny" }), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20, className: "soc2-go" }))))));
+  };
+  const Soc2 = {
+    title: "2. Everyone in one picture",
+    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc2Library, { gid }) : null,
+    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc2Finished, { key: sid, gid, back, sid }) : null,
+    screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(Soc2Today, { who: id }) }), board: (p) => /* @__PURE__ */ React$1.createElement(Soc2Board, { key: [p.gid, p.back, p.who].join(), ...p }), join: SpJoin },
+    nav: spNav
+  };
+  const SOC3_ORDER = ["word", "mystery", "where", "salvage", "chain", "common"];
+  const SOC3_LONG = 10;
+  const SOC3_TOP = 8;
+  const SOC3_KEPT = { set: null, group: null, pick: null, asked: null, seen: {} };
+  const soc3Az = (a, b) => b.me - a.me || a.name.localeCompare(b.name, void 0, { sensitivity: "base" });
+  const soc3Is = (soc, w) => w === "friends" || w === "all" || soc.groups.some((g) => g.id === w);
+  const soc3Group = (soc) => soc.groups.find((g) => g.id === SOC3_KEPT.group) || soc.groups[0];
+  const soc3Start = (soc) => SOC3_KEPT.set && soc3Is(soc, SOC3_KEPT.set) ? SOC3_KEPT.set : soc.friends.length || !soc.groups.length ? "friends" : soc.groups[0].id;
+  const soc3Open = (gs, gid, who, back, from) => gs.go("board", { gid, who, back, from });
+  const soc3On = (c) => c.state === "done" || c.state === "hidden";
+  const soc3Day = (soc, who, back = 0) => {
+    const card = soc.card(who);
+    let rows = card.rows.map((r) => ({ name: r.name, me: r.me, cells: Object.fromEntries(r.cells.map((c) => [c.gid, c])) }));
+    if (back) SOC3_ORDER.forEach((g) => {
+      const d = spDays(soc, g, who).find((x) => x.back === back);
+      rows.forEach((r) => {
+        r.cells[g] = d.cells[r.name];
+      });
+    });
+    const locked = card.locked.filter((g) => g !== "delve" && rows.some((r) => !r.me && soc3On(r.cells[g])));
+    const games = SOC3_ORDER.filter((g) => !card.locked.includes(g) && rows.some((r) => soc3On(r.cells[g])));
+    rows = rows.filter((r) => r.me || games.some((g) => soc3On(r.cells[g]))).sort(soc3Az);
+    return { games, locked, rows, cols: games.map((g) => ({ key: g, gid: g, back })), others: rows.length - 1 };
+  };
+  const soc3Week = (soc, gid, who, names = []) => {
+    const days = spDays(soc, gid, who);
+    const cols = days.map((d) => ({ key: "d" + d.back, gid, back: d.back, name: d.name }));
+    const rows = soc.week(gid, who).rows.map((r) => ({ name: r.name, me: r.me, cells: Object.fromEntries(days.map((d) => ["d" + d.back, d.cells[r.name]])) })).sort(soc3Az);
+    const played = rows.filter((r) => cols.some((c) => soc3On(r.cells[c.key]))).map((r) => r.name);
+    return { cols, played, rows: rows.filter((r) => r.me || played.includes(r.name) || names.includes(r.name)) };
+  };
+  const soc3Weekly = (soc, gid, who) => soc3Week(soc, gid, who).played.length > 1;
+  const soc3Short = (rows, cols) => {
+    const much = (r) => cols.filter((c) => soc3On(r.cells[c.key])).length;
+    const most = [...rows].sort((a, b) => b.me - a.me || much(b) - much(a) || soc3Az(a, b));
+    const keep = new Set(most.slice(0, 1));
+    cols.forEach((c) => {
+      const is = (r) => spRuled(c.gid, r.cells[c.key]);
+      const one = most.find(is);
+      if (one && ![...keep].some(is)) keep.add(one);
+    });
+    most.forEach((r) => {
+      if (keep.size < SOC3_TOP) keep.add(r);
+    });
+    return rows.filter((r) => keep.has(r));
+  };
+  const Soc3Mark = ({ gid, c, ruled }) => {
+    const say = c.long + (ruled ? ", the day’s best" : "");
+    return c.mark === "X" ? /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "close", size: 16, label: say, className: "is-miss" }) : gid === "mystery" ? /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "check", size: 20, label: say, className: "is-hit" }) : /* @__PURE__ */ React$1.createElement("span", { role: "img", "aria-label": say }, c.mark);
+  };
+  const Soc3Cell = ({ gid, c, turn, ruled }) => {
+    if (c.state === "hidden") return /* @__PURE__ */ React$1.createElement("span", { className: "soc3-mark" }, /* @__PURE__ */ React$1.createElement("i", { className: "soc3-face", role: "img", "aria-label": "Played" }));
+    if (c.state !== "done") return null;
+    return /* @__PURE__ */ React$1.createElement("span", { className: "soc3-mark" + (ruled ? " is-best" : "") + (turn === void 0 ? "" : " is-turning"), style: turn === void 0 ? void 0 : { "--at": turn + "ms" } }, turn !== void 0 && /* @__PURE__ */ React$1.createElement("i", { className: "soc3-face", "aria-hidden": "true" }), /* @__PURE__ */ React$1.createElement(Soc3Mark, { gid, c, ruled }));
+  };
+  const useSoc3Turn = (soc, cols, me) => {
+    const at = React$1.useRef({}).current;
+    const id = (c) => c.gid + soc.editions(c.gid)[c.back].no;
+    const down = (c) => !me || me.cells[c.key].state !== "done";
+    cols.forEach((c) => {
+      const k = id(c);
+      if (down(c)) at[k] = void 0;
+      else if (at[k] === void 0) {
+        const s = SOC3_KEPT.seen[k];
+        at[k] = s === "down" || !s && !new URLSearchParams(window.location.search).has("fast");
+      }
+    });
+    React$1.useEffect(() => {
+      cols.forEach((c) => {
+        SOC3_KEPT.seen[id(c)] = down(c) ? "down" : "up";
+      });
+    });
+    const turning = cols.filter((c) => at[id(c)]);
+    return (c, row) => turning.includes(c) ? 120 + turning.indexOf(c) * 70 + row * 25 : void 0;
+  };
+  const useSoc3Body = ({ cols, rows, turns, onOpen, land }) => {
+    const soc = useSoc();
+    const gs = useGs();
+    const turn = useSoc3Turn(soc, turns, rows[0]);
+    const [all, setAll] = React$1.useState(false);
+    React$1.useEffect(() => {
+      if (all && land.current) land.current.focus({ preventScroll: true });
+    }, [all]);
+    const long = rows.length > SOC3_LONG && !all;
+    const go = (e, g) => {
+      e.stopPropagation();
+      gs.go(GS_GAMES[g].route, { page: "record" });
+    };
+    return [
+      /* @__PURE__ */ React$1.createElement("tbody", { key: "body", role: "rowgroup" }, (long ? soc3Short(rows, cols) : rows).map((r, i) => /* @__PURE__ */ React$1.createElement("tr", { key: r.name, role: "row", className: r.me ? "is-me" : void 0 }, /* @__PURE__ */ React$1.createElement("th", { role: "rowheader", scope: "row" }, r.me ? /* @__PURE__ */ React$1.createElement(SpYou, null) : /* @__PURE__ */ React$1.createElement("span", { className: "soc3-nm" }, /* @__PURE__ */ React$1.createElement(SpName, { name: r.name }))), cols.map((c) => {
+        const x = r.cells[c.key];
+        return /* @__PURE__ */ React$1.createElement("td", { key: c.key, role: "cell", onClick: onOpen && (() => onOpen(c.gid, c.back)) }, r.me && !c.back && !soc3On(x) ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-play", "aria-label": "Go to " + GS_GAMES[c.gid].name, onClick: (e) => go(e, c.gid) }, /* @__PURE__ */ React$1.createElement("i", null)) : /* @__PURE__ */ React$1.createElement(Soc3Cell, { gid: c.gid, c: x, turn: turn(c, i), ruled: spRuled(c.gid, x) }));
+      })))),
+      long && /* @__PURE__ */ React$1.createElement("div", { key: "more", className: "soc3-foot is-link" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => setAll(true) }, "Show all " + rows.length))
+    ];
+  };
+  const Soc3Day = ({ day, title, open, onOpen, foot }) => {
+    const land = React$1.useRef(null);
+    const { cols, rows } = day;
+    const [body, more] = useSoc3Body({ cols, rows, turns: cols, onOpen, land });
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-day", "aria-label": title }, /* @__PURE__ */ React$1.createElement("table", { role: "table", className: "soc3-table" + (cols.length > 4 ? " is-full" : ""), style: { "--n": cols.length } }, /* @__PURE__ */ React$1.createElement("thead", { role: "rowgroup" }, /* @__PURE__ */ React$1.createElement("tr", { role: "row" }, /* @__PURE__ */ React$1.createElement("td", { role: "cell" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card", ref: land, tabIndex: -1 }, title)), cols.map(({ gid: g, back }) => /* @__PURE__ */ React$1.createElement("th", { key: g, role: "columnheader", scope: "col" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-col mcp-art-host" + (g === open ? " is-open" : ""), "aria-label": GS_GAMES[g].name + " leaderboard", "aria-current": g === open || void 0, onClick: () => onOpen(g, back) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc3-art" }, /* @__PURE__ */ React$1.createElement(PhLead, { gid: g })), /* @__PURE__ */ React$1.createElement("span", { className: "soc3-game" }, GS_GAMES[g].name)))))), body), more, foot && /* @__PURE__ */ React$1.createElement("div", { className: "soc3-foot" }, foot));
+  };
+  const Soc3Week = ({ gid, who, names, at = 0 }) => {
+    const soc = useSoc();
+    const land = React$1.useRef(null);
+    const { cols, rows } = soc3Week(soc, gid, who, names);
+    const [body, more] = useSoc3Body({ cols, rows, turns: cols.filter((c) => !c.back), land });
+    return /* @__PURE__ */ React$1.createElement("div", { className: "sp-weekbox" }, /* @__PURE__ */ React$1.createElement("table", { role: "table", className: "sp-week soc3-week" }, /* @__PURE__ */ React$1.createElement("thead", { role: "rowgroup" }, /* @__PURE__ */ React$1.createElement("tr", { role: "row" }, /* @__PURE__ */ React$1.createElement("td", { role: "cell", ref: land, tabIndex: -1 }), cols.map((c) => /* @__PURE__ */ React$1.createElement("th", { key: c.key, role: "columnheader", scope: "col", className: c.back === at ? "is-today" : void 0, "aria-current": c.back === at ? "date" : void 0 }, /* @__PURE__ */ React$1.createElement("span", { "aria-hidden": "true" }, c.name[0], /* @__PURE__ */ React$1.createElement("span", null, c.name.slice(1))), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, c.name))))), body), more);
+  };
+  const Soc3Delve = ({ who, open, onOpen }) => {
+    const soc = useSoc();
+    const b = soc.board("delve", who);
+    const n = b.total - (b.mine ? 1 : 0);
+    if (!b.total) return null;
+    const s = n === 1 ? "" : "s";
+    const say = !n ? "Only you so far this week" : (b.mine ? "You and " : "") + spN(n) + (who === "friends" ? " friend" + s : b.mine ? " other" + s : n === 1 ? " person" : " people") + " finished this week";
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-delve", "aria-label": "Delve" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-row mcp-art-host" + (open ? " is-on" : ""), "aria-current": open || void 0, onClick: () => onOpen("delve", 0) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc3-art" }, /* @__PURE__ */ React$1.createElement(PhLead, { gid: "delve" })), /* @__PURE__ */ React$1.createElement("span", { className: "soc3-rowname" }, b.edition.label), /* @__PURE__ */ React$1.createElement("span", { className: "soc3-stand" }, say), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20, className: "sp-go" })));
+  };
+  const Soc3Weeks = ({ games, who, onOpen }) => {
+    const soc = useSoc();
+    const gs = useGs();
+    const names = [...new Set(games.flatMap((g) => soc3Week(soc, g, who).played))];
+    return games.map((g) => {
+      const down = soc.board(g, who).hidden;
+      return /* @__PURE__ */ React$1.createElement(
+        SpCard,
+        {
+          key: g,
+          title: /* @__PURE__ */ React$1.createElement("span", { className: "soc3-named" }, /* @__PURE__ */ React$1.createElement("span", { className: "soc3-art" }, /* @__PURE__ */ React$1.createElement(PhLead, { gid: g })), GS_GAMES[g].name),
+          action: down ? /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go(GS_GAMES[g].route, { page: "record" }) }, "Go to " + GS_GAMES[g].name) : /* @__PURE__ */ React$1.createElement(DS.TextLink, { "aria-label": GS_GAMES[g].name + " leaderboard", onClick: () => onOpen(g, 0) }, "Leaderboard")
+        },
+        /* @__PURE__ */ React$1.createElement(Soc3Week, { gid: g, who, names })
+      );
+    });
+  };
+  const Soc3Crowd = ({ gid }) => {
+    const l = useSoc().spread(gid);
+    const most = Math.max(1, ...l.map((x) => x.count));
+    return l.some((x) => x.count) ? /* @__PURE__ */ React$1.createElement("span", { className: "soc3-crowd", "aria-hidden": "true" }, l.map((x) => /* @__PURE__ */ React$1.createElement("i", { key: x.bin, className: x.me ? "is-me" : void 0, style: { "--h": x.count / most } }))) : null;
+  };
+  const Soc3Everyone = ({ title, open, onOpen }) => {
+    const soc = useSoc();
+    return /* @__PURE__ */ React$1.createElement(SpCard, { title, className: "soc3-every", "aria-label": "Everyone" }, /* @__PURE__ */ React$1.createElement("ul", { className: "soc3-games" }, [...SOC3_ORDER, "delve"].map((g) => /* @__PURE__ */ React$1.createElement("li", { key: g }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-row mcp-art-host" + (g === open ? " is-on" : ""), "aria-current": g === open || void 0, onClick: () => onOpen(g, 0) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc3-art" }, /* @__PURE__ */ React$1.createElement(PhLead, { gid: g })), /* @__PURE__ */ React$1.createElement("span", { className: "soc3-rowname" }, GS_GAMES[g].name), /* @__PURE__ */ React$1.createElement("span", { className: "soc3-stand" }, spStanding(soc, g, "all")), /* @__PURE__ */ React$1.createElement(Soc3Crowd, { gid: g }), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20, className: "sp-go" }))))));
+  };
+  const Soc3Board = ({ gid, who, back = 0, onAll, asks }) => {
+    const soc = useSoc();
+    const gs = useGs();
+    const b = soc.board(gid, who, back);
+    const g = GS_GAMES[gid];
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, who === "all" && /* @__PURE__ */ React$1.createElement(SpBars, { gid, back }), /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who, back, onAll, limit: onAll ? 3 : void 0 }), who === "all" && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back }), b.hidden && !b.locked && !back && !(asks && gid === "word") && /* @__PURE__ */ React$1.createElement(DS.Button, { variant: asks ? "secondary" : "main", onClick: () => gs.go(g.route, { page: "record" }) }, "Go to " + g.name));
+  };
+  const Soc3Pane = ({ gid, who, back, asks }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const go = () => soc3Open(gs, gid, who, back, who);
+    const more = gid !== "delve" && !soc.board(gid, who, back).locked;
+    return /* @__PURE__ */ React$1.createElement(SpCard, { title: gid === "delve" ? soc.editions(gid)[0].label : GS_GAMES[gid].name + (back ? " yesterday" : ""), action: more && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: go }, "Earlier days") }, /* @__PURE__ */ React$1.createElement(Soc3Board, { gid, who, back, asks, onAll: who === "all" && gid !== "delve" ? go : void 0 }));
   };
   const Soc3BoardPage = ({ gid, who, back }) => {
     const gs = useGs();
     const soc = useSoc();
     const g = GS_GAMES[gid];
-    const e = soc.editions(gid)[back];
-    const to = (x) => gs.go("board", { gid, who, back, ...x, replace: true });
-    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBack, { label: g.name, onClick: () => gs.go(g.route, { page: "record" }) })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-sess-label" }, g.name), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, gid === "delve" ? e.label : "No. " + e.no), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (b) => to({ back: b }) })), /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { title: spSetName(soc, who), action: /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.who({ gid, back, who, onPick: (w) => to({ who: w }) }) }, "Change") }, /* @__PURE__ */ React$1.createElement(Soc3Board, { gid, who, back }))), /* @__PURE__ */ React$1.createElement("div", null, who !== "all" && /* @__PURE__ */ React$1.createElement(SpWeek, { gid, who, title: "This week" })))));
+    const { from } = gs.route;
+    const [el, wide] = useSoc3Wide();
+    const b = soc.board(gid, who, back);
+    const play = from && GS_SESSIONS[from];
+    const to = (x) => gs.go("board", { gid, who, back, from, ...x, replace: true });
+    React$1.useEffect(() => {
+      if (who !== "friends" && who !== "all") SOC3_KEPT.group = who;
+    }, [who]);
+    const label = play ? "No. " + play.number : from && from !== "library" && soc3Is(soc, from) ? spSetName(soc, from) : g.name;
+    const week = who !== "all" && gid !== "delve" && !b.locked && soc3Weekly(soc, gid, who);
+    const split = wide && who === "all" && !b.hidden && b.total > 1;
+    const title = b.ranked ? "Leaderboard" : "How others fared";
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBack, { label: gid === "delve" && play ? "Delve" : label, onClick: () => from ? gs.back() : gs.go(g.route, { page: "record" }) })), /* @__PURE__ */ React$1.createElement("main", { ref: el, className: "gs-wrap gs-main soc3-board" }, /* @__PURE__ */ React$1.createElement("div", { className: "soc3-boardhead" }, /* @__PURE__ */ React$1.createElement("span", { className: "soc3-art" }, /* @__PURE__ */ React$1.createElement(PhLead, { gid })), /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, gid === "delve" ? b.edition.label : g.name)), /* @__PURE__ */ React$1.createElement("div", { className: "sp-dayline soc3-bar" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-set", "aria-haspopup": "dialog", onClick: () => spOpen.who({ gid, back, who, onPick: (w) => to({ who: w }) }) }, /* @__PURE__ */ React$1.createElement("span", null, spSetName(soc, who), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20 })))), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (n) => to({ back: n }) })), /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, split ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-bare", "aria-label": title }, /* @__PURE__ */ React$1.createElement(SpPlaces, { gid, who: "all", back }), /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back }))), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { "aria-label": "Everyone’s results" }, /* @__PURE__ */ React$1.createElement(SpBars, { gid, back })))) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-bare", "aria-label": title }, /* @__PURE__ */ React$1.createElement(Soc3Board, { gid, who, back }))), week && /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { title: "Last seven days" }, /* @__PURE__ */ React$1.createElement(Soc3Week, { gid, who, at: back })))))));
+  };
+  const Soc3Waiting = ({ quiet }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const req = useSpRequests();
+    const n = soc.requestsIn.length;
+    const l = req.list.length;
+    return l < 2 ? l > 0 && /* @__PURE__ */ React$1.createElement(SpRequests, { ...req, quiet }) : n > 0 && /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-waiting", "aria-label": "Friend requests" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-row", onClick: () => gs.go("friends", { set: "friends", people: true }) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc3-rowname" }, n + (n === 1 ? " friend request" : " friend requests")), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20, className: "sp-go" })));
+  };
+  const Soc3Friends = () => {
+    const soc = useSoc();
+    const gs = useGs();
+    const [el, wide] = useSoc3Wide();
+    const req = useSpRequests();
+    const n = soc.friends.length;
+    const parts = {
+      req: req.list.length > 0 && /* @__PURE__ */ React$1.createElement(SpRequests, { key: "req", ...req }),
+      names: (n > 0 || soc.requestsOut.length > 0) && /* @__PURE__ */ React$1.createElement(SpCard, { key: "names", className: "soc3-bare", "aria-label": "Friends" }, n > 0 && /* @__PURE__ */ React$1.createElement(SpPeopleGrid, { people: soc.friends.map((f) => f.name) }), soc.requestsOut.length > 0 && /* @__PURE__ */ React$1.createElement("ul", { className: "sp-asked" }, soc.requestsOut.map((r) => /* @__PURE__ */ React$1.createElement("li", { key: r.name }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, /* @__PURE__ */ React$1.createElement(SpName, { name: r.name }), ", asked " + (/^(Today|Yesterday)$/.test(r.when) ? r.when.toLowerCase() : "on " + r.when)), /* @__PURE__ */ React$1.createElement(DS.TextLink, { "aria-label": "Cancel request to " + r.name, onClick: () => soc.cancel(r.name) }, "Cancel"))))),
+      groups: soc.groups.length > 0 && /* @__PURE__ */ React$1.createElement(SpCard, { key: "groups", title: soc.groups.length + (soc.groups.length === 1 ? " group" : " groups") }, /* @__PURE__ */ React$1.createElement(DS.RowList, { label: "Groups" }, soc.groups.map((g) => /* @__PURE__ */ React$1.createElement(DS.ListRow, { key: g.id, title: g.name, meta: spPeople(g.members.length), onClick: () => gs.go("group", { id: g.id }) })))),
+      seen: /* @__PURE__ */ React$1.createElement(SpCard, { key: "seen", className: "sp-seen", title: "Who sees you" }, /* @__PURE__ */ React$1.createElement(DS.Checkbox, { label: "Show my username to everyone", checked: soc.me.visible, onChange: (e) => soc.setVisible(e.target.checked) }), /* @__PURE__ */ React$1.createElement("p", { className: "sp-sub" }, "Friends and people in your groups see your username and results. Nobody sees your guesses, name or email.")),
+      blocked: soc.blocked.length > 0 && /* @__PURE__ */ React$1.createElement(SpCard, { key: "blocked", title: "Blocked" }, /* @__PURE__ */ React$1.createElement("ul", { className: "sp-asked" }, soc.blocked.map((x) => /* @__PURE__ */ React$1.createElement("li", { key: x }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-muted" }, /* @__PURE__ */ React$1.createElement(SpName, { name: x })), /* @__PURE__ */ React$1.createElement(DS.TextLink, { "aria-label": "Unblock " + x, onClick: () => soc.unblock(x) }, "Unblock")))))
+    };
+    const of = (l) => l.map((k) => parts[k]).filter(Boolean);
+    return /* @__PURE__ */ React$1.createElement("main", { ref: el, className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, n ? spN(n) + (n === 1 ? " friend" : " friends") : "Friends and groups"), /* @__PURE__ */ React$1.createElement("div", { className: "sp-headlinks" }, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite() }, "Add a friend"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.newGroup() }, "New group"))), wide ? /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, /* @__PURE__ */ React$1.createElement("div", null, of(["req", "names"])), /* @__PURE__ */ React$1.createElement("div", null, of(["groups", "seen", "blocked"]))) : /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, of(["req", "names", "groups", "seen", "blocked"])));
+  };
+  const Soc3Members = ({ id }) => {
+    const soc = useSoc();
+    const g = soc.groups.find((x) => x.id === id);
+    const alone = g.members.length === 1;
+    const me = soc.me.name;
+    const items = [...g.mine ? [{ label: "Rename", onSelect: () => spOpen.rename(id) }, ...alone ? [] : [{ label: "Hand over", onSelect: () => spOpen.handOver(id) }], { label: "Reset link", onSelect: () => spOpen.resetLink(id) }] : soc.person("group " + id).reported ? [] : [{ label: "Report the name", onSelect: () => spOpen.reportGroup(id) }], { label: "Leave group", danger: true, onSelect: () => spOpen.leave(id) }];
+    const more = g.mine && soc.friends.some((f) => !g.members.includes(f.name));
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, spPeople(g.members.length)), g.starter && /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted sp-headsub" }, "Started by ", g.starter === me ? "you" : /* @__PURE__ */ React$1.createElement(SpName, { name: g.starter })), /* @__PURE__ */ React$1.createElement("div", { className: "gs-sess-acts" }, /* @__PURE__ */ React$1.createElement(DS.Menu, { label: "Group options", trigger: /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary" }, "Options"), items }))), /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-bare", "aria-label": "People" }, /* @__PURE__ */ React$1.createElement(SpPeopleGrid, { people: [...g.members].map((name) => ({ name, me: name === me })).sort(soc3Az).map((x) => x.name), group: id, owner: g.owner }))), /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(SpCard, { title: "Invite", action: more && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite({ kind: "group", id }) }, "Add friends") }, /* @__PURE__ */ React$1.createElement(SpLink, { link: g.link })))));
+  };
+  const useSoc3Wide = () => {
+    const [w, set] = React$1.useState(false);
+    const el = React$1.useRef(null);
+    React$1.useLayoutEffect(() => {
+      const root = el.current && el.current.closest(".gs-root");
+      if (!root) return void 0;
+      const f = () => set(root.offsetWidth >= 900);
+      f();
+      const ro = new ResizeObserver(f);
+      ro.observe(root);
+      return () => ro.disconnect();
+    }, []);
+    return [el, w];
+  };
+  const Soc3Who = ({ open, who, onPick, onClose }) => {
+    const soc = useSoc();
+    const today = (w) => {
+      const n = w === "all" ? Math.max(...SOC3_ORDER.map((g) => soc.board(g, "all").total)) : soc.card(w).rows.filter((r) => !(r.me && w === "friends" && !soc.friends.length) && r.cells.some((c) => c.gid !== "delve" && soc3On(c))).length;
+      return n ? spN(n) + " played today" : "None yet today";
+    };
+    return /* @__PURE__ */ React$1.createElement(DS.Popup, { kind: "panel", open, onClose, label: "Your people" }, open && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "sp-phead" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-pheadtx" }, /* @__PURE__ */ React$1.createElement("h3", { className: "mcp-t-card" }, "Your people"))), /* @__PURE__ */ React$1.createElement("div", { className: "sp-dos sp-who" }, ["friends", ...soc.groups.map((g) => g.id), "all"].map((w) => /* @__PURE__ */ React$1.createElement("button", { key: w, type: "button", className: "sp-do" + (w === who ? " is-on" : ""), "aria-current": w === who || void 0, onClick: () => onPick(w) }, /* @__PURE__ */ React$1.createElement("span", null, spSetName(soc, w)), /* @__PURE__ */ React$1.createElement("span", { className: "sp-stand" }, today(w))))), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => {
+      onClose();
+      spOpen.newGroup();
+    } }, "New group")));
+  };
+  const Soc3Start = () => {
+    const soc = useSoc();
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-start", title: "Compare with people you know" }, /* @__PURE__ */ React$1.createElement("p", { className: "sp-line" }, "Everyone plays the same puzzle. Add someone, and you’ll see how you both did."), /* @__PURE__ */ React$1.createElement(SpLink, { label: "Your link", link: soc.link }), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite() }, "Add by username"));
+  };
+  const Soc3Set = ({ who }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const [el, wide] = useSoc3Wide();
+    const [pick, setPick] = React$1.useState(null);
+    const [asking, setAsking] = React$1.useState(false);
+    const group = soc.groups.find((g) => g.id === who);
+    const all = who === "all";
+    const bare = who === "friends" && !soc.friends.length;
+    const alone = !!group && group.members.length === 1;
+    const [greet] = React$1.useState(() => {
+      const a = SOC3_KEPT.asked;
+      return a && (a.kind === "group" ? a.id === who : soc.friends.some((f) => f.name === a.from)) ? a : null;
+    });
+    React$1.useEffect(() => {
+      SOC3_KEPT.asked = null;
+    }, []);
+    React$1.useEffect(() => {
+      SOC3_KEPT.set = who;
+      if (group) SOC3_KEPT.group = who;
+      setPick(null);
+    }, [who]);
+    const to = (w) => {
+      setAsking(false);
+      if (w !== who) gs.go(w === "friends" || w === "all" ? "friends" : "group", { ...w === "friends" || w === "all" ? { set: w } : { id: w }, replace: true });
+    };
+    const day = soc3Day(soc, who);
+    const crowd = all || bare;
+    const weeks = !crowd && day.games.length < 3 ? day.games.filter((g) => soc3Weekly(soc, g, who)) : [];
+    const before = !crowd && !alone && !weeks.length && !day.others ? soc3Day(soc, who, 1) : null;
+    const past = before && before.others > 0 ? before : null;
+    const today = !crowd && !alone && !weeks.length;
+    const pair = weeks.length > 1;
+    const ok = (p) => p && (p.gid === "delve" || crowd || (p.back ? past && past.games.includes(p.gid) : (weeks.length ? weeks : day.games).includes(p.gid)));
+    const cols = crowd ? SOC3_ORDER : weeks.length ? weeks : day.games;
+    const first = cols.find((g) => !soc.board(g, crowd ? "all" : who).hidden) || cols[0];
+    const whose = crowd ? "all" : who;
+    const split = wide && !pair && !alone;
+    const kept = (g) => !g || g === "delve" && !soc.board(g, whose).total ? null : past && past.games.includes(g) ? { gid: g, back: 1 } : !past && (g === "delve" || cols.includes(g)) ? { gid: g, back: 0 } : null;
+    const at = !split ? null : ok(pick) ? pick : kept(SOC3_KEPT.pick) || (past ? { gid: past.games.find((g) => !soc.board(g, who, 1).hidden) || past.games[0], back: 1 } : first ? { gid: first, back: 0 } : null);
+    const open = (gid, back) => {
+      SOC3_KEPT.pick = gid;
+      if (split) setPick({ gid, back });
+      else soc3Open(gs, gid, whose, back, who);
+    };
+    const mark = (back) => at && at.back === back ? at.gid : void 0;
+    const n = soc.friends.length;
+    const here = who === "friends" ? "You’re the first of your friends to play today." : "You’re the first here to play today.";
+    const st = greet && soc.board("word", who);
+    const asks = !!greet && st.hidden;
+    const extra = !crowd && day.locked.length;
+    const next = today && !asks && !split && day.others > 0 && day.games.every((g) => soc.board(g, who).hidden) ? GS_GAMES[day.games[0]] : null;
+    const play = (g) => /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => gs.go(g.route, { page: "record" }) }, "Go to " + g.name);
+    const quiet = !!next || today && !day.games.length || !!at && !crowd && soc.board(at.gid, who, at.back).hidden && !at.back || asks;
+    const top = [
+      greet && /* @__PURE__ */ React$1.createElement(SpCard, { key: "greet", className: "sp-greet" }, /* @__PURE__ */ React$1.createElement("p", { role: "status" }, (greet.kind === "group" ? "You’re in." : "You and " + greet.from + " are friends.") + (asks ? " Play today’s Guess and your result shows here." : st.mine && st.total > 1 && st.mine.result.ok ? " " + spStanding(soc, "word", who) + " on today’s Guess." : "")), asks && play(GS_GAMES.word)),
+      /* @__PURE__ */ React$1.createElement(Soc3Waiting, { key: "req", quiet })
+    ];
+    const now = today && (day.games.length ? /* @__PURE__ */ React$1.createElement(Soc3Day, { key: "today" + who, day, title: "Today", open: mark(0), onOpen: open, foot: !day.others ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, here) : next && play(next) }) : /* @__PURE__ */ React$1.createElement(SpCard, { key: "none", title: "Today" }, /* @__PURE__ */ React$1.createElement("p", { className: "sp-line" }, "Nobody has played yet."), !asks && play(GS_GAMES.word)));
+    const two = split && !!past;
+    const main = [
+      bare && /* @__PURE__ */ React$1.createElement(Soc3Start, { key: "start" }),
+      alone && /* @__PURE__ */ React$1.createElement(SpCard, { key: "alone", title: "Only you so far" }, /* @__PURE__ */ React$1.createElement("p", { className: "sp-line" }, "Send the link to anyone you’d like in the group."), /* @__PURE__ */ React$1.createElement(DS.Button, { onClick: () => spOpen.invite({ kind: "group", id: who }) }, "Invite")),
+      crowd && /* @__PURE__ */ React$1.createElement(Soc3Everyone, { key: "all", title: bare ? "Everyone" : void 0, open: mark(0), onOpen: open }),
+      !two && now,
+      past && /* @__PURE__ */ React$1.createElement(Soc3Day, { key: "past" + who, day: past, title: "Yesterday", open: mark(1), onOpen: open }),
+      weeks.length > 0 && /* @__PURE__ */ React$1.createElement("div", { key: "weeks", className: "soc3-weeks" + (pair ? " is-pair" : "") }, /* @__PURE__ */ React$1.createElement(Soc3Weeks, { games: weeks, who, onOpen: open })),
+      !crowd && !alone && /* @__PURE__ */ React$1.createElement(Soc3Delve, { key: "delve", who, open: mark(0) === "delve", onOpen: open }),
+      extra > 0 && /* @__PURE__ */ React$1.createElement("p", { key: "pass", className: "sp-line gs-muted" }, (who === "friends" ? "Your friends" : "People here") + " also played " + (extra === 1 ? "1 game that comes" : extra + " games that come") + " with ", /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-inlink", onClick: () => gs.go("pass") }, "the Pass"), ".")
+    ];
+    return /* @__PURE__ */ React$1.createElement("main", { ref: el, className: "gs-wrap gs-main soc3-page" }, /* @__PURE__ */ React$1.createElement("div", { className: "sp-head" }, /* @__PURE__ */ React$1.createElement("h1", { className: "gs-h1" }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-h1", "aria-haspopup": "dialog", onClick: () => setAsking(true) }, /* @__PURE__ */ React$1.createElement("span", null, spSetName(soc, who), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 24 })))), /* @__PURE__ */ React$1.createElement("div", { className: "sp-headlinks" }, group ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("group", { id: who, people: true }) }, spPeople(group.members.length)), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite({ kind: "group", id: who }) }, "Invite")) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("friends", { set: who, people: true }) }, n ? spN(n) + (n === 1 ? " friend" : " friends") : "Friends and groups"), /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => bare ? spOpen.newGroup() : spOpen.invite() }, bare ? "New group" : "Add a friend")))), /* @__PURE__ */ React$1.createElement("div", { className: "soc3-stack" }, top, pair ? main : /* @__PURE__ */ React$1.createElement("div", { className: "sp-cols" + (two ? " is-two" : "") }, two && /* @__PURE__ */ React$1.createElement("div", null, now), /* @__PURE__ */ React$1.createElement("div", null, main), at && /* @__PURE__ */ React$1.createElement("div", { className: "soc3-side" + (at.back ? " is-past" : "") }, /* @__PURE__ */ React$1.createElement(Soc3Pane, { key: at.gid + at.back + whose, gid: at.gid, who: whose, back: at.back, asks })))), /* @__PURE__ */ React$1.createElement(Soc3Who, { open: asking, who, onPick: to, onClose: () => setAsking(false) }));
+  };
+  const Soc3Page = () => {
+    const gs = useGs();
+    const soc = useSoc();
+    const r = gs.route;
+    const who = r.name === "group" ? r.id : r.set && soc3Is(soc, r.set) ? r.set : soc3Start(soc);
+    React$1.useEffect(() => {
+      if (r.name === "friends" && !r.set) gs.keep(who === "friends" || who === "all" ? { set: who } : { name: "group", id: who });
+    }, [r]);
+    if (!r.people) return /* @__PURE__ */ React$1.createElement(Soc3Set, { who });
+    const back = () => r.prev && ["friends", "group"].includes(r.prev.name) ? gs.back() : gs.go(r.name, r.name === "group" ? { id: r.id } : { set: who });
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap gs-backbar", style: { paddingTop: 24 } }, /* @__PURE__ */ React$1.createElement(LbBack, { label: spSetName(soc, who), onClick: back })), r.name === "group" ? /* @__PURE__ */ React$1.createElement(Soc3Members, { id: r.id }) : /* @__PURE__ */ React$1.createElement(Soc3Friends, null));
+  };
+  const Soc3Join = ({ kind, id }) => {
+    const v = useSoc().inviteFor(kind, id);
+    SOC3_KEPT.asked = v && !v.joined ? { kind, id, from: v.from } : null;
+    return /* @__PURE__ */ React$1.createElement(SpJoin, { kind, id });
+  };
+  const Soc3Band = ({ gid, back = 0, sid }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const g = soc3Group(soc);
+    const lonely = !soc.friends.length;
+    const { ranked, locked } = soc.board(gid, "all", back);
+    const sets = ["friends", ...g ? [g.id] : [], "all"];
+    const to = (w) => soc3Open(gs, gid, w, back, sid || "library");
+    const links = [soc.groups.length > 1 && ["All groups", () => spOpen.who({ gid, back, who: null, onPick: to })], sid && !lonely && ["Invite a friend", () => spOpen.invite({ sid })]].filter(Boolean);
+    return /* @__PURE__ */ React$1.createElement(SpCard, { className: "soc3-band" + (links.length > 1 ? " is-two" : "") + (locked && !sid ? " is-locked" : "") + (ranked ? "" : " is-fates"), style: { "--n": sets.length }, title: ranked ? "Leaderboards" : "How others fared", action: links.length > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "soc3-bandlinks" }, links.map(([label, on]) => /* @__PURE__ */ React$1.createElement(DS.TextLink, { key: label, onClick: on }, label))) }, /* @__PURE__ */ React$1.createElement("ul", { className: "soc3-cells" }, sets.map((w) => {
+      const add = w === "friends" && lonely;
+      return /* @__PURE__ */ React$1.createElement("li", { key: w }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc3-cell", onClick: () => add ? spOpen.invite({ sid }) : to(w) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc3-cellname" }, spSetName(soc, w)), /* @__PURE__ */ React$1.createElement("span", { className: "soc3-cellsay" }, add ? sid ? "Invite a friend" : "Add a friend" : spStanding(soc, gid, w, back)), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next", size: 20, className: "sp-go" })));
+    })));
   };
   const Soc3 = {
-    title: "3. Not built yet",
-    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc3Card, { gid }) : null,
-    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc3Card, { gid, back, sid }) : null,
-    screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(SpToday, { who: id }) }), board: Soc3BoardPage, join: SpJoin },
+    title: "3. Your people’s day",
+    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc3Band, { gid }) : null,
+    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc3Band, { gid, back, sid }) : null,
+    screens: { friends: Soc3Page, group: Soc3Page, board: Soc3BoardPage, join: Soc3Join },
     nav: spNav
   };
   const socOn = () => new URLSearchParams(window.location.search).get("pg") === "friends";

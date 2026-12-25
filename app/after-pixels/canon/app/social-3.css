@@ -1,1 +1,173 @@
-/* Concept 3 of friends, groups and leaderboards (social-3.jsx). Prefix every class soc3-. */
+/* Concept 3 of friends, groups and leaderboards: your people's day (social-3.jsx). Prefix every class soc3-. A cover here is the 4:3 art at the width --art gives it. */
+.soc3-art { display: block; flex: none; width: var(--art, 40px); overflow: hidden; }
+
+/* ---- The set's name is the page's heading and the way to another. The arrow follows the last word, in room the name keeps for it, so it never wraps alone. ---- */
+.soc3-h1 { display: block; min-height: 44px; margin: -4px 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.soc3-h1 > span { padding-right: 32px; overflow-wrap: anywhere; }
+.soc3-h1 svg { display: inline-block; position: absolute; margin: .15em 0 0 8px; }
+:is(.soc3-h1, .soc3-set) svg { color: var(--muted); transition: transform var(--time-press) var(--ease), color var(--time-press) var(--ease); }
+.soc3-set svg { display: inline-block; position: absolute; margin-left: 8px; }
+@media (hover: hover) { :is(.soc3-h1, .soc3-set):hover svg { color: var(--text); transform: translateY(2px); } }
+:is(.soc3-h1, .soc3-set):active { opacity: .55; }
+/* A card with no heading, whose list starts at its top edge. */
+.gs-root .soc3-bare:has(> :is(.sp-rows, .sp-people, .sp-asked):first-child) { padding-top: 0; }
+.gs-root .soc3-bare > .sp-asked:first-child { border-top: 0; }
+.soc3-stack { display: grid; gap: 24px; min-width: 0; }
+
+/* On a phone every card of a set's page gives up a little of its inset, which is what lets six games stand beside the names. */
+@container gs (max-width: 479px) { .gs-root .soc3-page .sp-card { --lb-pad: 12px; padding-inline: 12px; } .gs-root .soc3-page :is(.soc3-day, .soc3-delve, .soc3-waiting) { padding-inline: 0; } }
+
+/* ---- The day's card. Names, then a column a game, every column one width; the figures stand under the middle of their cover. The heads stay in view down a long card. ---- */
+.gs-root .soc3-day { display: block; padding: 0; container: soc3-day / inline-size; }
+.soc3-table { --in: var(--lb-pad); --out: 16px; --col: min(84px, (100cqw - var(--in) - var(--out) - 144px) / var(--n)); --art: min(56px, var(--col) - 12px); --bar: calc(64px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.soc3-table :is(th, td) { padding: 0; font: 600 18px/24px var(--font-text); font-variant-numeric: tabular-nums; text-align: center; vertical-align: middle; }
+.soc3-table thead :is(th, td):not(:first-child) { width: var(--col); }
+.soc3-table tr > :first-child { padding-left: var(--in); text-align: left; }
+.soc3-table tr > :last-child { padding-right: var(--out); }
+.soc3-table thead th:last-child { width: calc(var(--col) + var(--more, 0px) + var(--out)); }
+.soc3-table thead :is(th, td) { position: sticky; top: calc(var(--bar) - 12px); z-index: 1; background: var(--card); border-bottom: 1px solid var(--line); vertical-align: top; }
+/* The day's name stands on the line of the games' names. */
+.soc3-table thead td { z-index: 2; padding-bottom: 16px; vertical-align: bottom; }
+.soc3-table thead h2 { outline: none; line-height: 16px; white-space: nowrap; }
+.soc3-col { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; width: 100%; min-height: 44px; --top: 24px; padding: var(--top) 0 16px; background: none; border: 0; color: var(--muted); font: 400 13px/16px var(--font-text); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--time-swap) var(--ease); }
+.soc3-col:focus-visible { outline-offset: -2px; }
+.soc3-col:active { opacity: .7; }
+.soc3-col.is-open { color: var(--text); }
+/* The chosen game's line lies on the card's top edge, and under the top bar once the heads are held there. */
+.soc3-col::before { content: ''; position: sticky; top: var(--bar); width: var(--art); height: 2px; margin-top: calc(-1px - var(--top)); z-index: 1; background: var(--off-white); transform: scaleX(0); transition: transform var(--time-swap) var(--ease); }
+.soc3-col::before, .soc3-col > .soc3-art { grid-area: 1 / 1; align-self: start; }
+.soc3-col.is-open::before { transform: none; }
+@media (hover: hover) { .soc3-col:hover { color: var(--text); } }
+.soc3-table tbody :is(th, td) { height: 56px; } .soc3-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.soc3-table tbody td { cursor: pointer; }
+.soc3-table tbody th { padding-right: 4px; font: 600 16px/20px var(--font-text); overflow-wrap: anywhere; }
+:is(.soc3-table, .soc3-week) .is-me > * { background: color-mix(in srgb, var(--text) 5%, var(--card)); }
+.soc3-foot { padding: 12px var(--lb-pad); min-height: 48px; display: grid; align-items: center; border-top: 1px solid var(--line); }
+.soc3-foot > p { margin: 0; text-wrap: balance; } .soc3-foot > .mcp-btn { justify-self: start; }
+.soc3-foot.is-link { padding-block: 0; } .soc3-foot.is-link > .mcp-lnk { justify-self: start; }
+@container gs (min-width: 900px) { .soc3-day > .soc3-foot.is-link { min-height: 56px; } }
+
+/* The best and your own row are in full strength, everyone else's quieter, so the two worth reading are seen first. A tick is always lit and a cross never, so solved is told from not. */
+:is(.soc3-table, .soc3-week) tbody td { font-weight: 400; color: var(--muted); }
+:is(.soc3-table, .soc3-week) tbody :is(.is-me > td, .is-best) { font-weight: 600; color: var(--text); }
+/* A result, its back while the game is still ahead of you, and the empty square that is yours to fill: all on one centre. */
+.soc3-mark { position: relative; display: grid; place-items: center; width: max-content; min-width: 20px; height: 32px; margin: 0 auto; }
+.soc3-face { display: block; width: 20px; height: 20px; background: var(--sp-bar); }
+.soc3-mark > svg { display: block; } .soc3-mark > .is-hit { color: var(--text); } .soc3-mark > .is-miss { color: var(--muted); }
+.soc3-mark.is-best::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--off-white); }
+.soc3-play { display: grid; place-items: center; width: 100%; height: 100%; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.soc3-play > i { display: block; width: 20px; height: 20px; border: 1.5px solid var(--control-edge); transition: border-color var(--time-press) var(--ease), background-color var(--time-press) var(--ease); }
+.soc3-play:focus-visible { outline-offset: -2px; } .soc3-play:active > i { background: var(--off-white); border-color: var(--off-white); }
+@media (hover: hover) { .soc3-play:hover > i { border-color: var(--off-white); } }
+/* Turning over: the back closes to an edge, the figure opens from it, and the best is ruled last. Row by row down a game, then the next. */
+.soc3-mark.is-turning > .soc3-face { position: absolute; inset: 0; margin: auto; animation: soc3-shut 110ms cubic-bezier(.5, 0, 1, .6) var(--at) both; }
+.is-me .soc3-mark.is-turning > .soc3-face { background: none; border: 1.5px solid var(--control-edge); }
+.soc3-mark.is-turning > :not(.soc3-face) { animation: soc3-turn 200ms var(--ease) calc(var(--at) + 110ms) both; }
+.soc3-mark.is-turning.is-best::after { animation: soc3-rule 220ms var(--ease) calc(var(--at) + 260ms) both; }
+@keyframes soc3-shut { to { transform: scaleX(0); } }
+@keyframes soc3-turn { from { transform: scaleX(0); } }
+@keyframes soc3-rule { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .soc3-mark.is-turning > :not(.soc3-face), .soc3-mark.is-turning.is-best::after { animation: none; } .soc3-mark.is-turning > .soc3-face { display: none; } .soc3-col, .soc3-col::before { transition: none; } }
+
+/* A phone's card: the day's name on a line of its own over the covers, and out of the way once the heads are held under the top bar. */
+@container soc3-day (max-width: 559px) {
+  .soc3-table { --out: var(--lb-pad); --col: 64px; --art: 40px; }
+  .soc3-table thead :is(th, td) { top: calc(var(--bar) - 40px); }
+  .soc3-table thead th { padding-top: 44px; }
+  .soc3-table thead h2 { position: absolute; top: 16px; left: var(--in); line-height: 24px; }
+  .soc3-col { gap: 6px; --top: 4px; padding-bottom: 10px; }
+  .soc3-table tbody :is(th, td) { height: 48px; } .soc3-table tbody th { font-size: 14px; line-height: 18px; }
+  /* Five or six games: the names keep what the longest unbroken one needs, a little of it in the clear edge of the first game, and the games share the rest at 44px each on a 390px phone. */
+  .soc3-table.is-full { --least: 68px; --more: 0px; --name: max(var(--least), 100cqw - 2 * var(--lb-pad) - 48px * var(--n)); --col: calc((100cqw - 2 * var(--lb-pad) - var(--name) - var(--more)) / var(--n)); --art: 36px; }
+  .is-full .soc3-col { font-size: 11px; line-height: 14px; }
+  .is-full tbody th { padding-right: 0; font-size: 12px; line-height: 16px; } .is-full .soc3-nm { display: block; margin-right: -4px; }
+}
+@container soc3-day (min-width: 400px) and (max-width: 559px) { .is-full tbody th { font-size: 14px; line-height: 18px; } }
+@container soc3-day (max-width: 345px) { .is-full .soc3-col { letter-spacing: -.02em; } }
+/* A 360px phone: the last game has the longest name, so it takes a little more, which keeps it clear of the one before and inside the card's inset. */
+@container soc3-day (max-width: 330px) { .soc3-table.is-full { --art: 32px; --least: 64px; --more: 4px; } .is-full .soc3-col { letter-spacing: -.03em; } .is-full .soc3-nm { margin-right: -8px; } }
+/* Too narrow for the names beside them: each name takes a line of its own over its results, and the first and last covers end on the card's inset. */
+@container soc3-day (max-width: 319px) {
+  .soc3-table.is-full { --art: 36px; } .soc3-table.is-full, .soc3-table.is-full :is(thead, tbody) { display: block; }
+  .soc3-table.is-full tr { display: grid; grid-template-columns: repeat(var(--n), var(--art)); justify-content: space-between; padding: 0 var(--in); }
+  .soc3-table.is-full tr > * { min-width: 0; } .soc3-table.is-full tr > :first-child { grid-column: 1 / -1; padding: 0; } .soc3-table.is-full tr > :last-child { padding-right: 0; }
+  .soc3-table.is-full thead { position: sticky; top: calc(var(--bar) - 40px); z-index: 1; background: var(--card); border-bottom: 1px solid var(--line); }
+  .soc3-table.is-full thead tr > :is(th, td):nth-child(n) { position: static; width: auto; padding: 0; background: none; border: 0; }
+  .soc3-table.is-full thead tr > td:nth-child(n) { padding-block: 16px 4px; } .soc3-table.is-full thead h2 { position: static; }
+  .soc3-table.is-full .soc3-col { width: calc(100% + 8px); margin-inline: -4px; }
+  .soc3-table.is-full tbody tr { padding-block: 12px 8px; } .soc3-table.is-full tbody tr + tr { border-top: 1px solid var(--line); }
+  .soc3-table.is-full tbody tr > :is(th, td) { height: auto; border: 0; }
+  .soc3-table.is-full tbody td { min-height: 36px; display: grid; align-items: center; } .soc3-table.is-full .soc3-play { width: calc(100% + 8px); margin-inline: -4px; }
+  .soc3-table.is-full .is-me { background: color-mix(in srgb, var(--text) 5%, var(--card)); } .soc3-table.is-full .is-me > * { background: none; }
+}
+/* A week is the same table with days across: the shared week's own shape (.sp-week), with this card's marks. */
+.soc3-week td:first-child { outline: none; }
+.soc3-week .soc3-mark { height: 28px; } .soc3-week :is(.soc3-face, .soc3-play > i) { width: 16px; height: 16px; }
+@container sp-week (max-width: 259px) { .soc3-week .soc3-mark { min-width: 14px; } .soc3-week :is(.soc3-face, .soc3-play > i) { width: 12px; height: 12px; } }
+
+/* ---- Under the card, over it, and the weeks that stand in for a thin one. ---- */
+.gs-root :is(.soc3-delve, .soc3-waiting) { padding: 0; }
+.gs-root .soc3-waiting > .soc3-row { grid-template-columns: minmax(0, 1fr) 20px; grid-template-areas: 'n g'; min-height: 48px; }
+/* The link beside a cover and name stands level with them. */
+.gs-root .lb-sechead:has(.soc3-named) { align-items: center; }
+.soc3-named { display: flex; align-items: center; gap: 12px; }
+.soc3-weeks { display: grid; gap: 24px; align-items: start; min-width: 0; }
+@container gs (min-width: 900px) { .soc3-weeks.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- Everyone: a row a game. ---- */
+.gs-root .soc3-games { list-style: none; margin: calc(-1 * var(--lb-pad)); padding: 0; display: grid; }
+.gs-root .soc3-every > .lb-sechead + .soc3-games { margin-top: -8px; }
+.soc3-games > li + li { border-top: 1px solid var(--line); }
+.soc3-row { --art: 56px; display: grid; grid-template-columns: var(--art) minmax(0, 1fr) auto 20px; grid-template-areas: 'a n c g' 'a s c g'; align-items: center; gap: 2px 12px; width: 100%; min-height: 64px; padding: 10px var(--lb-pad); background: none; border: 0; color: var(--text); font: 400 16px/20px var(--font-text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); }
+.soc3-row > .soc3-art { grid-area: a; } .soc3-rowname { grid-area: n; font-weight: 600; } .soc3-stand { grid-area: s; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; text-wrap: balance; } .soc3-row > .sp-go { grid-area: g; }
+.soc3-row:not(:has(.soc3-crowd)) { grid-template-columns: var(--art) minmax(0, 1fr) 20px; grid-template-areas: 'a n g' 'a s g'; }
+.soc3-row.is-on { box-shadow: inset 2px 0 0 var(--off-white); }
+.soc3-row:focus-visible { outline-offset: -2px; }
+.soc3-row:active { background: color-mix(in srgb, var(--text) 10%, var(--card)); }
+/* A day's results as bars standing side by side, yours lit. All the bars are one width, so a game with few results makes a narrower crowd; a result nobody had keeps its place. */
+.soc3-crowd { grid-area: c; display: flex; align-items: flex-end; gap: 3px; width: 96px; height: 28px; margin-right: 8px; }
+.soc3-crowd > i { flex: 0 0 11px; height: max(2px, 100% * var(--h)); background: var(--sp-bar); } .soc3-crowd > .is-me { background: var(--off-white); }
+
+/* ---- One game's leaderboard as a page. ---- */
+.soc3-boardhead { --art: 56px; display: flex; align-items: center; gap: 16px; min-width: 0; }
+/* Whose day at the left, and which day at the right end of the leaderboard under it. */
+.soc3-bar { margin-block: -24px -20px; }
+@container gs (min-width: 900px) { .soc3-bar { width: calc((100% - 24px) * 2 / 3); } }
+.soc3-set { display: block; min-width: 0; min-height: 44px; padding: 0 28px 0 0; text-wrap: balance; background: none; border: 0; color: var(--text); font: 600 16px/1.2 var(--font-text); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+
+/* ---- Leaderboards, on a game's own pages: rows on a phone, one band from 900px. Where you stand leads; whose leaderboard it is stays quiet. ---- */
+.gs-root .soc3-cells { list-style: none; margin: -8px calc(-1 * var(--lb-pad)) calc(-1 * var(--lb-pad)); padding: 0; display: grid; }
+.soc3-cells > li + li { border-top: 1px solid var(--line); }
+.soc3-cell { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 0 12px; width: 100%; min-height: 48px; padding: 8px var(--lb-pad); background: none; border: 0; color: var(--text); font: 400 16px/20px var(--font-text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); }
+.soc3-cellname { color: var(--muted); min-width: 0; overflow-wrap: anywhere; } .soc3-cellsay { font-weight: 600; font-variant-numeric: tabular-nums; }
+.soc3-bandlinks { display: flex; flex-wrap: wrap; gap: 0 20px; } .soc3-bandlinks > .mcp-lnk { min-height: 44px; margin-block: -12px; }
+.soc3-band.is-two .soc3-bandlinks { flex: 1 0 100%; margin-top: 8px; }
+.soc3-cell:focus-visible { outline-offset: -2px; }
+.soc3-cell:active { background: color-mix(in srgb, var(--text) 10%, var(--card)); }
+@media (hover: hover) { :is(.soc3-cell, .soc3-row):hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } :is(.soc3-cell, .soc3-row):hover > .sp-go { color: var(--text); transform: translateX(3px); } }
+/* The last part is as wide as the page's narrow column, so the two share an edge. A game that needs the Pass has one column, the Pass card's, and there the band stays rows (.is-locked). */
+@container gs (min-width: 900px) {
+  .gs-root .soc3-band.is-locked { grid-column: 1; }
+  .gs-root .soc3-band:not(.is-locked) { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) calc((100% - 22px) / 3); gap: 0; padding: 0; align-items: stretch; }
+  .soc3-band:not(.is-locked) > .lb-sechead { display: grid; justify-items: start; align-content: center; gap: 0; padding: 12px 24px 8px; }
+  .soc3-band:not(.is-locked) .soc3-bandlinks { margin: 0; gap: 0 16px; } .soc3-band:not(.is-locked) .soc3-bandlinks > .mcp-lnk { min-height: 28px; margin: 0; }
+  .gs-root .soc3-band:not(.is-locked) > .soc3-cells { display: contents; }
+  .soc3-band:not(.is-locked) .soc3-cells > li { display: grid; border-left: 1px solid var(--line); border-top: 0; }
+  .soc3-band:not(.is-locked) .soc3-cell { min-height: 80px; grid-template-columns: minmax(0, 1fr) 20px; grid-template-rows: auto auto; align-content: center; gap: 2px 12px; padding: 12px 24px; } .soc3-band:not(.is-locked) .soc3-cell > .sp-go { grid-area: 1 / 2 / 3; } .soc3-band:not(.is-locked) .soc3-cellsay { grid-column: 1; } .soc3-band:not(.is-locked) .soc3-cellname { font-size: 14px; }
+}
+
+/* Delve's longer title keeps to one line in the band's narrowest first part. */
+@container gs (min-width: 900px) and (max-width: 1039px) { .soc3-band.is-fates > .lb-sechead { padding-right: 8px; } .gs-root .soc3-band.is-fates > .lb-sechead > h2 { font-size: 18px; } }
+
+/* The start card's second way in gives back the room round its text. */
+.soc3-start > .mcp-lnk { justify-self: start; margin-block: -12px; }
+
+/* A long card keeps the leaderboard it opens in view. */
+@container gs (min-width: 900px) {
+  .soc3-side { position: sticky; top: 88px; }
+  .is-two { grid-template-rows: auto 1fr; } .is-two > :not(.soc3-side) { grid-column: 1; } .is-two > .soc3-side { grid-area: 1 / 2 / span 2; } .is-two > .soc3-side.is-past { grid-row: 2; }
+}
+@container gs (max-width: 379px) { .gs-root .soc3-crowd { width: 61px; gap: 2px; margin-right: 0; } .soc3-crowd > i { flex-basis: 7px; } }
+/* Balanced lines this short would send the arrow to a line of its own. */
+@container gs (max-width: 319px) { :is(.soc3-h1, .soc3-set) { text-wrap: wrap; } }
+@container gs (max-width: 310px) { .gs-root .soc3-games .soc3-row { --art: 40px; column-gap: 8px; } }

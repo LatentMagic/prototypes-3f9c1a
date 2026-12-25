@@ -330,11 +330,11 @@ const socViews = (gs) => {
   const friends = signed ? SOC.friends.slice().sort(az) : []; const isFriend = (n) => signed && socHas(SOC.friends, n);
   const groups = !signed ? [] : SOC.groups.map((g) => ({ id: g.id, name: g.name, owner: gone(g.owner) ? null : show(g.owner), starter: gone(g.starter) ? null : show(g.starter), mine: g.owner === SOC_ME, members: g.members.filter((n) => !gone(n)).map(show), link: socUrl('group', g.id), since: g.since }));
   const memo = {}; const once = (k, f) => (k in memo ? memo[k] : (memo[k] = f()));
-  // The player's own plays, from canon's record: done, any finished play (it lifts Hidden); play, one that ranks (finished on its day).
+  // The player's own plays, from canon's record: done, any finished play (it lifts Hidden); play, one that ranks (finished on its day); late, one that does not.
   const record = signed ? phVisible(gs) : [];
   const own = (gid, back) => once('own ' + gid + back, () => {
     const x = socAll(gid)[back]; const p = x && record.find((q) => q.gid === gid && q.ed === x.id && q.status.kind !== 'live'); const s = p && GS_SESSIONS[p.sid];
-    return s ? { done: true, play: p.late ? null : socRead(s) } : { done: false, play: null };
+    return s ? { done: true, play: p.late ? null : socRead(s), late: p.late ? socRead(s) : null } : { done: false, play: null, late: null };
   });
   const finishers = (gid, back) => once('fin ' + gid + back, () => socFinishers(t, gid, back, own(gid, back).play).filter((f) => !gone(f.name)));
   const members = (who) => (!signed ? [] : who === 'friends' ? [SOC_ME, ...SOC.friends.map((f) => f.name)] : (SOC.groups.find((g) => g.id === who) || { members: [] }).members).filter((n) => !gone(n));
@@ -363,6 +363,7 @@ const socViews = (gs) => {
   // board(gid, who, back): who is 'friends', a group's id or 'all'. rows, best first: { name, me, friend, place, tied, result, bin, skipped }, and hero, ending, line for Delve,
   // which has no place. places: [{ place, result, count, names }], names being you, friends, then others whose username you are shown, at most 20. unplayed: the friends or members yet to finish, not you ([] for 'all').
   // total: everyone who finished. mine: your row, or null. locked: your plan cannot play the game.
+  // late: { result, bin } of a play you finished after its day, else null. It is in no row, place, count or total: a board can only say where it would have stood.
   // A back past the game's oldest edition gives the oldest, and edition.back says which: Delve's only edition is this week's.
   const board = (gid, who, back) => { back = clamp(gid, back); return once('board ' + [gid, who, back], () => {
     const all = rowsOf(gid, who, back); const hidden = !own(gid, back).done; const done = new Set(all.map((r) => r.name));
@@ -370,7 +371,7 @@ const socViews = (gs) => {
     const names = all.filter((r) => r.named).map((r) => ({ name: r.name, me: r.me, friend: r.friend, skipped: 0 })).sort((a, b) => b.friend - a.friend || az(a, b));
     return { gid, who, edition: { back, ...socEdition(gid, back) }, ranked: socRanked(gid), rows: !signed ? [] : hidden ? names.slice(0, 60) : cut(all), places, total: all.length,
       unplayed: who === 'all' ? [] : members(who).filter((n) => n !== SOC_ME).map(show).filter((n) => !done.has(n)).sort((a, b) => az({ name: a }, { name: b })),
-      mine: hidden ? null : cut(all).find((r) => r.me) || null, hidden, locked: signed && cprLocked(gs, gid) };
+      mine: hidden ? null : cut(all).find((r) => r.me) || null, hidden, late: own(gid, back).late ? { result: SOC_KIND[gid].say(own(gid, back).late), bin: SOC_KIND[gid].bin(own(gid, back).late) } : null, locked: signed && cprLocked(gs, gid) };
   }); };
   // spread(gid, back): everyone who finished, by outcome, in the game's own order. share is 0 to 1. friends: their names, not yours. me: your outcome.
   const spread = (gid, back) => { back = clamp(gid, back); return once('spread ' + [gid, back], () => {

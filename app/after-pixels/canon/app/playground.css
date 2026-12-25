@@ -40,3 +40,5 @@
 .pg-foot .pg-pop, .pg-foot .pg-config-pop { top: auto; bottom: calc(100% + 8px); }
 /* An open menu covers the prototype pill (aids.css .kit-config-wrap, z-index 300), which otherwise sits on its last choices. */
 .pg-foot:has([aria-expanded="true"]) { z-index: 301; }
+/* So does an open pop-up, whose lowest control on a phone is where the pill sits. The pill is back once it closes. */
+body:has(.pg-foot):has(.mcp-layer.is-open) .kit-config-wrap { visibility: hidden; }

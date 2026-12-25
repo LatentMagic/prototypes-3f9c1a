@@ -28,18 +28,20 @@ const spMissed = (gid) => SP_MISSED[gid] || 'Not solved';
 // A set of people by its name: 'friends', 'all' or a group's id.
 export const spSetName = (soc, who) => (who === 'friends' ? 'Friends' : who === 'all' ? 'Everyone' : (soc.groups.find((g) => g.id === who) || { name: '' }).name);
 
+// A game is played and a delve is finished, wherever people are counted.
+const spDid = (b) => (b.ranked ? 'played' : 'finished');
 // Where you stand, in a few words; the first that holds. Among strangers nobody is told a low share or a place near the foot.
 export const spStanding = (soc, gid, who, back = 0) => {
-  const b = soc.board(gid, who, back); const played = b.total ? spN(b.total) + ' played' : 'None yet';
+  const b = soc.board(gid, who, back); const played = b.total ? spN(b.total) + ' ' + spDid(b) : 'None yet'; const alone = back ? 'Only you' : 'First to finish';
   if (b.hidden || !b.total) return played;
-  // Nobody else could have finished, so there is no first to boast of.
+  // Nobody else could have finished, so there is no first to boast of; nor is there on an earlier edition, which nobody can join you on.
   if (who === 'friends' ? !soc.friends.length : who !== 'all' && soc.groups.some((g) => g.id === who && g.members.length === 1)) return 'Only you';
   if (!b.ranked) {
-    if (who === 'all' && b.total >= 20) { const won = soc.spread(gid, back).find((x) => x.bin === 'won'); return Math.round(won.share * 100) + '% triumphed'; }
-    return b.total === 1 && b.mine ? 'First to finish' : spN(b.total) + ' finished';
+    if (who === 'all' && b.total >= 20) { const won = soc.spread(gid, back).find((x) => x.bin === 'won'); return Math.round(won.share * 100) + '% rescued'; }
+    return b.total === 1 && b.mine ? alone : played;
   }
   if (!b.mine) return played;
-  if (b.total === 1) return 'First to finish';
+  if (b.total === 1) return alone;
   if (!b.mine.result.ok) return spMissed(gid);
   const st = soc.standing(gid, who, back);
   if (b.total < 100 || st.place <= 10) return (st.tied ? 'Joint ' : '') + spOrd(st.place) + ' of ' + spN(b.total);
@@ -197,7 +199,7 @@ const SpReport = ({ name, sent }) => {
 
 // ---- Inviting ------------------------------------------------------------------------------
 // A link and its Copy. lines: a whole message to copy in place of the bare link, shown as it will be pasted, as the Share pop-up shows it.
-const SpLink = ({ label, link, lines }) => {
+export const SpLink = ({ label, link, lines }) => {
   const [copied, setCopied] = React.useState(null); const text = lines ? lines.join('\n') : link;
   const copy = () => Promise.resolve(lbCopy([text])).then((ok) => ok && setCopied(text)); const button = { done: copied === text, doneLabel: 'Copied', onClick: copy };
   if (lines) return <div className="sp-link is-lines"><GsShareText lines={lines} /><DS.Button {...button}>Copy</DS.Button></div>;
@@ -283,10 +285,12 @@ const SpNewGroup = () => {
 };
 
 // ---- Whose board: Friends, each group, Everyone ----------------------------------------------
+// Delve has no leaderboard, only what became of everyone.
+const spWhoTitle = (gid) => (!gid ? 'Your people' : gid === 'delve' ? 'How others fared' : 'Leaderboards');
 const SpWho = ({ gid, back, who, onPick }) => {
   const soc = useSoc(); const sets = ['friends', ...soc.groups.map((g) => g.id), 'all'];
   return (<>
-    <SpHead title={gid ? 'Leaderboards' : 'Your people'} />
+    <SpHead title={spWhoTitle(gid)} />
     <div className="sp-dos sp-who">{sets.map((w) => (
       <button key={w} type="button" className={'sp-do' + (w === who ? ' is-on' : '')} aria-current={w === who || undefined} onClick={() => { spClose(); if (onPick) onPick(w); }}><span>{spSetName(soc, w)}</span>{gid && <span className="sp-stand">{spStanding(soc, gid, w, back)}</span>}</button>))}</div>
     <DS.TextLink onClick={() => spOpen.newGroup()}>New group</DS.TextLink>
@@ -305,7 +309,7 @@ const SpHandOver = ({ id }) => {
 
 const SP_PANELS = { person: SpPerson, people: SpPeopleList, report: SpReport, invite: SpInvite, newGroup: SpNewGroup, who: SpWho, handOver: SpHandOver };
 // The same words as each panel's heading.
-const SP_LABEL = { person: (soc, p) => p.name, people: (soc, p) => p.title, report: (soc, p) => (p.sent ? 'Report sent' : 'Report ' + p.name), invite: spInviteTitle, newGroup: () => 'New group', who: (soc, p) => (p.gid ? 'Leaderboards' : 'Your people'),
+const SP_LABEL = { person: (soc, p) => p.name, people: (soc, p) => p.title, report: (soc, p) => (p.sent ? 'Report sent' : 'Report ' + p.name), invite: spInviteTitle, newGroup: () => 'New group', who: (soc, p) => spWhoTitle(p.gid),
   handOver: (soc, p) => 'Hand over ' + spSetName(soc, p.id) };
 
 // ---- Dialogs: one question, or one short edit ----
@@ -354,7 +358,7 @@ const SpRow = ({ others, more, title, group, className, label, children }) => (o
   ? <button type="button" className={'sp-row is-link ' + className} aria-label={label} onClick={() => spOpen.people({ title, names: others, more, group })}>{children}<DS.Icon name="next" size={20} className="sp-go" /></button>
   : <div className={'sp-row ' + className}>{children}<span className="sp-go" /></div>);
 // Names as a ruled grid, each cell a control that opens its person. You are not one.
-const SpPeopleGrid = ({ people, group, owner }) => { const soc = useSoc(); return (
+export const SpPeopleGrid = ({ people, group, owner }) => { const soc = useSoc(); return (
   <ul className="sp-people">{people.map((n) => { const body = <span className="sp-cellnm">{n === soc.me.name ? <SpYou /> : <span className="sp-who1"><SpName name={n} /></span>}{n === owner && <span className="sp-owner">Owner</span>}</span>;
     return <li key={n}>{n === soc.me.name ? <div className="sp-cell">{body}</div> : <button type="button" className="sp-cell" onClick={() => spOpen.person(n, { group })}>{body}<DS.Icon name="next" size={20} className="sp-go" /></button>}</li>; })}</ul>); };
 // A list that opens in place. from: the first row left out, which takes the focus from the link that showed it.
@@ -363,44 +367,48 @@ const useSpAll = (key) => {
   React.useEffect(() => { if (!all || from.current === null || !box.current) return; const row = box.current.children[from.current]; from.current = null; if (row) spGoTo(row.querySelector('button') || row.firstElementChild); }, [all]);
   return { all, box, link: (label, first) => <DS.TextLink onClick={() => { from.current = first; setAll(true); }}>{label}</DS.TextLink> };
 };
+// Where a board leaves rows out: its own link opens them in place, onAll does something else, and null draws none.
+const spMore = (onAll, link, first) => (onAll === null ? null : onAll ? <DS.TextLink onClick={onAll}>All results</DS.TextLink> : link('All results', first));
 // More people than this and a list of them shows its first eight.
 const SP_LONG = 10; const SP_TOP = 8;
 const spGroupOf = (who) => (who === 'friends' || who === 'all' ? undefined : who);
 
+const SpNobody = ({ b }) => <p className="sp-line gs-muted">{'Nobody has ' + spDid(b) + ' this one yet.'}</p>;
 // Before you have finished: who has, and nothing about how it went. A locked game gives the count alone.
 const SpPlayed = ({ b, who }) => {
   const soc = useSoc(); const n = b.total; const today = b.edition.back === 0 ? (b.gid === 'delve' ? ' this week' : ' today') : '';
-  if (!n) return <>{b.locked && <SpPassLine gid={b.gid} />}{!b.locked && <p className="sp-line gs-muted">Nobody has finished this one yet.</p>}</>;
+  if (!n) return b.locked ? <SpPassLine gid={b.gid} /> : <SpNobody b={b} />;
   const known = who === 'all' ? b.rows.filter((r) => r.friend).length : 0;
-  const line = <p className="sp-line">{(who === 'friends' ? spN(n) + (n === 1 ? ' friend has' : ' friends have') : spPeople(n) + (n === 1 ? ' has' : ' have')) + ' finished' + today + (known && !b.locked ? ', ' + (n === 1 ? 'a friend' : known + ' of them ' + (known === 1 ? 'a friend' : 'friends')) : '') + '.'}</p>;
+  const line = <p className="sp-line">{(who === 'friends' ? spN(n) + (n === 1 ? ' friend has' : ' friends have') : spPeople(n) + (n === 1 ? ' has' : ' have')) + ' ' + spDid(b) + today + (known && !b.locked ? ', ' + (n === 1 ? 'a friend' : known + ' of them ' + (known === 1 ? 'a friend' : 'friends')) : '') + '.'}</p>;
   if (b.locked || !soc.me) return <>{line}{b.locked && <SpPassLine gid={b.gid} />}</>;
   const names = b.rows.filter((r) => who !== 'all' || r.friend);
   return <>{line}{names.length > 0 && <SpPeopleGrid people={names.map((r) => r.name)} group={spGroupOf(who)} />}</>;
 };
 // Delve has no order: a line a person, you first, then friends, then others.
-const SpFates = ({ b, who }) => {
-  const { all, box, link } = useSpAll(who); const cut = !all && b.rows.length > SP_LONG;
-  const rows = cut ? b.rows.slice(0, SP_TOP) : b.rows; const rest = b.total - rows.length;
+const SpFates = ({ b, who, limit, onAll }) => {
+  const { all, box, link } = useSpAll(who); const top = limit || (b.rows.length > SP_LONG ? SP_TOP : Infinity); const cut = !all && b.rows.length > top;
+  const rows = cut ? b.rows.slice(0, top) : b.rows; const rest = b.total - rows.length;
   return (<>
     <ul ref={box} className={'sp-rows' + (rows.some((r) => !r.me) ? '' : ' is-flat')}>{rows.map((r) => (
       <li key={r.name}><SpRow others={r.me ? [] : [r.name]} group={spGroupOf(who)} className="sp-fate">
         <span className="sp-who1">{r.me ? <SpYou /> : <SpName name={r.name} />}</span><span className="sp-hero">{r.hero}</span><span className="sp-res">{r.result.short}</span>
       </SpRow></li>))}</ul>
-    {cut ? link('All results', SP_TOP) : rest > 0 && <p className="sp-line gs-muted">{'And ' + spN(rest) + ' more.'}</p>}
+    {cut ? spMore(onAll, link, top) : rest > 0 && <p className="sp-line gs-muted">{'And ' + spN(rest) + ' more.'}</p>}
   </>);
 };
 // The leaderboard: a row for each place, so a tie is one line. Not solved comes last, without a place. A long board shows its top, then you.
+// names: how many people a row names, you among them, before it counts the rest.
 // From a hundred people a place is a crowd's, not a rank, so the row leads with its result and no place is drawn; nor is one where only you have finished.
-export const SpPlaces = ({ gid, who = 'friends', back = 0, limit, onAll }) => {
+export const SpPlaces = ({ gid, who = 'friends', back = 0, limit, names: most, onAll }) => {
   const soc = useSoc(); const b = soc.board(gid, who, back); const { all, box, link } = useSpAll([gid, who, back].join());
   if (b.hidden) return <SpPlayed b={b} who={who} />;
-  if (!b.total) return <p className="sp-line gs-muted">Nobody has finished this one yet.</p>;
-  if (!b.ranked) return <SpFates b={b} who={who} />;
+  if (!b.total) return <SpNobody b={b} />;
+  if (!b.ranked) return <SpFates b={b} who={who} limit={limit} onAll={onAll} />;
   const me = soc.me.name; const rows = [];
   // Salvage alone says how near a miss came, among results counted in dives.
   const said = (r) => (gid === 'salvage' && !r.ok ? r.short + ' found' : r.short);
   b.places.forEach((p) => { const prev = rows[rows.length - 1]; const miss = !p.result.ok; const names = p.names.filter((n) => n !== me); const mine = names.length < p.names.length;
-    if (miss && prev && prev.miss && prev.short === said(p.result)) { prev.names.push(...names); prev.count += p.count; prev.mine = prev.mine || mine; } else rows.push({ key: p.place, place: p.place, miss, short: said(p.result), detail: miss || /^No /.test(p.result.detail) ? '' : p.result.detail, names, count: p.count, mine }); });
+    if (miss && prev && prev.miss && prev.short === said(p.result)) { prev.names.push(...names); prev.count += p.count; prev.mine = prev.mine || mine; } else rows.push({ key: p.place, place: p.place, miss, short: said(p.result), detail: miss || /^No /.test(p.result.detail) ? '' : p.result.detail.replace(/ wrong guess(es)?$/, ' wrong'), names, count: p.count, mine }); });
   // A row of several places' misses is in the same order as any other: friends, then others, A to Z (you are drawn first).
   const isFriend = (n) => soc.friends.some((f) => f.name === n);
   rows.filter((r) => r.miss).forEach((r) => r.names.sort((x, y) => isFriend(y) - isFriend(x) || x.localeCompare(y, undefined, { sensitivity: 'base' })));
@@ -411,24 +419,24 @@ export const SpPlaces = ({ gid, who = 'friends', back = 0, limit, onAll }) => {
   const numbered = (r) => !r.miss && !crowd && !lone; const digits = Math.max(...rows.filter(numbered).map((r) => String(r.place).length), 1);
   return (<>
     <ol ref={box} className={'sp-rows sp-places' + (crowd ? ' is-crowd' : lone ? ' is-lone' : '') + (rows.some((r, i) => show.has(i) && r.names.length) ? '' : ' is-flat')} style={{ '--sp-n': digits > 2 ? '40px' : '28px' }}>{rows.map((r, i) => { if (!show.has(i)) return null; const gap = i - last > 1; last = i;
-      const known = r.names.filter(isFriend).length; const names = who === 'all' ? r.names.slice(0, Math.max(3 - (r.mine ? 1 : 0), known)) : r.names;
-      const more = r.count - names.length - (r.mine ? 1 : 0); const place = (r.count > 1 ? 'Joint ' : '') + spOrd(r.place); const title = numbered(r) ? place : r.short;
+      const known = r.names.filter(isFriend).length; const own = r.mine ? 1 : 0; const names = r.names.slice(0, most ? Math.max(1, most - own) : who === 'all' ? Math.max(3 - own, known) : undefined);
+      const more = r.count - names.length - own; const place = (r.count > 1 ? 'Joint ' : '') + spOrd(r.place); const title = numbered(r) ? place : r.short;
       return (
         <li key={r.key} className={gap ? 'is-gap' : undefined}>
-          <SpRow others={r.names} more={r.count - r.names.length - (r.mine ? 1 : 0)} title={title} group={spGroupOf(who)} className="sp-place" label={[title, r.short, r.detail, [...(r.mine ? ['you'] : []), ...names].join(', ') + (more > 0 ? ' and ' + spN(more) + ' more' : '')].filter((x, k, l) => x && l.indexOf(x) === k).join(', ')}>
+          <SpRow others={r.names} more={r.count - r.names.length - own} title={title} group={spGroupOf(who)} className="sp-place" label={[title, r.short, r.detail, [...(r.mine ? ['you'] : []), ...names].join(', ') + (more > 0 ? ' and ' + spN(more) + ' more' : '')].filter((x, k, l) => x && l.indexOf(x) === k).join(', ')}>
             {!crowd && !lone && <span className="sp-n">{numbered(r) ? spN(r.place) : ''}</span>}
             <span className="sp-nms">{r.mine && <SpYou />}{names.map((n) => <span key={n} className="sp-who1"><SpName name={n} /></span>)}{more > 0 && <span className="sp-more">{names.length || r.mine ? 'and ' + spN(more) + ' more' : spPeople(more)}</span>}</span>
             <span className={'sp-res' + (r.miss ? ' is-miss' : '')}><span>{r.short}</span>{r.detail && <small>{r.detail}</small>}</span>
           </SpRow>
         </li>); })}</ol>
-    {some && onAll !== null && (onAll ? <DS.TextLink onClick={onAll}>All results</DS.TextLink> : link('All results', first))}
+    {some && spMore(onAll, link, first)}
   </>);
 };
 
 // Everyone's results as flat bars, one row a result, in the game's own order. A handful of people are counted, and drawn against eight, so they never look like a crowd.
 // Each label says what it counts, so a row of bars is never read as a list of places.
 const SP_BAR = { won: 'Rescued', ritual: 'Too late', fell: 'Fell', 'No wrong guesses': '0 wrong', '5 or more wrong': '5+ wrong' };
-const spBarLabel = (x) => SP_BAR[x.bin] || SP_BAR[x.label] || (/^\d+$/.test(x.label) ? x.label + (x.label === '1' ? ' guess' : ' guesses') : x.label);
+export const spBarLabel = (x) => SP_BAR[x.bin] || SP_BAR[x.label] || (/^\d+$/.test(x.label) ? x.label + (x.label === '1' ? ' guess' : ' guesses') : x.label);
 export const SpBars = ({ gid, back = 0 }) => {
   const soc = useSoc(); const l = soc.spread(gid, back); const b = soc.board(gid, 'all', back); if (!l.length || b.total < 2) return null;
   const few = b.total < 20; const most = Math.max(few ? 8 : 1, ...l.map((x) => x.count));
@@ -438,29 +446,42 @@ export const SpBars = ({ gid, back = 0 }) => {
   );
 };
 
+// One game's days, in order: Monday to Sunday, or with last the seven that end today: [{ back, name, future, cells: { [person]: cell } }]. The store keeps weeks from Monday, so those are read from two.
+export const spDays = (soc, gid, who, last = true) => {
+  const of = (n) => { const w = soc.week(gid, who, n); return w.days.map((d, i) => ({ back: d.back, name: d.label, future: d.future, cells: Object.fromEntries(w.rows.map((r) => [r.name, r.cells[i]])) })); };
+  return last ? [...of(1), ...of(0)].filter((d) => d.back >= 0 && d.back < 7) : of(0);
+};
+// Whether a cell is ruled as its column's best: first place on that leaderboard, the hint that parts a tie counted, so the two never disagree. A tick is all Accuse shows, so it rules none.
+export const spRuled = (gid, c) => gid !== 'mystery' && c.state === 'done' && c.best;
+const spOn = (c) => c.state === 'done' || c.state === 'hidden';
 // One game across a week: people down, days across. The day's best is underlined; a day still face down to you shows only that they played.
-const SpMark = ({ gid, c }) => (c.mark === 'X' ? <DS.Icon name="close" size={16} label={spMissed(gid)} /> : gid === 'mystery' ? <DS.Icon name="check" size={20} label={c.long} /> : <span aria-label={c.long} role="img">{c.mark}</span>);
-// title: draws it in a card of its own under that title, so where there is no week to show there is no empty card either.
-export const SpWeek = ({ gid, who, title }) => {
-  const soc = useSoc(); const { all, box, link } = useSpAll([gid, who].join()); if (gid === 'delve' || !soc.me) return null; const w = soc.week(gid, who); const b = soc.board(gid, who);
+const SpMark = ({ gid, c, ruled }) => { const say = (t) => t + (ruled ? ', the day’s best' : '');
+  return c.mark === 'X' ? <DS.Icon name="close" size={16} label={spMissed(gid)} className="is-miss" /> : gid === 'mystery' ? <DS.Icon name="check" size={20} label={c.long} /> : <span aria-label={say(c.long)} role="img">{c.mark}</span>; };
+// title: draws it in a card of its own under that title, so where there is no week to show there is no empty card either. days: 'week', Monday to Sunday, or 'last', the seven that end today.
+// back: the day in view, in bold.
+export const SpWeek = ({ gid, who, title, back = 0, days = 'week' }) => {
+  const soc = useSoc(); const { all, box, link } = useSpAll([gid, who].join()); if (gid === 'delve' || !soc.me) return null; const cols = spDays(soc, gid, who, days === 'last'); const b = soc.board(gid, who);
   // You first, then A to Z; a list too long to show whole puts who has played most first, so those eight are the week's.
-  const on = w.rows.filter((r) => r.me || r.played); const long = on.length > SP_LONG; if (b.locked || on.length < 2) return null;
+  const list = soc.week(gid, who).rows.map((r) => ({ name: r.name, me: r.me, played: cols.filter((d) => spOn(d.cells[r.name])).length }));
+  const on = list.filter((r) => r.me || r.played); const long = on.length > SP_LONG; if (b.locked || on.length < 2) return null;
   const rows = on.sort((a, c) => c.me - a.me || (long ? c.played - a.played : 0) || a.name.localeCompare(c.name, undefined, { sensitivity: 'base' })).slice(0, long && !all ? SP_TOP : undefined);
+  const at = (d) => d.back === back && !d.future;
   const table = (<>
-    <div className="sp-weekbox"><table className="sp-week"><thead><tr><td />{w.days.map((d) => <th key={d.key} scope="col" className={d.today ? 'is-today' : undefined}><span aria-hidden="true">{d.label[0]}<span>{d.label.slice(1)}</span></span><span className="gs-vh">{d.label}</span></th>)}</tr></thead>
+    <div className="sp-weekbox"><table className="sp-week"><thead><tr><td />{cols.map((d) => <th key={d.back} scope="col" className={at(d) ? 'is-today' : undefined} aria-current={at(d) ? 'date' : undefined}><span aria-hidden="true">{d.name[0]}<span>{d.name.slice(1)}</span></span><span className="gs-vh">{d.name}</span></th>)}</tr></thead>
       <tbody ref={box}>{rows.map((r) => <tr key={r.name}><th scope="row">{r.me ? <SpYou /> : <SpName name={r.name} />}</th>
-        {r.cells.map((c, i) => <td key={i} className={c.best ? 'is-best' : undefined}>{c.state === 'done' ? <span className="sp-mark"><SpMark gid={gid} c={c} /></span> : c.state === 'hidden' ? <i className="sp-face" role="img" aria-label="Played" /> : null}</td>)}</tr>)}</tbody></table></div>
+        {cols.map((d) => { const c = d.cells[r.name]; const ruled = spRuled(gid, c);
+          return <td key={d.back} className={ruled ? 'is-best' : undefined}>{c.state === 'done' ? <span className="sp-mark"><SpMark gid={gid} c={c} ruled={ruled} /></span> : c.state === 'hidden' ? <i className="sp-face" role="img" aria-label="Played" /> : null}</td>; })}</tr>)}</tbody></table></div>
     {long && !all && link('Show all', SP_TOP)}
   </>);
   return title ? <SpCard title={title}>{table}</SpCard> : table;
 };
 
-// The day, then earlier and later. An arrow with nowhere to go is not drawn, and its space stays, so the other never moves.
+// Earlier, the day, later. An arrow with nowhere to go is not drawn, and its space stays, so the other never moves.
 export const SpStepper = ({ gid, back = 0, onChange }) => {
   const soc = useSoc(); const l = soc.editions(gid); const e = l[Math.min(back, l.length - 1)];
   const arrow = (to, label) => (l[to] ? <button type="button" className={'gs-iconbtn' + (label === 'Earlier' ? ' is-back' : '')} aria-label={label + ', ' + l[to].day} onClick={() => onChange(to)}><DS.Icon name="next" /></button> : <span className="gs-iconbtn-space" />);
   if (l.length < 2) return <span className="sp-step is-one">{e.day}</span>;
-  return <div className="sp-step" role="group" aria-label="Edition" data-sp-keep="any"><span aria-live="polite">{e.back < 2 ? e.day : e.short}</span>{arrow(e.back + 1, 'Earlier')}{arrow(e.back - 1, 'Later')}</div>;
+  return <div className="sp-step" role="group" aria-label="Edition" data-sp-keep="any">{arrow(e.back + 1, 'Earlier')}<span aria-live="polite">{e.back < 2 ? e.day : e.short}</span>{arrow(e.back - 1, 'Later')}</div>;
 };
 
 // ---- Pages -----------------------------------------------------------------------------------
@@ -468,29 +489,30 @@ export const SpStepper = ({ gid, back = 0, onChange }) => {
 const useSpWide = () => { const [w, set] = React.useState(null); const el = React.useRef(null);
   React.useLayoutEffect(() => { const root = el.current && el.current.closest('.gs-root'); if (!root) return undefined; const f = () => set(root.offsetWidth >= 900); f(); const ro = new ResizeObserver(f); ro.observe(root); return () => ro.disconnect(); }, []);
   return [el, !!w]; };
-const SpRequests = ({ list, did, set }) => { const soc = useSoc(); return (
+// Requests waiting, and what was answered here: an answered one stays in its place, saying what became of it, until you leave the page.
+export const useSpRequests = () => { const soc = useSoc(); const [did, setDid] = React.useState({}); const seen = React.useRef([]); soc.requestsIn.forEach((r) => { if (!seen.current.includes(r.name)) seen.current.push(r.name); });
+  return { list: seen.current.filter((n) => did[n] || soc.requestsIn.some((r) => r.name === n)), did, set: (n, v) => setDid((d) => ({ ...d, [n]: v })) }; };
+// quiet: the page has something else to press first.
+export const SpRequests = ({ list, did, set, quiet }) => { const soc = useSoc(); return (
   <SpCard className="sp-reqs" aria-label="Friend requests"><ul className="sp-rows">{list.map((n) => { const d = did[n]; return (
     <li key={n} className="sp-req" data-sp-keep="">
       <span className="sp-reqname"><button type="button" className="sp-nm" onClick={() => spOpen.person(n)}><span><SpName name={n} /></span></button><span className="sp-sub" role="status" data-sp-land={d && !d.undo ? '' : undefined}>{d ? d.done : 'Wants to be friends'}</span></span>
       {d ? d.undo && <DS.TextLink data-sp-land="" aria-label={'Undo declining ' + n} onClick={() => { d.undo(); set(n, null); }}>Undo</DS.TextLink>
         : <span className="sp-reqacts mcp-menu-wrap"><DS.TextLink data-sp-land="" aria-label={'Decline ' + n} onClick={() => set(n, { done: 'Declined', undo: soc.decline(n) })}>Decline</DS.TextLink>
           {/* One request is the page's main thing to do; several are a list. */}
-          <DS.Button variant={list.length > 1 ? 'secondary' : 'main'} aria-label={'Accept ' + n} onClick={() => { soc.accept(n); set(n, { done: 'You’re friends now' }); }}>Accept</DS.Button></span>}
+          <DS.Button variant={quiet || list.length > 1 ? 'secondary' : 'main'} aria-label={'Accept ' + n} onClick={() => { soc.accept(n); set(n, { done: 'You’re friends now' }); }}>Accept</DS.Button></span>}
     </li>); })}</ul></SpCard>); };
 const SP_SEEN = 'Nobody sees your guesses, name or email.';
 
 // The Friends page. today: a concept's own part, first in the wide column.
 export const SpFriends = ({ today }) => {
-  const soc = useSoc(); const gs = useGs(); const [el, wide] = useSpWide(); const [did, setDid] = React.useState({});
-  // An answered request stays in its place, saying what became of it, until you leave the page.
-  const seen = React.useRef([]); soc.requestsIn.forEach((r) => { if (!seen.current.includes(r.name)) seen.current.push(r.name); });
-  const waiting = seen.current.filter((n) => did[n] || soc.requestsIn.some((r) => r.name === n)); const alone = !soc.friends.length && !soc.groups.length;
+  const soc = useSoc(); const gs = useGs(); const [el, wide] = useSpWide(); const req = useSpRequests(); const alone = !soc.friends.length && !soc.groups.length;
   const greet = spTakeGreeting('friend');
   const asked = soc.requestsOut.length > 0 && <ul className="sp-asked">{soc.requestsOut.map((r) => <li key={r.name}><span className="gs-muted"><SpName name={r.name} />{', asked ' + spWhen(r.when)}</span><DS.TextLink aria-label={'Cancel request to ' + r.name} onClick={() => soc.cancel(r.name)}>Cancel</DS.TextLink></li>)}</ul>;
   const parts = {
     greet: greet && <SpGreet key="greet" text={'You and ' + greet + ' are friends.'} who="friends" />,
     today,
-    req: waiting.length > 0 && <SpRequests key="req" list={waiting} did={did} set={(n, v) => setDid((d) => ({ ...d, [n]: v }))} />,
+    req: req.list.length > 0 && <SpRequests key="req" {...req} />,
     start: alone && <SpCard key="start" title="Compare with people you know"><p className="sp-line">Everyone plays the same puzzle. Add someone, and you’ll see how you both did.</p><div className="sp-pair"><SpLink label="Your link" link={soc.link} /><SpAddName /></div>{asked}</SpCard>,
     groups: soc.groups.length > 0 && <SpCard key="groups" title={soc.groups.length + (soc.groups.length === 1 ? ' group' : ' groups')}><DS.RowList label="Groups">{soc.groups.map((g) => <DS.ListRow key={g.id} title={g.name} meta={spPeople(g.members.length)} onClick={() => gs.go('group', { id: g.id })} />)}</DS.RowList></SpCard>,
     friends: !alone && (soc.friends.length > 0 || asked) && <SpCard key="friends" title={soc.friends.length ? soc.friends.length + (soc.friends.length === 1 ? ' friend' : ' friends') : 'Friends'}>{soc.friends.length > 0 && <SpPeopleGrid people={soc.friends.map((f) => f.name)} />}{asked}</SpCard>,
@@ -564,5 +586,6 @@ export const SpToday = ({ who, title = 'Today' }) => {
   return <SpCard title={title}><DS.RowList label={title}>{list.map((g) => <DS.ListRow key={g} lead={<PhLead gid={g} />} title={GS_GAMES[g].name} result={spStanding(soc, g, who)} onClick={() => gs.go('board', { gid: g, who, back: 0 })} />)}</DS.RowList></SpCard>;
 };
 
-// The way in: a fourth main link, with the requests waiting beside it and on the phone's Menu button.
-export const spNav = (soc) => { const n = soc.requestsIn.length; return { links: [{ id: 'friends', label: 'Friends', routes: ['friends', 'group'], go: (gs) => gs.go('friends'), count: n }], menuCount: n }; };
+// The way in: a fourth main link, with the requests waiting beside it and on the phone's Menu button. Pressed from one of its own pages it asks for your friends (set), so it always leads
+// somewhere where one page shows friends and groups alike.
+export const spNav = (soc) => { const n = soc.requestsIn.length; return { links: [{ id: 'friends', label: 'Friends', routes: ['friends', 'group'], go: (gs) => gs.go('friends', ['friends', 'group'].includes(gs.route.name) ? { set: 'friends' } : {}), count: n }], menuCount: n }; };

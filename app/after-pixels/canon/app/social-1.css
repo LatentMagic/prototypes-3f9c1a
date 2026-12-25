@@ -1,1 +1,115 @@
-/* Concept 1 of friends, groups and leaderboards (social-1.jsx). Prefix every class soc1-. */
+/* Concept 1 of friends, groups and leaderboards (social-1.jsx): the card, one edition's page and a group's day. Prefix every class soc1-. */
+
+/* ---- Where you stand: your place is the figure, the rest is quiet. ---- */
+.soc1-stand { flex: none; color: var(--muted); font: 400 14px/24px var(--font-text); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.gs-root .soc1-stand > b { color: var(--text); font: 700 16px/24px var(--font-heading); letter-spacing: -.01em; }
+
+/* ---- The sets of people, each a quiet row. The one that is open is the card's heading for the board under or beside it, and your place in it the card's figure. ---- */
+.gs-root .soc1-sets { list-style: none; margin: 0 calc(-1 * var(--lb-pad)); padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.soc1-sets > li + li { border-top: 1px solid var(--line); }
+:is(.soc1-set[aria-expanded=true], .soc1-title, .soc1-pagehead) .soc1-stand > b { font-size: 24px; }
+.soc1-set { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 8px var(--lb-pad); background: none; border: 0; color: var(--text); font: 400 16px/1.25 var(--font-text); text-align: left; }
+button.soc1-set { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); }
+@media (hover: hover) { button.soc1-set:hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } }
+button.soc1-set:active { background: color-mix(in srgb, var(--text) 10%, var(--card)); }
+.soc1-set:focus-visible { outline-offset: -2px; }
+.soc1-name { flex: 1 1 auto; min-width: min-content; overflow-wrap: break-word; text-wrap: balance; }
+.soc1-set.is-more > span { flex: 1 1 auto; color: var(--muted); }
+.soc1-noicon { flex: none; width: 20px; }
+.soc1-set > svg { flex: none; color: var(--muted); transition: transform var(--time-popup) var(--ease); }
+.soc1-set[aria-expanded=true] > svg { transform: rotate(180deg); }
+.soc1-card:not(.is-wide) .soc1-set[aria-expanded=true] > .soc1-name { font: 700 17px/1.25 var(--font-heading); letter-spacing: -.01em; }
+.soc1-card:not(.is-wide) > .lb-sechead + .soc1-sets { margin-top: -8px; }
+.gs-root .soc1-card:not(.is-wide) > .soc1-sets:last-child { margin-bottom: calc(-1 * var(--lb-pad)); }
+.soc1-fold { overflow: clip; }
+/* The heavier rule a board uses for a gap: where an open board ends and the next set begins, and before another day's. */
+.soc1-sets > li:not(:last-child) > .soc1-fold::after { content: ''; display: block; height: 3px; background: var(--line); }
+.gs-root .soc1-sets > li.is-before { border-top-width: 4px; } .soc1-sets > li:has(+ .is-before) > .soc1-fold::after { display: none; }
+
+/* ---- An open board. ---- */
+.soc1-board { display: flex; flex-direction: column; padding-inline: var(--lb-pad); }
+.soc1-fold > .soc1-board { padding-top: 4px; }
+.soc1-body { display: grid; gap: 12px; }
+.soc1-stack .soc1-body > .sp-line:first-child { padding-top: 8px; }
+/* Face down, the count is beside the set's name, so the people stand alone. */
+:is(.soc1-body, .soc1-page.is-known) > .sp-line:has(+ .sp-people) { display: none; } .gs-root .soc1-body > .sp-people { margin-top: -1px; }
+/* On desktop up to seven of them stand one to a row, level with the sets beside them. */
+.gs-root .soc1-stack .sp-people:not(:has(> :nth-child(8))) { grid-template-columns: minmax(0, 1fr); }
+.soc1-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 48px; margin-inline: calc(-1 * var(--lb-pad)); padding-inline: var(--lb-pad); color: var(--muted); font: 400 14px/20px var(--font-text); }
+.soc1-body:not(:empty) + .soc1-foot { border-top: 1px solid var(--line); }
+.soc1-body:has(> .sp-bars, > .sp-line:last-child) { padding-bottom: 12px; }
+/* What follows the rule goes to the next line whole. */
+.soc1-rule > span + span { white-space: nowrap; }
+.soc1-first { text-wrap: balance; }
+.soc1-first, .soc1-note { color: var(--muted); font: 400 14px/20px var(--font-text); }
+.soc1-foot > .mcp-lnk { margin-left: auto; }
+@container gs (max-width: 299px) { .soc1-foot:has(> span ~ .mcp-lnk) { flex-direction: column; align-items: flex-start; padding-top: 12px; } .soc1-foot > .mcp-lnk { margin-left: 0; } }
+
+/* The foot of the whole card on a phone, under the last row. */
+.gs-root .soc1-foot.is-ask { margin-block: -16px calc(-1 * var(--lb-pad)); border-top: 1px solid var(--line); } .is-ask > .mcp-lnk { margin: 0; }
+
+/* ---- Desktop: the open board and, beside it, the sets. The two columns and the space between them are the page's own, so their edges are those of the cards above and below;
+   that space, not a line, parts them. Their rows are one grid: the board's first is level with the second set. ---- */
+.gs-root .soc1-card.is-wide { padding: 0; gap: 0 24px; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+.soc1-left { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.soc1-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; padding: 24px 24px 7px; }
+.soc1-title > .gs-sess-label { grid-column: 1 / -1; line-height: 16px; } .soc1-title > h2 { line-height: 28px; overflow-wrap: break-word; }
+.soc1-right { display: flex; flex-direction: column; min-width: 0; padding: 31px 0 0; }
+.gs-root .soc1-right > .soc1-sets, .gs-root .soc1-list > .soc1-sets { margin: 0; }
+.soc1-stack { display: grid; min-width: 0; }
+.soc1-stack > .soc1-board { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+.soc1-stack > .soc1-board.is-on { visibility: visible; }
+.soc1-stack .soc1-body { flex: 1 1 auto; align-content: start; }
+.soc1-body:has(> .soc1-cols) { align-content: stretch; } .soc1-body:has(> .soc1-first + .soc1-cols) { grid-template-rows: auto 1fr; }
+/* A few results lie down, a bar a row, on the rows' own grid. */
+:is(.is-wide, .soc1-page) .sp-bars { row-gap: 0; }
+@container gs (min-width: 900px) { :is(.is-wide, .soc1-page) .sp-bars > li { min-height: 49px; } :is(.is-wide, .soc1-page) .sp-bar > i { height: 24px; } }
+/* The two feet are level. */
+.is-wide .soc1-foot { min-height: 57px; border-top: 1px solid var(--line); }
+.soc1-right > .soc1-foot { margin: auto 0 0; padding-inline: 24px; } .soc1-right > .soc1-foot > .mcp-lnk { margin: 0; }
+.soc1-set.is-on { box-shadow: inset 2px 0 0 var(--off-white); font-weight: 600; }
+
+/* ---- Everyone as columns. ---- */
+.gs-root .soc1-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 220px; }
+.soc1-stack .soc1-cols { align-self: end; height: 100%; max-height: 300px; }
+.sp-card > .soc1-cols { height: 240px; } .sp-card > .soc1-cols + .sp-rows { border-block: 1px solid var(--line); }
+.soc1-cols > li { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; text-align: center; }
+.soc1-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; border-bottom: 1px solid var(--control-edge); }
+.soc1-col > i { display: block; width: min(100% - 12px, 56px); height: calc((100% - 60px) * var(--h)); min-height: 2px; background: var(--sp-bar); }
+.is-me > .soc1-col > i { background: var(--off-white); }
+.soc1-colsay { padding: 4px 0; color: var(--muted); font: 400 14px/20px var(--font-text); font-variant-numeric: tabular-nums; }
+.is-me > .soc1-col > .soc1-colsay { color: var(--text); font-weight: 600; }
+.soc1-collabel { padding: 8px 0 16px; font: 600 14px/20px var(--font-text); }
+@container gs (max-width: 999px) { .soc1-foot > .soc1-best { display: none; } }
+
+/* ---- Nobody to play with yet. ---- */
+.soc1-invite { display: grid; justify-items: start; gap: 12px; }
+.soc1-card:not(.is-wide) > .soc1-invite { justify-items: stretch; margin-inline: calc(-1 * var(--lb-pad)); padding: 16px var(--lb-pad) 0; border-top: 1px solid var(--line); }
+.soc1-card > .soc1-sets + .soc1-invite { margin-top: -16px; }
+.soc1-right > .soc1-invite { padding: 12px 24px 24px; } .soc1-right > .soc1-sets + .soc1-invite { padding-top: 24px; border-top: 1px solid var(--line); }
+.soc1-solo { margin-bottom: -16px; } .soc1-solo > .soc1-body:not(:has(> .sp-bars, > .sp-line)) { margin-top: -8px; }
+
+/* ---- A Pass game without the Pass: how many have played, and nothing to press. On a Library page it keeps to the column of the card above. ---- */
+.lb-lay > .soc1-card.is-locked { grid-column: 1; }
+.is-locked > .sp-line { margin-top: -16px; padding-top: 16px; border-top: 1px solid var(--line); margin-inline: calc(-1 * var(--lb-pad)); padding-inline: var(--lb-pad); }
+
+/* ---- One edition's whole leaderboard. ---- */
+.soc1-pagehead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 16px; }
+.soc1-pagehead > h2 { min-width: 0; overflow-wrap: break-word; }
+@container gs (max-width: 299px) { .soc1-pagehead { grid-template-columns: minmax(0, 1fr); } .soc1-pagehead > .soc1-stand { justify-self: start; } }
+.soc1-pick { display: inline-flex; align-items: center; gap: 8px; margin: -12px 0; padding: 12px 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.soc1-pick > svg { flex: none; color: var(--muted); }
+.soc1-rule { grid-column: 1 / -1; color: var(--muted); font: 400 14px/20px var(--font-text); }
+.gs-root .soc1-list { padding: 12px 0; }
+
+/* ---- A group's day. ---- */
+.soc1-today .mcp-row-when { grid-row: 1 / 3; max-width: none; }
+@container gs (max-width: 299px) { .soc1-card .soc1-set > .soc1-stand { flex: 0 1 auto; white-space: normal; text-wrap: balance; } }
+/* On the narrowest phones the place sits under the game's name, so neither is cut short. */
+@container gs (max-width: 359px) {
+  .soc1-today .mcp-row.is-slots.has-lead { grid-template-columns: 56px minmax(0, 1fr) 20px; grid-template-rows: 20px 24px; grid-template-areas: "l t g" "l w g"; }
+  .soc1-today .mcp-row.is-slots > .mcp-row-head { grid-row: 1; }
+  .soc1-today .mcp-row-when { grid-row: 2; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) { .soc1-set, .soc1-set > svg, .soc1-more > svg, .soc1-pick > svg { transition: none; } }

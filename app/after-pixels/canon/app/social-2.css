@@ -1,1 +1,189 @@
-/* Concept 2 of friends, groups and leaderboards (social-2.jsx). Prefix every class soc2-. */
+/* Concept 2 of friends, groups and leaderboards (social-2.jsx): everyone in one picture. Prefix every class soc2-.
+   --sp-bar is the picture's one grey. --w is a bar's length, 0 to 1, of the longest there is. The names lead and the shape stands behind them. */
+
+.soc2-card :is(ul, li) { list-style: none; margin: 0; padding: 0; }
+:is(.soc2-w, .soc2-day, .soc2-yest, .soc2-open) { margin: 0; padding: 0; background: none; border: 0; color: var(--text); font: 600 14px/20px var(--font-text); text-align: left; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); }
+:is(.soc2-w, .soc2-day, .soc2-yest, .soc2-open):focus-visible { outline-offset: -2px; }
+@media (hover: hover) { :is(.soc2-w, .soc2-day, .soc2-yest, .soc2-open):hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } }
+:is(.soc2-w, .soc2-day, .soc2-yest, .soc2-open):active { background: color-mix(in srgb, var(--text) 10%, var(--card)); }
+.soc2-go { width: 20px; height: 20px; color: var(--muted); flex: none; }
+
+/* ---- The picture lying down: a row for each result, best at the top, one step apart, so the bars keep their shape. The people stand beside the bar they are in.
+   The bars have one column whoever is named, so choosing a set never moves them. ---- */
+.soc2-pic { display: grid; grid-template-columns: max-content 68px minmax(0, 1fr) max-content; }
+.soc2-pic > .soc2-c { position: relative; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; grid-template-areas: 'l b n s'; align-items: start; min-width: 0; padding: 4px 0; }
+.soc2-l { grid-area: l; padding-right: 12px; color: var(--muted); font: 400 14px/24px var(--font-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.is-me > .soc2-l { color: var(--text); }
+.soc2-b { grid-area: b; display: flex; align-items: center; height: 24px; min-width: 0; }
+.soc2-b > i { display: block; height: 12px; min-width: 2px; width: calc(100% * var(--w)); background: var(--sp-bar); transform-origin: 0 50%; }
+.is-me > .soc2-b > i { background: var(--off-white); }
+.soc2-s { grid-area: s; justify-self: end; padding-left: 12px; color: var(--muted); font: 400 13px/24px var(--font-text); font-variant-numeric: tabular-nums; }
+.soc2-n { grid-area: n; display: flex; flex-wrap: wrap; gap: 0 12px; min-width: 0; padding-left: 12px; }
+/* What stands beside a name keeps to the name's last line, with no place to break before it. */
+.soc2-p { min-width: 0; max-width: 100%; font: 600 14px/24px var(--font-text); }
+.soc2-p > .sp-you { vertical-align: top; }
+.soc2-p .soc2-ex { margin-left: 6px; line-height: 1; }
+.soc2-nm { min-width: 0; font: 600 14px/24px var(--font-text); overflow-wrap: break-word; }
+:is(.soc2-ex, .soc2-more) { color: var(--muted); font: 400 13px/24px var(--font-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.is-fates .soc2-n { display: grid; justify-items: start; }
+/* On Delve's leaderboard, which has no rows, the names themselves open their people. */
+.soc2-pic.is-open { --press: 44px; }
+.is-open .soc2-n { gap: 0; }
+.is-open .soc2-p { display: flex; align-items: center; min-height: var(--press); }
+.soc2-open { justify-content: space-between; gap: 8px; justify-self: stretch; max-width: none; margin: 0 -8px; padding: 0 8px; }
+@media (hover: hover) and (pointer: fine) { .soc2-pic.is-open { --press: 36px; } }
+
+
+@keyframes soc2-along { from { transform: scaleX(0); } }
+@keyframes soc2-up { from { transform: scaleY(0); } }
+.soc2-pic.is-first .soc2-b > i { animation: soc2-along var(--time-popup) var(--ease) calc(var(--i) * 30ms + 80ms) backwards; }
+
+/* The numbers count everyone, so they stand only in everyone's picture: over your friends' names they would read as a count of your friends. */
+.is-named .soc2-s { display: none; }
+@container gs (max-width: 599px) { :is(.soc2-p.is-past, .soc2-more, .soc2-first) { display: none; } }
+@container gs (min-width: 600px) { .soc2-ex.is-slim { display: none; } .soc2-pic { grid-template-columns: max-content minmax(0, 36%) minmax(0, 1fr) max-content; } }
+/* Beside names that open, the label and the bar stand level with the first. */
+@container gs (max-width: 899px) { .is-open > .soc2-c { padding: 0; } .is-open .soc2-l { line-height: var(--press); } .is-open .soc2-b { height: var(--press); } }
+@container gs (max-width: 359px) {
+  .soc2-pic { grid-template-columns: max-content 40px minmax(0, 1fr) max-content; } .soc2-pic .soc2-l { padding-right: 8px; } .soc2-pic .soc2-n { padding-left: 8px; }
+  .soc2-open > span { display: grid; padding: 4px 0; } .soc2-open .soc2-nm { line-height: 20px; } .soc2-open .soc2-ex { margin-left: 0; line-height: 18px; }
+}
+
+/* ---- Standing up: a column for each result, best at the left, each on its own length of the ground, which heads the names under it. ---- */
+@container gs (min-width: 900px) {
+  .soc2-pic { --tall: 112px; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); --sky: calc(var(--tall) * var(--top) + 25px); grid-template-rows: var(--sky) auto auto; column-gap: 16px; }
+  /* The bars fill their columns. The fewer there are the wider they stand, so five or under stand lower, and three or four keep to 160px. */
+  .soc2-pic.is-low { --tall: 88px; } .is-few .soc2-b { width: min(100%, 160px); }
+  .soc2-pic > .soc2-c { grid-row: 1 / -1; grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-template-areas: 'b' 'l' 'n'; padding: 0; }
+  .soc2-b { align-items: flex-end; height: 100%; border-bottom: 1px solid var(--sp-bar); }
+  .soc2-b > i { width: 100%; height: calc(var(--tall) * var(--w)); min-height: 2px; transform-origin: 50% 100%; }
+  .soc2-s { grid-area: b; align-self: end; justify-self: start; padding: 0; margin-bottom: calc(var(--tall) * var(--w) + 5px); line-height: 20px; }
+  .soc2-l { padding: 8px 0 0; line-height: 20px; }
+  .soc2-n, .is-fates .soc2-n { display: grid; justify-items: start; gap: 4px; padding: 8px 0 0; }
+  .is-open .soc2-n { gap: 0; padding-top: 4px; }
+  .soc2-pic.is-first .soc2-b > i { animation-name: soc2-up; }
+}
+@container gs (min-width: 1180px) { .soc2-pic .soc2-nm { font-size: 16px; } .soc2-l { font-size: 14px; } }
+
+/* ---- Whose results: tabs over the picture, each its own width. The chosen one has a line along its foot, on the hairline. ---- */
+.soc2-tabs { display: flex; gap: 0 16px; margin: -8px calc(-1 * var(--sp-pad)) 0; padding: 0 var(--sp-pad); border-bottom: 1px solid var(--line); }
+.soc2-w { position: relative; display: grid; align-content: end; }
+.soc2-wn { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.soc2-wn > span { min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.soc2-wn > svg { flex: none; }
+.soc2-ws { color: var(--muted); font: 400 13px/18px var(--font-text); font-variant-numeric: tabular-nums; }
+.soc2-tabs > .soc2-w { flex: none; min-height: 56px; padding: 6px 0 10px; }
+/* Where the sets have nothing more to say, the row is their names. */
+@container gs (min-width: 360px) { .soc2-tabs.is-lone > .soc2-w { align-content: center; min-height: 44px; padding: 0 0 2px; } }
+.soc2-tabs > .soc2-w:last-child { flex: 0 1 auto; }
+.soc2-tabs > .soc2-w:not(.is-on) .soc2-wn { color: var(--muted); }
+.soc2-tabs > .is-on::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--off-white); }
+@media (hover: hover) { .soc2-tabs > .soc2-w:hover { background: none; } .soc2-tabs > .soc2-w:hover .soc2-wn { color: var(--text); } }
+.soc2-tabs > .soc2-w:active { background: none; }
+/* A tab is only as wide as its words, so its focus ring stands clear of them. */
+@container gs (min-width: 360px) { .soc2-tabs > .soc2-w:focus-visible { outline-offset: 4px; z-index: 1; } }
+
+@container gs (min-width: 720px) {
+  .soc2-tabs { gap: 0 36px; }
+  .soc2-wn { gap: 6px; font-size: 16px; line-height: 22px; }
+}
+/* Too narrow for three side by side: a row each, as in the Leaderboards panel, and the line runs down the chosen one's side. */
+@container gs (max-width: 359px) {
+  .gs-root .soc2-tabs { display: grid; padding: 0; border-top: 1px solid var(--line); margin-top: 0; }
+  .soc2-tabs > .soc2-w { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px var(--sp-pad); }
+  .soc2-tabs > .soc2-w + .soc2-w { border-top: 1px solid var(--line); }
+  .soc2-tabs .soc2-ws { flex: none; }
+  .soc2-tabs > .is-on::after { inset: 0 auto 0 0; width: 2px; height: auto; }
+}
+
+/* A quiet line of links under the picture. */
+.soc2-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-block: -12px; font: 600 14px/20px var(--font-text); }
+.soc2-foot > span { flex: 1 1 auto; }
+.gs-root .soc2-stands { font: 600 14px/20px var(--font-text); }
+
+/* ---- The shape alone: the same bars on the same ground. ---- */
+/* With few people the tallest is short of the top, and the air above it goes; the scale stays. */
+.soc2-sky { position: relative; --full: 72px; --h: max(var(--full) / 2, var(--full) * var(--top)); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 8px; }
+.soc2-t { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; align-content: start; }
+.soc2-tb { display: flex; align-items: flex-end; height: calc(var(--h) + 1px); border-bottom: 1px solid var(--sp-bar); }
+.soc2-tb > i { width: 100%; height: calc(var(--full) * var(--w)); min-height: 2px; background: var(--sp-bar); }
+.soc2-sky:not(.is-many) .soc2-tb { width: min(100%, 160px); }
+.is-here > .soc2-tb > i { background: var(--muted); }
+.soc2-t.is-me > .soc2-tb > i { background: var(--off-white); }
+.soc2-tl { padding-top: 7px; color: var(--muted); font: 400 13px/16px var(--font-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.is-me > .soc2-tl { color: var(--text); }
+.soc2-sky.is-small { --full: 40px; gap: 0 3px; width: 116px; flex: none; }
+.soc2-sky.is-tiny { --full: 24px; --h: 24px; gap: 0 2px; width: 82px; flex: none; }
+/* Only you so far: a place for every result, and yours filled. */
+.soc2-sky.is-lone { --h: 24px; }
+.is-lone .soc2-tb { border: 0; height: var(--h); }
+.is-lone .soc2-tb > i { height: 100%; background: none; border: 1px solid var(--sp-bar); }
+@container gs (max-width: 899px) { .soc2-u:not(.is-slim) { display: none; } }
+/* The last label is wider than its column where the columns are many and the card is narrow: there it ends with its bar. */
+@container gs (max-width: 599px) { .is-many > .soc2-t:last-child > .soc2-tl { justify-self: end; } }
+@container gs (min-width: 900px) and (max-width: 1039px) { .soc2-lib .is-many > .soc2-t:last-child > .soc2-tl { justify-self: end; } }
+/* Chain's figures are wrong guesses and Guess's are guesses, so Chain's first says so, on a phone on a line of its own. */
+@container gs (max-width: 899px) { .is-units .soc2-u:not(.is-slim) { display: inline; } }
+@container gs (max-width: 599px) { .is-units .soc2-u:not(.is-slim) { display: block; } }
+@container gs (min-width: 900px) { .soc2-sky.is-wide { column-gap: 16px; } .soc2-sky.is-tiny { width: 112px; } .soc2-u.is-slim { display: none; } }
+
+/* On a Library page the sets are three ways into the leaderboard, in cells between hairlines. */
+.soc2-sets { display: grid; grid-template-columns: repeat(calc(var(--n) - 1), minmax(0, 1fr)) minmax(0, 1.15fr); margin: 0 calc(-1 * var(--sp-pad)) calc(-1 * var(--sp-pad)); border-top: 1px solid var(--line); }
+.soc2-sets > .soc2-w { align-content: center; min-height: 56px; padding: 8px 8px 8px 12px; }
+.soc2-sets > .soc2-w:first-child { padding-left: var(--sp-pad); }
+.soc2-sets > .soc2-w:last-child { padding-right: var(--sp-pad); }
+.soc2-sets > .soc2-w + .soc2-w { border-left: 1px solid var(--line); }
+@container gs (max-width: 359px) {
+  .soc2-sets { grid-template-columns: minmax(0, 1fr); }
+  .soc2-sets > .soc2-w, .soc2-sets > .soc2-w:first-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px var(--sp-pad); }
+  .soc2-sets > .soc2-w + .soc2-w { border-left: 0; border-top: 1px solid var(--line); }
+  .soc2-sets .soc2-ws { flex: none; }
+}
+/* In two columns the shape stands over the wide one and the sets in the narrow one, so both keep the page's own edges: the text of the cards above and below, and the
+   hairline midway between them. The numbers are .lb-lay's: a 24px gap and a second column of a third, never under 320px. */
+@container gs (min-width: 900px) {
+  .gs-root .lb-lay > :is(.soc2-lib, .soc2-wait.is-split) { --side: max(320px, (100% - 24px) / 3); position: relative; padding-right: calc(var(--side) + 48px); }
+  .soc2-lib > .soc2-sets { position: absolute; inset: 0 0 0 auto; width: calc(var(--side) + 12px); margin: 0; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; border-top: 0; border-left: 1px solid var(--line); }
+  .soc2-sets > .soc2-w, .soc2-sets > .soc2-w:first-child { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px 0 36px; }
+  .soc2-sets > .soc2-w + .soc2-w { border-left: 0; border-top: 1px solid var(--line); }
+  .soc2-sets .soc2-ws { flex: none; font-size: 14px; }
+  .soc2-lib .soc2-sky.is-wide:not(.is-lone) { --h: var(--full); }
+  .gs-root .lb-lay > .soc2-lib { min-height: 172px; } .soc2-lib .soc2-sky.is-lone { --h: 48px; }
+}
+
+/* ---- Before you have finished: who has, then yesterday. ---- */
+.gs-root .soc2-names { display: flex; flex-wrap: wrap; gap: 0 16px; margin: -4px 0; min-width: 0; }
+.soc2-yest { display: flex; align-items: center; gap: 12px; }
+.gs-root .soc2-yest { margin: 0 calc(-1 * var(--sp-pad)) calc(-1 * var(--sp-pad)); padding: 16px var(--sp-pad); border-top: 1px solid var(--line); }
+.soc2-yt { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.soc2-ys { color: var(--muted); font: 400 13px/18px var(--font-text); }
+@container gs (min-width: 900px) {
+  .gs-root .soc2-wait.is-split > .soc2-yest { position: absolute; inset: 0 0 0 auto; width: calc(var(--side) + 12px); margin: 0; padding: 0 24px 0 36px; border-top: 0; border-left: 1px solid var(--line); }
+  .gs-root .lb-lay > .soc2-wait.soc2-locked { grid-column: 1; }
+}
+
+/* ---- The leaderboard page's cards, one gap apart. Under the shape, the list opens with a hairline. ---- */
+.soc2-stack { display: grid; gap: 24px; min-width: 0; }
+.soc2-card > .soc2-sky ~ .sp-rows { border-top: 1px solid var(--line); }
+
+/* ---- A group's day. ---- */
+.gs-root .soc2-days { margin: -8px calc(-1 * var(--sp-pad)) calc(-1 * var(--sp-pad)); }
+.soc2-days > li + li { border-top: 1px solid var(--line); }
+.soc2-day { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 10px var(--sp-pad); }
+.soc2-cov { width: 56px; height: 42px; overflow: hidden; flex: none; }
+.soc2-cov > * { display: block; width: 100%; height: 100%; }
+.soc2-dt { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.soc2-dn { font-size: 16px; }
+.soc2-ds { color: var(--muted); font: 400 14px/20px var(--font-text); }
+
+@container gs (max-width: 359px) {
+  .soc2-sky.is-wide { column-gap: 4px; } .soc2-sky.is-wide .soc2-tl { font-size: 12px; }
+  .soc2-sky.is-small { width: 88px; }
+  .soc2-sky.is-tiny { width: 68px; } .soc2-cov { width: 40px; height: 30px; }
+}
+@container gs (max-width: 379px) { .is-wide > .soc2-t:last-child > .soc2-tl { max-width: 44px; white-space: normal; } .is-many > .soc2-t:last-child > .soc2-tl { width: max-content; text-align: right; } }
+@container gs (max-width: 319px) {
+  .soc2-sky.is-tiny { display: none; }
+  .soc2-pic { grid-template-columns: max-content 28px minmax(0, 1fr) max-content; }
+}
+@media (prefers-reduced-motion: reduce) { .soc2-pic.is-first .soc2-b > i { animation: none; } }

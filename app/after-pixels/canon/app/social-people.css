@@ -1,5 +1,7 @@
 /* Friends, groups and leaderboards: the parts every concept shares (social-people.jsx). Prefix: sp-.
-   --sp-pad is the inset of whatever holds a list: a Library card's own padding, or a panel's 16px. A list runs to its holder's edges and is inset by it. */
+   --sp-pad is the inset of whatever holds a list: a Library card's own padding, or a panel's 16px. A list runs to its holder's edges and is inset by it.
+   --sp-bar is the grey of everyone else's bars: 3:1 on a card. */
+.gs-root { --sp-bar: color-mix(in srgb, var(--control-edge) 76%, var(--card)); }
 
 .sp-you { display: inline-grid; place-items: center; flex: none; height: 24px; padding: 0 8px; background: var(--off-white); color: var(--page); font: 600 14px/1 var(--font-text); }
 .sp-line, .gs-root .sp-line { margin: 0; text-wrap: pretty; }
@@ -34,10 +36,12 @@
 .sp-place { grid-template-columns: var(--sp-n) minmax(0, 1fr) auto 20px; grid-template-areas: 'n w r g'; }
 .sp-place > .sp-n { grid-area: n; } .sp-place > .sp-nms { grid-area: w; } .sp-place > .sp-res { grid-area: r; }
 .is-lone .sp-place { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'w r'; }
-.gs-root .sp-places.is-crowd { grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 12px; }
+.gs-root .sp-places.is-crowd { grid-template-columns: minmax(calc(40px + var(--sp-pad)), max-content) minmax(0, 1fr) max-content; column-gap: 12px; }
 .is-crowd > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
 .is-crowd .sp-place { grid-template-columns: subgrid; grid-column: 1 / -1; grid-template-areas: 'r w g'; }
 .is-crowd .sp-res { justify-items: start; }
+/* The words of a miss are the widest result there is, so they take the others' width (never under 40px, which "solved" needs) and wrap: showing it moves no name. */
+.is-crowd .sp-res.is-miss { width: 0; min-width: 100%; white-space: normal; }
 .sp-n { font: 700 20px/24px var(--font-heading); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .sp-nms { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-width: 0; }
 .sp-who1 { min-width: 0; font: 600 16px/24px var(--font-text); overflow-wrap: anywhere; }
@@ -68,8 +72,10 @@
 .sp-fate:has(.sp-you) { row-gap: 6px; }
 .sp-fate > .sp-who1 { grid-area: n; } .sp-fate > .sp-hero { grid-area: h; color: var(--muted); font: 400 14px/20px var(--font-text); } .sp-fate > .sp-res { grid-area: r; }
 .sp-who1 > .sp-you { vertical-align: top; }
+.is-flat .sp-fate { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'n r' 'h r'; }
 @container sp-rows (min-width: 560px) { .sp-fate { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr) 20px; grid-template-areas: 'n h r g'; min-height: 48px; } }
 @container sp-rows (min-width: 900px) { .sp-fate { grid-template-columns: 240px 240px minmax(0, 1fr) 20px; } .sp-fate > .sp-res { justify-content: flex-end; } }
+@container sp-rows (min-width: 560px) { .is-flat .sp-fate { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr); grid-template-areas: 'n h r'; } }
 /* A list's first row gives back the padding its card has already given, and its last is the card's foot. What follows a list stands under a hairline. */
 .sp-card > .lb-sechead > h2 { min-width: 0; overflow-wrap: anywhere; }
 .gs-root .lb-sechead + :is(.sp-rows, .sp-people) { margin-top: -8px; }
@@ -84,7 +90,7 @@
 .sp-bars > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 24px; }
 .sp-barlabel { font: 600 14px/20px var(--font-text); font-variant-numeric: tabular-nums; }
 .sp-bar { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 12px; }
-.sp-bar > i { display: block; flex: none; height: 12px; min-width: 2px; width: calc(min(100%, (100% - 50px) / var(--sp-me)) * var(--w)); background: #6d675f; }
+.sp-bar > i { display: block; flex: none; height: 12px; min-width: 2px; width: calc(min(100%, (100% - 50px) / var(--sp-me)) * var(--w)); background: var(--sp-bar); }
 .is-me > .sp-bar > i { background: var(--off-white); }
 .sp-barsay { justify-self: end; color: var(--muted); font: 400 14px/20px var(--font-text); font-variant-numeric: tabular-nums; }
 .is-me > .sp-barsay { color: var(--text); font-weight: 600; }
@@ -104,8 +110,8 @@
 .sp-week tbody th { font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
 .sp-mark { display: inline-grid; place-items: center; min-width: 20px; height: 28px; border-block: 2px solid transparent; }
 .sp-mark > svg[aria-label] { display: block; }
-.sp-week td .sp-mark:has(> svg) { color: var(--muted); }
-.sp-week td.is-best .sp-mark { border-bottom-color: var(--off-white); color: var(--text); }
+.sp-mark > .is-miss { color: var(--muted); }
+.sp-week td.is-best .sp-mark { border-bottom-color: var(--off-white); }
 .sp-face { display: inline-block; width: 8px; height: 8px; background: var(--control-edge); vertical-align: middle; }
 @container sp-week (max-width: 259px) {
   .sp-week :is(thead td, tbody th) { width: calc(var(--sp-in) * .44 + var(--sp-pad)); }
@@ -119,10 +125,17 @@
   .sp-week tr > :last-child { width: calc(var(--sp-in) * .0972 + var(--sp-pad)); }
 }
 
-.sp-step { display: inline-flex; align-items: center; font: 600 16px/1.2 var(--font-text); }
-.sp-step > span[aria-live] { min-width: 88px; }
+/* ---- Which day: earlier, the day, later. Each arrow's own point stands on the edge of what the control is lined up with, and the day keeps one width, so neither arrow moves. ---- */
+.sp-step { display: inline-flex; align-items: center; flex: none; font: 600 16px/1.2 var(--font-text); }
+.sp-step:not(.is-one) { margin-inline: -16px; }
+.sp-step > span[aria-live] { min-width: 88px; text-align: center; white-space: nowrap; }
 .sp-step > .is-back > .mcp-ico { transform: rotate(180deg); }
 .sp-step.is-one { min-height: 44px; }
+/* A page's heading, or whose board it is, with the day at the other end of its line. A long name wraps beside the arrows; a day with no arrows goes under it instead. */
+.sp-dayline { display: flex; align-items: center; justify-self: stretch; gap: 0 20px; min-width: 0; }
+.sp-dayline > :first-child { flex: 1 1 0; min-width: 0; }
+.sp-dayline:has(> .is-one) { flex-wrap: wrap; } .sp-dayline:has(> .is-one) > :first-child { flex: 1 1 auto; }
+@container gs (max-width: 319px) { .sp-dayline { flex-wrap: wrap; } .sp-dayline > :first-child { flex: 1 0 100%; } }
 
 /* ---- Panels: a head, then rows that act, forms and lists. ---- */
 .sp-phead { display: flex; align-items: flex-start; gap: 4px; min-width: 0; }
