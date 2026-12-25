@@ -61,7 +61,7 @@ export const gsShareText = (s) => {
 };
 // a blank share line (Guess's, after its head) shows as a blank line while the card's gaps stay one 4px token, and Copy
 // still carries it, so what's pasted matches what's shown.
-const GsShareText = ({ lines }) => {
+export const GsShareText = ({ lines }) => {
   const shown = []; (lines || []).forEach((l) => { if (l === '' && shown.length) shown[shown.length - 1] += '\n'; else shown.push(l); });
   return (
     <DS.Card style={{ gap: 4, justifyItems: 'start' }}>
@@ -186,6 +186,7 @@ const GsSessionRecord = () => {
       {!Body && <DS.SessionResult s={s} title={title} />}
 
       {body}
+      <SocSlot at="session" s={s} sid={sid} pos="mid" />
       <SocSlot at="session" s={s} sid={sid} pos="end" />
 
       {s.credit && <p className="gs-small gs-muted" style={{ overflowWrap: 'anywhere', maxWidth: '72ch' }}>{GS_BARROW_CREDIT}</p>}

@@ -5,10 +5,11 @@
 .gs-navlink > .soc-count, .mcp-btn > .soc-count, .gs-menu-item > .soc-count { margin-left: 8px; }
 .gs-acct-btn, .mcp-btn.gs-acct-ico { position: relative; }
 .gs-acct-btn > .soc-count { position: absolute; top: 0; left: -8px; }
-.mcp-btn.gs-acct-ico > .soc-count { position: absolute; top: -6px; right: -6px; margin: 0; }
+.gs-menu-anchor > .mcp-btn > .soc-count, .mcp-btn.gs-acct-ico > .soc-count { position: absolute; top: -6px; right: -6px; margin: 0; }
 .gs-pop .gs-menu-item:has(> .soc-count) { display: flex; align-items: center; }
 .gs-pop .gs-menu-item > .soc-count { margin-left: auto; }
 
-/* The stubs, until each concept is built: a labelled box in every place a concept can fill. */
-.soc-stub { padding: 16px; border: 1px solid var(--line); color: var(--muted); font: 600 14px/1.4 var(--font-text); overflow-wrap: anywhere; }
-.lb-lay > .soc-stub { grid-column: 1 / -1; }
+/* The slot between a game's card and Every move stands as they do to each other; empty, it is not there. */
+.gs-main > .soc-mid { min-width: 0; margin-top: calc(var(--gs-sec-gap) - 36px); }
+.soc-mid:empty { display: none; }
+.lb-lay > .sp-card { grid-column: 1 / -1; }

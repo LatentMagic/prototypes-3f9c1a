@@ -7,7 +7,8 @@
 // Anything left out renders nothing. The slots, in canon's pages, and what each part is given:
 //   Library      { gid, pos }                pos 'after-now' (after the streak card) and 'end' (after the plays card), inside .lb-lay: a grid of two columns from
 //                                            900px, one below, so a part takes the whole row with grid-column: 1 / -1. Both positions call it: return null for the one not used.
-//   Session      { gid, back, s, sid, pos }  a finished play's page, 'top' (before the game's own part) and 'end' (after it), in .gs-main. back: how many editions ago it was.
+//   Session      { gid, back, s, sid, pos }  a finished play's page, in .gs-main: 'top' (before the game's own part), 'mid' (after the game's card, before Every move; never on a replay)
+//                                            and 'end' (after everything of the game's). back: how many editions ago it was.
 //   Discover, HomeLibrary                    under the page's title, signed in only.
 //   screens      friends {}, group { id }, board { gid, who, back }, join { kind, id }: whole pages, each its own <main className="gs-wrap gs-main">. Open them with
 //                gs.go('friends'), gs.go('group', { id }), gs.go('board', { gid, who, back }) and gs.go('join', { kind, id }). join also opens signed out:
@@ -19,9 +20,12 @@
 //                menuCount and accountCount show on the Menu button and on the account button; 0 or absent shows none.
 // ============================================================================
 import React from 'react';
+// The build takes react-dom/client from the page's one ReactDOM global (vite.config.mjs), which has createPortal.
+import { createPortal } from 'react-dom/client';
 import { useGs, GS_SESSIONS } from './gs-data.jsx';
 import { pgRegister, pgSetting, usePgSetting } from './playground.jsx';
 import { useSoc, socStore, SOC_GAMES } from './social-data.jsx';
+import { SpCount } from './social-people.jsx';
 import { Soc1 } from './social-1.jsx';
 import { Soc2 } from './social-2.jsx';
 import { Soc3 } from './social-3.jsx';
@@ -42,7 +46,15 @@ const SocSlotOn = ({ at, id, s, sid, pos }) => {
   if (at === 'session') { const p = soc.playOf(sid); return p && c.Session ? <c.Session key={v} gid={p.gid} back={p.back} s={s} sid={sid} pos={pos} /> : null; }
   const Part = at === 'discover' ? c.Discover : c.HomeLibrary; return Part ? <Part key={v} /> : null;
 };
-export const SocSlot = (p) => (socOn() ? <SocSlotOn {...p} /> : null);
+// 'mid' stands between a game's card and its Every move, which most games draw as one part. The slot has its own element, put before Every move in the page itself, so reading
+// and tab order match what is seen; it is checked after every render, since another play brings another Every move.
+const SocMid = (p) => {
+  const at = React.useRef(null); const [host] = React.useState(() => { const el = document.createElement('div'); el.className = 'soc-mid'; return el; });
+  React.useLayoutEffect(() => { const to = at.current.parentElement.querySelector('.gs-moves') || at.current; if (host.nextSibling !== to) to.before(host); });
+  React.useLayoutEffect(() => () => host.remove(), []);
+  return <><span ref={at} hidden />{createPortal(<SocSlotOn {...p} />, host)}</>;
+};
+export const SocSlot = (p) => (!socOn() ? null : p.pos !== 'mid' ? <SocSlotOn {...p} /> : p.s.live || p.s.replay ? null : <SocMid {...p} />);
 
 // Each screen's props come from its route; board opens on friends and the current edition unless told otherwise.
 export const SocScreen = ({ name }) => {
@@ -59,7 +71,7 @@ const SOC_NO_NAV = { links: [], account: [], menuCount: 0, accountCount: 0 };
 const useSocNavOn = () => { const gs = useGs(); const soc = useSoc(); const c = socConcept(usePgSetting('concept')); return gs.view === 'out' || !c.nav ? SOC_NO_NAV : { ...SOC_NO_NAV, ...c.nav(soc, gs) }; };
 // The address keeps ?pg= for the page's life, so the same hooks run on every render.
 export const useSocNav = () => (socOn() ? useSocNavOn() : SOC_NO_NAV);
-export const SocCount = ({ n }) => (n ? <span className="soc-count"><span aria-hidden="true">{n}</span><span className="gs-vh">{' ' + n + ' waiting'}</span></span> : null);
+export const SocCount = SpCount;
 
 // ---- The settings' situations ------------------------------------------------------
 const socPlace = (gs) => {

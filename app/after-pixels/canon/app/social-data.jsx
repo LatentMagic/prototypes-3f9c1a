@@ -5,9 +5,10 @@
 // (SOC_HAND, else seeded), so every view of the same play agrees whatever the settings are. Settings only decide who has played.
 //
 // useSoc() returns the store and re-renders on a change of a setting, an action or the app's own state:
-//   me                 { name, visible }, or null signed out: every list is then empty, every board hidden and nameless (everyone's keeps its total), and the actions do nothing
+//   me                 { name, visible }, or null signed out: every list is then empty, every board hidden and nameless (everyone's keeps its total), and the actions do nothing.
+//                      visible, off to begin with: whether your username can show to people who are neither friends nor in a group with you. Your result counts either way.
 //   friends            [{ name, since }], A to Z; requestsIn, requestsOut: [{ name, when }]; blocked: [name]
-//   groups             [{ id, name, owner, mine, members: [name], link, since }]; members holds you; owner is null once you block them
+//   groups             [{ id, name, owner, starter, mine, members: [name], link, since }]; members holds you; owner and starter are null once you block them; starter never changes
 //   invite             the group invite: { kind: 'group', id, group: { id, name, owner, members }, from, joined }, or null once its sender is blocked
 //   inviteFor(kind, id) the same for what a link opens: 'group' (invite.id, or the id of a group you are in or have left) or 'friend' (SOC_FRIEND_LINK); null: no such link
 //   link               your own friend link
@@ -16,6 +17,8 @@
 //   actions            each described in SOC_ACTIONS
 // A result is { short, long, detail, mark, ok }: "3 of 6", "Solved in 3 of 6", "1 hint", "3", true. detail is '' where there is nothing to add.
 // Hidden: until you have finished an edition its rows say who has played, A to Z, and nothing else; places and spread are empty and standing is null.
+// Being seen: on everyone's board every play counts, and a username shows only for you, your friends, people in your groups and those who chose to show theirs
+// (socShows). Someone unnamed is in every count and total and in no list of names.
 // ============================================================================
 import React from 'react';
 import { useGs, GS_GAMES, GS_SESSIONS, GS_RESULT } from './gs-data.jsx';
@@ -58,14 +61,14 @@ const SOC_OTHERS = [
 const SOC_KNOWN = Object.fromEntries([...SOC_FRIENDS, ...SOC_FRIENDS_MORE, ...SOC_OTHERS].map(([name, pass, habit]) => [name, { name, pass, habit }]));
 
 // ---- The three casts (the setting Friends). A group's first member after its owner has been there longest. ----
-const socGroup = (id, name, owner, members, since, code) => ({ id, name, owner, members, since, code });
+const socGroup = (id, name, owner, members, since, code) => ({ id, name, owner, starter: owner, members, since, code });
 const SOC_QUIZ = socGroup('quiz-night', 'Quiz night', 'Quillfeather', ['Quillfeather', 'saffronwell', 'doorstop', 'plumline', 'larkrise12'], '20 September', 'qn7f2x');
 export const SOC_FRIEND_LINK = { id: 'saffronwell', from: 'saffronwell' };
 const socSeed = (cast) => {
   const people = (l) => l.map(([name, , , since]) => ({ name, since }));
   const sunday = socGroup('sunday-table', 'Sunday table', SOC_ME, [SOC_ME, 'pipkin', 'wren_abbey', 'the_last_biscuit', 'mossy_rock', 'haddock7'], '6 September', 'st4k9m');
   const lunch = socGroup('office-lunch', 'Office lunch', 'nightbus', ['nightbus', SOC_ME, 'slowburn88', 'tin_drum', 'paperclip_99', 'ravenous', 'midweek_mel'], '15 September', 'ol2h8c');
-  const base = { cast, blocked: [], reported: {}, visible: true, made: 0, friends: [], in: [], out: [], groups: [], left: [] };
+  const base = { cast, blocked: [], reported: {}, visible: false, made: 0, friends: [], in: [], out: [], groups: [], left: [] };
   if (cast === 'none') return base;
   if (cast === 'settled') return { ...base, friends: people(SOC_FRIENDS), in: [{ name: 'kettle_on', when: 'Today' }], out: [{ name: 'saltmarsh', when: 'Yesterday' }], groups: [sunday, lunch] };
   return { ...base, friends: people([...SOC_FRIENDS, ...SOC_FRIENDS_MORE]),
@@ -102,6 +105,9 @@ const socPool = () => {
   SOC_POOL = out; return out;
 };
 
+// Who, of the people you do not know, chose to show their username on everyone's leaderboards: a little over a third.
+const socShows = (n) => socHash('shows ' + n) < .36;
+
 // ---- Results. A play's facts per game, from which its wording, rank and bin follow:
 // word { ok, g, h }; mystery { ok, h }; where { ok, g, h }; chain { ok, w, f, of }; salvage { f, d }; common { s, w }; delve { end, hero, rolls }. ----
 const socN = (n, one, many) => (n === 0 ? 'No ' + many : n + ' ' + (n === 1 ? one : many));
@@ -113,14 +119,14 @@ const SOC_KIND = {
   word: {
     roll: (r) => { const g = socPick(r, [[1, .2], [2, 6], [3, 23], [4, 33], [5, 22], [6, 10], [0, 6]]); return { ok: g > 0, g, h: r() < [.55, 0, .08, .2, .3, .42, .5][g] ? 1 : 0 }; },
     rank: (p) => (p.ok ? [0, p.g, p.h] : [1, 0, p.h]),
-    say: (p) => ({ short: p.ok ? p.g + ' of 6' : 'Failed', long: GS_RESULT.word({ ok: p.ok, guesses: p.g }), detail: socHints(p.h), mark: p.ok ? String(p.g) : 'X', ok: p.ok }),
-    bin: (p) => (p.ok ? 'g' + p.g : 'x'), bins: [...[1, 2, 3, 4, 5, 6].map((n) => ['g' + n, String(n)]), ['x', 'Failed']],
+    say: (p) => ({ short: p.ok ? p.g + ' of 6' : 'Not solved', long: GS_RESULT.word({ ok: p.ok, guesses: p.g }), detail: socHints(p.h), mark: p.ok ? String(p.g) : 'X', ok: p.ok }),
+    bin: (p) => (p.ok ? 'g' + p.g : 'x'), bins: [...[1, 2, 3, 4, 5, 6].map((n) => ['g' + n, String(n)]), ['x', 'Not solved']],
   },
   mystery: {
     roll: (r) => { const ok = r() < .71; return { ok, h: socPick(r, ok ? [[0, 46], [1, 32], [2, 22]] : [[0, 30], [1, 28], [2, 42]]) }; },
     rank: (p) => [p.ok ? 0 : 1, p.h],
-    say: (p) => ({ short: p.ok ? 'Solved' : 'Failed', long: GS_RESULT.mystery({ ok: p.ok }), detail: socHints(p.h), mark: p.ok ? String(p.h) : 'X', ok: p.ok }),
-    bin: (p) => (p.ok ? 'h' + p.h : 'x'), bins: [['h0', 'Solved, no hints'], ['h1', 'Solved, 1 hint'], ['h2', 'Solved, 2 hints'], ['x', 'Failed']],
+    say: (p) => ({ short: p.ok ? 'Solved' : 'Not solved', long: GS_RESULT.mystery({ ok: p.ok }), detail: socHints(p.h), mark: p.ok ? String(p.h) : 'X', ok: p.ok }),
+    bin: (p) => (p.ok ? 'h' + p.h : 'x'), bins: [['h0', 'Solved, no hints'], ['h1', 'Solved, 1 hint'], ['h2', 'Solved, 2 hints'], ['x', 'Not solved']],
   },
   where: {
     roll: (r) => { const g = socPick(r, [[1, .4], [2, 5], [3, 22], [4, 30], [5, 20], [6, 11], [0, 12]]); return { ok: g > 0, g, h: r() < [.8, 0, .25, .4, .55, .65, .75][g] ? 1 : 0 }; },
@@ -138,7 +144,7 @@ const SOC_KIND = {
     roll: (r) => { const d = socPick(r, [[14, .4], [15, 3], [16, 8], [17, 14], [18, 17], [19, 16], [20, 13], [0, 28]]); return d ? { f: 5, d } : { f: socPick(r, [[4, 16], [3, 9], [2, 3]]), d: 20 }; },
     rank: (p) => (p.f === 5 ? [0, p.d] : [1, -p.f]),
     say: (p) => ({ short: p.f === 5 ? p.d + ' dives' : p.f + ' of 5', long: GS_RESULT.salvage({ found: p.f, dives: p.d }), detail: '', mark: p.f === 5 ? String(p.d) : 'X', ok: p.f === 5 }),
-    bin: (p) => (p.f === 5 ? 'd' + p.d : 'x'), bins: [...[14, 15, 16, 17, 18, 19, 20].map((n) => ['d' + n, n + ' dives']), ['x', 'Not all found']],
+    bin: (p) => (p.f !== 5 ? 'x' : p.d === 20 ? 'd20' : 'd' + (p.d - (p.d % 2))), bins: [['d14', '14 or 15 dives'], ['d16', '16 or 17 dives'], ['d18', '18 or 19 dives'], ['d20', '20 dives'], ['x', 'Not all found']],
   },
   common: {
     // The game's own rules: three threads, five guesses between them, 5, 3, 2 or 1 points with 1 to 4 items showing, and a wrong guess shows another item.
@@ -250,8 +256,12 @@ const socInvite = (kind, id, signed = true) => {
 };
 const socUrl = (kind, id) => (kind === 'friend' ? 'https://afterpixels.com/add/mk3w8d' : (() => { const g = SOC.groups.find((x) => x.id === id); return g ? 'https://afterpixels.com/join/' + g.code : null; })());
 
+// remove, cancel, decline, removeFromGroup and handOver each return a function that puts back what they changed, for an Undo in place; null where they changed nothing.
 // Actions change memory only; a reload, or another cast, starts again from the seed. A name matches whatever its capitals, and is kept as your lists spell it.
 // The store does not check that a group is yours: show rename, resetLink, addToGroup, removeFromGroup and handOver only where the group's mine is true.
+const socPutIn = (l, i, x, n) => (socHas(l, n) ? l : [...l.slice(0, i), x, ...l.slice(i)]);
+const socTakeOut = (key, n) => { const i = SOC[key].findIndex((x) => socSame(x.name, n)); if (i < 0) return null; const x = SOC[key][i];
+  socSet((s) => ({ [key]: socWithout(s[key], n) })); return () => socSet((s) => (socHas(s.blocked, n) || socHas(s.friends, n) ? {} : { [key]: socPutIn(s[key], i, x, n) })); };
 const SOC_ACTIONS = {
   // add: an exact username. { ok: true }, the same whether or not the name exists; accepted: true when they had already asked you.
   // { error }: 'format' (not a possible username), 'self', 'friend' (already one), 'sent' (already asked), 'blocked' (you blocked them).
@@ -265,11 +275,11 @@ const SOC_ACTIONS = {
     if (socHas(SOC.in, n)) { SOC_ACTIONS.accept(n); return { ok: true, accepted: true }; }
     socSet((s) => ({ out: [{ name: n, when: 'Today' }, ...s.out] })); return { ok: true };
   },
-  cancel: (n) => socSet((s) => ({ out: socWithout(s.out, n) })),
+  cancel: (n) => socTakeOut('out', n),
   accept: (n) => { const r = SOC.in.find((x) => socSame(x.name, n)); if (r) socSet((s) => socBefriend(s, r.name)); },
-  decline: (n) => socSet((s) => ({ in: socWithout(s.in, n) })),
+  decline: (n) => socTakeOut('in', n),
   // remove: no longer a friend; a group you share stays shared.
-  remove: (n) => socSet((s) => ({ friends: socWithout(s.friends, n) })),
+  remove: (n) => socTakeOut('friends', n),
   // block: gone from every list, group and board you see, and no longer a friend. unblock puts them back in shared groups and on boards, not among friends.
   block: (name) => { const n = socSpelt(name); if (socSame(n, socMyName()) || socHas(SOC.blocked, n)) return; socSet((s) => ({ blocked: [...s.blocked, n], friends: socWithout(s.friends, n), in: socWithout(s.in, n), out: socWithout(s.out, n) })); },
   unblock: (n) => socSet((s) => ({ blocked: socWithout(s.blocked, n) })),
@@ -283,8 +293,13 @@ const SOC_ACTIONS = {
   resetLink: (id) => socEditGroup(id, (g) => ({ code: Math.floor(socHash(g.code + g.id) * 2176782336).toString(36).padStart(6, '0') })),
   addToGroup: (id, n) => { const f = SOC.friends.find((x) => socSame(x.name, n)); if (f) socEditGroup(id, (g) => (socHas(g.members, f.name) ? {} : { members: [...g.members, f.name] })); },
   // removeFromGroup: never its owner, who hands it over first; your own name is leave.
-  removeFromGroup: (id, n) => { if (socTok(n) === SOC_ME) SOC_ACTIONS.leave(id); else socEditGroup(id, (g) => (socSame(g.owner, n) ? {} : { members: socWithout(g.members, n) })); },
-  handOver: (id, n) => socEditGroup(id, (g) => ({ owner: g.members.find((x) => socSame(x, socTok(n))) || g.owner })),
+  removeFromGroup: (id, n) => {
+    if (socTok(n) === SOC_ME) { SOC_ACTIONS.leave(id); return null; }
+    const g = SOC.groups.find((x) => x.id === id); const i = g ? g.members.findIndex((x) => socSame(x, n)) : -1; if (i < 0 || socSame(g.owner, n)) return null; const was = g.members[i];
+    socEditGroup(id, (x) => ({ members: socWithout(x.members, n) })); return () => socEditGroup(id, (x) => ({ members: socPutIn(x.members, i, was, was) }));
+  },
+  handOver: (id, n) => { const g = SOC.groups.find((x) => x.id === id); const to = g && g.members.find((x) => socSame(x, socTok(n))); if (!to) return null; const was = g.owner;
+    socEditGroup(id, () => ({ owner: to })); return () => socEditGroup(id, (x) => (x.members.includes(was) ? { owner: was } : {})); },
   // leave: the group is gone from your lists; its link still lets you back in. One you owned passes to the member who has been there longest, and one with nobody else in it ends.
   leave: (id) => { const g = SOC.groups.find((x) => x.id === id); if (!g) return; const members = g.members.filter((n) => n !== SOC_ME);
     socSet((s) => ({ groups: s.groups.filter((x) => x.id !== id), left: members.length ? [...s.left, { ...g, members, owner: g.owner === SOC_ME ? members[0] : g.owner }] : s.left })); },
@@ -294,6 +309,7 @@ const SOC_ACTIONS = {
     if (kind === 'friend') { socSet((s) => socBefriend(s, v.from)); return true; }
     if (!v.joined) socSet((s) => { const g = s.left.find((x) => x.id === id) || SOC_QUIZ; return { left: s.left.filter((x) => x.id !== id), groups: [...s.groups, { ...g, members: [...g.members, SOC_ME], since: 'Today' }] }; }); return id;
   },
+  // setVisible: whether your username can show on everyone's leaderboards. No count, total, spread or standing changes with it.
   setVisible: (on) => socSet({ visible: !!on }),
   // copyLink: 'friend' (your own link), or 'group' with its id. A promise of whether it copied.
   copyLink: (kind, id) => { const u = socUrl(kind, id); return Promise.resolve(u ? lbCopy([u]) : false).then((x) => !!x); },
@@ -312,7 +328,7 @@ const socViews = (gs) => {
   t.known = [...new Set([...t.friends, ...seed.groups.flatMap((g) => g.members), ...SOC_QUIZ.members, ...[...seed.in, ...seed.out].map((x) => x.name)])].filter((n) => n !== SOC_ME);
   const az = (a, b) => show(a.name).localeCompare(show(b.name), undefined, { sensitivity: 'base' });
   const friends = signed ? SOC.friends.slice().sort(az) : []; const isFriend = (n) => signed && socHas(SOC.friends, n);
-  const groups = !signed ? [] : SOC.groups.map((g) => ({ id: g.id, name: g.name, owner: gone(g.owner) ? null : show(g.owner), mine: g.owner === SOC_ME, members: g.members.filter((n) => !gone(n)).map(show), link: socUrl('group', g.id), since: g.since }));
+  const groups = !signed ? [] : SOC.groups.map((g) => ({ id: g.id, name: g.name, owner: gone(g.owner) ? null : show(g.owner), starter: gone(g.starter) ? null : show(g.starter), mine: g.owner === SOC_ME, members: g.members.filter((n) => !gone(n)).map(show), link: socUrl('group', g.id), since: g.since }));
   const memo = {}; const once = (k, f) => (k in memo ? memo[k] : (memo[k] = f()));
   // The player's own plays, from canon's record: done, any finished play (it lifts Hidden); play, one that ranks (finished on its day).
   const record = signed ? phVisible(gs) : [];
@@ -323,47 +339,49 @@ const socViews = (gs) => {
   const finishers = (gid, back) => once('fin ' + gid + back, () => socFinishers(t, gid, back, own(gid, back).play).filter((f) => !gone(f.name)));
   const members = (who) => (!signed ? [] : who === 'friends' ? [SOC_ME, ...SOC.friends.map((f) => f.name)] : (SOC.groups.find((g) => g.id === who) || { members: [] }).members).filter((n) => !gone(n));
   const clamp = (gid, back) => Math.max(0, Math.min(back || 0, socAll(gid).length - 1));
-  // The finishers a board counts. The player leaves everyone's board by setVisible(false), and is then counted nowhere in it.
-  const inBoard = (gid, who, back) => { if (who === 'all') return finishers(gid, back).filter((f) => f.name !== SOC_ME || SOC.visible); const m = new Set(members(who).map((n) => n.toLowerCase())); return finishers(gid, back).filter((f) => m.has(f.name.toLowerCase())); };
+  // The finishers a board counts, and, of those on everyone's, whose username you are shown.
+  const mates = new Set(!signed ? [] : SOC.groups.flatMap((g) => g.members).map((n) => n.toLowerCase()));
+  const named = (n) => n === SOC_ME || isFriend(n) || mates.has(n.toLowerCase()) || socShows(n);
+  const inBoard = (gid, who, back) => { if (who === 'all') return finishers(gid, back); const m = new Set(members(who).map((n) => n.toLowerCase())); return finishers(gid, back).filter((f) => m.has(f.name.toLowerCase())); };
   // Best first; in a tie you, then friends, then A to Z.
   const rowsOf = (gid, who, back) => once('rows ' + [gid, who, back], () => {
     const K = SOC_KIND[gid]; const w = (r) => (r.me ? 0 : r.friend ? 1 : 2);
-    const l = inBoard(gid, who, back).map((f) => ({ name: show(f.name), me: f.name === SOC_ME, friend: isFriend(f.name), key: K.rank(f.play), result: K.say(f.play), bin: K.bin(f.play),
+    const l = inBoard(gid, who, back).map((f) => ({ name: show(f.name), me: f.name === SOC_ME, friend: isFriend(f.name), named: who !== 'all' || named(f.name), key: K.rank(f.play), result: K.say(f.play), bin: K.bin(f.play),
       ...(gid === 'delve' ? { hero: f.play.hero, ending: SOC_ENDS[f.play.end][1], line: [f.play.hero, SOC_ENDS[f.play.end][1], f.play.rolls + ' rolls'].join(' · ') } : {}) }));
     l.sort((a, b) => socCmp(a.key, b.key) || w(a) - w(b) || az(a, b));
     if (socRanked(gid)) { const n = {}; l.forEach((r, i) => { r.place = i && !socCmp(l[i - 1].key, r.key) ? l[i - 1].place : i + 1; n[r.place] = (n[r.place] || 0) + 1; }); l.forEach((r) => { r.tied = n[r.place] > 1; }); }
     return l.map(({ key, ...r }) => r);
   });
-  // A long board's rows: the people in the first ten places (at most 12 to a place), you, and the two either side of you. skipped: how many people are left out just before a row.
+  // A board's rows: everyone named, or on a board of over 60 the named people in the first ten places (at most 12 to a place), you, and the two either side of you.
+  // skipped: how many people are left out just before a row, unnamed ones among them.
   const cut = (l) => {
-    if (l.length <= 60) return l.map((r) => ({ ...r, skipped: 0 }));
-    const at = l.findIndex((r) => r.me); const per = {}; const out = []; let last = -1;
-    l.forEach((r, i) => { const p = r.place || 1; per[p] = (per[p] || 0) + 1;
-      if ((p <= 10 && per[p] <= 12) || (at >= 0 && Math.abs(i - at) <= 2)) { out.push({ ...r, skipped: i - last - 1 }); last = i; } });
+    const long = l.length > 60; const at = l.findIndex((r) => r.me); const per = {}; const out = []; let last = -1;
+    l.forEach(({ named: is, ...r }, i) => { if (!is) return; const p = r.place || 1; per[p] = (per[p] || 0) + 1;
+      if (!long || (p <= 10 && per[p] <= 12) || (at >= 0 && Math.abs(i - at) <= 2)) { out.push({ ...r, skipped: i - last - 1 }); last = i; } });
     return out;
   };
   // board(gid, who, back): who is 'friends', a group's id or 'all'. rows, best first: { name, me, friend, place, tied, result, bin, skipped }, and hero, ending, line for Delve,
-  // which has no place. places: [{ place, result, count, names }], names being you, friends, then others, at most 20. unplayed: the friends or members yet to finish, not you ([] for 'all').
+  // which has no place. places: [{ place, result, count, names }], names being you, friends, then others whose username you are shown, at most 20. unplayed: the friends or members yet to finish, not you ([] for 'all').
   // total: everyone who finished. mine: your row, or null. locked: your plan cannot play the game.
   // A back past the game's oldest edition gives the oldest, and edition.back says which: Delve's only edition is this week's.
   const board = (gid, who, back) => { back = clamp(gid, back); return once('board ' + [gid, who, back], () => {
     const all = rowsOf(gid, who, back); const hidden = !own(gid, back).done; const done = new Set(all.map((r) => r.name));
-    const places = []; if (!hidden && socRanked(gid)) all.forEach((r) => { const p = places[places.length - 1]; if (p && p.place === r.place) { p.count += 1; if (p.names.length < 20) p.names.push(r.name); } else places.push({ place: r.place, result: r.result, count: 1, names: [r.name] }); });
-    const names = all.map((r) => ({ name: r.name, me: r.me, friend: r.friend, skipped: 0 })).sort((a, b) => b.friend - a.friend || az(a, b));
+    const places = []; if (!hidden && socRanked(gid)) all.forEach((r) => { const p = places[places.length - 1]; if (p && p.place === r.place) { p.count += 1; if (r.named && p.names.length < 20) p.names.push(r.name); } else places.push({ place: r.place, result: r.result, count: 1, names: r.named ? [r.name] : [] }); });
+    const names = all.filter((r) => r.named).map((r) => ({ name: r.name, me: r.me, friend: r.friend, skipped: 0 })).sort((a, b) => b.friend - a.friend || az(a, b));
     return { gid, who, edition: { back, ...socEdition(gid, back) }, ranked: socRanked(gid), rows: !signed ? [] : hidden ? names.slice(0, 60) : cut(all), places, total: all.length,
       unplayed: who === 'all' ? [] : members(who).filter((n) => n !== SOC_ME).map(show).filter((n) => !done.has(n)).sort((a, b) => az({ name: a }, { name: b })),
-      mine: hidden ? null : all.find((r) => r.me) || null, hidden, locked: signed && cprLocked(gs, gid) };
+      mine: hidden ? null : cut(all).find((r) => r.me) || null, hidden, locked: signed && cprLocked(gs, gid) };
   }); };
-  // spread(gid, back): everyone who finished, by outcome, in the game's own order. share is 0 to 1. friends: their names, not yours. me: your outcome, marked even while you are off the everyone board.
+  // spread(gid, back): everyone who finished, by outcome, in the game's own order. share is 0 to 1. friends: their names, not yours. me: your outcome.
   const spread = (gid, back) => { back = clamp(gid, back); return once('spread ' + [gid, back], () => {
     if (!own(gid, back).done) return []; const l = rowsOf(gid, 'all', back); const K = SOC_KIND[gid]; const me = own(gid, back).play;
     return K.bins.map(([bin, label]) => { const x = l.filter((r) => r.bin === bin); return { bin, label, count: x.length, share: l.length ? x.length / l.length : 0, friends: x.filter((r) => r.friend).map((r) => r.name), me: !!me && K.bin(me) === bin }; });
   }); };
-  // standing(gid, who, back): null when there is none to give (hidden, Delve, a late play, or off the everyone board). tied: how many others share your place. ahead: how many did less well than you,
-  // aheadShare of the others (0 to 1). leader: the first name in first place (you before others); leaders: how many share it.
+  // standing(gid, who, back): null when there is none to give (hidden, Delve or a late play). tied: how many others share your place. ahead: how many did less well than you,
+  // aheadShare of the others (0 to 1). leader: the first name in first place (you before others), null where nobody there shows theirs; leaders: how many share it.
   const standing = (gid, who, back) => {
     const b = board(gid, who, back); if (b.hidden || !b.ranked || !b.mine) return null; const p = b.places.find((x) => x.place === b.mine.place); const top = b.places[0];
-    const ahead = b.total - p.place - p.count + 1; return { place: p.place, of: b.total, tied: p.count - 1, ahead, aheadShare: b.total > 1 ? ahead / (b.total - 1) : 0, leader: top.names[0], leaders: top.count, bestResult: top.result };
+    const ahead = b.total - p.place - p.count + 1; return { place: p.place, of: b.total, tied: p.count - 1, ahead, aheadShare: b.total > 1 ? ahead / (b.total - 1) : 0, leader: top.names[0] || null, leaders: top.count, bestResult: top.result };
   };
   // The people a week or a card lists: you, then friends or members. 'all' lists you alone.
   const cast = (who) => (who === 'all' ? (signed ? [SOC_ME] : []) : members(who)).map((n) => ({ name: show(n), me: n === SOC_ME })).sort((a, b) => b.me - a.me || az(a, b));

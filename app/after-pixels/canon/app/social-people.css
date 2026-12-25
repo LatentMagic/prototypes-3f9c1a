@@ -1,0 +1,245 @@
+/* Friends, groups and leaderboards: the parts every concept shares (social-people.jsx). Prefix: sp-.
+   --sp-pad is the inset of whatever holds a list: a Library card's own padding, or a panel's 16px. A list runs to its holder's edges and is inset by it. */
+
+.sp-you { display: inline-grid; place-items: center; flex: none; height: 24px; padding: 0 8px; background: var(--off-white); color: var(--page); font: 600 14px/1 var(--font-text); }
+.sp-line, .gs-root .sp-line { margin: 0; text-wrap: pretty; }
+.sp-sub { margin: 0; color: var(--muted); font: 400 14px/1.45 var(--font-text); text-wrap: pretty; overflow-wrap: anywhere; }
+.sp-sub > span { display: block; }
+.sp-card { --sp-pad: var(--lb-pad); grid-template-columns: minmax(0, 1fr); }
+.mcp-pop { --sp-pad: 16px; }
+
+[data-sp-at]:focus, .sp-phead h3:focus { outline: none; }
+
+/* A username that is a control among other things: a text link, on a 44px target. In a list of names the whole cell or row is the control instead. */
+.sp-nm { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 0; background: none; border: 0; color: var(--text); font: 600 16px/1.25 var(--font-text); text-align: left; overflow-wrap: anywhere; cursor: pointer; text-decoration: underline color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: text-decoration-color var(--time-swap) var(--ease); }
+@media (hover: hover) { .sp-nm:hover { text-decoration-color: currentColor; } }
+.sp-nm:active { opacity: .55; }
+
+/* ---- Rows of a board. The figure, the names, the result, and a chevron where the row opens; the result's tie-break sits under it, and beside it on a wide board.
+   In a crowd the result leads the row in the figure's place; on a board as wide as the page it follows the figure, so nobody reads across an empty row. ---- */
+.gs-root .sp-rows { list-style: none; margin: 0 calc(-1 * var(--sp-pad)); padding: 0; display: grid; container: sp-rows / inline-size; }
+.sp-rows > li { min-width: 0; }
+.sp-rows > li + li { border-top: 1px solid var(--line); }
+.sp-rows > li.is-gap { border-top-width: 4px; }
+.sp-row { display: grid; align-items: start; gap: 0 12px; width: 100%; min-height: 48px; margin: 0; padding: 12px var(--sp-pad); background: none; border: 0; color: var(--text); font: 400 16px/1.25 var(--font-text); text-align: left; }
+.sp-row.is-link { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); }
+@media (hover: hover) { .sp-row.is-link:hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } }
+.sp-row.is-link:active { background: color-mix(in srgb, var(--text) 10%, var(--card)); }
+.sp-row.is-link:focus-visible { outline-offset: -2px; }
+.sp-go { width: 20px; height: 20px; color: var(--muted); transition: transform var(--time-press) var(--ease), color var(--time-press) var(--ease); }
+@media (hover: hover) { :is(.sp-row.is-link, button.sp-cell):hover > .sp-go { color: var(--text); transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .sp-go { transition: none; } :is(.sp-row, .sp-cell):hover > .sp-go { transform: none; } }
+.sp-row > .sp-go { grid-area: g; align-self: center; }
+.is-flat .sp-go { display: none; }
+.sp-place { grid-template-columns: var(--sp-n) minmax(0, 1fr) auto 20px; grid-template-areas: 'n w r g'; }
+.sp-place > .sp-n { grid-area: n; } .sp-place > .sp-nms { grid-area: w; } .sp-place > .sp-res { grid-area: r; }
+.is-lone .sp-place { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'w r'; }
+.gs-root .sp-places.is-crowd { grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 12px; }
+.is-crowd > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.is-crowd .sp-place { grid-template-columns: subgrid; grid-column: 1 / -1; grid-template-areas: 'r w g'; }
+.is-crowd .sp-res { justify-items: start; }
+.sp-n { font: 700 20px/24px var(--font-heading); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.sp-nms { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-width: 0; }
+.sp-who1 { min-width: 0; font: 600 16px/24px var(--font-text); overflow-wrap: anywhere; }
+.sp-more { color: var(--muted); font: 400 14px/24px var(--font-text); }
+.sp-res { display: grid; justify-items: end; font: 600 14px/24px var(--font-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-res > small { font: 400 13px/16px var(--font-text); color: var(--muted); }
+.sp-res.is-miss { color: var(--muted); font-weight: 400; }
+@container sp-rows (min-width: 560px) {
+  .sp-res { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 16px; }
+  .sp-place { column-gap: 16px; }
+  .gs-root .sp-places.is-crowd { column-gap: 24px; }
+  .is-crowd .sp-res { flex-direction: row; gap: 8px; }
+}
+@container sp-rows (min-width: 900px) {
+  .sp-places:not(.is-crowd) .sp-res { flex-direction: row; gap: 8px; }
+  .sp-places:not(.is-crowd) .sp-place { grid-template-columns: var(--sp-n) 160px minmax(0, 1fr) 20px; grid-template-areas: 'n r w g'; }
+  .is-lone .sp-place { grid-template-columns: 160px minmax(0, 1fr); grid-template-areas: 'r w'; }
+}
+/* Too narrow for both side by side: the result goes under the names, or over them in a crowd. */
+@container sp-rows (max-width: 259px) {
+  .sp-place { grid-template-columns: var(--sp-n) minmax(0, 1fr) 20px; grid-template-areas: 'n w g' '. r g'; }
+  .is-crowd > li { display: block; }
+  .is-crowd .sp-place { grid-template-columns: minmax(0, 1fr) 20px; grid-template-areas: 'r g' 'w g'; }
+  .sp-place > .sp-res { display: flex; align-items: baseline; gap: 8px; justify-content: flex-start; }
+}
+/* Delve: who, their hero, how it ended. */
+.sp-fate { align-items: center; grid-template-columns: minmax(0, 1fr) auto 20px; grid-template-areas: 'n r g' 'h r g'; min-height: 62px; row-gap: 2px; }
+.sp-fate:has(.sp-you) { row-gap: 6px; }
+.sp-fate > .sp-who1 { grid-area: n; } .sp-fate > .sp-hero { grid-area: h; color: var(--muted); font: 400 14px/20px var(--font-text); } .sp-fate > .sp-res { grid-area: r; }
+.sp-who1 > .sp-you { vertical-align: top; }
+@container sp-rows (min-width: 560px) { .sp-fate { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1fr) 20px; grid-template-areas: 'n h r g'; min-height: 48px; } }
+@container sp-rows (min-width: 900px) { .sp-fate { grid-template-columns: 240px 240px minmax(0, 1fr) 20px; } .sp-fate > .sp-res { justify-content: flex-end; } }
+/* A list's first row gives back the padding its card has already given, and its last is the card's foot. What follows a list stands under a hairline. */
+.sp-card > .lb-sechead > h2 { min-width: 0; overflow-wrap: anywhere; }
+.gs-root .lb-sechead + :is(.sp-rows, .sp-people) { margin-top: -8px; }
+.gs-root .sp-card > :is(.sp-rows, .sp-people, .sp-asked, .sp-weekbox):last-child { margin-bottom: calc(-1 * var(--lb-pad)); }
+.sp-card > :is(.sp-rows, .sp-weekbox) + .mcp-lnk { margin: -12px 0; justify-self: start; }
+.sp-card > :is(.sp-rows, .sp-weekbox):has(+ *), .sp-card > .sp-bars + .sp-rows { border-bottom: 1px solid var(--line); }
+.sp-card > .sp-bars + .sp-rows { border-top: 1px solid var(--line); }
+.sp-card > .sp-bars + .sp-rows:last-child { border-bottom: 0; }
+
+/* ---- Everyone's spread: the label, a flat bar, the share. The You chip follows your bar, and the bars give up only the room it needs. ---- */
+.sp-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 8px 12px; container: sp-bars / inline-size; }
+.sp-bars > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: 24px; }
+.sp-barlabel { font: 600 14px/20px var(--font-text); font-variant-numeric: tabular-nums; }
+.sp-bar { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 12px; }
+.sp-bar > i { display: block; flex: none; height: 12px; min-width: 2px; width: calc(min(100%, (100% - 50px) / var(--sp-me)) * var(--w)); background: #6d675f; }
+.is-me > .sp-bar > i { background: var(--off-white); }
+.sp-barsay { justify-self: end; color: var(--muted); font: 400 14px/20px var(--font-text); font-variant-numeric: tabular-nums; }
+.is-me > .sp-barsay { color: var(--text); font-weight: 600; }
+@container sp-bars (max-width: 239px) { .sp-bars > li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; } .sp-bars > li > .sp-bar { grid-column: 1 / -1; grid-row: 2; } }
+
+/* ---- One game across a week. ---- */
+.sp-weekbox { margin-inline: calc(-1 * var(--sp-pad)); container: sp-week / inline-size; }
+.sp-week { --sp-in: calc(100cqw - 2 * var(--sp-pad)); width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sp-week :is(th, td) { padding: 0; text-align: center; font: 600 16px/1.25 var(--font-text); font-variant-numeric: tabular-nums; }
+.sp-week thead :is(th, td) { height: 28px; vertical-align: top; color: var(--muted); font: 400 13px/16px var(--font-text); }
+.sp-week thead .is-today { color: var(--text); font-weight: 600; }
+.sp-week thead th > span > span { display: none; }
+.sp-week :is(thead td, tbody th) { width: calc(var(--sp-in) * .37 + var(--sp-pad)); padding-left: var(--sp-pad); text-align: left; }
+.sp-week tr > :last-child { width: calc(var(--sp-in) * .09 + var(--sp-pad)); padding-right: var(--sp-pad); }
+.sp-week tbody :is(th, td) { height: 48px; border-top: 1px solid var(--line); vertical-align: middle; }
+.sp-week tbody th { padding-right: 8px; }
+.sp-week tbody th { font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
+.sp-mark { display: inline-grid; place-items: center; min-width: 20px; height: 28px; border-block: 2px solid transparent; }
+.sp-mark > svg[aria-label] { display: block; }
+.sp-week td .sp-mark:has(> svg) { color: var(--muted); }
+.sp-week td.is-best .sp-mark { border-bottom-color: var(--off-white); color: var(--text); }
+.sp-face { display: inline-block; width: 8px; height: 8px; background: var(--control-edge); vertical-align: middle; }
+@container sp-week (max-width: 259px) {
+  .sp-week :is(thead td, tbody th) { width: calc(var(--sp-in) * .44 + var(--sp-pad)); }
+  .sp-week tr > :last-child { width: calc(var(--sp-in) * .08 + var(--sp-pad)); }
+  .sp-week .sp-mark { min-width: 14px; }
+}
+@container sp-week (min-width: 520px) {
+  .sp-week thead th > span > span { display: inline; }
+  .sp-week tbody th { font-size: 16px; line-height: 20px; }
+  .sp-week :is(thead td, tbody th) { width: calc(var(--sp-in) * .32 + var(--sp-pad)); }
+  .sp-week tr > :last-child { width: calc(var(--sp-in) * .0972 + var(--sp-pad)); }
+}
+
+.sp-step { display: inline-flex; align-items: center; font: 600 16px/1.2 var(--font-text); }
+.sp-step > span[aria-live] { min-width: 88px; }
+.sp-step > .is-back > .mcp-ico { transform: rotate(180deg); }
+.sp-step.is-one { min-height: 44px; }
+
+/* ---- Panels: a head, then rows that act, forms and lists. ---- */
+.sp-phead { display: flex; align-items: flex-start; gap: 4px; min-width: 0; }
+.sp-phead > .gs-iconbtn { margin: -10px 0 -10px -12px; }
+.sp-pheadtx { display: grid; gap: 4px; min-width: 0; }
+.sp-phead h3 { outline: none; overflow-wrap: anywhere; }
+/* Rows run to the panel's edges, so the part that scrolls does too. */
+.gs-root .mcp-pop.is-panel .mcp-pop-body:has(.sp-phead), .mcp-pop.is-panel .mcp-pop-body:has(.sp-phead) { margin: -4px calc(-1 * var(--sp-pad)); padding: 4px var(--sp-pad); }
+.mcp-pop-body > p { text-wrap: pretty; }
+.sp-dos { display: grid; margin-inline: calc(-1 * var(--sp-pad)); }
+.sp-do { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 8px var(--sp-pad); background: none; border: 0; border-top: 1px solid color-mix(in srgb, var(--text) 10%, var(--popup)); color: var(--text); font: 400 16px/1.3 var(--font-text); text-align: left; overflow-wrap: anywhere; }
+button.sp-do, .sp-pick { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); }
+@media (hover: hover) { :is(button.sp-do, .sp-pick):hover { background: color-mix(in srgb, var(--text) 6%, var(--popup)); } }
+:is(button.sp-do, .sp-pick):active { background: color-mix(in srgb, var(--text) 16%, var(--popup)); }
+button.sp-do:focus-visible { outline-offset: -2px; }
+.sp-pick { position: relative; } .sp-pick > input { position: absolute; inset: 0; opacity: 0; margin: 0; pointer-events: none; }
+.sp-pick:has(> :focus-visible) { outline: 2px solid var(--off-white); outline-offset: -2px; }
+.sp-pbody { display: grid; gap: 12px; min-width: 0; }
+/* The same heavier rule that marks a gap on a board. */
+.sp-dos + .sp-dos { border-top: 3px solid color-mix(in srgb, var(--text) 10%, var(--popup)); }
+.sp-do.is-danger { color: var(--error); }
+.sp-do.is-done { color: var(--muted); } .sp-do > .mcp-lnk { margin-block: -10px; }
+.sp-do.is-name { font-weight: 600; } .sp-do > svg { flex: none; color: var(--muted); }
+.sp-stand { flex: none; color: var(--muted); font: 400 14px/20px var(--font-text); font-variant-numeric: tabular-nums; text-align: right; }
+.sp-do.is-on { box-shadow: inset 2px 0 0 var(--off-white); font-weight: 600; } .sp-do.is-on > .sp-stand { color: var(--text); }
+.sp-pform { display: grid; gap: 16px; margin: 0; min-width: 0; }
+.sp-link { display: grid; gap: 8px; min-width: 0; }
+.sp-linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.sp-linktext { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; font: 400 16px/1.5 var(--font-text); color: var(--muted); }
+.sp-link.is-lines { gap: 12px; }
+/* Where the button drops under its link it is as wide as the controls it stands with. */
+@container (max-width: 340px) { .mcp-pop .sp-linkrow > .mcp-btn { flex: 1 0 100%; } }
+.sp-addname { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; min-width: 0; }
+/* Your link and the username field in a card: one column on a phone; wider, each with its button in one shared column, level with what it belongs to. */
+.sp-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+@container gs (min-width: 720px) {
+  .sp-pair { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .sp-pair > :is(.sp-link, .sp-addname) { grid-column: 1 / -1; grid-template-columns: subgrid; row-gap: 8px; }
+  .sp-pair :is(.sp-linkrow, .mcp-fld) { display: contents; }
+  .sp-pair :is(.gs-field-label, .mcp-fld > label) { grid-column: 1 / -1; }
+  .sp-pair .sp-linktext { align-self: center; }
+  .sp-pair .mcp-in { grid-row: 2; } .sp-pair > .sp-addname > .mcp-btn { grid-area: 2 / 2; }
+  .sp-pair :is(.mcp-fmsg, .sp-addok) { grid-column: 1 / -1; grid-row: 3; }
+  .sp-card > .mcp-btn { justify-self: start; }
+}
+.sp-addok { display: flex; align-items: center; gap: 8px; }
+.sp-ticks { display: grid; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sp-ticks > legend { padding: 0; }
+.sp-ticks .mcp-check, .sp-ruled .mcp-check { min-height: 44px; }
+.sp-ticks .mcp-check > span:last-child { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+@container (min-width: 440px) { .sp-ticks > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } }
+.sp-ruled { margin-inline: calc(-1 * var(--sp-pad)); padding: 4px var(--sp-pad) 0; border-top: 1px solid color-mix(in srgb, var(--text) 10%, var(--popup)); }
+/* A long list's action stays in reach at the foot of the panel, under a line the list runs beneath. */
+.sp-pfoot { position: sticky; bottom: -4px; display: grid; margin: 0 calc(-1 * var(--sp-pad)) -4px; padding: 12px var(--sp-pad) 4px; background: var(--popup); border-top: 1px solid color-mix(in srgb, var(--text) 10%, var(--popup)); }
+.mcp-pop:has(.sp-phead, .sp-pform, .mcp-btn-pair) > h3 { overflow-wrap: anywhere; }
+
+/* ---- Pages ---- */
+.sp-head { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.sp-head .gs-h1 { overflow-wrap: anywhere; }
+.sp-headlinks { display: flex; flex-wrap: wrap; gap: 0 24px; margin-block: -8px -14px; }
+.sp-headsub { overflow-wrap: anywhere; }
+.sp-cols { display: grid; gap: 24px; align-items: start; min-width: 0; }
+.sp-cols > div { display: grid; gap: 24px; min-width: 0; }
+.sp-cols > div:empty { display: none; }
+@container gs (min-width: 900px) { .sp-cols { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); } }
+.sp-card > .mcp-rows { margin: -8px calc(-1 * var(--lb-pad)) calc(-1 * var(--lb-pad)); }
+
+/* Names as a ruled grid: one column on the smallest phone, two on any other, three across a wide card. Each row's line runs the card's width, however few names are on it;
+   the first row's falls outside the list and is not seen. */
+.gs-root .sp-people { list-style: none; margin: 0 calc(-1 * var(--sp-pad)); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(160px, 30%), 1fr)); overflow: hidden; }
+.sp-people > li { position: relative; display: grid; min-width: 0; margin-top: 1px; }
+.sp-people > li::before { content: ''; position: absolute; top: -1px; left: 0; width: 100vw; height: 1px; background: var(--line); pointer-events: none; }
+.gs-root .sp-people { margin-top: -1px; clip-path: inset(2px 0 0); }
+.sp-cell { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 48px; margin: 0; padding: 8px var(--sp-pad); background: none; border: 0; color: var(--text); text-align: left; }
+.sp-cellnm { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-width: 0; }
+.sp-cell .sp-who1 { line-height: 20px; }
+.sp-cell > .sp-go { flex: none; }
+button.sp-cell { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); }
+@media (hover: hover) { button.sp-cell:hover { background: color-mix(in srgb, var(--text) 6%, var(--card)); } }
+button.sp-cell:active { background: color-mix(in srgb, var(--text) 10%, var(--card)); }
+button.sp-cell:focus-visible { outline-offset: -2px; }
+.gs-root .sp-line + .sp-people { margin-top: -8px; }
+.sp-owner { color: var(--muted); font: 400 13px/1.3 var(--font-text); }
+.sp-asked { list-style: none; margin: 0; padding: 0; display: grid; }
+.gs-root .sp-card > .sp-asked { margin-inline: calc(-1 * var(--sp-pad)); }
+.sp-asked > li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; min-height: 48px; padding-inline: var(--sp-pad); font-size: 14px; }
+.sp-asked > li + li, .sp-card > :not(.lb-sechead) + .sp-asked { border-top: 1px solid var(--line); }
+.sp-asked > li > span { min-width: 0; padding-block: 8px; text-wrap: balance; overflow-wrap: anywhere; }
+.sp-asked .mcp-lnk { flex: none; min-height: 44px; font-size: 14px; }
+.gs-root .sp-people + .sp-asked { margin-top: -16px; }
+.gs-root .lb-sechead + .sp-asked { margin-top: -8px; }
+.sp-card .mcp-row-title { overflow-wrap: anywhere; }
+
+.sp-reqs.lb-card { padding-block: 0; }
+.sp-req { min-height: 80px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 16px var(--sp-pad); }
+.sp-reqname { display: grid; flex: 1 1 130px; min-width: 0; }
+.sp-reqname > .sp-nm { min-height: 24px; justify-self: start; }
+.sp-reqacts { display: inline-flex; align-items: center; gap: 20px; }
+.sp-reqacts .mcp-btn { min-height: 44px; }
+.gs-root .sp-reqs.lb-card > .sp-rows:last-child { margin-bottom: 0; }
+
+.sp-seen .mcp-check > span:last-child { text-wrap: balance; }
+.sp-seen > .sp-sub { margin: -8px 0 0 36px; }
+.sp-seen .mcp-check { position: relative; min-height: 24px; padding: 0; line-height: 24px; align-items: flex-start; }
+.sp-seen .mcp-check::after { content: ''; position: absolute; inset: -10px 0; }
+.sp-greet.lb-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.sp-greet > p { flex: 1 1 240px; text-wrap: pretty; }
+
+/* The invitation: one card, on a phone the page's own width. */
+.sp-join > .mcp-panel { width: 100%; max-width: 480px; margin-inline: auto; }
+/* The card's shapes stand in its corner: a space their size is kept there, and only the lines beside it are shorter for it. */
+.sp-joinfrom > span { white-space: nowrap; }
+.sp-join .mcp-panel-in { grid-template-columns: minmax(0, 1fr); }
+.sp-joinhead { display: flow-root; min-width: 0; padding-right: 0; }
+.sp-joinhead::before { content: ''; float: right; width: 60px; height: 48px; }
+.gs-root .sp-joinhead > * + * { margin-top: 8px; }
+.sp-joinhead .gs-h1 { overflow-wrap: anywhere; }
+.sp-joinseen { color: var(--muted); font: 400 13px/1.45 var(--font-text); text-wrap: pretty; }
+/* The Options menu opens under the second of two buttons, 101px in: on the smallest phone it is as wide as what is left. */
+.sp-head .mcp-menu { min-width: min(220px, calc(100vw - 117px)); }

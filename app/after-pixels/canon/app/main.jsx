@@ -96,6 +96,7 @@ import { FitView, isFramed, isDemoHidden, useFit } from './fit.jsx';
 import { initGsWhere } from './gs-where.jsx';
 import { initGsChain } from './gs-chain.jsx';
 import { initGsCommon } from './gs-common.jsx';
+import { SpPanels } from './social-people.jsx';
 import { initSocial, SocScreen, SOC_ROUTES, SOC_MEMBER_ROUTES, socOn } from './social-wire.jsx';
 
 const { useState, useEffect, useRef } = React;
@@ -411,6 +412,7 @@ const KitApp = () => {
         </>}
         </>}
         {pgFoot() && <PgBar />}
+        {socOn() && <SpPanels />}
       </div>
     </GsCtx.Provider>
   );
