@@ -1,0 +1,306 @@
+/* Concept 4, Things you could say. Loads after ../parts/parts.css and uses its tokens. */
+:root{--echo:color-mix(in srgb,var(--cover-lilac) 88%,var(--cover-cream))}
+.c4-main{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-block:20px 56px;align-content:start}
+.c4-main :is(h1,h2,h3,p,figure,dl,dd){margin:0}
+.c4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c4-main [hidden]{display:none!important}
+.c4-main p a:not(.mcp-btn){color:var(--text);text-underline-offset:4px}
+.c4-main>*{min-width:0}
+
+/* The two voices: your line is large and plain, the answer is text */
+.c4-say{font:400 22px/1.28 var(--font-text);letter-spacing:-.012em;text-wrap:pretty}
+.c4-say a{color:var(--text);text-decoration:none}
+.c4-ans{font:400 16px/1.55 var(--font-text);color:var(--muted);text-wrap:pretty}
+.c4-by,.c4-note{font:400 14px/1.5 var(--font-text);color:var(--muted);text-wrap:pretty}
+/* The one coloured thing in each exchange: your words, and the same words coming back */
+:is(.c4-say,.c4-ans) em{font-style:normal;color:var(--echo)}
+.c4-main em.n{white-space:nowrap}
+.e-guess{--echo:color-mix(in srgb,var(--cover-green) 80%,var(--cover-cream))}
+.e-accuse,.e-salvage{--echo:color-mix(in srgb,var(--cover-orange) 72%,var(--cover-cream))}
+.e-where,.e-chain{--echo:color-mix(in srgb,var(--cover-amber) 85%,var(--cover-cream))}
+.e-common{--echo:color-mix(in srgb,var(--cover-teal) 58%,var(--cover-cream))}
+
+/* Opening */
+.c4-open{display:grid;gap:16px}
+.c4-h1{font:400 28px/1.16 var(--font-text);letter-spacing:-.022em}
+.c4-h1 span{color:var(--muted)}
+.c4-open-act{display:grid;gap:10px}
+.c4-open-act p{font:400 14px/1.45 var(--font-text);color:var(--muted)}
+.is-small .c4-h1{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.c4-main>.c4-open+*{margin-top:-36px}
+@media (max-width:899px){.c4-h1{text-wrap:balance}}
+
+.c4-cov{display:block;position:relative;overflow:hidden}
+.c4-art{display:block}
+.is-soon .c4-cov{opacity:.45}
+
+/* The covers choose which game you're talking to */
+.c4-try{display:grid;grid-template-columns:minmax(0,1fr)}
+.c4-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;border-bottom:1px solid var(--line)}
+.c4-tab{display:grid;gap:5px;align-content:start;min-width:0;min-height:44px;padding-bottom:9px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--muted);text-decoration:none}
+.c4-tab b{display:block;font:600 11px/1.3 var(--font-text);letter-spacing:-.01em;text-align:center}
+.c4-tab small,.c4-tab.is-soon{display:none}
+.c4-tab:is([aria-selected=true],[aria-current=true]){color:var(--text);border-bottom-color:var(--off-white)}
+@media (max-width:349px){.c4-try .is-side .c4-stage-scene,.is-say .is-side .c4-stage-scene{grid-template-columns:minmax(0,1fr)}.c4-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.c4-tab b{font-size:12px}.c4-tab.is-soon{display:grid}.is-soon small{display:block;font:400 11px/1.3 var(--font-text);text-align:center;letter-spacing:-.02em}}
+
+/* The roll, or what the turn cost */
+.c4-roll{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:400 14px/1.35 var(--font-text);color:var(--muted);font-variant-numeric:tabular-nums}
+.c4-roll b{color:var(--text);font-weight:600}
+.c4-sum small{display:block;font-size:13px}
+.c4-die{position:relative;display:grid;place-items:center;width:36px;height:40px}
+.c4-die svg{position:absolute;inset:0;fill:none;stroke:var(--text);stroke-width:1.5}
+.c4-die b{position:relative;font:700 16px/1 var(--font-heading)}
+
+/* The games' own boards, on the dark ground */
+.c4-b{--c-bg:var(--page);--c-fg:var(--text);--c-fg2:var(--muted);--c-me:var(--card);--c-edge:var(--line);--c-tone:var(--popup);--c-panel:var(--card);--c-line:var(--control-edge);--c-soft:var(--muted);--c-miss-edge:var(--control-edge);min-width:0;container-type:inline-size}
+.c4-b.is-guess{width:176px}
+.c4-b.is-chain{width:148px}
+.c4-b:is(.is-where,.is-items){width:100%;max-width:300px}
+.c4-b.is-sea{width:100%;max-width:236px}
+.c4-b.is-sea .mcp-cb-tiles-in{--t:calc((100cqi - 18px)/10);gap:2px}
+.c4-b.is-sea .mcp-cb-tiles-row{gap:2px}
+.c4-b .is-c,.c4-b .is-n{border:0;background:none;font-size:12px;color:var(--muted)}
+.c4-b .is-n{color:var(--text)}
+.c4-b .is-you{color:var(--echo)}
+.c4-b .ap-clues{grid-template-columns:repeat(2,minmax(0,1fr));text-transform:uppercase;font-size:13px}
+.c4-b .ap-clues.is-found{--th:color-mix(in srgb,var(--cover-teal) 80%,var(--cover-cream))}
+
+/* One moment, several things to say */
+.c4-stage{display:grid;grid-template-columns:minmax(0,1fr);padding-top:16px}
+.is-game .c4-stage,.is-say .c4-stage{border-top:1px solid var(--line)}
+.c4-stage-scene{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.is-side .c4-stage-scene{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.c4-stage img{display:block;width:100%;height:auto;aspect-ratio:7/2;object-fit:cover;object-position:50% 58%}
+.c4-stage-t{display:grid;gap:6px}
+.c4-where{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;font:400 14px/1.4 var(--font-text);color:var(--muted)}
+.c4-main .c4-where a{position:relative;font-weight:600}
+.c4-where a::before{content:"";position:absolute;inset:-13px -6px}
+.c4-stage-text{font:400 16px/1.45 var(--font-text);color:var(--muted);text-wrap:pretty}
+.c4-ask{font:600 16px/1.4 var(--font-text);margin:12px 0 8px!important}
+.c4-ask span{font-weight:400;font-size:14px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.c4-lines{display:grid;grid-template-columns:minmax(0,1fr)}
+.c4-pick{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:0;padding:10px 10px 10px 14px;min-height:48px;background:none;border:1px solid var(--line);border-radius:0;color:var(--text);font:400 16px/1.35 var(--font-text);text-align:left;text-wrap:pretty;cursor:pointer;transition:border-color var(--time-swap) var(--ease),background-color var(--time-swap) var(--ease)}
+.c4-pick~.c4-pick{margin-top:8px}
+.c4-pick .mcp-ico{color:var(--muted)}
+.c4-pick[aria-expanded=true]{border-color:var(--off-white);background:var(--card)}
+.c4-pick:active{background:var(--popup)}
+.c4-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;padding-block:12px 16px;scroll-margin-bottom:16px}
+.c4-panel[data-off]{display:none}
+.c4-panel>:is(.c4-by:not(.is-pre),.c4-say){display:none}
+.c4-play,.c4-play-t{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}
+.c4-play.has-b{gap:14px}
+.c4-main .c4-ans.is-big{color:var(--text)}
+.c4-acts{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.c4-main .c4-acts .mcp-btn{display:inline-flex;width:auto!important;flex:none}
+.c4-n{font:400 14px/1.4 var(--font-text);color:var(--muted);font-variant-numeric:tabular-nums}
+.c4-n b{font-weight:400}
+.c4-try>.c4-note{margin-top:20px}
+/* The answer arrives after the die */
+.is-new :is(.c4-sum,.mcp-cb-status){opacity:0;animation:c4-in .16s var(--ease) .4s forwards}
+.is-new .c4-b{opacity:0;animation:c4-in .2s var(--ease) forwards}
+.is-new .c4-w{opacity:0;animation:c4-in .16s var(--ease) forwards;animation-delay:calc(var(--i)*18ms + var(--wait,0ms))}
+@keyframes c4-in{to{opacity:1}}
+
+/* The next line is yours */
+.c4-own{display:grid;gap:12px;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.c4-own-t{display:grid;gap:4px}
+.c4-own label{font:600 16px/1.4 var(--font-text)}
+.c4-own-t p{font:400 14px/1.5 var(--font-text);color:var(--muted);text-wrap:pretty;max-width:60ch}
+.c4-own-f{display:grid;gap:8px}
+.c4-own input[type=text]{width:100%;min-width:0;height:48px;padding:0 14px;border:1px solid var(--control-edge);border-radius:0;background:var(--page);color:var(--text);font:400 16px/1.2 var(--font-text)}
+.c4-own input::placeholder{color:var(--muted);opacity:1}
+.c4-own input:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
+
+/* Things you could say */
+.c4-head{display:grid;gap:8px}.c4-head p{color:var(--muted);max-width:64ch;text-wrap:pretty}
+.c4-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;scroll-margin-top:88px}
+.c4-rows{list-style:none;margin:0;padding:0;display:grid;border-bottom:1px solid var(--line)}
+.c4-x{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-block:16px 20px;position:relative}
+.c4-x>.mcp-ico{position:absolute;right:0;top:15px;color:var(--muted)}
+.c4-x-k{display:flex;gap:8px;padding-right:32px;font:400 14px/1.4 var(--font-text);color:var(--muted)}
+.c4-x-k b{font-weight:600;color:var(--text)}
+.c4-x-l .c4-say{margin-top:2px;text-wrap:balance}
+.c4-x-l,.c4-x-a{display:grid;gap:6px;align-content:start}.c4-x-a{gap:10px}
+.c4-x .c4-say a::after{content:"";position:absolute;inset:0}
+.c4-x .c4-say a:focus-visible{outline:none}
+.c4-x:has(.c4-say a:focus-visible){outline:2px solid var(--off-white);outline-offset:2px}
+
+/* Every game */
+.c4-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px 32px}
+.c4-list :is(a,.is-soon){display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start;min-height:44px;color:var(--muted);text-decoration:none}
+.c4-list b,.c4-week b{display:block;font:600 16px/1.35 var(--font-text);color:var(--text)}
+.c4-list em,.c4-week em{display:block;font:400 15px/1.45 var(--font-text);color:var(--muted);text-wrap:pretty}
+.c4-list i,.c4-week i{display:block;margin-top:4px;font:400 14px/1.4 var(--font-text);color:var(--muted)}
+.c4-week{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start;color:var(--text);text-decoration:none}
+.c4-week em{max-width:64ch}
+
+/* Films. The film files carry an empty margin, so the frame crops it to line up with the page */
+.c4-duo{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding-top:24px}
+.c4-duo-t{display:grid;gap:12px;align-content:start}
+.c4-duo-t>p{color:var(--muted);max-width:60ch;text-wrap:pretty}
+.c4-main dl:not(.mcp-cb){display:grid;gap:16px}.c4-main dl:not(.mcp-cb) dt{font:600 16px/1.5 var(--font-text)}.c4-main dl:not(.mcp-cb) dd{color:var(--muted);text-wrap:pretty}
+.c4-film{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-content:start;width:100%;max-width:400px}
+.c4-film-box,.c4-film .c4-words[open]{grid-column:1/-1}
+.c4-film-box{overflow:hidden}
+.c4-film video{display:block;width:111.6%;max-width:none;margin:-4% 0 0 -5.8%;height:auto;aspect-ratio:4/5;background:var(--page)}
+.c4-film-btn{appearance:none;justify-self:start;border:0;background:none;padding:0;min-height:44px;color:var(--muted);font:500 14px/1.2 var(--font-text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.c4-words summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font:500 14px/1.3 var(--font-text);color:var(--muted);text-decoration:underline;text-underline-offset:4px;list-style:none}
+.c4-words summary::-webkit-details-marker{display:none}
+.c4-words p{font:400 14px/1.55 var(--font-text);color:var(--muted);max-width:60ch}
+
+/* Coming back */
+.c4-keep{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:24px}
+.c4-keep>div{display:grid;gap:8px;align-content:start;min-width:0}
+.c4-keep>div:first-child p{color:var(--muted);max-width:52ch;text-wrap:pretty}
+.c4-keep .mcp-streak-legend{flex-wrap:wrap;gap:4px 12px}
+
+/* Your turn */
+.c4-end{display:grid;gap:20px;border-top:1px solid var(--line);padding-top:24px}
+.c4-end>div:first-child{display:grid;gap:12px;justify-items:start}
+.c4-end p{color:var(--muted);max-width:52ch;text-wrap:pretty}
+.c4-end-act{display:grid;gap:12px;align-content:start}
+.c4-end-act p{font:400 14px/1.5 var(--font-text)}
+.c4-type{display:inline-block;padding-block:6px}
+.c4-type .mcp-say.mcp-say{margin:0;font-size:18px;line-height:1.4;padding:10px 18px;border-radius:22px 22px 5px 22px}
+
+:is(.c4-end-act,.c4-duo-t)>p a,.c4-main .c4-g-n a{position:relative}
+:is(.c4-end-act,.c4-duo-t)>p a::before,.c4-g-n a::before{content:"";position:absolute;inset:-13px -4px}
+
+/* Game pages */
+.c4-g{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.c4-main>.c4-g+.c4-try{margin-top:-32px}
+.c4-g-t{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
+.c4-g-r{display:grid;gap:14px;align-content:start}
+.c4-g-pitch{font:400 20px/1.35 var(--font-text);letter-spacing:-.01em;text-wrap:pretty;max-width:40ch}
+.c4-facts{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px!important;font:400 14px/1.4 var(--font-text);color:var(--muted)}
+.c4-g-act{display:grid;gap:8px}.c4-g-n a{white-space:nowrap}.c4-g-n{font:400 14px/1.5 var(--font-text);color:var(--muted);max-width:60ch;text-wrap:pretty}
+.c4-who{border-top:1px solid var(--line);padding-top:24px}
+.c4-who>div{display:grid;gap:12px;align-content:start}
+.c4-who p{color:var(--muted);text-wrap:pretty}
+
+/* The Pass */
+.c4-p{display:grid;gap:20px}.c4-p-t{display:grid;gap:12px;align-content:start}
+.c4-price{display:grid;gap:14px;align-content:start}
+.c4-price>p{color:var(--muted);max-width:48ch;text-wrap:pretty}
+.c4-price .c4-price-n{font:400 22px/1.3 var(--font-text);color:var(--text)}
+.c4-price-n b{font-weight:400;font-size:34px;letter-spacing:-.02em}
+.c4-price-n span{color:var(--muted)}.c4-price-n span b{font-size:22px}
+.c4-price-a{display:grid;gap:8px}
+
+/* How to start */
+.c4-s{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;position:relative}
+.c4-s>.c4-g-pitch{max-width:52ch;font-size:18px;line-height:1.45;color:var(--muted)}
+.c4-pass{border:1px solid var(--line);background:var(--card);padding:12px 14px;color:var(--muted);text-wrap:pretty;max-width:60ch}
+.c4-steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.c4-steps>li{counter-increment:s;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:16px 0 24px 32px;position:relative}
+.c4-steps>li::before{content:counter(s);position:absolute;left:0;top:16px;font:400 18px/1.4 var(--font-text);color:var(--muted)}
+.c4-steps h2{font:600 18px/1.4 var(--font-text)}
+.c4-steps li>p,.c4-how p,.c4-mine p{color:var(--muted);text-wrap:pretty}.c4-steps p b{color:var(--text);font-weight:600}
+.c4-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.c4-apps label{position:relative;display:block;cursor:pointer}
+.c4-apps input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.c4-apps span{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 10px;border:1px solid var(--line);color:var(--muted);font:600 15px/1.2 var(--font-text)}
+.c4-apps svg{flex:none}
+.c4-apps input:checked+span{border-color:var(--off-white);color:var(--text);background:var(--card)}
+.c4-apps input:focus-visible+span{outline:2px solid var(--off-white);outline-offset:2px}
+.c4-how,.c4-mine{display:grid;gap:12px}
+.c4-copy{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;max-width:440px;min-height:48px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:0;color:var(--text);font:400 16px/1.4 var(--font-text);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.c4-copy b{font:600 14px/1.2 var(--font-text)!important;color:var(--off-white)}
+.c4-then{border-top:1px solid var(--line);padding-top:24px;margin-top:16px}
+.c4-wait{display:grid;gap:12px;align-content:start}
+.c4-wait .c4-cov{width:80px}
+
+.c4-footnav{display:flex;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--line);padding-block:12px;margin-bottom:12px}
+.c4-footnav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--muted);text-decoration:none;font:500 14px/1.2 var(--font-text)}
+
+@media (hover:hover){
+.c4-pick:hover{border-color:var(--control-edge)}.c4-pick[aria-expanded=true]:hover{border-color:var(--off-white)}
+.c4-pick:hover .mcp-ico,.c4-x:hover>.mcp-ico,.c4-tab:hover{color:var(--text)}
+.c4-x:hover .c4-say a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--control-edge)}
+.c4-footnav a:hover,.c4-list a:hover b,a.c4-week:hover b{text-decoration:underline;text-underline-offset:4px}
+.c4-apps label:hover input:not(:checked)+span{border-color:var(--control-edge);color:var(--text)}
+.c4-copy:hover{border-color:var(--control-edge)}
+}
+
+@media (min-width:600px){
+.c4-main :is(.c4-open-act,.c4-end-act,.c4-g-act,.c4-price-a) .mcp-btn{width:auto!important;justify-self:start;flex:none}
+.c4-open-act{display:flex;align-items:center;gap:20px}
+:is(.c4-g-act,.c4-end-act).is-two,.c4-price-a{display:flex;flex-wrap:wrap;gap:12px}
+.c4-strip{grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
+.c4-tab.is-soon{display:grid}
+.c4-tab .c4-cov{width:56px}
+.c4-tab b{font-size:15px;text-align:left}
+.c4-tab small{display:block;font:400 12px/1.35 var(--font-text)}
+.c4-own-f{grid-template-columns:minmax(0,1fr) auto}
+.c4-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c4-apps{grid-template-columns:repeat(4,auto);justify-content:start}
+.c4-apps span{padding-right:16px}
+.c4-play.has-b{grid-template-columns:auto minmax(0,1fr);gap:24px}
+.has-b .c4-b:is(.is-where,.is-items,.is-sea){width:280px}
+}
+@media (min-width:600px) and (max-width:899px){
+.c4-h1{font-size:36px}
+.c4-stage:not(.is-side) .c4-stage-scene{grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+.c4-stage:has(.is-clues) .c4-stage-scene{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c4-stage img{aspect-ratio:5/3}
+.c4-duo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px}
+.c4-end,.c4-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.c4-main dl:not(.mcp-cb){grid-template-columns:minmax(0,1fr)}
+}
+
+@media (min-width:900px){
+.c4-main{gap:72px;padding-block:36px 72px}
+.c4-h1{font-size:clamp(34px,3vw,42px)}
+.c4-h1>span{display:block}
+.c4-open{gap:18px}
+.is-small{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.is-small .c4-h1{font-size:20px}
+.is-small .c4-open-act p{max-width:26ch}
+.c4-main>.c4-open+*{margin-top:-44px}
+.c4-main>.c4-g+.c4-try{margin-top:-40px}
+/* scene and lines on the left, the exchange on the right; every answer holds its place so nothing jumps */
+.c4-stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;padding-top:24px;grid-template-rows:auto auto repeat(calc(var(--rows) - 2),auto) 1fr}
+.c4-stage-scene,.c4-ask,.c4-pick{grid-column:1}
+.c4-lines{display:contents}
+.c4-panel{grid-column:2;grid-row:1/-1;gap:18px;padding:0}
+.c4-panel[data-off]{display:grid;visibility:hidden}
+.c4-panel>:is(.c4-by:not(.is-pre),.c4-say){display:block}
+.c4-panel>.c4-by+.c4-say{margin-top:-10px}
+.c4-play,.c4-play-t{gap:16px}.c4-play.has-b{gap:32px}
+.c4-stage img{aspect-ratio:3/1}
+.c4-b.is-sea{max-width:286px}
+.c4-say.is-big{font-size:clamp(26px,2.3vw,32px);line-height:1.2;letter-spacing:-.02em}
+.c4-ans.is-big{font-size:18px;line-height:1.55;max-width:60ch}
+.has-b .c4-ans.is-big{font-size:17px}
+.c4-own{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;margin-top:28px;padding-top:20px}
+.c4-x{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding-block:20px 24px}
+.c4-x-a{padding-right:48px}
+.c4-x>.mcp-ico{top:20px}
+.c4-list{gap:24px 64px}
+.c4-list:is(.is-three,.is-more){grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.c4-list :is(a,.is-soon),.c4-week{grid-template-columns:112px minmax(0,1fr);gap:20px}
+.c4-duo{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding-top:28px}
+.c4-duo-t{gap:16px}
+.c4-duo-t>p{font-size:17px;line-height:1.6}
+.c4-duo-t .c4-rows{margin-top:16px;border-bottom:0}.c4-duo-t .c4-x{grid-template-columns:minmax(0,1fr);gap:12px}
+.c4-duo-t>dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.c4-keep,.c4-end{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding-top:28px}
+.c4-keep .mcp-streak{max-width:520px}
+.c4-g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.c4-g-t{grid-template-columns:132px minmax(0,1fr);gap:24px}
+.c4-g-pitch{font-size:24px;line-height:1.3;letter-spacing:-.015em}
+.c4-who{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-top:28px}
+.c4-p{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+/* the steps keep the left column; whatever shows them in action sits on the right */
+.c4-s{--side:360px;padding-right:calc(var(--side) + 72px);min-height:560px}
+.c4-side,.c4-then{position:absolute;top:0;right:0;width:var(--side);border:0;padding:0;margin:0}
+.c4-steps>li:first-child{position:static}
+.c4-steps>li:first-child::before{top:auto}
+.c4-s:has(.c4-side:not([hidden])) .c4-then{display:none}
+}
+@media (min-width:900px) and (max-width:1199px){.c4-list.is-more a{grid-template-columns:72px minmax(0,1fr);gap:16px}}
+@media (min-width:1200px){
+.c4-tab{grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding-bottom:12px}
+.c4-tab .c4-cov{width:44px}
+}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.is-new :is(.c4-w,.c4-b,.c4-sum,.mcp-cb-status){opacity:1!important}}
