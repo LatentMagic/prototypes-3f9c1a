@@ -1,9 +1,12 @@
 // Turns saved notes into pictures: the page as it looked when the note was made, with the marked part boxed.
-// node homes-review/see.js <notes.json> <out folder>
-// notes.json: { "<id>": { note fields }, … }, each with its saved copy under `saved` ({ gz } or { raw }) when there is one.
+// node homes-review/see.js <out folder> <notes file> [<snaps file> …]
+// The files are the lists of `notes` and `snaps` as db_list saves them (as_file: true): one JSON object per line, with id and data.
 // Without a saved copy it opens the page and waits as long as the reader had.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
-const root = path.join(__dirname, '..'), [, , from, out] = process.argv, notes = JSON.parse(fs.readFileSync(from, 'utf8'));
+const root = path.join(__dirname, '..'), [, , out, ...lists] = process.argv;
+const [notes, copies] = [{}, {}];
+for (const l of lists.flatMap((f) => fs.readFileSync(f, 'utf8').split('\n')).filter((l) => l.trim().startsWith('{'))) { const { id, data } = JSON.parse(l); if (data?.concept) notes[id] = data; else if (data?.gz || data?.raw) copies[id] = data; }
+for (const id in notes) notes[id].saved = copies[id];
 const TYPE = { html: 'text/html', css: 'text/css', js: 'text/javascript', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', mp4: 'video/mp4', woff2: 'font/woff2' };
 const server = http.createServer((q, r) => {
   const file = path.join(root, decodeURIComponent(q.url.split('?')[0]));
