@@ -18,18 +18,18 @@ const Soc1Stand = ({ text }) => {
   return <span className="soc1-stand">{place ? <>{place[1]}<b>{place[2]}</b>{place[3]}</> : text}</span>;
 };
 // What to finish, and that it opens the results. Common's word for an edition, "day", and Salvage's, "sea", read badly here, so those two go by their names.
-const soc1Finish = (gid, e) => { const g = GS_GAMES[gid]; const ed = ['day', 'sea'].includes(g.ed[0]) ? g.name : g.ed[0]; return gid === 'delve' ? 'this week’s ' + ed : e.back ? 'No. ' + e.no : 'today’s ' + ed; };
+export const soc1Finish = (gid, e) => { const g = GS_GAMES[gid]; const ed = ['day', 'sea'].includes(g.ed[0]) ? g.name : g.ed[0]; return gid === 'delve' ? 'this week’s ' + ed : e.back ? 'No. ' + e.no : 'today’s ' + ed; };
 // go: opens where it is played, on a page that has no Play of its own.
-const Soc1Finish = ({ gid, e, go }) => <span>Finish {go ? <button type="button" className="gs-inlink" onClick={go}>{soc1Finish(gid, e)}</button> : soc1Finish(gid, e)} to see results.</span>;
+export const Soc1Finish = ({ gid, e, go }) => <span>Finish {go ? <button type="button" className="gs-inlink" onClick={go}>{soc1Finish(gid, e)}</button> : soc1Finish(gid, e)} to see results.</span>;
 // How many of them are still to finish: today only, since an earlier day is over, and never on a game some of them may not be able to play.
-const soc1Left = (b) => { const g = GS_GAMES[b.gid]; return b.edition.back === 0 && (g.free || g.first) && b.unplayed.length ? spN(b.unplayed.length) + ' still to play' : null; };
+export const soc1Left = (b) => { const g = GS_GAMES[b.gid]; return b.edition.back === 0 && (g.free || g.first) && b.unplayed.length ? spN(b.unplayed.length) + ' still to play' : null; };
 // Nobody has finished, and the board says so in a sentence: its heading does not say it as well.
-const soc1Bare = (b) => b.hidden && !b.total;
+export const soc1Bare = (b) => b.hidden && !b.total;
 // Every set of people worth a row: Friends once you have one, groups with somebody else in them, everyone.
-const soc1Sets = (soc) => [...(soc.friends.length ? ['friends'] : []), ...soc.groups.filter((g) => g.members.length > 1).map((g) => g.id), 'all'];
+export const soc1Sets = (soc) => [...(soc.friends.length ? ['friends'] : []), ...soc.groups.filter((g) => g.members.length > 1).map((g) => g.id), 'all'];
 
 // The two columns follow the page's width, as .lb-lay does. The page is found from the document: a finished play's slot is not in it yet when this first runs.
-const useSoc1Wide = (from = 900) => {
+export const useSoc1Wide = (from = 900) => {
   const [wide, set] = React.useState(false);
   React.useLayoutEffect(() => { const root = document.querySelector('.gs-root'); if (!root) return undefined; const f = () => set(root.offsetWidth >= from); f(); const ro = new ResizeObserver(f); ro.observe(root); return () => ro.disconnect(); }, []);
   return wide;
@@ -73,7 +73,7 @@ const Soc1Open = ({ gid, who, back, wide, room = 7, from }) => {
   </>);
 };
 
-const Soc1Invite = ({ sid }) => <div className="soc1-invite"><p>Play with people you know</p><DS.Button variant="secondary" onClick={() => spOpen.invite(sid ? { sid } : {})}>Invite a friend</DS.Button></div>;
+export const Soc1Invite = ({ sid }) => <div className="soc1-invite"><p>Play with people you know</p><DS.Button variant="secondary" onClick={() => spOpen.invite(sid ? { sid } : {})}>Invite a friend</DS.Button></div>;
 
 // ---- Opening a row in place ------------------------------------------------------------------------
 // The row pressed stays where it is on screen while the board under it opens and the one above it closes: the page scrolls by what that takes away, frame by frame.
@@ -190,7 +190,7 @@ const Soc1BoardPage = ({ gid, who, back }) => {
 };
 
 // ---- A group's day: the Library's own rows, each with your place among these people ----------------------------
-const Soc1Today = ({ id }) => {
+export const Soc1Today = ({ id }) => {
   const soc = useSoc(); const gs = useGs(); const list = SOC_GAMES.filter((g) => g === 'word' || g === 'mystery' || soc.board(g, id).total);
   return <SpCard title="Today" className="soc1-today"><DS.RowList label="Today">{list.map((g) => { const text = spStanding(soc, g, id) + (soc.ranked(g) ? '' : ' this week');
     return <DS.ListRow key={g} lead={<PhLead gid={g} />} title={GS_GAMES[g].name} when={<Soc1Stand text={text} />} label={GS_GAMES[g].name + ', ' + text} onClick={() => gs.go('board', { gid: g, who: id, back: 0, from: id })} />; })}</DS.RowList></SpCard>;

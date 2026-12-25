@@ -7820,9 +7820,12 @@
     screens: { friends: Soc3Page, group: Soc3Page, board: Soc3BoardPage, join: Soc3Join },
     nav: spNav
   };
+  const Soc4 = { ...Soc1, title: "4. A mark for everyone" };
+  const Soc5 = { ...Soc1, title: "5. Your place, lit" };
+  const Soc6 = { ...Soc1, title: "6. The score is the picture" };
   const socOn = () => new URLSearchParams(window.location.search).get("pg") === "friends";
   const socStaged = (gs) => ({ ...gs, view: pgSetting("plan"), user: { ...gs.user, fresh: false } });
-  const socConcept = (v) => ({ 1: Soc1, 2: Soc2, 3: Soc3 })[v] || Soc1;
+  const socConcept = (v) => ({ 1: Soc1, 2: Soc2, 3: Soc3, 4: Soc4, 5: Soc5, 6: Soc6 })[v] || Soc1;
   const SOC_MEMBER_ROUTES = ["friends", "group", "board"];
   const SOC_ROUTES = [...SOC_MEMBER_ROUTES, "join"];
   const SocSlotOn = ({ at, id, s, sid, pos }) => {
@@ -7938,7 +7941,7 @@
   const socOpts = (key, list) => list.map(([value, label]) => ({ value, label, ...key ? { go: socStage(key) } : {} }));
   function initSocial() {
     pgRegister("friends", { title: "Friends and leaderboards", layout: "foot", settings: [
-      { key: "concept", kind: "concept", label: "Concept", options: [["1", Soc1], ["2", Soc2], ["3", Soc3]].map(([value, c]) => ({ value, label: c.title })) },
+      { key: "concept", kind: "concept", label: "Concept", options: [["1", Soc1], ["2", Soc2], ["3", Soc3], ["4", Soc4], ["5", Soc5], ["6", Soc6]].map(([value, c]) => ({ value, label: c.title })) },
       { key: "at", label: "Where to look", options: socOpts("at", [["discover", "Discover"], ["guess", "Guess in your Library"], ["finished", "Finished Guess"], ["salvage", "Salvage in your Library"], ["delve", "Delve in your Library"], ["friends", "Friends"], ["group", "A group"], ["invite", "Invite link"]]) },
       { key: "who", label: "Friends", options: socOpts("who", [["settled", "9 friends, 2 groups"], ["many", "30 friends, 8 groups"], ["none", "None yet"]]) },
       { key: "played", label: "Today", options: socOpts("played", [["yes", "You have finished"], ["no", "You have not played"], ["first", "You are the first of your friends"]]) },

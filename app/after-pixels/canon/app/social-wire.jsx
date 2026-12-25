@@ -1,6 +1,6 @@
 // ============================================================================
 // After Pixels — friends, groups and leaderboards: the playground ?pg=friends and everything canon calls for it. Without it, every part here
-// renders nothing and no route is added. The data is social-data.jsx (useSoc); each concept is one file, social-1.jsx to social-3.jsx, that exports
+// renders nothing and no route is added. The data is social-data.jsx (useSoc); each concept is one file, social-1.jsx to social-6.jsx, that exports
 //
 //   { title, Library, Session, Discover, HomeLibrary, screens: { friends, group, board, join }, nav }
 //
@@ -29,12 +29,15 @@ import { SpCount } from './social-people.jsx';
 import { Soc1 } from './social-1.jsx';
 import { Soc2 } from './social-2.jsx';
 import { Soc3 } from './social-3.jsx';
+import { Soc4 } from './social-4.jsx';
+import { Soc5 } from './social-5.jsx';
+import { Soc6 } from './social-6.jsx';
 
 // Read from the address, not from the playground's registration, because the routes are listed before initSocial runs.
 export const socOn = () => new URLSearchParams(window.location.search).get('pg') === 'friends';
 // Reads the store as the app will be once socAccount below has staged the setting Plan; gs still holds the account from before it.
 const socStaged = (gs) => ({ ...gs, view: pgSetting('plan'), user: { ...gs.user, fresh: false } });
-const socConcept = (v) => ({ 1: Soc1, 2: Soc2, 3: Soc3 })[v] || Soc1;
+const socConcept = (v) => ({ 1: Soc1, 2: Soc2, 3: Soc3, 4: Soc4, 5: Soc5, 6: Soc6 })[v] || Soc1;
 
 export const SOC_MEMBER_ROUTES = ['friends', 'group', 'board'];
 export const SOC_ROUTES = [...SOC_MEMBER_ROUTES, 'join'];
@@ -110,7 +113,7 @@ const socOpts = (key, list) => list.map(([value, label]) => ({ value, label, ...
 
 export function initSocial() {
   pgRegister('friends', { title: 'Friends and leaderboards', layout: 'foot', settings: [
-    { key: 'concept', kind: 'concept', label: 'Concept', options: [['1', Soc1], ['2', Soc2], ['3', Soc3]].map(([value, c]) => ({ value, label: c.title })) },
+    { key: 'concept', kind: 'concept', label: 'Concept', options: [['1', Soc1], ['2', Soc2], ['3', Soc3], ['4', Soc4], ['5', Soc5], ['6', Soc6]].map(([value, c]) => ({ value, label: c.title })) },
     { key: 'at', label: 'Where to look', options: socOpts('at', [['discover', 'Discover'], ['guess', 'Guess in your Library'], ['finished', 'Finished Guess'], ['salvage', 'Salvage in your Library'], ['delve', 'Delve in your Library'], ['friends', 'Friends'], ['group', 'A group'], ['invite', 'Invite link']]) },
     { key: 'who', label: 'Friends', options: socOpts('who', [['settled', '9 friends, 2 groups'], ['many', '30 friends, 8 groups'], ['none', 'None yet']]) },
     { key: 'played', label: 'Today', options: socOpts('played', [['yes', 'You have finished'], ['no', 'You have not played'], ['first', 'You are the first of your friends']]) },

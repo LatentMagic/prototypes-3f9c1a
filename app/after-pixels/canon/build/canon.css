@@ -4704,3 +4704,6 @@ button.soc1-set:active { background: color-mix(in srgb, var(--text) 10%, var(--c
 /* Balanced lines this short would send the arrow to a line of its own. */
 @container gs (max-width: 319px) { :is(.soc3-h1, .soc3-set) { text-wrap: wrap; } }
 @container gs (max-width: 310px) { .gs-root .soc3-games .soc3-row { --art: 40px; column-gap: 8px; } }
+/* Concept 4 of friends, groups and leaderboards (social-4.jsx). Prefix every class soc4-. */
+/* Concept 5 of friends, groups and leaderboards (social-5.jsx). Prefix every class soc5-. */
+/* Concept 6 of friends, groups and leaderboards (social-6.jsx). Prefix every class soc6-. */
