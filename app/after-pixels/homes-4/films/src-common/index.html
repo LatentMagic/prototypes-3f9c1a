@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1350"><title>Common, a thread: source</title>
+<!-- How it feels to play Common. Notes and transcript: ../common.md. Open this file to watch it loop; render.cjs draws it frame by frame through window.seek(t).
+     The chat is the design system's ChatPicture, inverted, mounted by build/mount.cjs with the design system's own CSS. -->
+<link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/components.css"><link rel="stylesheet" href="assets/css/common.css">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("assets/fonts/bricolage-grotesque-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Hanken Grotesk";src:url("assets/fonts/hanken-grotesk-latin.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Chat Inter";src:url("assets/fonts/inter-regular-latin.woff2") format("woff2");font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--page)}
+#root{position:absolute;inset:0;width:1080px;height:1350px;overflow:hidden;background:var(--page);color:var(--text)}
+.cap{position:absolute;left:56px;top:56px;width:968px;font:700 62px/84px "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+#win{position:absolute;left:56px;top:178px;width:968px;height:1116px;border:2px solid var(--line);border-radius:39px;overflow:hidden}
+/* the mounted chat, scaled as one piece (2.85, as the any-app video's last screen) */
+#scale{position:absolute;left:0;top:0;width:338.25px;height:390.18px;transform:scale(2.85);transform-origin:0 0}
+.mcp-chat.mcp-chat{border:0;border-radius:0;--c-me:var(--popup);font-family:"Chat Inter",system-ui,sans-serif}
+.mcp-chat *{transition:none!important;animation:none!important}
+.mcp-chat .mcp-chat-body{position:absolute;inset:0 0 auto 0;height:334px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12px);mask-image:linear-gradient(to bottom,transparent 0,#000 12px)}
+.mcp-chat .mcp-chat-comp{position:absolute;left:0;right:0;bottom:0;align-items:flex-start;background:var(--c-bg)}
+.mcp-chat-comp>i{position:absolute;right:5px;bottom:5px}.mcp-chat-comp>span{position:absolute;left:16px;top:10.7px;line-height:20.25px}
+.mcp-chat-comp .mcp-chat-typed{padding:0;width:248px;top:11px}
+.mcp-chat-comp u{text-decoration:none;visibility:hidden}.mcp-chat-caret{margin:0 -1.5px 0 0}
+#idle{position:absolute;left:-2px;top:1px}
+.say-turn{align-self:flex-end;flex:none;line-height:24px}.mcp-chat-me{text-wrap:balance}.mcp-chat-me b{font-weight:inherit}.mcp-chat-ai p{text-wrap:pretty}
+/* Common's tiles at the chat's own type size */
+.board{width:288px}.tile{position:relative;height:48px}.tile>*{position:absolute;inset:0}.tile .cm-row{display:block;padding:0;border:0}
+.tile .cm-t{width:100%;height:100%;min-height:0;font:700 15px/18px "Hanken Grotesk",sans-serif}
+</style></head><body>
+<div id="root">
+ <div class="cap" id="q">What do these have in common?</div>
+ <div class="cap" id="a">Things with a mouth</div>
+ <div id="win"><div id="scale"><!--mount:chat--><div class="mcp-chat is-fill is-top is-inverted" role="group" aria-label="Common, played in a chat"><div class="mcp-chat-body" tabindex="0" role="region" aria-label="Common, played in a chat, scrolls" data-more=""><p class="say-turn"><span class="mcp-say">Play Common on After Pixels</span></p><div class="mcp-chat-ai"><span class="mcp-chat-call"><img src="assets/img/mark.svg" alt="" width="16" height="16"><span class="mcp-chat-calltxt"><em>After Pixels ·</em> Called Common</span></span><div class="board cm-card" data-n="1"><div class="th-0"><div class="cm-tiles"><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A RIVER</div></div><div class="tile"><div class="cm-t is-hidden">?</div></div><div class="tile"><div class="cm-t is-hidden">?</div></div><div class="tile"><div class="cm-t is-hidden">?</div></div></div></div></div><p>Here’s the first of four things.</p></div><p class="mcp-chat-me">Another item</p><div class="mcp-chat-ai"><span class="mcp-chat-call"><img src="assets/img/mark.svg" alt="" width="16" height="16"><span class="mcp-chat-calltxt"><em>After Pixels ·</em> Called Common</span></span><div class="board cm-card" data-n="2"><div class="th-0"><div class="cm-tiles"><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A RIVER</div></div><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A BOTTLE</div></div><div class="tile"><div class="cm-t is-hidden">?</div></div><div class="tile"><div class="cm-t is-hidden">?</div></div></div></div></div><p>What’s the connection?</p></div><p class="mcp-chat-me">Things that hold water</p><div class="mcp-chat-ai"><span class="mcp-chat-call"><img src="assets/img/mark.svg" alt="" width="16" height="16"><span class="mcp-chat-calltxt"><em>After Pixels ·</em> Called Common</span></span><div class="board cm-card" data-n="3"><div class="th-0"><div class="cm-tiles"><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A RIVER</div></div><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A BOTTLE</div></div><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A CAVE</div></div><div class="tile"><div class="cm-t is-hidden">?</div></div></div></div></div><p>“Things that hold water” wasn’t it.</p></div><p class="mcp-chat-me">Hmm, a cave. I’m stuck</p><div class="mcp-chat-ai"><p>What do you call the end of a river?</p><p>The top of a bottle?</p><p>The way into a cave?</p></div><p class="mcp-chat-me">Oh. River <b>mouth</b>, bottle <b>mouth</b>, cave <b>mouth</b>. Things with a <b>mouth</b></p><div class="mcp-chat-ai"><span class="mcp-chat-call"><img src="assets/img/mark.svg" alt="" width="16" height="16"><span class="mcp-chat-calltxt"><em>After Pixels ·</em> Called Common</span></span><div class="board cm-card" data-n="4"><div class="th-0"><div class="cm-tiles"><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A RIVER</div><div class="cm-row is-found"><div class="cm-t is-seen">A RIVER</div></div></div><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A BOTTLE</div><div class="cm-row is-found"><div class="cm-t is-seen">A BOTTLE</div></div></div><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A CAVE</div><div class="cm-row is-found"><div class="cm-t is-seen">A CAVE</div></div></div><div class="tile"><div class="cm-t is-hidden">?</div><div class="cm-t is-seen">A FACE</div><div class="cm-row is-found"><div class="cm-t is-seen">A FACE</div></div></div></div></div></div><p>Correct. A river, a bottle, a cave and a face all have a mouth.</p></div></div><div class="mcp-chat-comp" aria-hidden="true"><span>Reply</span><i><svg class="mcp-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="width: 16px; height: 16px;"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"></path></g></svg></i></div></div><!--/mount:chat--></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- the edit, in seconds: when typing starts and the seconds a letter takes. Each line is sent SEND after its last letter and answered WAIT after that. ---------- */
+const FPS=30,SEND=.18,WAIT=.45;
+const SAY=[
+ {t:1.4, r:.062},          /* Another item */
+ {t:4.4, r:.058},          /* Things that hold water */
+ {t:8.1, r:.058},          /* Hmm, a cave. I'm stuck */
+ {t:13.7,r:.041}];         /* the thought, and the guess */
+const ASK=.65;             /* between the AI's three questions */
+const HOLD=5.6;            /* the solved screen, from its last tile to the loop */
+let WIN,AGAIN,END;
+/* ---------- a tiny timeline: each key is [start, duration, from, to, ease]; seek(t) is a pure function of t ---------- */
+const E={out:x=>1-(1-x)**3,io:x=>x<.5?4*x**3:1-(-2*x+2)**3/2,lin:x=>x};
+const K=new Map();
+function k(el,p,t,d,a,b,e="out"){(Array.isArray(el)?el:[el]).forEach(n=>{if(!K.has(n))K.set(n,{});const L=(K.get(n)[p]??=[]);L.push([t,d,a,b,e]);L.sort((x,y)=>x[0]-y[0]);});}
+const from0=(e,p,v)=>k(e,p,-1,0,v,v);
+const rise=(e,t,d=.35)=>{from0(e,"o",0);k(e,"o",t,d,0,1);k(e,"y",t,d,5,0);};
+function val(ks,t){let c=ks[0];for(const q of ks)if(q[0]<=t+1e-6)c=q;const[s,d,a,b,e]=c;return a+(b-a)*E[e](Math.max(0,Math.min(1,d?(t-s)/d:1)));}
+let body,turns,comp,typed,ph,send,LINE=20.25,TYPE=[],B=[];
+function build(){
+ body=$(".mcp-chat-body");turns=[...body.children];comp=$(".mcp-chat-comp");
+ ph=comp.querySelector("span");ph.innerHTML='<span class="mcp-chat-caret" id="idle"></span>Reply';send=comp.querySelector("i");
+ typed=document.createElement("span");typed.className="mcp-chat-typed";typed.innerHTML='<span></span><span class="mcp-chat-caret"></span><u></u>';comp.append(typed);
+ comp.style.minHeight=0;
+ /* the last one goes 26px further, so no old line is left cut off above the solved screen. */
+ /* one scroll for each exchange: when a line is sent, the chat moves up to make room for it and its whole reply */
+ const Hb=334,off=[0,1,2,3,4].map(i=>{const r=turns[i*2+1];return Math.max(0,r.offsetTop+r.offsetHeight+12-Hb)+(i===4?26:0);});
+ const sc=(t,d,a,b)=>k(body,"scroll",t,d,a,b,"io");from0(body,"scroll",0);
+ from0(comp,"h",44);
+ SAY.forEach((q,i)=>{const me=turns[i*2+2],ai=turns[i*2+3],text=me.textContent;
+  /* typing: quicker inside a word, a beat after a comma or a full stop */
+  const at=[];let t=q.t;for(let j=0;j<text.length;j++){at.push(t);const c=text[j];t+=q.r*(c===" "?1.5:[.85,1.15,.95,1.05][j%4])+(c==="."?.3:c===","||c===":"?.1:0);}
+  q.s=t+SEND;q.a=q.s+WAIT;if(i===3){WIN=q.a+.5;AGAIN=WIN+1+HOLD;END=Math.round((AGAIN+.5)*FPS)/FPS;}
+  /* the line each letter falls on, so the box grows as the line wraps */
+  typed.children[0].textContent=text;const n=typed.children[0].firstChild,R=document.createRange(),top=j=>{R.setStart(n,j);R.setEnd(n,j+1);return R.getBoundingClientRect().top;};
+  let L=0;for(let j=1;j<text.length;j++)if(text[j]!==" "&&top(j)>top(0)+L*LINE*2.85+20){L++;k(comp,"h",at[j],.18,44+(L-1)*LINE,44+L*LINE);k(body,"grow",at[j],.18,(L-1)*LINE,L*LINE);}
+  if(L){k(comp,"h",q.s,.3,44+L*LINE,44,"io");k(body,"grow",q.s,.3,L*LINE,0,"io");from0(body,"grow",0);}
+  typed.children[0].textContent="";
+  TYPE.push({text,at,...q,end:t});
+  sc(q.s,.5,off[i],off[i+1]);rise(me,q.s+.12,.3);
+  /* the reply: its tool line, its board, its words */
+  const parts=[...ai.children];
+  if(i===2)parts.forEach((p,j)=>rise(p,q.a+j*ASK));
+  else{rise(parts[0],q.a);rise(parts[1],q.a+.12);rise(parts[2],i===3?WIN+1.7:q.a+.3);}
+ });
+ window.DURATION=END;window.__edit={off,WIN,END,typed:TYPE.map(q=>[q.t,+q.end.toFixed(2),+q.a.toFixed(2)])};
+ /* the boards: each reply draws its own, as in a real chat, with the newest item opening in it */
+ const open=(tile,sel,t)=>{const o=tile.querySelector(".is-hidden"),w=tile.querySelector(sel);from0(o,"o",1);k(o,"o",t,.12,1,0);from0(w,"o",0);k(w,"o",t+.12,.25,0,1);};
+ $$(".board").forEach((b,i)=>{const tiles=[...b.querySelectorAll(".tile")];
+  tiles.forEach((x,j)=>{if(j<(i===3?3:i+1)&&!(i>0&&i<3&&j===i))from0(x.querySelector(".is-hidden"),"o",0);});
+  if(i===1||i===2)open(tiles[i],":scope>.is-seen",SAY[i-1].a+.5);
+  /* the answer: each "mouth" the player wrote takes the thread's colour, and its tile with it. The colour wipes across, so a label is never the colour of its tile. */
+  if(i===3){tiles[3].querySelector(":scope>.is-seen").remove();
+   tiles.forEach((x,j)=>{const f=x.querySelector(".is-found"),t=WIN+[0,.28,.56,1.0][j];
+    if(j<3){from0(f,"wipe",0);k(f,"wipe",t,.32,0,1,"io");}else{const o=x.querySelector(".is-hidden");from0(o,"o",1);k(o,"o",t,.12,1,0);from0(f,"wipe",0);k(f,"wipe",t+.12,.34,0,1,"io");}
+    B.push([$$(".mcp-chat-me b")[j],t]);});}
+ });
+ B.forEach(([b,t])=>{from0(b,"col",0);k(b,"col",t,.2,0,1);});
+ const q=$("#q"),a=$("#a");from0(q,"o",1);k(q,"o",WIN+1.05,.15,1,0);from0(a,"o",0);k(a,"o",WIN+1.2,.3,0,1);
+ /* round again: the old chat goes, then the opening one comes in */
+ k(a,"o",AGAIN,.18,1,0);k(q,"o",AGAIN+.18,.3,0,1);from0(body,"o",1);k(body,"o",AGAIN,.18,1,0);k(body,"o",AGAIN+.18,.3,0,1);
+}
+window.seek=t=>{
+ const again=t>=AGAIN+.18,T=again?0:t;                       /* after the cut the chat is the opening one again */
+ for(const[n,p]of K){const s=n.style,u=n===body||n.classList.contains("cap")?t:T;let y=0;
+  if(p.o){const o=val(p.o,u);s.opacity=o;s.visibility=o<=0?"hidden":"visible";}
+  if(p.y)s.transform=`translateY(${val(p.y,u).toFixed(2)}px)`;
+  if(p.wipe)s.clipPath=`inset(0 ${((1-val(p.wipe,u))*100).toFixed(2)}% 0 0)`;
+  if(p.col)s.color=val(p.col,u)>0?`color-mix(in srgb,color-mix(in srgb,var(--cover-orange) 75%,var(--cover-cream)) ${val(p.col,u)*100}%,var(--text))`:"";
+  if(p.h)s.height=val(p.h,T)+"px";
+ }
+ const up=val(K.get(body).scroll,T)+(K.get(body).grow?val(K.get(body).grow,T):0);
+ body.scrollTop=0;body.style.setProperty("--up",-up+"px");turns.forEach(n=>n.style.translate=`0 ${-up}px`);
+ const cur=TYPE.find(q=>T>=q.t-1e-6&&T<q.s);
+ typed.style.visibility=cur?"visible":"hidden";ph.style.visibility=cur?"hidden":"visible";
+ if(cur){let n=0;while(n<cur.at.length&&cur.at[n]<=T+1e-6)n++;typed.children[0].textContent=cur.text.slice(0,n);typed.children[2].textContent=cur.text.slice(n);
+  const l=cur.at[n-1];typed.children[1].style.opacity=T-l<.4||((T-l)%1)<.5?1:0;}
+ send.style.background=cur?"var(--off-white)":"";send.classList.toggle("is-sent",TYPE.some(q=>T>=q.s-.1&&T<q.s+.06));
+ $("#idle").style.opacity=(t%1)<.5?1:0;
+};
+window.FPS=FPS;
+window.ready=Promise.all(['400 15px "Chat Inter"','700 15px "Hanken Grotesk"','500 15px "Hanken Grotesk"','700 62px "Bricolage Grotesque"'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{build();seek(0);if(!navigator.webdriver){const s=performance.now();(function f(){seek(((performance.now()-s)/1000)%END);requestAnimationFrame(f);})();}});
+</script></body></html>

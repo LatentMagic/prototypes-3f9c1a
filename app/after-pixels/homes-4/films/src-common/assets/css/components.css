@@ -1,0 +1,775 @@
+/* Component classes, ported from the hand-off design-system.html. Prefix: mcp- */
+.mcp-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-4);border:1.5px solid transparent;border-radius:var(--radius);font:600 16px/1.2 var(--font-text);text-align:center;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;margin:0;
+transition:transform var(--time-press) var(--ease),background-color var(--time-press) var(--ease),opacity var(--time-press) var(--ease)}
+.mcp-btn.is-block{display:flex;width:100%}
+.mcp-btn-main{background:var(--off-white);color:var(--page)}
+.mcp-btn-main:active,.mcp-btn-main.is-pressed{background:color-mix(in srgb,var(--off-white) 74%,var(--page));transform:scale(.97)}
+.mcp-btn-secondary{background:transparent;color:var(--text);border-color:var(--control-edge)}
+.mcp-btn-secondary:active,.mcp-btn-secondary.is-pressed{background:color-mix(in srgb,var(--text) 16%,var(--page));transform:scale(.97)}
+.mcp-btn-danger{background:var(--error);color:var(--error-on)}
+.mcp-btn-danger:active,.mcp-btn-danger.is-pressed{background:color-mix(in srgb,var(--error) 78%,#000);transform:scale(.97)}
+@media (hover:hover){.mcp-btn-main:hover,.mcp-btn-main.is-hover{background:color-mix(in srgb,var(--off-white) 87%,var(--page))}.mcp-btn-secondary:hover,.mcp-btn-secondary.is-hover{background:color-mix(in srgb,var(--text) 8%,var(--page))}.mcp-btn-danger:hover,.mcp-btn-danger.is-hover{background:color-mix(in srgb,var(--error) 89%,#000)}
+.mcp-btn-main:active,.mcp-btn-main.is-pressed{background:color-mix(in srgb,var(--off-white) 74%,var(--page))}.mcp-btn-secondary:active,.mcp-btn-secondary.is-pressed{background:color-mix(in srgb,var(--text) 16%,var(--page))}.mcp-btn-danger:active,.mcp-btn-danger.is-pressed{background:color-mix(in srgb,var(--error) 78%,#000)}
+.mcp-btn[disabled]:hover{background:color-mix(in srgb,var(--text) 14%,var(--page))}.mcp-btn-main.is-busy:hover{background:var(--off-white)}.mcp-btn-secondary.is-busy:hover{background:transparent}.mcp-btn-danger.is-busy:hover{background:var(--error)}}
+.mcp-btn[disabled]{background:color-mix(in srgb,var(--text) 14%,var(--page));color:color-mix(in srgb,var(--text) 66%,var(--page));border-color:transparent;cursor:not-allowed;transform:none}
+.mcp-btn.is-busy{cursor:progress}
+.mcp-btn.is-busy:active,.mcp-btn.is-busy.is-pressed{transform:none}
+.mcp-btn-main.is-busy:active{background:var(--off-white)}.mcp-btn-secondary.is-busy:active{background:transparent}.mcp-btn-danger.is-busy:active{background:var(--error)}
+.mcp-btn-danger .mcp-spin{border-color:color-mix(in srgb,var(--error-on) 30%,transparent);border-top-color:var(--error-on)}
+.mcp-spin{width:16px;height:16px;border:2px solid color-mix(in srgb,var(--page) 30%,transparent);border-top-color:var(--page);border-radius:50%;animation:mcp-spin .8s linear infinite}
+.mcp-btn-secondary .mcp-spin{border-color:color-mix(in srgb,var(--text) 30%,transparent);border-top-color:var(--text)}
+.mcp-swap{display:grid;place-items:center}
+.mcp-swap>span{grid-area:1/1;display:flex;align-items:center;gap:var(--space-2);transition:opacity var(--time-swap) var(--ease),transform var(--time-swap) var(--ease)}
+.mcp-swap .b{opacity:0;transform:translateY(6px)}
+.mcp-btn.is-done .mcp-swap .a{opacity:0;transform:translateY(-6px)}
+.mcp-btn.is-done .mcp-swap .b{opacity:1;transform:none}
+.mcp-btn-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.mcp-btn-pair>:only-child{grid-column:1/-1}
+/* One button width (visual-foundations.md Layout): under 640px of screen every button is full width and a pair stacks; at 640px and up natural width, a pair shares the wider label's width. Popups, menu triggers and a button in a chat reply bar (.mcp-chat-comp) keep their own rule. Button block stays full width at any width. */
+@media (max-width:639.98px){.mcp-btn:not(.mcp-pop .mcp-btn):not(.mcp-menu-wrap .mcp-btn):not(.mcp-chat-comp .mcp-btn){display:flex;width:100%}.mcp-btn-pair:not(.mcp-pop .mcp-btn-pair){grid-template-columns:minmax(0,1fr);width:100%}}
+@media (min-width:640px){.mcp-btn-pair:not(.mcp-pop .mcp-btn-pair){display:inline-grid;grid-template-columns:repeat(2,1fr);justify-self:start}}
+
+.mcp-lnk{display:inline-flex;align-items:center;justify-content:flex-start;min-height:48px;padding:0;background:none;border:0;cursor:pointer;color:var(--off-white);font:600 16px/1.2 var(--font-text);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:opacity var(--time-press) var(--ease),color var(--time-swap) var(--ease),text-decoration-color var(--time-swap) var(--ease),text-underline-offset var(--time-swap) var(--ease)}
+@media (hover:hover){.mcp-lnk:hover{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):hover{color:var(--text)}}
+/* A held link reads as pressed, not disabled: it takes the hover look (text to the text colour, underline moves away) and never fades. */
+.mcp-lnk:active,.mcp-lnk.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px}.mcp-lnk:not(.is-danger):active,.mcp-lnk:not(.is-danger).is-pressed{color:var(--text)}
+.mcp-lnk.is-danger{color:var(--error)}
+
+.mcp-fld{display:grid;gap:var(--space-2)}
+.mcp-fld>label,.mcp-fld .mcp-lab{font:600 14px/1.2 var(--font-text);color:var(--text)}
+.mcp-in{width:100%;height:48px;padding:0 var(--space-4);background:var(--card);color:var(--text);border:1px solid var(--control-edge);border-radius:0;font:400 16px/1 var(--font-text);-webkit-appearance:none;appearance:none;margin:0}
+.mcp-in::placeholder{color:var(--muted);opacity:1}
+.mcp-in:focus-visible,.mcp-in.is-focus{outline:2px solid var(--off-white);outline-offset:2px;border-color:var(--off-white)}
+.mcp-in.is-bad{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.mcp-fmsg{display:flex;gap:var(--space-2);align-items:flex-start;color:var(--error);font:600 14px/1.35 var(--font-text)}
+.mcp-fmsg .mcp-ico{margin-top:-1px}
+.mcp-hint{font:400 var(--size-small)/1.3 var(--font-text);color:var(--muted)}
+.mcp-srch{position:relative}
+.mcp-srch>.mcp-ico{position:absolute;left:14px;top:14px;color:var(--muted);pointer-events:none}
+.mcp-srch .mcp-in{padding-left:44px}
+.mcp-ico{width:20px;height:20px;flex:none;display:block}
+
+.mcp-check{position:relative;display:flex;align-items:center;gap:var(--space-3);min-height:48px;cursor:pointer;color:var(--text);font:400 16px/1.5 var(--font-text)}
+.mcp-check input{position:absolute;opacity:0;width:24px;height:24px;margin:0}
+.mcp-box{flex:none;width:24px;height:24px;border:2px solid var(--control-edge);display:grid;place-items:center;color:var(--page);transition:background-color var(--time-press) var(--ease)}
+.mcp-box svg{width:18px;height:18px;opacity:0}
+.mcp-check input:checked+.mcp-box{background:var(--off-white);border-color:var(--off-white)}
+.mcp-check input:checked+.mcp-box svg{opacity:1}
+.mcp-check input:focus-visible+.mcp-box{outline:2px solid var(--off-white);outline-offset:2px}
+.mcp-check:active .mcp-box{background:color-mix(in srgb,var(--text) 22%,var(--page))}
+
+.mcp-tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;font:600 var(--size-small)/1 var(--font-text);white-space:nowrap;border:1.5px solid transparent}
+.mcp-tag .mcp-ico{width:14px;height:14px}
+.mcp-tag-free{background:var(--off-white);color:var(--page)}
+.mcp-tag-daily{background:color-mix(in srgb,var(--text) 14%,var(--page));color:var(--text)}
+/* locked: the Secondary button's look (no fill, solid edge, same press) so it reads as the chip you can press. Padding and margins are optical: the lock and chevron drawings carry empty space, so edge-to-ink and ink-to-text gaps match. Press and hover come from the button or link it sits in. */
+.mcp-tag-locked,.mcp-tag-open{background:transparent;color:var(--text);border-color:var(--control-edge);padding-left:8px;transition:background-color var(--time-press) var(--ease),transform var(--time-press) var(--ease),border-color var(--time-swap) var(--ease)}
+.mcp-tag-locked>.mcp-ico:first-child,.mcp-tag-open>.mcp-ico:first-child{margin-top:-1px}
+.mcp-tag-locked.has-go,.mcp-tag-open.has-go{padding-right:5px}.mcp-tag-locked>.mcp-tag-go,.mcp-tag-open>.mcp-tag-go{margin-left:-3px}
+.mcp-tag-open:not(:has(>.mcp-ico:first-child)){padding-left:10px}
+:is(button,a):active>:is(.mcp-tag-locked,.mcp-tag-open){background:color-mix(in srgb,var(--text) 16%,var(--page));transform:scale(.97)}
+@media (hover:hover){:is(button,a):hover>:is(.mcp-tag-locked,.mcp-tag-open){border-color:var(--off-white)}}
+@media (prefers-reduced-motion:reduce){.mcp-tag-locked,.mcp-tag-open{transition:none}:is(button,a):active>:is(.mcp-tag-locked,.mcp-tag-open){transform:none}}
+.mcp-cb .mcp-tag-locked,.mcp-cb .mcp-tag-open{color:var(--cb-ink);border-color:var(--cb-ink2)}
+.mcp-tag-success{background:var(--success);color:var(--success-on)}
+.mcp-tag-warning{background:var(--warning);color:var(--warning-on)}
+.mcp-tag-error{background:var(--error);color:var(--error-on)}
+
+.mcp-msg{display:flex;gap:var(--space-3);align-items:flex-start;margin:0;padding:var(--space-3);color:var(--text);font:400 15px/1.35 var(--font-text);background:color-mix(in srgb,var(--c) 14%,var(--page));border:1px solid color-mix(in srgb,var(--c) 45%,var(--page))}
+.mcp-msg{animation:mcp-msg-in var(--time-swap) var(--ease) both}
+.mcp-msg .mcp-ico{color:var(--c);margin-top:1px}
+.mcp-msg-success{--c:var(--success)}.mcp-msg-warning{--c:var(--warning)}.mcp-msg-error{--c:var(--error)}
+
+.mcp-prog{display:grid;gap:var(--space-2);justify-self:stretch;width:100%}
+.mcp-card>.mcp-msg,.mcp-card>.mcp-fld,.mcp-card>.mcp-disc{justify-self:stretch}
+.mcp-prog-top{display:flex;justify-content:space-between;font:600 14px/1.2 var(--font-text);color:var(--text)}
+.mcp-track{height:8px;background:color-mix(in srgb,var(--control-edge) 40%,var(--page));overflow:hidden}
+.mcp-track>i{display:block;height:100%;background:var(--off-white);transition:width var(--time-dropdown) var(--ease)}
+
+.mcp-card{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card);padding:var(--space-4);display:grid;gap:var(--space-2);justify-items:start;color:var(--text)}
+.mcp-card.is-link{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-3);width:100%;margin:0;text-align:left;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--time-press) var(--ease),border-color var(--time-press) var(--ease),transform var(--time-press) var(--ease)}
+.mcp-card.is-link.no-go{grid-template-columns:minmax(0,1fr)}
+.mcp-card-body{display:grid;gap:var(--space-2);justify-items:start;min-width:0}
+.mcp-card-go{color:var(--muted);transition:transform var(--time-press) var(--ease),color var(--time-press) var(--ease)}
+@media (hover:hover){.mcp-card.is-link:hover,.mcp-card.is-link.is-hover{background:color-mix(in srgb,var(--text) 6%,var(--card));border-color:var(--control-edge)}.mcp-card.is-link:hover .mcp-card-go,.mcp-card.is-link.is-hover .mcp-card-go{color:var(--text);transform:translateX(3px)}}
+.mcp-card.is-link:active,.mcp-card.is-link.is-pressed{background:color-mix(in srgb,var(--text) 10%,var(--card));border-color:var(--control-edge);transform:scale(.985)}
+.mcp-card.is-link:focus-visible,.mcp-card.is-link.is-focus{outline:2px solid var(--off-white);outline-offset:2px}
+
+/* SoonCard: cover beside the text, the cover extended to the card's height (Cover fill). Text runs from the top; the chips sit on the card's bottom edge, so a pair (one height) has its chips on one line. Chips share one row and wrap only when it is too narrow. The play chip's 44px target reaches past it without making its row taller. */
+.mcp-soon{grid-template-columns:minmax(96px,1fr) minmax(0,2fr);gap:var(--space-4);align-items:stretch;justify-items:stretch}
+.mcp-soon-art{display:grid;min-width:0}
+.mcp-soon-body{display:flex;flex-direction:column;gap:var(--space-2);align-items:flex-start;min-width:0}
+.mcp-soon-body>.mcp-soon-tags{margin-top:auto;padding-top:var(--space-2)}
+.mcp-soon-body>.mcp-t-card{margin:0}
+.mcp-soon-label{font:600 13px/1.3 var(--font-text);letter-spacing:.06em;color:var(--off-white)}
+.mcp-soon-line{margin:0;color:var(--muted)}
+.mcp-soon-tags{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.mcp-soon-tags .mcp-tag{white-space:normal;height:auto;min-height:26px;padding-top:4px;padding-bottom:4px;line-height:1.3}
+.mcp-soon-play{background:none;border:0;padding:0;min-height:44px;margin-block:-9px;display:inline-flex;align-items:center;cursor:pointer;color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.mcp-soon-play:focus-visible{outline:none}.mcp-soon-play:focus-visible>.mcp-tag{outline:2px solid var(--off-white);outline-offset:2px}
+/* Needs the Pass: two halves split by one ruled line (the line token), side by side from 640px, stacked under it. Label and foot slots are always laid out so both variants keep one size. */
+.mcp-npass{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);min-height:320px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card);color:var(--text)}
+.mcp-npass-half{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:var(--space-5);min-width:0}
+.mcp-npass-half+.mcp-npass-half{border-left:1px solid var(--line)}
+.mcp-npass-label{font:600 13px/1.3 var(--font-text);letter-spacing:.06em;color:var(--off-white);min-height:1.3em}
+.mcp-npass-half>.mcp-t-sec{margin:0}
+.mcp-npass-line{margin:0}
+.mcp-npass-foot{margin-top:auto;padding-top:var(--space-4);min-height:calc(1.4em + var(--space-4))}
+.mcp-npass-note{margin:0;font:400 14px/1.4 var(--font-text);color:var(--muted)}
+@media (max-width:639.98px){.mcp-npass{grid-template-columns:minmax(0,1fr);min-height:0}.mcp-npass-half{padding:var(--space-4)}.mcp-npass-half+.mcp-npass-half{border-left:0;border-top:1px solid var(--line)}}
+.mcp-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--space-4);justify-self:stretch;min-width:0}
+.mcp-card-head>.mcp-lnk,.mcp-card-head>a{min-height:44px}
+
+.mcp-pgrid-wrap{container:mcp-pg/inline-size;min-width:0}
+.mcp-pgrid{display:grid;gap:var(--space-5);min-width:0}
+.mcp-pgrid>*{min-width:0}
+.mcp-pgrid>.mcp-card{align-content:start}
+@container mcp-pg (min-width:900px){.mcp-pgrid.is-main{grid-template-columns:minmax(0,2fr) minmax(320px,1fr)}.mcp-pgrid.is-even{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mcp-rows{list-style:none;margin:0;padding:0;display:grid;min-width:0;container:mcp-rows / inline-size}
+.mcp-rows>li+li{border-top:1px solid var(--line)}
+.mcp-rows>li:has(>.mcp-row.is-sub){border-top:0}
+.mcp-card>.mcp-rows{justify-self:stretch;margin:0 calc(-1*var(--space-4))}
+.mcp-card>.mcp-rows:last-child{margin-bottom:calc(-1*var(--space-2))}
+.mcp-row{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;column-gap:var(--space-3);row-gap:2px;width:100%;min-height:56px;padding:10px var(--space-4);margin:0;background:none;border:0;border-radius:0;color:var(--text);font:400 16px/1.4 var(--font-text);text-align:left;text-decoration:none;box-sizing:border-box}
+.mcp-row.has-end{grid-template-columns:minmax(0,1fr) auto 20px}
+.mcp-row.is-link{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--time-press) var(--ease)}
+.mcp-row-body{display:grid;gap:2px;min-width:0}
+.mcp-row-title{font-weight:600;text-wrap:pretty;min-width:0}
+.mcp-row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-3);font:400 14px/1.5 var(--font-text);color:var(--muted);font-variant-numeric:tabular-nums}
+.mcp-row-end{display:flex;align-items:center}
+.mcp-row-go{width:20px;height:20px;color:var(--muted);transition:transform var(--time-press) var(--ease),color var(--time-press) var(--ease)}
+.mcp-row.is-muted .mcp-row-title{font-weight:400;color:var(--muted)}
+@media (hover:hover){.mcp-row.is-link:hover,.mcp-row.is-link.is-hover{background:color-mix(in srgb,var(--text) 6%,var(--card))}.mcp-row.is-link:hover .mcp-row-go,.mcp-row.is-link.is-hover .mcp-row-go{color:var(--text);transform:translateX(3px)}}
+.mcp-row.is-link:active,.mcp-row.is-link.is-pressed{background:color-mix(in srgb,var(--text) 10%,var(--card))}
+.mcp-row.is-link:focus-visible,.mcp-row.is-link.is-focus{outline:2px solid var(--off-white);outline-offset:-2px}
+.mcp-row.has-lead{grid-template-columns:40px minmax(0,1fr) 20px;min-height:64px}
+.mcp-row.has-lead.has-end{grid-template-columns:40px minmax(0,1fr) auto 20px}
+.mcp-row-lead{display:block;width:40px;height:30px;overflow:hidden}
+.mcp-row-lead>img,.mcp-row-lead>svg,.mcp-row-lead>*{width:100%;height:100%;display:block;object-fit:cover}
+/* A slotted row: two 20px lines at every width, 62px. Title over result; when on the right, centred, or over Replay. */
+.mcp-row.is-slots{min-height:0;grid-template-rows:20px 20px;grid-template-columns:minmax(0,1fr) auto 20px;grid-template-areas:"t w g" "s w g"}
+.mcp-row.is-slots.has-note{grid-template-areas:"t w g" "s n g"}
+.mcp-row.is-slots.has-lead{grid-template-columns:56px minmax(0,1fr) auto 20px;grid-template-areas:"l t w g" "l s w g"}
+.mcp-row.is-slots.has-lead.has-note{grid-template-areas:"l t w g" "l s n g"}
+.mcp-row.is-slots>.mcp-row-lead{grid-area:l;width:56px;height:42px}.mcp-row.is-slots>.mcp-row-go{grid-area:g}
+/* Line one: the title. */
+.mcp-row-head{grid-area:t;display:flex;align-items:center;gap:var(--space-2);min-width:0}
+.mcp-row-head>.mcp-row-title{flex:0 1 auto;font:600 16px/20px var(--font-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcp-row.is-slots:not(.has-result)>.mcp-row-head{grid-row:1 / 3}
+.mcp-row-game{font-weight:400;color:var(--muted)}
+.mcp-row-st{grid-area:s;display:flex;align-items:center;gap:6px;min-width:0;font:400 14px/20px var(--font-text);color:var(--text);white-space:nowrap}
+.mcp-row-st>svg{flex:none}
+.mcp-row-st>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mcp-row-st.is-ok>svg{color:var(--success)}
+.mcp-row-st.is-bad>svg{color:var(--error)}
+.mcp-row-st.is-none{color:var(--muted)}
+.mcp-row-when{grid-area:w;justify-self:end;align-self:center;max-width:8rem;overflow:hidden;text-overflow:ellipsis;font:400 14px/20px var(--font-text);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mcp-row-note{grid-area:n;justify-self:end;font:600 14px/20px var(--font-text);color:var(--text);white-space:nowrap}
+.mcp-row.is-slots.is-sub{min-height:44px;padding-top:6px;padding-bottom:6px;padding-left:var(--space-4);grid-template-rows:auto;grid-template-columns:auto minmax(0,1fr) auto 20px;grid-template-areas:"n s w g"}
+.mcp-rows:has(.mcp-row-lead) .mcp-row.is-slots.is-sub{padding-left:calc(var(--space-4) + 68px)}
+.mcp-row.is-sub>.mcp-row-note{justify-self:start}
+/* A move row: ListRow's padding, type and separators; it opens nothing. One line of parts makes it 62px, like a slotted ListRow. */
+.mcp-move{display:grid;row-gap:2px;min-width:0;padding:10px var(--space-4);color:var(--text)}
+.mcp-move-label{font:600 16px/20px var(--font-text);min-width:0;overflow-wrap:break-word}
+.mcp-move-parts{display:flex;flex-wrap:wrap;gap:0 var(--space-3);min-width:0;font:400 14px/20px var(--font-text);font-variant-numeric:tabular-nums}
+.mcp-move-parts>span{min-width:0;max-width:100%;overflow-wrap:break-word;text-wrap:pretty}
+.mcp-move-lead{color:var(--text)}.mcp-move-rest{color:var(--muted)}
+.mcp-move-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.mcp-panel{position:relative;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card);overflow:hidden;color:var(--text)}
+.mcp-panel>.mcp-deco{position:absolute;top:0;right:0;width:120px;height:76px}
+.mcp-panel-in{position:relative;padding:28px var(--space-4) var(--space-5);display:grid;gap:var(--space-4)}
+.mcp-panel-in>.mcp-t-card{margin:0 0 var(--space-2)}
+
+.mcp-t-page{margin:0;font:700 34px/1.08 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+.mcp-t-sec{margin:0;font:700 24px/1.15 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+.mcp-t-card{margin:0;font:700 20px/1.2 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+
+.mcp-disc{display:grid;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card);color:var(--text)}
+.mcp-disc-btn{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:52px;padding:0 var(--space-4);font:700 17px/1.2 var(--font-heading);letter-spacing:-.01em;width:100%;background:none;border:0;color:inherit;cursor:pointer;text-align:left;transition:background-color var(--time-press) var(--ease)}
+@media (hover:hover){.mcp-disc-btn:hover,.mcp-disc-btn.is-hover{background:color-mix(in srgb,var(--text) 6%,var(--card))}}
+.mcp-disc-btn:active,.mcp-disc-btn.is-pressed{background:color-mix(in srgb,var(--text) 10%,var(--card))}
+.mcp-disc-btn .mcp-ico{transition:transform var(--time-dropdown) var(--ease)}
+.mcp-disc-btn[aria-expanded="true"] .mcp-ico{transform:rotate(180deg)}
+.mcp-disc-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--time-dropdown) var(--ease),opacity var(--time-swap) var(--ease)}
+.mcp-disc-body.is-open{grid-template-rows:1fr;opacity:1}
+.mcp-disc-body>div{overflow:hidden;position:relative}
+.mcp-disc-body>div>*{margin:0;padding:0 var(--space-4) var(--space-4);color:var(--muted)}
+/* A list in a Disclosure runs to its edges, with a line above the first row; the rows keep their own padding and colours. */
+.mcp-disc-body>div>.mcp-rows{padding:0;color:var(--text);border-top:1px solid var(--line)}
+/* NotchPicker: tiles, one picked; the panel below has a notch pointing at the picked tile. A surface restyles it through the --np-* hooks; a page arranges the tiles and the box beside them with its own classes. */
+.mcp-np{display:grid;row-gap:var(--space-4);min-width:0}
+.mcp-np-tiles{display:grid;grid-template-columns:repeat(var(--np-n),minmax(0,1fr));gap:var(--np-gap,8px)}
+.mcp-np-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-width:0;min-height:56px;margin:0;padding:12px 4px 10px;background:transparent;border:1.5px solid var(--np-edge,var(--control-edge));border-radius:0;color:var(--np-ink,var(--text));font:600 13px/1.2 var(--font-text);text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color var(--time-press) var(--ease),color var(--time-press) var(--ease),transform var(--time-press) var(--ease)}
+.mcp-np.has-icons .mcp-np-tile{min-height:88px}
+.mcp-np-icon{display:flex;flex:none}
+.mcp-np-icon>svg{display:block;width:32px;height:32px}
+.mcp-np-name{max-width:100%;overflow-wrap:normal}
+.mcp-np-tile[aria-pressed="true"]{background:var(--np-on,var(--off-white));border-color:var(--np-on,var(--off-white));color:var(--np-on-ink,var(--page));cursor:default}
+.mcp-np-tile:active:not([aria-pressed="true"]){transform:scale(.97)}
+.mcp-np-tile:focus-visible{outline:2px solid var(--np-on,var(--off-white));outline-offset:2px}
+@media (hover:hover){.mcp-np-tile:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--np-ink,var(--text)) 8%,transparent)}}
+/* More options than fit: the tiles keep their size and the row scrolls sideways, about 4 1/2 showing so the half tile says there is more, and every tile fills the row again once all fit (700px). With a CardRow (the row option) the CardRow's track is the row. */
+.mcp-np.is-scroll .mcp-np-tiles,.mcp-np.is-scroll .mcp-crow-track{gap:var(--np-gap,8px);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 4 * var(--np-gap,8px)) / 4.5);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.mcp-np.is-scroll .mcp-np-tiles{padding:4px;margin:-4px}
+.mcp-np.is-scroll .mcp-np-tiles::-webkit-scrollbar{display:none}
+.mcp-np.is-scroll .mcp-np-tile{scroll-snap-align:start}
+.mcp-np.is-scroll:not(.has-row){container:mcp-np/inline-size}
+@container mcp-np (min-width:700px){.mcp-np.is-scroll .mcp-np-tiles{grid-auto-columns:calc((100% - (var(--np-n) - 1) * var(--np-gap,8px)) / var(--np-n))}}
+@container mcp-crow (min-width:700px){.mcp-np.is-scroll .mcp-crow-track{grid-auto-columns:calc((100% - (var(--np-n) - 1) * var(--np-gap,8px)) / var(--np-n))}}
+.mcp-np-panel{position:relative;background:var(--np-panel,var(--card));border:1px solid var(--np-panel-line,var(--line));box-shadow:var(--np-panel-shadow,var(--shadow-card));color:var(--np-panel-ink,var(--text))}
+.mcp-np-panel[hidden]{display:none}
+.mcp-np-body{padding:var(--np-body-pad,var(--space-4))}
+.mcp-np-notch{position:absolute;z-index:1;top:-7px;left:0;width:14px;height:14px;background:var(--np-panel,var(--card));border-left:1px solid var(--np-panel-line,var(--line));border-top:1px solid var(--np-panel-line,var(--line));transform:translateX(-50%) rotate(45deg);pointer-events:none;transition:left var(--time-swap) var(--ease)}
+.mcp-np[data-pointer="side"] .mcp-np-notch{top:auto;left:-7px;transform:translateY(-50%) rotate(-45deg);transition-property:top}
+@media (prefers-reduced-motion:reduce){.mcp-np-tile,.mcp-np-notch{transition:none!important}.mcp-np-tile:active{transform:none!important}}
+
+.mcp-cover{display:grid;gap:var(--space-2);align-content:start;margin:0}
+.mcp-cover-art{aspect-ratio:4/3;overflow:hidden;background:var(--line)}
+.mcp-cover-art svg,.mcp-cover-art img{width:100%;height:100%;display:block;object-fit:cover}
+/* Fill (guidelines/game-art-motion.md "Extending a cover"): the box takes its parent's height, never less than 4:3; the art stays 4:3, placed by its declared extend; the ground is painted behind it. */
+.mcp-cover.is-fill{height:100%;grid-template-rows:minmax(0,1fr)}
+.mcp-cover.is-fill .mcp-cover-art{position:relative;aspect-ratio:auto;background:var(--cover-bg-indigo)}
+.mcp-cover.is-fill .mcp-cover-art::before{content:"";display:block;aspect-ratio:4/3}
+.mcp-cover.is-fill .mcp-cover-art>*{position:absolute;left:0;width:100%;height:auto;aspect-ratio:4/3}
+.mcp-cover.is-fill.from-bottom .mcp-cover-art>*{bottom:0}
+.mcp-cover.is-fill.from-centre .mcp-cover-art>*{top:50%;translate:0 -50%}
+.mcp-cover.is-fill.is-wine .mcp-cover-art{background:var(--cover-bg-wine)}.mcp-cover.is-fill.is-forest .mcp-cover-art{background:var(--cover-bg-forest)}
+/* Cover beside a heading (Cover.prompt.md). The cover and the text share a top and a bottom edge: the title is trimmed to cap height; each link's box runs from cap height to the bottom of its underline (offset 4px + 1.5px), its touch area kept in padding. Shorter text is centred. */
+.mcp-cover-head{display:grid;grid-template-columns:clamp(112px,26cqi,144px) minmax(0,1fr);column-gap:var(--space-5)}
+.mcp-cover-head-text{align-self:center;display:grid;gap:14px;justify-items:start;min-width:0}
+.mcp-cover-head-text>h1,.mcp-cover-head-text>h2{margin:0;text-box:trim-start cap alphabetic}
+.mcp-cover-head-links{display:flex;flex-wrap:wrap;gap:20px var(--space-5)}
+.mcp-cover-head-links>.mcp-lnk{display:inline-block;min-height:0;padding:17px 0;margin:-17px 0 calc(-17px + 5.5px);text-box:trim-both cap alphabetic}
+.mcp-cover-name{font:700 15px/1.2 var(--font-heading);letter-spacing:-.01em;text-wrap:balance;color:var(--text)}
+
+/* Overlays (ux-principles.md "Only a panel changes shape on a phone").
+   Dialog: centred window at every width. Panel: bottom sheet below the breakpoint (640px), centred window at and above. The width is the area the popup renders in, not the browser window.
+   Menu: opens at its control at every width. */
+.mcp-layer{position:fixed;inset:0;z-index:100;pointer-events:none}
+.mcp-layer.is-contained{position:absolute}
+.mcp-layer.is-open{pointer-events:auto}
+.mcp-dim{position:absolute;inset:0;background:var(--dim);opacity:0;visibility:hidden;transition:opacity var(--time-dim) var(--ease),visibility 0s linear var(--time-dim)}
+.mcp-layer.is-open .mcp-dim{opacity:1;visibility:visible;transition:opacity var(--time-dim) var(--ease),visibility 0s}
+.mcp-pop{position:absolute;background:var(--popup);color:var(--text);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3);visibility:hidden;box-sizing:border-box}
+.mcp-pop>h3{margin:0}
+.mcp-pop{container-type:inline-size}
+/* in a popup under 300px wide the button pair stacks, so neither label is cut. */
+@container (max-width:300px){.mcp-pop .mcp-btn-pair{grid-template-columns:minmax(0,1fr)}}
+.mcp-pop-body{display:grid;gap:var(--space-3);align-content:start}
+.mcp-pop-body>p{margin:0}
+.mcp-pop.is-panel .mcp-pop-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+/* the sheet's bottom padding clears the phone's home indicator (the safe area), so its last button stays pressable. */
+.mcp-pop.is-sheet{left:0;right:0;bottom:0;max-height:85%;border-top:1px solid var(--control-edge);box-shadow:var(--shadow-sheet);transform:translateY(100%);transition:transform var(--time-close) var(--ease),visibility 0s linear var(--time-close);padding-bottom:max(var(--space-4),var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+.mcp-layer.is-open .mcp-pop.is-sheet{transform:none;visibility:visible;transition:transform var(--time-popup) var(--ease),visibility 0s}
+.mcp-pop.is-window{left:50%;top:50%;width:min(380px,calc(100% - 32px));border:1px solid var(--control-edge);box-shadow:var(--shadow-card);transform:translate(-50%,-46%);opacity:0;transition:transform var(--time-close) var(--ease),opacity var(--time-close) var(--ease),visibility 0s linear var(--time-close)}
+.mcp-pop.is-window.is-panel{width:min(480px,calc(100% - 32px));max-height:min(640px,calc(100% - 64px))}
+.mcp-layer.is-open .mcp-pop.is-window{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform var(--time-popup) var(--ease),opacity var(--time-popup) var(--ease),visibility 0s}
+.mcp-menu-wrap{position:relative;display:inline-block}
+.mcp-menu{position:absolute;top:calc(100% + var(--space-1));left:0;z-index:110;min-width:220px;max-width:min(320px,calc(100vw - 32px));margin:0;padding:var(--space-1) 0;display:grid;background:var(--popup);border:1px solid var(--control-edge);box-shadow:var(--shadow-card);opacity:0;transform:translateY(-4px);visibility:hidden;transition:opacity var(--time-close) var(--ease),transform var(--time-close) var(--ease),visibility 0s linear var(--time-close)}
+.mcp-menu.is-end{left:auto;right:0}
+.mcp-menu.is-up{top:auto;bottom:calc(100% + var(--space-1));transform:translateY(4px)}
+.mcp-menu.is-open{opacity:1;transform:none;visibility:visible;transition:opacity var(--time-dropdown) var(--ease),transform var(--time-dropdown) var(--ease),visibility 0s}
+.mcp-menu-item{display:flex;align-items:center;gap:var(--space-2);width:100%;min-height:48px;padding:0 var(--space-4);margin:0;background:none;border:0;border-radius:0;color:var(--text);font:400 16px/1.3 var(--font-text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--time-press) var(--ease)}
+.mcp-menu-item:active,.mcp-menu-item.is-pressed{background:color-mix(in srgb,var(--text) 16%,var(--popup))}
+.mcp-menu-item:focus-visible{outline:2px solid var(--off-white);outline-offset:-2px}
+.mcp-menu-item.is-danger{color:var(--error)}
+
+.mcp-loader{display:inline-block;flex:none}
+.mcp-loader-m{position:relative;display:block;width:120px;height:120px}
+.mcp-loader-m i{position:absolute;width:32px;height:32px;background:#4CC38A;animation:mcp-loader var(--time-loader) var(--ease) infinite}
+.mcp-loader-m .tl{left:20px;top:20px;animation-delay:calc(var(--time-loader)*-.375)}.mcp-loader-m .tr{left:68px;top:20px;animation-delay:calc(var(--time-loader)*-.125)}.mcp-loader-m .br{left:68px;top:68px;animation-delay:calc(var(--time-loader)*-.875)}.mcp-loader-m .bl{left:20px;top:68px;animation-delay:calc(var(--time-loader)*-.625)}
+
+@media (prefers-reduced-motion:reduce){
+.mcp-loader-m i{animation:none}.mcp-loader-m .tr{background:#D66847;border-radius:50%;transform:translate(10px,-10px)}
+.mcp-card.is-link,.mcp-card-go,.mcp-row.is-link,.mcp-row-go,.mcp-btn,.mcp-lnk,.mcp-disc-btn,.mcp-disc-btn .mcp-ico,.mcp-disc-body,.mcp-swap>span,.mcp-box,.mcp-dim,.mcp-pop,.mcp-menu,.mcp-menu-item,.mcp-track>i{transition:none!important}
+.mcp-btn:active,.mcp-btn.is-pressed,.mcp-card.is-link:active,.mcp-card.is-link.is-pressed,.mcp-card.is-link:hover .mcp-card-go,.mcp-row.is-link:hover .mcp-row-go,.mcp-row.is-link.is-hover .mcp-row-go{transform:none}
+.mcp-spin{display:none}
+.mcp-btn.is-busy{animation:mcp-busy 1.2s ease-in-out infinite alternate}
+.mcp-msg{animation:none}
+}
+
+/* Game art (guidelines/game-art-motion.md "When art moves"). A cover moves only as the hover, focus and press response of the pressable thing it sits in: a link or button that is a Card, ListRow, Cover or carries .mcp-art-host; or a card (.mcp-art-host on a non-pressable box) whose one stretched link or button carries .mcp-art-link, so the card can hold a second control. --on is 0 everywhere else, so art outside anything pressable rests and is still. */
+@property --on{syntax:"<number>";inherits:true;initial-value:0}
+:is(a[href],button,[role=button],[role=link]):is(.mcp-art-host,.mcp-card,.mcp-row,.mcp-cover):is(:hover,:focus-visible,:active,.is-pressed,.is-on),.mcp-art-host:has(.mcp-art-link:is(:hover,:focus-visible,:active,.is-pressed)),.mcp-art-host.is-on{--on:1; /* @kind other */}
+.mcp-art{position:relative;overflow:hidden;container-type:size;width:100%;background:var(--cover-bg-indigo)}
+.mcp-art-1{aspect-ratio:1}.mcp-art-43{aspect-ratio:4/3}.mcp-art-3{aspect-ratio:3/1}
+.mcp-art.is-forest{background:var(--cover-bg-forest)}
+.mcp-art i,.mcp-art b{position:absolute;display:block;background:var(--fill);transition:transform var(--time-art) var(--ease-art) 0ms,border-radius var(--time-art) var(--ease-art) 0ms}
+:is(a[href],button,[role=button],[role=link]):is(.mcp-art-host,.mcp-card,.mcp-row,.mcp-cover):is(:active,.is-pressed,.is-on) .mcp-art :is(i,b),.mcp-art-host:has(.mcp-art-link:is(:active,.is-pressed)) .mcp-art :is(i,b),.mcp-art-host.is-on .mcp-art :is(i,b){transition-delay:calc(var(--s,0)*1ms)}
+@media (hover:hover){:is(a[href],button,[role=button],[role=link]):is(.mcp-art-host,.mcp-card,.mcp-row,.mcp-cover):is(:hover,:focus-visible) .mcp-art :is(i,b),.mcp-art-host:has(.mcp-art-link:is(:hover,:focus-visible)) .mcp-art :is(i,b){transition-delay:calc(var(--s,0)*1ms)}}
+.mcp-art-dg{position:absolute;left:50%;top:50%;translate:-50% -50%;width:80cqmin;aspect-ratio:1;display:grid;grid-template-rows:repeat(4,1fr);gap:5.6cqmin}
+.mcp-art-dg>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5.6cqmin}
+.mcp-art-dg b{position:static;border-radius:calc(var(--on)*50%)}
+.mcp-art-dg>div:nth-child(1) b{background:var(--cover-amber)}.mcp-art-dg>div:nth-child(2) b{background:var(--cover-teal)}.mcp-art-dg>div:nth-child(3) b{background:var(--cover-orange)}.mcp-art-dg>div:nth-child(4) b{background:var(--cover-lilac)}
+.mcp-art-cb-bar{bottom:-20cqh;left:var(--x);width:var(--w);height:calc(var(--h) + 20cqh);--s:0; /* @kind other */border-radius:calc(var(--on)*var(--w)/2) calc(var(--on)*var(--w)/2) 0 0}
+.mcp-art-cb-1{--fill:var(--cover-orange);--x:16cqw; /* @kind other */--w:15cqw; /* @kind other */--h:48cqh; /* @kind other */transform:translateY(max(calc(var(--on)*-7cqh),-12px))}
+.mcp-art-cb-2{--fill:var(--cover-lilac);--x:38cqw; /* @kind other */--w:15cqw; /* @kind other */--h:70cqh; /* @kind other */transform:translateY(max(calc(var(--on)*-3cqh),-6px))}
+.mcp-art-cb-3{--fill:var(--cover-cream);--x:60cqw; /* @kind other */--w:15cqw; /* @kind other */--h:36cqh; /* @kind other */transform:translateY(max(calc(var(--on)*-10cqh),-18px))}
+.mcp-art-cb-sun{--fill:var(--cover-amber);--s:50; /* @kind other */border-radius:calc((1 - var(--on))*50%);left:64cqw;top:9cqh;width:24cqw;height:24cqw;transform:translate(max(calc(var(--on)*-12%),-10px),min(calc(var(--on)*18%),14px))}
+@container (min-aspect-ratio:6/5){.mcp-art-cb-1{--x:18.75cqw; /* @kind other */--w:11.25cqw; /* @kind other */--h:66.7cqh; /* @kind other */}.mcp-art-cb-2{--x:38.75cqw; /* @kind other */--w:11.25cqw; /* @kind other */--h:76.7cqh; /* @kind other */}.mcp-art-cb-3{--x:58.75cqw; /* @kind other */--w:11.25cqw; /* @kind other */--h:61.7cqh; /* @kind other */}.mcp-art-cb-sun{left:72.5cqw;top:11.7cqh;width:20cqh;height:20cqh}}
+@container (min-aspect-ratio:2/1){.mcp-art-cb-1{--x:30cqw; /* @kind other */--w:6cqw; /* @kind other */--h:56cqh; /* @kind other */}.mcp-art-cb-2{--x:41cqw; /* @kind other */--w:6cqw; /* @kind other */--h:80cqh; /* @kind other */}.mcp-art-cb-3{--x:52cqw; /* @kind other */--w:6cqw; /* @kind other */--h:40cqh; /* @kind other */}.mcp-art-cb-sun{left:68cqw;top:12cqh;width:36cqh;height:36cqh}}
+.mcp-art-hu-sun{--fill:var(--cover-amber);--s:40; /* @kind other */border-radius:calc((1 - var(--on))*50%);left:8cqw;top:40cqh;width:43cqh;height:43cqh;transform:translateY(max(calc(var(--on)*-8cqh),-14px))}
+.mcp-art-hu-peak{--fill:var(--cover-lilac);--s:80; /* @kind other */clip-path:polygon(0 100%,50% 0,100% 100%);transform-origin:50% 100%;transform:scale(calc(1 + var(--on)*.07));left:22cqw;width:78cqw;top:42cqh;bottom:0}
+.mcp-art-hu-teal{--fill:var(--cover-teal);--s:0; /* @kind other */border-radius:calc(var(--on)*50%);left:6cqw;top:86cqh;width:11cqh;height:11cqh}
+.mcp-art-hu-cream{--fill:var(--cover-cream);--s:120; /* @kind other */border-radius:calc(var(--on)*50%);left:78cqw;top:16cqh;width:8cqh;height:8cqh;transform:translate(calc(var(--on)*30%),calc(var(--on)*-30%))}
+@container (min-aspect-ratio:6/5){.mcp-art-hu-sun{left:16.25cqw;top:40cqh;width:43.3cqh;height:43.3cqh}.mcp-art-hu-peak{left:25cqw;width:60cqw;top:41.7cqh}.mcp-art-hu-teal{left:12.5cqw;top:86.7cqh;width:11.7cqh;height:11.7cqh}.mcp-art-hu-cream{left:78cqw;top:16.7cqh;width:8.3cqh;height:8.3cqh}}
+@container (min-aspect-ratio:2/1){.mcp-art-hu-sun{left:30cqw;top:36cqh;width:48cqh;height:48cqh}.mcp-art-hu-peak{left:38cqw;width:36cqw;top:30cqh}.mcp-art-hu-teal{left:24cqw;top:80cqh;width:12cqh;height:12cqh}.mcp-art-hu-cream{left:78cqw;top:14cqh;width:9cqh;height:9cqh}}
+.mcp-art.is-wine{background:var(--cover-bg-wine)}
+/* Daily Word and Daily Mystery, from the Game Store prototype. Each is drawn on a centred 4:3 stage so square and wide frames show the whole piece with more ground; --u is 1/160 of the stage. */
+.mcp-art-st{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100cqw,133.333cqh);aspect-ratio:4/3;container-type:size;--u:.625cqw; /* @kind other */}
+.mcp-art-st>i{left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h))}
+.mcp-art-dw{--y:44; /* @kind other */--w:32; /* @kind other */--h:32; /* @kind other */--s:0; /* @kind other */}
+.mcp-art-dw-1{--x:24; /* @kind other */--fill:var(--cover-green)}
+.mcp-art-dw-2{--x:64; /* @kind other */--fill:var(--cover-amber)}
+/* the miss tile rests 22 units square outside, a 2-unit grey outline drawn inside it (the 20-unit path and 2-unit stroke canon's SVG tile centres on its edge), and grows to the full 32 square as the outline thins away and the fill rises on host; the fill lags 100ms. Scale .6875 is 22/32; the border is 2 units once scaled. The stacked class beats the host rules' single transition-delay. */
+.mcp-art-dw-3{--x:104; /* @kind other */--fill:color-mix(in srgb,var(--control-edge) calc(var(--on)*100%),transparent);box-sizing:border-box;border:solid var(--control-edge);border-width:calc(var(--u)*2.909*(1 - var(--on)));transform:scale(calc(.6875 + var(--on)*.3125))}
+.mcp-art i.mcp-art-dw-3.mcp-art-dw-3.mcp-art-dw-3.mcp-art-dw-3{transition:transform var(--time-art) var(--ease-art) 0ms,border-width var(--time-art) var(--ease-art) 0ms,background-color 300ms ease-out 100ms}
+.mcp-art-dm-ring{--x:36; /* @kind other */--y:24; /* @kind other */--w:72; /* @kind other */--h:72; /* @kind other */--fill:transparent;--s:0; /* @kind other */box-sizing:border-box;border:calc(var(--u)*12) solid var(--cover-orange);border-radius:50%;transform:scale(calc(1 - var(--on)*.55))}
+.mcp-art-dm-bar{--x:114; /* @kind other */--y:24; /* @kind other */--w:10; /* @kind other */--h:72; /* @kind other */--fill:var(--cover-cream);--s:50; /* @kind other */border-radius:calc(var(--on)*var(--u)*5) calc(var(--on)*var(--u)*5) 0 0;transform:translateY(max(var(--on)*var(--u)*-8,-12px))}
+.mcp-art-dm-cap{--x:114; /* @kind other */--y:24; /* @kind other */--w:10; /* @kind other */--h:20; /* @kind other */--fill:var(--cover-amber);--s:50; /* @kind other */border-radius:calc(var(--on)*var(--u)*5) calc(var(--on)*var(--u)*5) 0 0;transform:translateY(max(var(--on)*var(--u)*-8,-12px))}
+@media (prefers-reduced-motion:reduce){.mcp-art i,.mcp-art b{transition-duration:0ms!important;transition-delay:0ms!important}.mcp-art{--on:0!important; /* @kind other */}}
+
+/* ChatPicture */
+.mcp-chat{--c-bg:var(--off-white);--c-fg:oklch(23% .01 95);--c-fg2:oklch(50% .01 95);--c-me:color-mix(in oklab,var(--c-bg),#000 6%);--c-edge:color-mix(in oklab,var(--c-bg),#000 8%);--c-call:color-mix(in oklab,var(--c-fg2),var(--c-fg) 15%);--c-tile:oklch(62% .01 95);--c-tile-fg:#fff;--c-g:var(--cover-green);--c-y:var(--cover-amber);--c-send:var(--control-edge);--c-send-fg:#fff;display:flex;flex-direction:column;background:var(--c-bg);color:var(--c-fg);border-radius:16px;overflow:hidden;position:relative;font:400 15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;border:1px solid var(--c-edge)}
+/* Inverted: the same chat on the page's dark ground. It sets colours only, and every chat part reads its colours from here, so nothing is drawn twice. The second row is for the parts, which mix those colours from the off-white ground when it is unset. */
+.mcp-chat.is-inverted{--c-bg:var(--page);--c-fg:var(--text);--c-fg2:var(--muted);--c-me:var(--card);--c-edge:var(--line);--c-tile:var(--popup);--c-tile-fg:var(--muted);--c-send-fg:var(--page);
+--c-tone:var(--popup);--c-panel:var(--card);--c-line:var(--control-edge);--c-soft:var(--muted);--c-miss-edge:var(--control-edge);--c-focus:var(--text);--c-threat:var(--error);--c-health:var(--success)}
+.mcp-chat p,.mcp-chat ul,.mcp-chat pre{margin:0}
+.mcp-chat-head{padding:9px 16px;border-bottom:1px solid var(--c-edge);font:600 15px/1.2 var(--font-heading);text-align:center;flex:none}
+.mcp-chat-body{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:12px 16px 14px}
+.mcp-chat-body>:first-child{margin-top:auto}
+.mcp-chat-body[data-more="up"]{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 56px);mask-image:linear-gradient(to bottom,transparent 0,#000 56px)}
+.mcp-chat-body:focus-visible{outline:2px solid var(--c-focus,var(--page));outline-offset:-2px}
+.mcp-chat-body::-webkit-scrollbar{width:14px}.mcp-chat-body::-webkit-scrollbar-track{background:transparent;margin:10px 0}
+.mcp-chat-body::-webkit-scrollbar-thumb{background:var(--c-send);background-clip:content-box;border:4px solid transparent;border-radius:999px;min-height:40px}
+.mcp-chat-body::-webkit-scrollbar-button{display:none;height:0}
+@supports not selector(::-webkit-scrollbar){.mcp-chat-body{scrollbar-width:thin;scrollbar-color:var(--c-send) transparent}}
+.mcp-chat.is-fill{width:100%;height:100%;min-height:0}.mcp-chat.is-fill>.mcp-chat-body{flex:1;min-height:0}
+/* The pill: arrow only, 28px tall, 12px down, centred; ::before keeps the target 44px tall */
+.mcp-chat-up{position:absolute;z-index:2;top:12px;left:50%;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 14px;border:0;border-radius:999px;background:var(--c-send);color:var(--c-send-fg);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18);transform:translateX(-50%);-webkit-tap-highlight-color:transparent;transition:opacity var(--time-press) var(--ease),transform var(--time-press) var(--ease),background var(--time-press) var(--ease)}
+.mcp-chat-up::before{content:"";position:absolute;inset:-8px -2px}
+.mcp-chat-up.is-down{top:auto;bottom:68px}.mcp-chat-up.is-down.is-bare{bottom:12px}
+.mcp-chat-up.is-down[hidden]{transform:translate(-50%,6px)}
+.mcp-chat.is-top .mcp-chat-body>:first-child{margin-top:0}
+.mcp-chat-body[data-more="down"]{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 56px);mask-image:linear-gradient(to top,transparent 0,#000 56px)}
+.mcp-chat-up[hidden]{display:inline-flex;opacity:0;pointer-events:none;visibility:hidden;transform:translate(-50%,-6px);transition:opacity var(--time-press) var(--ease),transform var(--time-press) var(--ease),background var(--time-press) var(--ease),visibility 0s linear var(--time-press)}
+@media (hover:hover){.mcp-chat-up:not([hidden]):hover{background:color-mix(in srgb,var(--c-send) 88%,var(--c-send-fg));transform:translate(-50%,-1px)}}
+.mcp-chat-up:not([hidden]):active{transform:translateX(-50%) scale(.97)}
+.mcp-chat-up:focus-visible{outline:2px solid var(--c-send);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mcp-chat-up,.mcp-chat-up[hidden]{transition:none}.mcp-chat-up:not([hidden]):hover{transform:translateX(-50%)}}
+.mcp-chat-me{align-self:flex-end;max-width:80%;background:var(--c-me);border-radius:18px;padding:7px 14px;flex:none}
+.mcp-chat-ai{display:grid;gap:8px;justify-items:start;max-width:94%;flex:none}
+.mcp-chat-call{display:inline-flex;align-items:flex-start;gap:6px;background:var(--c-me);border-radius:9px;padding:5px 10px 5px 8px;font-size:12.5px;line-height:18px;max-width:100%}
+.mcp-chat-calltxt{min-width:0;overflow-wrap:anywhere}
+.mcp-chat-me strong,.mcp-chat-ai strong{font-weight:700}.mcp-chat-me em,.mcp-chat-ai em{font-style:italic}.mcp-chat-me u,.mcp-chat-ai u{text-decoration:underline;text-underline-offset:2px}
+.mcp-chat-call img{border-radius:4px;flex:none;margin-top:1px}.mcp-chat-call em{font-style:normal;color:var(--c-call);white-space:nowrap}
+.mcp-chat-board{display:grid;gap:4px}.mcp-chat-row{display:flex;gap:4px}
+.mcp-chat-row>span{width:28px;height:28px;display:grid;place-items:center;border-radius:5px;font-weight:700;font-size:14px;background:var(--c-tile);color:var(--c-tile-fg)}
+.mcp-chat-row>.is-g{background:var(--c-g);color:var(--success-on)}.mcp-chat-row>.is-y{background:var(--c-y);color:var(--warning-on)}
+.mcp-chat-list{padding-left:18px;display:grid;gap:2px}
+/* Share text in a chat keeps its line breaks and wraps inside the chat, never widening it. A link breaks only after a slash (a <wbr> in ChatPicture), so the game's name is never split; the anywhere wrap catches only a run with no slash. */
+.mcp-chat-mono{font:400 13px/1.4 var(--font-mono,ui-monospace,Menlo,monospace);background:var(--c-me);border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.mcp-chat-comp{flex:none;display:flex;align-items:center;justify-content:space-between;margin:0 12px 12px;min-height:44px;padding:0 6px 0 16px;border:1px solid var(--c-edge);border-radius:22px;color:var(--c-fg2)}
+.mcp-chat-comp>i{width:32px;height:32px;border-radius:50%;background:var(--c-send);color:var(--c-send-fg);display:grid;place-items:center}
+.mcp-chat-body.is-auto{overflow:visible}
+.mcp-chat-pic{display:block;width:100%;height:96px;object-fit:cover;border-radius:8px}
+.mcp-chat-ai:has(>.mcp-chat-pic:last-child)+.mcp-chat-ai{margin-top:-6px}
+/* ChatSide: the game beside a chat. The label sits top left in flow; what the AI draws is centred in the space left. */
+.mcp-chat-side{display:grid;grid-template-rows:auto minmax(0,1fr);align-items:center;justify-items:center;padding:16px;overflow:visible;min-width:0}
+.mcp-chat-side-ed{justify-self:start;align-self:start;margin:0;font:600 var(--size-2xs)/1.3 var(--font-text);letter-spacing:.08em;text-transform:uppercase;color:var(--c-fg2)}
+.mcp-chat-side-body{display:grid;justify-items:center;gap:12px;min-width:0;width:100%}
+.mcp-chat-side .mcp-cb-tiles{text-align:center}
+.mcp-chat-side .mcp-cb-tiles-in{--t:min(40px,calc((100cqi - 14px - (var(--n) - 1) * 4px) / var(--n)))}
+.mcp-chat-side .mcp-cb-clues{max-width:360px}
+.mcp-chat-side .mcp-chat-pic{width:100%;max-width:400px;height:auto;aspect-ratio:2/1}
+/* A real reply action: the pretend bar's send button gives way to the page's own, drawn black and text-only so it reads as the thing to press, never the chat's grey send button. */
+.mcp-chat-comp.has-action{padding-right:4px}
+/* the action is drawn 36px tall and its hit area is 44px: the ::before extends 4px beyond the 1.5px border above and below. */
+.mcp-chat-comp.has-action .mcp-btn.mcp-btn{display:inline-flex;width:auto;min-height:36px;padding:0 16px;border-radius:18px;font-size:14px;background:var(--c-fg);color:var(--c-bg);flex:none}
+.mcp-chat-comp.has-action .mcp-btn::before{content:"";position:absolute;inset:calc(-4px - 1.5px) 0}
+.mcp-chat-comp.has-action .mcp-btn.mcp-btn:is(:hover,:active,.is-pressed){background:color-mix(in oklab,var(--c-fg),var(--c-bg) 18%)}
+.mcp-chat-ai>.mcp-cb:not(.mcp-cb-status){justify-self:stretch}
+/* ChatPlayback: a piece entering is wrapped so it can fade; the wrapper keeps the part's own width rules */
+.mcp-chat-fx{display:grid;justify-items:start;justify-self:stretch;min-width:0}.mcp-chat-fx>.mcp-cb:not(.mcp-cb-status){justify-self:stretch}
+.mcp-chat-typed{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--c-fg);padding:10px 8px 10px 0;line-height:1.35}
+.mcp-chat-caret{display:inline-block;width:1.5px;height:1.15em;vertical-align:-.2em;margin-left:1px;background:var(--c-fg)}
+.mcp-chat-comp>i{flex:none}
+.mcp-chat-comp>i.is-sent{transform:scale(var(--press-scale))}
+/* The pause control: a square in the chat's send colours, 32px seen, 44px to press. Its 8px corner is the window's 16px corner less its 8px inset, so the two curves run parallel. */
+.mcp-chat-pause{position:absolute;z-index:3;top:8px;left:8px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:var(--c-send);color:var(--c-send-fg);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--time-press) var(--ease),background var(--time-press) var(--ease)}
+.mcp-chat-pause::before{content:"";position:absolute;inset:-6px}
+@media (hover:hover){.mcp-chat-pause:hover{background:color-mix(in srgb,var(--c-send) 88%,var(--c-send-fg))}}
+.mcp-chat-pause:active{transform:scale(var(--press-scale))}
+.mcp-chat-pause:focus-visible{outline:2px solid var(--c-send);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mcp-chat-pause{transition:none}}
+
+/* Chat parts (components/chat/): what a game draws inside an AI turn. They sit on the chat's own ground in the system's own language:
+   square corners, Hanken and Bricolage (the host chat around them keeps its round bubbles and system type), ink and tone, status and cover colours.
+   Sized to the chat's text. Fenced parts (panel fill + edge) read as one unit. Buttons are one shape: a full-width row on the panel fill with a 1px edge.
+   A move is its words alone; going somewhere leads with an icon. Tile marks use the cover green and amber players already know. */
+.mcp-cb{--cb-ground:var(--c-bg,var(--off-white));--cb-ink:var(--c-fg,oklch(23% .01 95));--cb-ink2:var(--c-fg2,oklch(50% .01 95));--cb-soft:var(--c-soft,color-mix(in oklab,var(--cb-ink),#fff 22%));--cb-tone:var(--c-tone,var(--c-me,color-mix(in oklab,var(--off-white),#000 6%)));--cb-edge:var(--c-edge,color-mix(in oklab,var(--off-white),#000 8%));--cb-line:var(--c-line,color-mix(in oklab,var(--cb-ground),#000 17%));--cb-panel:var(--c-panel,color-mix(in oklab,var(--cb-ground),#fff 43%));--cb-band-ink:#0D0B09;margin:0;font:400 14px/1.4 var(--font-text);color:var(--cb-ink);min-width:0;max-width:100%;box-sizing:border-box;text-align:left}
+.mcp-cb *,.mcp-cb *::before,.mcp-cb *::after{box-sizing:border-box}
+.mcp-cb p,.mcp-cb ul,.mcp-cb dl,.mcp-cb dd{margin:0}
+.mcp-cb-fence{background:var(--cb-panel);border:1px solid var(--cb-edge)}
+.mcp-cb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mcp-cb-kind{font:600 12.5px/1.3 var(--font-text);color:var(--cb-ink2)}
+.mcp-cb-title{font:700 17px/1.2 var(--font-heading);letter-spacing:-.01em;text-wrap:balance}
+.mcp-cb-note{font-size:13px;line-height:1.35;color:var(--cb-ink2);text-wrap:pretty}
+.mcp-cb-card{display:grid;gap:12px;padding:14px 16px 16px;width:100%}
+/* TileGrid: the tile is 32px, smaller when a long row would not fit its turn; the letter is half the tile. Right place green, wrong place amber, not in it a flat tone */
+.mcp-cb-tiles{container-type:inline-size;width:100%}
+.mcp-cb-tiles-in{--t:min(32px,calc((100cqi - 14px - (var(--n) - 1) * 4px) / var(--n)));display:inline-grid;gap:4px}
+.mcp-cb-tiles-in.mcp-cb-fence{padding:6px}
+.mcp-cb-tiles-row{display:flex;gap:4px}
+.mcp-cb-tile{position:relative;width:var(--t);height:var(--t);display:grid;place-items:center;border:1px solid var(--cb-line);background:var(--cb-panel);color:var(--cb-ink);font:700 calc(var(--t) * .5)/1 var(--font-text);text-transform:uppercase;overflow:hidden}
+/* A blank tile (mark _) draws nothing, no edge and no fill, but keeps its slot so the columns around it stay aligned. It is for a grid's corner where a header row meets a side column; a tile with no letter and no mark is still an empty square. */
+.mcp-cb-tile.is-blank{visibility:hidden;border:0;background:none}
+.mcp-cb-tile.is-filled{border:1.5px solid var(--cb-ink)}
+.mcp-cb-tile.is-hit{background:var(--cover-green);border-color:var(--cover-green);color:var(--success-on)}
+.mcp-cb-tile.is-near{background:var(--cover-amber);border-color:var(--cover-amber);color:var(--warning-on)}
+.mcp-cb-tile.is-miss{background:var(--cb-tone);border-color:var(--c-miss-edge,var(--cb-tone));color:var(--cb-soft)}
+/* WordBoard */
+.mcp-cb-board{container-type:inline-size;display:grid;gap:4px;padding:6px;width:100%}
+.mcp-cb-chips{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:4px}
+.mcp-cb-chip{display:grid;place-items:center;min-height:34px;padding:2px;margin:0;border:1px solid var(--cb-edge);background:var(--cb-ground);color:var(--cb-ink);font:600 clamp(10.5px,3.6cqi,13px)/1.1 var(--font-text);text-transform:uppercase;text-align:center;hyphens:auto;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.mcp-cb-chip.is-picked{background:var(--cb-ink);border-color:var(--cb-ink);color:var(--cb-panel)}
+button.mcp-cb-chip{cursor:pointer;transition:transform var(--time-press) var(--ease)}button.mcp-cb-chip:active{transform:scale(.97)}
+.mcp-cb-band{display:grid;gap:1px;justify-items:center;text-align:center;padding:6px 8px;color:var(--cb-band-ink);font:600 clamp(10px,3.4cqi,13px)/1.25 var(--font-text)}
+.mcp-cb-band>b{font-weight:700}.mcp-cb-band>span{text-transform:uppercase;font-weight:500}
+.mcp-cb-band.is-amber{background:var(--cover-amber)}.mcp-cb-band.is-teal{background:var(--cover-teal)}.mcp-cb-band.is-orange{background:var(--cover-orange)}.mcp-cb-band.is-lilac{background:var(--cover-lilac)}
+/* ChoiceButtons and NavButtons: a stacked list of full-width rows, 42px tall with 6px between (a 44px+ target), never a ragged wrap.
+   Same shape for both; a move is its words, going somewhere leads with an icon. Picked fills ink; the rest go quiet. */
+.mcp-cb-choices,.mcp-cb-nav{display:grid;gap:6px;width:100%;max-width:26rem}
+.mcp-cb-nav.is-stack{max-width:none}
+.mcp-cb-choice,.mcp-cb-go{position:relative;display:flex;align-items:center;gap:10px;min-height:42px;padding:8px 14px;margin:0;border:1px solid var(--cb-line);background:var(--cb-panel);color:var(--cb-ink);font:600 14px/1.25 var(--font-text);text-align:left;text-decoration:none;text-wrap:pretty;-webkit-tap-highlight-color:transparent;transition:transform var(--time-press) var(--ease),background-color var(--time-press) var(--ease)}
+.mcp-cb-choice::before,.mcp-cb-go::before{content:"";position:absolute;inset:-3px 0}
+.mcp-cb-choice.is-main,.mcp-cb-choice.is-picked{background:var(--cb-ink);border-color:var(--cb-ink);color:var(--cb-panel)}
+.mcp-cb-choice.is-spent{background:transparent;border-color:var(--cb-edge);color:var(--cb-ink2)}
+.mcp-cb-go-t{display:grid;gap:2px;min-width:0}.mcp-cb-go-t small{font:400 12.5px/1.25 var(--font-text);color:var(--cb-ink2)}
+.mcp-cb-go .mcp-ico,.mcp-cb-choice .mcp-ico{flex:none}
+:is(button,a):is(.mcp-cb-choice,.mcp-cb-go){cursor:pointer}
+:is(button,a):is(.mcp-cb-choice,.mcp-cb-go):active{background:var(--cb-tone);transform:scale(.985)}button.mcp-cb-choice.is-main:active{background:var(--cb-soft)}
+.mcp-cb-choice.is-pressed,.mcp-cb-go.is-pressed{background:var(--cb-tone);transform:scale(.985)}.mcp-cb-choice.is-main.is-pressed{background:var(--cb-soft)}
+.mcp-cb-go.is-picked{background:var(--cb-ink);border-color:var(--cb-ink);color:var(--cb-panel)}.mcp-cb-go.is-picked small{color:inherit}
+.mcp-cb-go.is-spent{background:transparent;border-color:var(--cb-edge);color:var(--cb-ink2)}
+.is-playback :is(.mcp-cb-choice,.mcp-cb-go){transition:none}
+@media (hover:hover){:is(button,a):is(.mcp-cb-choice:not(.is-main),.mcp-cb-go):not(.is-picked,.is-spent):hover{background:color-mix(in srgb,var(--cb-tone) 60%,var(--cb-panel))}}
+:is(.mcp-cb-choice,.mcp-cb-go,.mcp-cb-chip,.mcp-cb-ent):focus-visible{outline:2px solid var(--cb-ink);outline-offset:2px}
+/* ConfirmCard: Cancel and Confirm side by side; stacked with Confirm on top when the card is narrow */
+.mcp-cb-confirm{container-type:inline-size}
+.mcp-cb-confirm>.mcp-cb-facts{border-block:1px solid var(--cb-edge);padding:10px 0;row-gap:6px}
+.mcp-cb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}.mcp-cb-pair>*{justify-content:center;text-align:center}
+@container (max-width:340px){.mcp-cb-pair{grid-template-columns:minmax(0,1fr)}.mcp-cb-pair>:last-child{order:-1}}
+.mcp-cb-q{font-size:15px;line-height:1.4;text-wrap:pretty}.mcp-cb-q b,.mcp-cb-clue b{font-weight:700}
+/* FactRows, StatRow, StatusTag */
+.mcp-cb-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;width:100%}
+.mcp-cb-facts.mcp-cb-fence{padding:8px 10px}
+.mcp-cb-facts>div{display:contents}
+.mcp-cb-facts dt{font:600 13px/1.35 var(--font-text);color:var(--cb-ink2)}.mcp-cb-facts dd{font-weight:600}
+.mcp-cb-stats{display:flex;flex-wrap:wrap;gap:6px 20px;width:100%}
+.mcp-cb-stat dt{font:600 12px/1.3 var(--font-text);color:var(--cb-ink2)}
+.mcp-cb-stat dd{font:700 17px/1.2 var(--font-heading);font-variant-numeric:tabular-nums}
+.mcp-cb-stats.is-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:4px}
+.mcp-cb-stats.is-grid .mcp-cb-stat{background:var(--cb-ground);border:1px solid var(--cb-edge);padding:6px 10px}
+.mcp-cb-status{display:inline-flex;align-items:center;height:22px;padding:0 8px;font:600 12px/1 var(--font-text);white-space:nowrap;border:1.5px solid transparent;flex:none}
+.mcp-cb-status.is-live{border-color:var(--cb-ink)}.mcp-cb-status.is-won{background:var(--success);color:var(--success-on)}.mcp-cb-status.is-lost{background:var(--error);color:var(--error-on)}.mcp-cb-status.is-warn{background:var(--warning);color:var(--warning-on)}.mcp-cb-status.is-idle{background:var(--cb-tone)}
+/* EntityCards */
+.mcp-cb-ents{display:grid;gap:6px;width:100%}
+.mcp-cb-ents-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,156px),1fr));gap:4px}
+/* Compact entity cards: the cards fit two to a row in a 308px chat (120px tracks, not 156px). It is a modifier, so cards outside a chat, such as Delve's hero cards, keep their width. */
+.mcp-cb-ents.is-compact .mcp-cb-ents-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));gap:4px}
+.mcp-cb-ent{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;column-gap:8px;width:100%;height:100%;margin:0;padding:5px 8px 5px 5px;background:var(--cb-panel);border:1px solid var(--cb-edge);color:var(--cb-ink);font:inherit;text-align:left}
+.mcp-cb-ent:has(>.mcp-cb-ent-pic){grid-template-columns:28px minmax(0,1fr);padding-left:5px}.mcp-cb-ent:not(:has(>.mcp-cb-ent-pic)){padding:7px 10px}
+button.mcp-cb-ent{cursor:pointer}
+.mcp-cb-ent-pic{width:28px;height:28px;display:grid;place-items:center;overflow:hidden;font:700 11px/1 var(--font-text);color:var(--cb-band-ink);align-self:start}
+.mcp-cb-ent-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.mcp-cb-ent-pic.is-icon{background:var(--cb-tone);color:var(--cb-ink)}
+.mcp-cb-ent-pic.is-amber{background:var(--cover-amber)}.mcp-cb-ent-pic.is-teal{background:var(--cover-teal)}.mcp-cb-ent-pic.is-orange{background:var(--cover-orange)}.mcp-cb-ent-pic.is-lilac{background:var(--cover-lilac)}.mcp-cb-ent-pic.is-green{background:var(--cover-green)}.mcp-cb-ent-pic.is-cream{background:var(--cover-cream);outline:1px solid var(--cb-edge);outline-offset:-1px}
+.mcp-cb-ent-t{display:grid;gap:1px;min-width:0}.mcp-cb-ent-t b{font-weight:600;font-size:13.5px;line-height:1.2}.mcp-cb-ent-t small{font-size:12px;line-height:1.25;color:var(--cb-ink2)}
+.mcp-cb-ent:not(:has(small)) .mcp-cb-ent-pic{align-self:center}
+.mcp-cb-ent.is-out{background:transparent}.mcp-cb-ent.is-out b{text-decoration:line-through;color:var(--cb-ink2)}.mcp-cb-ent.is-out .mcp-cb-ent-pic{opacity:.45}
+.mcp-cb-ent.is-picked{border-color:var(--cb-ink);outline:1px solid var(--cb-ink);outline-offset:-2px}
+/* ClueCards: one notebook card. A section per kind: its name and count, then each fact on its own ruled line. New facts are tinted with a New mark at the end */
+.mcp-cb-clues{display:grid;width:100%;padding:2px 0}
+.mcp-cb-clue{display:grid;padding:10px 14px 6px}
+.mcp-cb-clue+.mcp-cb-clue{border-top:1px solid var(--cb-edge)}
+.mcp-cb-clue-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:4px}
+.mcp-cb-clue-h .mcp-cb-kind{color:var(--cb-ink);font-weight:700}
+.mcp-cb-clue-n{font:600 12px/1 var(--font-text);color:var(--cb-ink2);font-variant-numeric:tabular-nums}
+.mcp-cb-clue ul{list-style:none;padding:0;display:grid}
+.mcp-cb-clue li{display:grid;grid-template-columns:6px minmax(0,1fr) auto;align-items:baseline;column-gap:10px;padding:7px 0;font-size:14px;line-height:1.4;text-wrap:pretty}
+.mcp-cb-clue li::before{content:"";width:6px;height:6px;background:var(--cb-line);transform:translateY(-1px)}
+.mcp-cb-clue li+li{border-top:1px solid color-mix(in srgb,var(--cb-edge) 70%,transparent)}
+.mcp-cb-clue li.is-new{margin:0 -8px;padding-inline:8px;background:color-mix(in srgb,var(--cb-tone) 55%,var(--cb-panel))}
+.mcp-cb-clue li.is-new::before{background:var(--cb-ink)}
+/* Chat fold: a card-style part can sit behind a native details, closed or open to start. The whole summary row is the 44px tap target, the chevron turns when open, and a picture inside opens with no script. */
+/* Optional fold on a card-style part (collapsible / collapsed): a native details, so it opens with no handler, a picture included. The summary is the whole tap target (44px) and the chevron turns as the Disclosure's does. */
+.mcp-cb-fold{display:block;min-width:0}
+.mcp-cb-fold>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.mcp-cb-fold>summary::-webkit-details-marker{display:none}
+.mcp-cb-fold-t{font:700 13.5px/1.3 var(--font-text);color:var(--cb-ink)}
+.mcp-cb-fold-n{font:600 12px/1 var(--font-text);color:var(--cb-ink2);font-variant-numeric:tabular-nums}
+.mcp-cb-fold-n>span{margin-right:8px}
+.mcp-cb-fold>summary .mcp-ico{margin-left:auto;flex:none;color:var(--cb-ink2);transition:transform var(--time-dropdown) var(--ease)}
+.mcp-cb-fold[open]>summary .mcp-ico{transform:rotate(180deg)}
+.mcp-cb-fold[open]>summary{border-bottom:1px solid var(--cb-edge)}
+.mcp-cb-fold>summary:focus-visible{outline:2px solid var(--cb-ink);outline-offset:-2px}
+.mcp-cb-fold-b.is-pad{padding:8px 10px 10px}
+@media (hover:hover){.mcp-cb-fold>summary:hover{background:color-mix(in srgb,var(--cb-ink) 6%,var(--cb-panel))}}
+.mcp-cb-fold>summary:active{background:color-mix(in srgb,var(--cb-ink) 10%,var(--cb-panel))}
+@media (prefers-reduced-motion:reduce){.mcp-cb-fold>summary .mcp-ico{transition:none}}
+.mcp-cb-new{display:inline-flex;align-items:center;height:18px;padding:0 6px;background:var(--cb-ink);color:var(--cb-panel);font:600 11px/1 var(--font-text);align-self:center}
+/* ResultCard */
+.mcp-cb-result-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+/* PlayCard: a turn as one unit. Tighter than ResultCard so a card of four items and its moves fit a phone's chat; the moves sit side by side, a lone one takes the row, and they centre their words (a chat button's words sit left only when it is a full-width row of its own). The pressed look dips to the system's press scale so a tap reads at a glance. */
+.mcp-cb-play{gap:8px;padding:10px 12px 12px}
+.mcp-cb-play .mcp-cb-facts dd{font-size:15px;letter-spacing:.01em}
+.mcp-cb-play .mcp-cb-stats{gap:4px 18px}
+.mcp-cb-play-moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}
+.mcp-cb-play-moves>:only-child{grid-column:1/-1}
+.mcp-cb-play-moves>*{justify-content:center;text-align:center}
+.mcp-cb-play-moves .mcp-cb-choice.is-pressed,.mcp-cb-play-moves button.mcp-cb-choice:active{transform:scale(var(--press-scale))}
+.mcp-cb-play-moves .mcp-cb-choice:not(.is-main).is-pressed,.mcp-cb-play-moves button.mcp-cb-choice:not(.is-main):active{background:color-mix(in oklab,var(--cb-tone),var(--cb-ink) 8%)}
+@media (prefers-reduced-motion:reduce){.mcp-cb-play-moves .mcp-cb-choice.is-pressed,.mcp-cb-play-moves button.mcp-cb-choice:active{transform:none}}
+/* Track */
+.mcp-cb-track{display:grid;grid-template-columns:fit-content(7.5em) minmax(3em,1fr) auto;column-gap:10px;row-gap:6px;width:100%}
+/* Track rows share one label column (subgrid), so every bar starts at the same edge, and a label wraps to two lines at most, then clips. Both keep a long label from pushing the bars out of line. */
+.mcp-cb-track-row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;--cb-on:var(--cb-ink)}
+.mcp-cb-track-row.is-threat{--cb-on:var(--c-threat,oklch(from var(--error) calc(l - .14) c h))}.mcp-cb-track-row.is-health{--cb-on:var(--c-health,oklch(from var(--success) calc(l - .22) c h))}
+.mcp-cb-track-l{font:600 13px/1.3 var(--font-text);text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.mcp-cb-track-n{font-size:12px;color:var(--cb-ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mcp-cb-steps{display:flex;gap:3px;min-width:0}
+.mcp-cb-steps>i{flex:0 1 18px;width:18px;min-width:5px;height:10px;border:1px solid var(--cb-line)}.mcp-cb-steps>i.is-on{background:var(--cb-on);border-color:var(--cb-on)}
+.mcp-cb-bar{display:block;height:8px;background:var(--cb-tone);width:200px;max-width:100%}.mcp-cb-track .mcp-cb-bar{width:100%}.mcp-cb-bar>i{display:block;height:100%;background:var(--cb-on)}
+/* RollLine */
+.mcp-cb-roll{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative}
+.mcp-cb-roll-in{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-variant-numeric:tabular-nums}
+.mcp-cb-roll-in>b{font-weight:600}
+.mcp-cb-roll-eq{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+/* The total is the roll's result: a rounded box with its number in the die's face and size, so die, bonus and total read as one line. */
+.mcp-cb-roll-sum>b{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 6px;margin-left:2px;border:1px solid var(--cb-ink);border-radius:5px;font:700 13px/1 var(--font-heading)}
+.mcp-cb-roll-vs{color:var(--cb-ink2)}
+/* the outcome tag takes the dice's thin dark edge as its own border, so no colour shows outside it */
+.mcp-cb-roll .mcp-cb-roll-out{border:1px solid var(--cb-ink);padding:0 8.5px}
+/* The session page's dice, drawn for the chat: the chat's own ground shows through an empty die, a thin line in the chat's ink edges every die, and that ink takes the place of the session page's grey. */
+.mcp-cb-roll-die{display:inline-flex;align-items:center;line-height:0}
+.mcp-cb-roll .mcp-dl-die,.mcp-cb-roll .mcp-dl-foe{--dl-fill:transparent}
+.mcp-cb-roll .mcp-dl-die .hx,.mcp-cb-roll .mcp-dl-foe .fx{stroke:var(--cb-ink);stroke-width:1px}
+/* the base .is-strong, .is-weak and .is-hit rules come later at equal weight and drop the edge, hence the extra class */
+.mcp-cb-roll .mcp-dl-die:is(.is-strong,.is-weak,.is-won) .hx,.mcp-cb-roll .mcp-dl-foe.is-hit .fx{stroke:var(--cb-ink);stroke-width:1px}
+.mcp-cb-roll .mcp-dl-die .gh,.mcp-cb-roll .mcp-dl-foe .gf,.mcp-cb-roll .mcp-dl-die .tw polygon{stroke:var(--cb-ink)}
+.mcp-cb-roll .mcp-dl-die .nm,.mcp-cb-roll .mcp-dl-foe .nm,.mcp-cb-roll .mcp-dl-die .gl{fill:var(--cb-ink)}
+.mcp-cb-roll .mcp-dl-die.is-strong .nm{fill:var(--success-on)}.mcp-cb-roll .mcp-dl-die.is-weak .nm{fill:var(--warning-on)}.mcp-cb-roll .mcp-dl-foe.is-hit .nm{fill:var(--error-on)}
+/* the diamond's number is drawn in its own box, so it is set larger to read at the hexagon's number size */
+.mcp-cb-roll .mcp-dl-foe .nm{font-size:16.5px}
+/* a natural 20 keeps its rim, in the chat's ink; a foe's natural 20 is drawn as a plain hit */
+.mcp-cb-roll .mcp-dl-die .rim{stroke:var(--cb-ink)}
+.mcp-cb-roll .mcp-dl-die.is-fumble .hx,.mcp-cb-roll .mcp-dl-foe.is-nat1 .fx{stroke:var(--error);stroke-width:2.5px}
+.mcp-cb-roll .mcp-dl-die.is-fumble .nm,.mcp-cb-roll .mcp-dl-foe.is-nat1 .nm{fill:var(--cb-ink)}
+/* the session page drops a foe die with a second diamond behind it so its neighbours clear; on the chat's line that would sit low */
+.mcp-cb-roll .mcp-dl-foe.has-other{margin:0 0 0 3px}
+/* MenuRows */
+.mcp-cb-menu{display:grid;width:100%}
+.mcp-cb-menu ul{list-style:none;padding:0}
+.mcp-cb-mrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px}
+.mcp-cb-mrow>.mcp-cb-go{min-height:34px;padding:0 12px;gap:6px}.mcp-cb-mrow>.mcp-cb-go::before{inset:-5px 0}
+.mcp-cb-mrow+.mcp-cb-mrow{border-top:1px solid var(--cb-edge)}
+.mcp-cb-mart{width:40px;height:40px;display:grid;place-items:center;overflow:hidden;align-self:center}
+.mcp-cb-mart>svg,.mcp-cb-mart>img{width:100%;height:100%;display:block;object-fit:cover}
+.mcp-cb-mart.is-icon{background:var(--cb-tone)}
+.mcp-cb-mtext{display:grid;gap:2px;min-width:0}.mcp-cb-mtext>b{font:700 15px/1.2 var(--font-heading);letter-spacing:-.01em}.mcp-cb-mtext>small{font-size:12.5px;line-height:1.3;color:var(--cb-ink2);text-wrap:pretty}
+.mcp-cb-mmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:3px;font-size:12px;color:var(--cb-ink2)}
+.mcp-cb-search{display:flex;align-items:center;gap:8px;margin:8px 10px 2px;padding:0 10px;min-height:40px;border:1px solid var(--cb-line);background:var(--cb-ground);color:var(--cb-ink2)}
+.mcp-cb-search:focus-within{outline:2px solid var(--cb-ink);outline-offset:1px}
+.mcp-cb-search input{flex:1;min-width:0;border:0;background:transparent;font:400 16px/1.2 var(--font-text);color:var(--cb-ink);outline:none;padding:0}
+.mcp-cb-search input::placeholder{color:var(--cb-ink2)}
+@media (prefers-reduced-motion:reduce){.mcp-cb-choice,.mcp-cb-go,button.mcp-cb-chip{transition:none}:is(button,a):is(.mcp-cb-choice,.mcp-cb-go,.mcp-cb-chip):active,.mcp-cb-choice.is-pressed,.mcp-cb-go.is-pressed{transform:none}}
+
+/* CardRow. Previous and Next move the cards, so they sit on the line just above them, on the right. With a sentence under the heading, they sit beside it, centred on it; the 44px buttons overhang a one-line (24px) sentence by 10px each way, so the row is no taller than the sentence. Without one, they sit on the heading line, centred on the title's first line (padding puts that line's centre 22px down, the arrows' centre). */
+.mcp-crow{container:mcp-crow/inline-size;display:grid;gap:var(--space-4);min-width:0}
+.mcp-crow-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-4);row-gap:var(--space-2);align-items:start}
+.mcp-crow-title{grid-column:1;grid-row:1;min-height:44px;padding-block:calc((44px - 1.15em) / 2)}
+.mcp-crow-nav{grid-column:2;grid-row:1;display:flex;gap:4px}
+.mcp-crow-sub{grid-column:1/-1;margin:0;color:var(--muted);text-wrap:pretty}
+/* a row's sentence belongs to its cards, so it sits closer to them than a heading alone does. */
+.mcp-crow:has(>.mcp-crow-head>.mcp-crow-sub){gap:var(--space-2)}
+.mcp-crow-nav:has(+.mcp-crow-sub){grid-row:2;align-self:center;margin-block:-10px}
+.mcp-crow-nav+.mcp-crow-sub{grid-column:1;grid-row:2;align-self:center}
+.mcp-crow-btn{width:44px;height:44px;display:inline-grid;place-items:center;flex:none;background:none;border:0;padding:0;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity var(--time-press) var(--ease)}
+.mcp-crow-btn:active{opacity:.55}
+.mcp-crow-btn:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
+/* the row shows no scrollbar and its cards snap; the arrows, a swipe or the keyboard move it. */
+.mcp-crow-track{display:grid;gap:var(--space-5);grid-auto-flow:column;grid-auto-columns:min(280px,82%);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:4px;padding:4px 4px 12px;margin:-4px -4px 0;scrollbar-width:none}
+.mcp-crow-track::-webkit-scrollbar{display:none}
+.mcp-crow-track>*{scroll-snap-align:center;min-width:0}
+.mcp-crow-track:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
+@container mcp-crow (min-width:560px){.mcp-crow-track{grid-auto-columns:clamp(220px,calc((100% - (var(--n,4) - 1) * var(--space-5)) / var(--n,4)),280px)}}
+@media (prefers-reduced-motion:reduce){.mcp-crow-btn{transition:none}}
+/* CardRow kind="chat": wider items for ChatPictures; the picture fills its item */
+.mcp-crow.is-chat .mcp-crow-track{grid-auto-columns:min(340px,86%)}
+@container mcp-crow (min-width:560px){.mcp-crow.is-chat .mcp-crow-track{grid-auto-columns:clamp(300px,calc((100% - (var(--n,3) - 1) * var(--space-5)) / var(--n,3)),380px)}}
+.mcp-crow.is-chat .mcp-crow-track>*{scroll-snap-align:start}
+/* CardRow kind="tiles": GameTiles at the wall's size, so a tile looks the same in a row and in the wall. */
+.mcp-crow.is-tiles .mcp-crow-track{gap:var(--space-4);grid-auto-columns:clamp(140px,calc((100% - 2 * var(--space-4)) / 2.4),180px)}
+@container mcp-crow (min-width:560px){.mcp-crow.is-tiles .mcp-crow-track{grid-auto-columns:180px;gap:var(--space-5)}}
+.mcp-crow.is-tiles .mcp-crow-track>*{scroll-snap-align:start}
+.mcp-chatfig{margin:0;min-width:0;display:grid;gap:12px;align-content:start}
+.mcp-chatfig>.mcp-chat{width:100%!important}
+.mcp-chatfig>figcaption{font:400 13px/1.4 var(--font-text);color:var(--muted);text-wrap:pretty}
+/* GameCard, the one game card: picture, text (name and blurb, snug), chips. Inside a CardRow the row shares these three lines (subgrid): the text line is as tall as the tallest text, the chip line as tall as the tallest chip set, and each card's chips are centred in it, so one row of chips sits level with the middle of another card's two. Don't move chips to the card's bottom edge: that leaves blank space above every one-row set. */
+.mcp-gcard{grid-template-rows:auto 1fr auto;row-gap:var(--space-3);justify-items:stretch;align-content:stretch}
+.mcp-crow-track:has(>.mcp-gcard){grid-template-rows:repeat(3,auto);row-gap:0}
+.mcp-crow-track>.mcp-gcard{grid-row:span 3;grid-template-rows:subgrid}
+.mcp-gcard-art{min-width:0}
+.mcp-gcard-art .mcp-art{aspect-ratio:2/1}
+.mcp-gcard-text{display:grid;align-content:start;row-gap:var(--space-3);min-width:0}
+.mcp-gcard-name{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;justify-content:space-between;gap:var(--space-2);min-width:0}
+.mcp-gcard-blurb{margin:0;font:400 16px/1.5 var(--font-text);color:var(--muted);text-wrap:wrap}
+.mcp-gcard-tags{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:var(--space-2);align-self:stretch}
+/* StepCard: a step as a card, built from GameCard's parts. StepCards shares three lines (picture, name, line) across the cards. */
+.mcp-scards-wrap{container:mcp-scards/inline-size;min-width:0}
+.mcp-scards{--scard-text:calc((100cqi - 8px) / 2 - 26px);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-2);row-gap:var(--space-2)}
+.mcp-scard{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0;padding:var(--space-3);justify-items:stretch;align-content:start}
+.mcp-scard-art{min-width:0;margin-bottom:var(--space-3);aspect-ratio:2/1;overflow:hidden;background:var(--cover-bg-indigo)}
+.mcp-scard-art>img,.mcp-scard-art>svg{display:block;width:100%;height:100%;object-fit:cover}
+/* the name shrinks from 20px towards 16px with a narrow card before it wraps, so a short name never leaves one word on a second line. */
+.mcp-scard-name{margin:0 0 var(--space-1);font-size:clamp(16px,calc(var(--scard-text) * .15),20px);text-wrap:balance}
+.mcp-scard-line{margin:0;font:400 14px/1.4 var(--font-text);color:var(--muted);text-wrap:pretty}
+@container mcp-scards (min-width:520px){.mcp-scards{--scard-text:calc((100cqi - 36px) / 4 - 26px);grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-3)}}
+@container mcp-scards (min-width:852px){.mcp-scards{column-gap:var(--space-4)}.mcp-scard{padding:var(--space-4)}}
+/* GamePick: one of a pair of games featured by hand. Bigger than a GameCard: a 3:1 picture, a label, the name and blurb as one block, tags. Two side by side share three lines (subgrid). */
+.mcp-gpicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,348px),1fr));grid-auto-rows:auto;column-gap:var(--space-5);row-gap:0;margin-bottom:calc(-1*var(--space-4))}
+.mcp-gpick{grid-template-rows:auto auto auto;row-gap:var(--space-4);justify-items:stretch;align-content:start}
+.mcp-gpicks>.mcp-gpick{grid-row:span 3;grid-template-rows:subgrid;margin-bottom:var(--space-4)}
+.mcp-gpick-art{min-width:0}
+.mcp-gpick-text{display:grid;gap:var(--space-2);align-content:start;min-width:0}
+.mcp-gpick-label{font:600 13px/1.3 var(--font-text);letter-spacing:.06em;color:var(--off-white)}
+.mcp-gpick-blurb{margin:0;font:400 16px/1.5 var(--font-text);color:var(--muted);text-wrap:wrap}
+.mcp-gpick-tags{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:var(--space-2);align-self:stretch}
+/* GameTile and the all-games wall. The name is the tile's one link, stretched over it. */
+.mcp-gwall{container:mcp-gwall/inline-size;display:grid;gap:var(--space-5) var(--space-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));align-content:start}
+@container mcp-gwall (min-width:720px){.mcp-gwall{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--space-5)}}
+.mcp-gtile{position:relative;display:grid;gap:var(--space-1);align-content:start;min-width:0}
+.mcp-gtile-art{margin-bottom:var(--space-1);min-width:0}
+.mcp-gtile-art .mcp-art{aspect-ratio:1}
+.mcp-gtile-name{font:600 16px/1.3 var(--font-text);color:var(--text);min-width:0}
+.mcp-gtile-open{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px;text-decoration-thickness:1.5px;min-height:24px;transition:color var(--time-swap) var(--ease),text-decoration-color var(--time-swap) var(--ease),text-underline-offset var(--time-swap) var(--ease)}
+.mcp-gtile-open::after{content:'';position:absolute;inset:0;z-index:1}
+.mcp-gtile-open:focus-visible{outline:none}
+.mcp-gtile:has(.mcp-gtile-open:focus-visible){outline:2px solid var(--off-white);outline-offset:2px}
+/* The text-link underline, whole (guidelines/visual-foundations.md, Underlines). */
+@media (hover:hover){.mcp-gtile-open:hover{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}}
+.mcp-gtile-open:active,.mcp-gtile-open.is-pressed{text-decoration-color:currentColor;text-underline-offset:6px;color:var(--text)}
+.mcp-gtile-kind{font:400 14px/1.4 var(--font-text);color:var(--muted)}
+
+/* Pass mark: GameCard, GamePick and GameTile draw it on the picture when pass is set (the same chip carries First free or Coming soon instead: game-mark.jsx), and make it a button when onPass is set. Solid page fill and the control edge, so it reads on any picture, dark ground or bright shape. Without onPass it is not a control and sits under the card's stretched link. With onPass (.is-link) it is a button above that link, with the Secondary button's hover, press and focus, and a 44px hit area. */
+.mcp-gcard-art,.mcp-gpick-art,.mcp-gtile-art{position:relative}
+.mcp-passmark{position:absolute;top:var(--space-2);right:var(--space-2);display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;font:600 var(--size-small)/1 var(--font-text);white-space:nowrap;background:var(--page);color:var(--text);border:1.5px solid var(--control-edge);pointer-events:none}
+.mcp-passmark .mcp-ico{width:14px;height:14px;margin-top:-1px}
+.mcp-passmark.is-link{z-index:2;pointer-events:auto;cursor:pointer;margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background-color var(--time-press) var(--ease),border-color var(--time-press) var(--ease),transform var(--time-press) var(--ease)}
+.mcp-passmark.is-link::before{content:"";position:absolute;inset:-9px -4px}
+@media (hover:hover){.mcp-passmark.is-link:hover,.mcp-passmark.is-link.is-hover{background:color-mix(in srgb,var(--text) 8%,var(--page));border-color:var(--off-white)}}
+.mcp-passmark.is-link:active,.mcp-passmark.is-link.is-pressed{background:color-mix(in srgb,var(--text) 16%,var(--page));transform:scale(.97)}
+.mcp-passmark.is-link:focus-visible,.mcp-passmark.is-link.is-focus{outline:2px solid var(--off-white);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mcp-passmark.is-link{transition:none}.mcp-passmark.is-link:active{transform:none}}
+/* Coming soon on a game card, pick or tile (soon): only the picture dims to 45%. The name, blurb, kind and tags stay at full strength, as does the chip. The card takes no pointer at all, so nothing reacts to hover, focus or press and the cursor stays an arrow. The card cannot be opened; its name is plain text. */
+:is(.mcp-gcard,.mcp-gpick,.mcp-gtile).is-soon{pointer-events:none;cursor:default}
+.mcp-gtile.is-soon>.mcp-gtile-name{min-height:24px}
+.is-soon>:is(.mcp-gcard-art,.mcp-gpick-art,.mcp-gtile-art)>:not(.mcp-passmark){opacity:.45}
+
+/* Touch: whatever you press to open something is not selectable text, and the phone's selection and callout stay out of the way of a hold. Body text elsewhere stays selectable. */
+.mcp-card.is-link,.mcp-row.is-link,.mcp-btn,.mcp-lnk,.mcp-art-host,.mcp-disc-btn,.mcp-menu-item{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* A tag keeps its box while its card or row is pressed: its 14% fill matches the 10% press fill exactly, so it lifts a step for the length of the press. */
+.mcp-card.is-link:is(:active,.is-pressed) .mcp-tag-daily,.mcp-row.is-link:is(:active,.is-pressed) .mcp-tag-daily,.mcp-art-host:is(:active,.is-on) .mcp-tag-daily{background:color-mix(in srgb,var(--text) 24%,var(--page))}
+/* Delve dice: DelveDie, DelveUseDie, DelveFoeDie */
+.mcp-dl-die,.mcp-dl-foe{--dl-fill:var(--card)}.mcp-dl-die.is-popup,.mcp-dl-foe.is-popup{--dl-fill:var(--popup)}
+.mcp-dl-die{display:block;overflow:visible;flex:none}
+/* a miss is an empty hex with a visible edge, so it holds 3:1 against the card as a shape. */
+.mcp-dl-die .hx{fill:var(--dl-fill);stroke:var(--muted);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.mcp-dl-die.is-strong .hx{fill:var(--success);stroke:none}
+.mcp-dl-die.is-weak .hx{fill:var(--warning);stroke:none}
+.mcp-dl-die .nm{font:700 15px var(--font-heading);fill:var(--muted);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.mcp-dl-die.is-strong .nm{fill:var(--success-on)}.mcp-dl-die.is-weak .nm{fill:var(--warning-on)}
+.mcp-dl-die .rim{fill:none;stroke:var(--success);stroke-width:1.75;vector-effect:non-scaling-stroke}
+/* Biggest hit: a dark ring in the surface's fill inside the die's edge; its width is set on the element, from the die's size. */
+.mcp-dl-die .cut{fill:none;stroke:var(--dl-fill);vector-effect:non-scaling-stroke}
+/* a natural 1 is a miss with a red edge, heavier than a miss's grey one; no rim, so only the natural 20 has one. */
+.mcp-dl-die.is-fumble .hx{stroke:var(--error);stroke-width:2.25}.mcp-dl-die.is-fumble .nm{fill:var(--error)}
+/* a use has no hero roll, so no grade colour: the empty hex with a muted sparkle where the numbers are. */
+.mcp-dl-die .gl{fill:var(--muted);stroke:none}
+.mcp-dl-die.is-won .hx{fill:var(--success);stroke:none}.mcp-dl-die.is-won .gl{fill:var(--success-on)}
+.mcp-dl-die .gh{fill:var(--dl-fill);stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke}
+.mcp-dl-die .tw polygon{fill:var(--dl-fill);stroke:var(--muted);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.mcp-dl-die .tw text{font:700 17px var(--font-heading);fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+/* the picked die gets an off-white ring outside its own rim, so a natural's rim still shows. */
+.mcp-dl-die .sl{fill:none;stroke:var(--off-white);stroke-width:2.5;vector-effect:non-scaling-stroke;display:none;transform:scale(1.12);transform-origin:18px 20px}
+.mcp-dl-die.is-sel .sl{display:inline}
+.mcp-dl-foe{display:inline-block;overflow:visible;flex:none}
+.mcp-dl-foe .fx{fill:var(--dl-fill);stroke:var(--muted);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.mcp-dl-foe .gf{fill:var(--dl-fill);stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke}
+/* the empty diamond behind the foe's die reaches 3.5 and 4.5 units out, so a die with it takes that room as margin and its neighbours stay clear. */
+.mcp-dl-foe.has-other{margin:3.8px 0 0 3px}
+.mcp-dl-foe.is-hit .fx{fill:var(--error);stroke:none}
+.mcp-dl-foe .nm{font:700 15px var(--font-heading);fill:var(--muted);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.mcp-dl-foe.is-hit .nm{fill:var(--error-on)}
+
+/* SpeechBubble: the words a player types, inline, as a sent message. The one round shape on the shop's own surface. */
+.mcp-say{display:inline;margin-inline-start:var(--space-1);padding:.15em .6em;border-radius:1em 1em .2em 1em;background:var(--off-white);color:var(--page);font-family:var(--font-text);font-weight:500;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:inherit}
+/* a long bubble that does not fit moves to the next line whole, and breaks inside itself only when one line is too narrow for it; its line height is trimmed by its padding so it adds no height to the line. */
+.mcp-say.is-edge{box-shadow:inset 0 0 0 1.5px var(--control-edge)}
+.mcp-say.is-wrap{display:inline-block;max-width:100%;white-space:normal;line-height:calc(1lh - .3em)}
+/* a copying bubble is a button in the bubble's shape: an inline-block whose line height is trimmed by its padding so it adds no height to its line; the label and the "Copied" label share one grid cell so its width never changes; a 44px-tall ::after is its touch target. */
+.mcp-say.is-copy{position:relative;display:inline-block;max-width:100%;margin-block:0;border:0;font-size:inherit;line-height:calc(1lh - .3em);text-align:start;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:background-color var(--time-press) var(--ease),transform var(--time-press) var(--ease)}
+.mcp-say.is-copy:not(.is-wrap){white-space:nowrap}
+.mcp-say.is-copy.is-wrap{white-space:normal}
+.mcp-say.is-copy::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 22px);height:44px}
+.mcp-say-in{display:inline-grid;max-width:100%}
+.mcp-say-in>span{grid-area:1/1;transition:opacity var(--time-swap) var(--ease),transform var(--time-swap) var(--ease)}
+.mcp-say-in .b{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;animation:mcp-say-rise var(--time-swap) var(--ease) both}
+@keyframes mcp-say-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mcp-say.is-copy.is-done .mcp-say-in .a{opacity:0;transform:translateY(-6px)}
+.mcp-say-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.mcp-say.is-copy:hover{background:color-mix(in srgb,var(--off-white) 87%,var(--page))}}
+.mcp-say.is-copy:active{background:color-mix(in srgb,var(--off-white) 74%,var(--page));transform:scale(.97)}
+.mcp-say.is-copy:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mcp-say.is-copy,.mcp-say-in>span{transition:none}.mcp-say-in .b{animation:none}}
+/* StreakCard: the game page's streak card, ported from the deployed streak-card.component. Values follow it; its tokens read --muted for muted-foreground. */
+.mcp-card.mcp-streak{display:flex;flex-direction:column;gap:16px;justify-items:stretch;min-width:0;color:var(--text);padding:var(--pad,16px)}
+@media (min-width:720px){.mcp-card.mcp-streak{--pad:24px}}
+.mcp-streak-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0;font:400 16px/1.4 var(--font-text)}
+.mcp-streak-figure{font:700 24px/1.15 var(--font-heading);letter-spacing:-.01em}
+.mcp-streak-label{font-weight:600}
+.mcp-streak-body{display:flex;flex:1 1 auto;flex-direction:column;gap:16px;max-height:132px}
+.mcp-streak-run{display:grid;flex:1 1 auto;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.mcp-streak-wk{display:grid;gap:6px;grid-template-rows:auto minmax(32px,1fr) auto;min-width:0}
+.mcp-streak-month{color:var(--muted);font:600 14px/1.2 var(--font-text);height:17px;padding-left:2px;white-space:nowrap}
+.mcp-streak-month>b{font:inherit}
+.mcp-streak-wk>i{box-shadow:inset 0 0 0 1.5px var(--control-edge);display:block;margin:0 2px}
+.mcp-streak-wk:first-child>i,.mcp-streak-wk.is-join-prev>i{margin-left:0}
+.mcp-streak-wk:last-child>i,.mcp-streak-wk.is-join-next>i{margin-right:0}
+.mcp-streak-wk:first-child>.mcp-streak-month,.mcp-streak-wk.is-join-prev>.mcp-streak-month{padding-left:0}
+.mcp-streak-wk.is-on>i{background:var(--off-white);box-shadow:none}
+.mcp-streak-wk.is-fail>i{color:var(--text)}
+.mcp-streak-wk>i:has(>svg){display:grid;place-items:center}
+.mcp-streak-day{color:var(--muted);font:400 14px/1.2 var(--font-text);font-variant-numeric:tabular-nums;text-align:center}
+.mcp-streak-wk.is-now>.mcp-streak-day{color:var(--text);font-weight:600}
+.mcp-streak .is-narrow{display:none}
+.mcp-streak-legend{color:var(--muted);display:flex;font:400 13px/1.4 var(--font-text);gap:8px;list-style:none;margin:0;padding:0;white-space:nowrap}
+.mcp-streak-legend li{align-items:center;display:inline-flex;gap:5px}
+.mcp-streak-legend i{box-shadow:inset 0 0 0 1.5px var(--control-edge);display:block;height:12px;width:12px}
+.mcp-streak-legend i.is-on{background:var(--off-white);box-shadow:none}
+.mcp-streak-legend i.is-fail{color:var(--control-edge)}
+.mcp-streak-legend i>svg{display:block;height:100%;width:100%}
+@media (max-width:359px){.mcp-streak-legend{flex-wrap:wrap;gap:4px 12px}}
+@media (max-width:899.98px){.mcp-streak-body{align-items:center;gap:12px;max-height:none;padding-block:8px}.mcp-streak-run{flex:0 0 auto;grid-auto-columns:32.6px}.mcp-streak-wk{grid-template-rows:17px 30.6px auto}.mcp-streak-legend{justify-content:center}}
+@media (max-width:479px){.mcp-streak-wk.is-early{display:none}.mcp-streak-wk.is-early+.mcp-streak-wk>i{margin-left:0}.mcp-streak-wk.is-early+.mcp-streak-wk>.mcp-streak-month{padding-left:0}.mcp-streak .is-wide{display:none}.mcp-streak .is-narrow{display:inline}}
+/* Achievement: a row of the game page's Achievements card, ported from the deployed library-game-layout (.ach-btn) and achievement-badge. Its tokens read --muted for muted-foreground. */
+.mcp-ach{align-items:start;color:var(--text);display:grid;gap:12px;grid-template-columns:40px minmax(0,1fr);min-height:64px;padding:8px var(--pad,16px)}
+.mcp-ach-badge{display:block;flex-shrink:0}
+.mcp-ach-badge>svg{display:block;height:100%;width:100%}
+.mcp-ach-badge.is-todo{box-shadow:inset 0 0 0 1px var(--line)}
+.mcp-ach-text{display:grid;gap:2px;min-width:0}
+.mcp-ach-name{font:600 16px/1.3 var(--font-text);text-wrap:pretty}
+.mcp-ach-line{color:var(--muted);font:400 14px/1.4 var(--font-text);text-wrap:balance}
+.mcp-ach-status{color:var(--muted);font:var(--type-caption)}
