@@ -28,7 +28,9 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
 @media (max-width:379.98px){.ap-top .ap-top-in,.ap-top .ap-brand{gap:8px}.ap-top .ap-brand{font-size:16px}.hd-m .mcp-btn-main{padding-inline:9px;font-size:15px}.hd-m{gap:6px}}
 
 /* ---- the first screen: one line, a game answering, and where to start ---- */
-.big{margin:0;font:500 clamp(25px,7.75vw,31px)/1.15 var(--font-text);letter-spacing:-.022em;color:var(--text);white-space:nowrap}
+.big{margin:0;font:500 clamp(25px,7.75vw,31px)/1.15 var(--font-text);letter-spacing:-.022em;color:var(--text)}
+.big h1{margin:0;font:inherit;letter-spacing:inherit;white-space:nowrap}
+.big p{margin:7px 0 0;font:400 16px/1.36 var(--font-text);letter-spacing:0;color:var(--muted);text-wrap:pretty}
 .say1{font:500 22px/1.28 var(--font-text);letter-spacing:-.012em;color:var(--text);text-wrap:balance}
 .go{display:grid;gap:8px}
 .go p{font:600 15px/1.2 var(--font-text);color:var(--text)}
@@ -127,9 +129,9 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
   .home :is(.bd,.bd-pin,.bd-l){display:contents}
   .home :is(.big,.go,.pc-lead){grid-column:1/-1}
   .home .go-li{display:contents}
-  .home .big{margin-bottom:5px}
+  .home .big{margin-bottom:6px}
   .home .go{margin:5px 0 12px}
-  .home .pc-lead .win{height:92px;order:0}.home .pc-lead .tx{order:1;padding-block:8px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.home .pc-lead .hd{display:contents}.home .pc-lead .ln{flex:1;order:1;font-size:14px;white-space:nowrap}.home .pc-lead .tag{order:2}
+  .home .pc-lead .win{height:64px;order:0}.home .pc-lead .tx{order:1;padding-block:8px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.home .pc-lead .hd{display:contents}.home .pc-lead .ln{flex:1;order:1;font-size:14px;white-space:nowrap}.home .pc-lead .tag{order:2}
   .home .pc-lead .play{order:2;height:226px}
   .home .pc-roost{display:none}
 }
@@ -143,6 +145,7 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
   .bd{position:relative}
   .bd-pin{display:grid;gap:18px}
   .big{font-size:clamp(34px,3.6vw,56px);letter-spacing:-.028em;line-height:1.05}
+  .big p{font-size:clamp(17px,1.35vw,21px);margin-top:8px}
   .home .bd-l{position:relative;grid-auto-rows:minmax(var(--h),auto)}
   .home .go{justify-self:start}
   .home .go div{grid-template-columns:repeat(4,minmax(96px,auto))}
@@ -159,7 +162,9 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
 @media (min-width:900px){
   .bd-pin{grid-template-columns:auto auto;justify-content:space-between;align-items:center}
   .home .bd-l{grid-column:1/-1}
-  .home .go{justify-self:end}
+  /* the heading and the start share a row, and the grey line runs the full width under them */
+  .home .big{display:contents}.home .big p{grid-area:2/1/auto/-1;margin-top:-12px;font-weight:400}.home .big h1{font:500 clamp(34px,3.6vw,56px)/1.05 var(--font-text);letter-spacing:-.028em}
+  .home .go{justify-self:end;grid-area:1/2}
 }
 @media (min-width:1024px){.home .go{grid-auto-flow:column;align-items:center;gap:14px}.home .go p{font-size:16px;white-space:nowrap}}
 @media (min-width:900px) and (max-width:1179.98px){.home .go div{grid-template-columns:repeat(4,minmax(84px,auto))}.home .go .mcp-btn.mcp-btn{padding-inline:12px}}
@@ -167,7 +172,7 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
 /* Drawing back. The six puzzles never move: the close-up shrinks to its own place and uncovers the five that were under it.
    Kept in step with LIVE in board.js. */
 @media (prefers-reduced-motion:no-preference) and (min-width:900px) and (min-height:700px),(prefers-reduced-motion:no-preference) and (min-width:620px) and (max-width:899.98px) and (min-height:940px){
-  .js{--need:300px;--rows:3;--hd:78px;--stage:calc(100svh - var(--top) - var(--hd) - 2*var(--pad));--h:clamp(168px,calc((var(--stage) - (var(--rows) - 1)*var(--g))/var(--rows)),350px)}
+  .js{--need:300px;--rows:3;--hd:112px;--stage:calc(100svh - var(--top) - var(--hd) - 2*var(--pad));--h:clamp(156px,calc((var(--stage) - (var(--rows) - 1)*var(--g))/var(--rows)),350px)}
   .js .bd::after{content:"";display:block;height:200px}
   .js .bd-pin{position:sticky;top:calc(var(--top) + var(--pad))}
   .js .home .bd-l{container-type:inline-size;grid-auto-rows:var(--h);--lh:calc(3*var(--h) + 2*var(--g));--lw:calc(50cqw - var(--g)/2);--a1:clamp(96px,calc(var(--lh) - 68px - var(--need)),calc(var(--lw)*.5585));--t:560ms}
@@ -184,7 +189,7 @@ html{scroll-padding-top:calc(var(--top) + 16px)}
   .js .is-set :is(.pc-lead,.win,.play,.tx){transition:none!important}
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:620px) and (max-width:899.98px) and (min-height:940px){
-  .js{--rows:4;--hd:150px}
+  .js{--rows:4;--hd:184px}
   .js .home .bd-l{--lw:calc((100cqw - 2*var(--g))/3*2 + var(--g))}
 }
 
