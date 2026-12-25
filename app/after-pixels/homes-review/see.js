@@ -8,7 +8,11 @@ const TYPE = { html: 'text/html', css: 'text/css', js: 'text/javascript', jpg: '
 const server = http.createServer((q, r) => {
   const file = path.join(root, decodeURIComponent(q.url.split('?')[0]));
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { 'content-type': TYPE[file.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(file).pipe(r);
+  // Films can only be wound to a moment if parts of the file can be asked for.
+  const size = fs.statSync(file).size, part = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), type = TYPE[file.split('.').pop()] || 'application/octet-stream';
+  const from = part ? +part[1] : 0, to = part && part[2] ? Math.min(+part[2], size - 1) : size - 1;
+  r.writeHead(part ? 206 : 200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': to - from + 1, ...(part && { 'content-range': `bytes ${from}-${to}/${size}` }) });
+  fs.createReadStream(file, { start: from, end: to }).pipe(r);
 });
 (async () => {
   fs.mkdirSync(out, { recursive: true });
@@ -17,13 +21,14 @@ const server = http.createServer((q, r) => {
   const one = async ([id, n]) => {
     const page = await browser.newPage({ viewport: { width: n.view.w, height: n.view.h }, deviceScaleFactor: 2 }), url = base + n.page, kept = n.saved;
     const html = kept && (kept.raw || zlib.gunzipSync(Buffer.from(kept.gz, 'base64')).toString());
-    if (html) await page.route((u) => u.href === new URL(url).href, (r) => r.fulfill({ contentType: 'text/html', body: html }));
+    if (html) await page.route((u) => u.href === new URL(url).href, (r) => r.fulfill({ contentType: 'application/xhtml+xml', body: html }));
     // Nothing in a saved copy may run or reach another site.
     await page.route((u) => !u.href.startsWith(base) && !/^(data|blob):/.test(u.protocol), (r) => r.abort());
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(async () => {
+      for (const v of document.querySelectorAll('video')) { v.removeAttribute('autoplay'); if (document.contentType !== 'text/html' && !v.dataset.reviewTime) v.load(); }
       for (const c of document.querySelectorAll('[data-review-canvas]')) { const i = new Image(); i.src = c.dataset.reviewCanvas; await i.decode().catch(() => {}); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); }
-      for (const v of document.querySelectorAll('[data-review-time]')) { v.removeAttribute('autoplay'); v.pause(); v.currentTime = +v.dataset.reviewTime; }
+      for (const v of document.querySelectorAll('[data-review-time]')) { v.pause(); if (!v.readyState) await new Promise((r) => { v.addEventListener('loadedmetadata', r, { once: true }); v.preload = 'auto'; v.load(); setTimeout(r, 3000); }); v.currentTime = +v.dataset.reviewTime; await new Promise((r) => { v.addEventListener('seeked', r, { once: true }); setTimeout(r, 2000); }); }
       for (const d of document.querySelectorAll('[data-review-modal]')) { d.close(); d.showModal(); }
     });
     if (!html) await page.waitForTimeout(Math.min(n.after || 1500, 15000));

@@ -4,16 +4,15 @@
 <link rel="stylesheet" href="homes-review/review.css"></head>
 <body>
 <main id="list"><header><h1>Mark what you like</h1><p id="sum">Open one, press Mark, then tap a part or draw a box round it. Say good or bad. Words are optional.</p><p id="state" role="status"></p><button id="to-notes" class="plain" hidden>Your notes</button></header><div id="groups"></div></main>
-<main id="notes" hidden><header><button class="plain back">All concepts</button><h1>Your notes</h1><p>I can read these from here. When you’re done, tell me “read my notes” in the chat.</p><p><button id="copy" class="plain">Copy them as text</button> <span id="copied" role="status"></span></p></header><div id="rows"></div></main>
+<main id="notes" hidden><header><button class="plain back">All concepts</button><h1>Your notes</h1><p id="how"></p><p><button id="copy" class="plain">Copy them as text</button> <span id="copied" role="status"></span></p></header><div id="rows"></div></main>
 <section id="look" hidden aria-label="Concept">
-  <div id="stage"><div id="view"><iframe id="page" title="Concept"></iframe><div id="glass" hidden><div id="box" hidden></div></div></div>
-    <form id="sheet" hidden aria-label="Your note"><p id="about"></p><textarea id="say" rows="2" aria-label="Your note" placeholder="Say more, if you want"></textarea>
+  <div id="stage"><p id="hint"><span></span><button class="plain">OK</button></p><div id="view"><div id="glass" hidden><div id="box" hidden></div></div></div>
+    <form id="sheet" hidden tabindex="-1" aria-label="Your note"><p id="about"></p><textarea id="say" rows="2" aria-label="Your note" placeholder="Say more, if you want"></textarea>
       <div class="kinds"><button type="button" data-kind="good">Good</button><button type="button" data-kind="bad">Bad</button><button type="button" data-kind="note">Just a note</button></div>
       <div class="also"><button type="button" id="bigger" class="plain">Bigger area</button><button type="button" id="mic" class="plain" hidden>Dictate</button><button type="button" id="never" class="plain">Cancel</button></div></form>
   </div>
-  <p id="hint"><span></span><button class="plain" aria-label="Hide this">OK</button></p>
   <nav id="bar"><button class="plain back" aria-label="All concepts">All</button><button id="prev" class="plain" aria-label="Previous concept">‹</button><button id="name" class="plain"></button><button id="next" class="plain" aria-label="Next concept">›</button><button id="wide" class="plain" aria-pressed="false">Phone size</button><button id="mark">Mark</button></nav>
-  <nav id="marking" hidden><span>Tap a part, or draw a box</span><button id="whole" class="plain">Whole page</button><button id="stop" class="plain">Cancel</button></nav>
+  <nav id="marking" hidden><span role="status"></span><button id="whole" class="plain">Whole page</button><button id="stop" class="plain">Cancel</button></nav>
 </section>
 <div id="toast" role="status" hidden></div>
 <script src="homes-review/concepts.js"></script><script src="homes-review/review.js"></script>

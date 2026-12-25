@@ -38,12 +38,21 @@
     waiting.splice(0).forEach((w) => frame(() => w.run()));
   };
 
-  // The page as it looks now, as text. Scripts go; what they and the animations had done stays.
+  // Safari can't write WebP and gives a much larger PNG, so a big one is halved, and dropped if that isn't enough.
+  const draw = (el) => {
+    let d = el.toDataURL('image/webp', .7);
+    if (d.length > 120000) { const c = document.createElement('canvas'); c.width = el.width / 2; c.height = el.height / 2; c.getContext('2d').drawImage(el, 0, 0, c.width, c.height); d = c.toDataURL('image/webp', .6); }
+    return d.length > 160000 ? null : d;
+  };
+  // The page as it looks now, as text. It is written as XML, which reopens as the same tree even where the HTML was loose. Scripts go; what they and the animations had done stays.
   const copy = () => {
     try {
       const root = document.documentElement, twin = root.cloneNode(true);
       const real = [root, ...root.querySelectorAll('*')], fake = [twin, ...twin.querySelectorAll('*')];
       const at = new Map(real.map((el, i) => [el, fake[i]]));
+      const quiet = document.createElement('style');
+      quiet.textContent = '*,*::before,*::after{transition:none!important}*::before,*::after{animation-delay:-999s!important;animation-play-state:paused!important}';
+      twin.querySelector('head').append(quiet);
       for (const a of document.getAnimations()) {
         const el = a.effect?.target, f = at.get(el);
         if (!f || a.effect.pseudoElement) continue;
@@ -53,20 +62,19 @@
           const name = p === 'cssOffset' ? 'offset' : p.startsWith('--') ? p : p.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
           f.style.setProperty(name, style.getPropertyValue(name), 'important');
         }
-        f.style.setProperty('animation', 'none', 'important');
-        f.style.setProperty('transition', 'none', 'important');
       }
       real.forEach((el, i) => {
         const f = fake[i];
+        if (getComputedStyle(el).animationName !== 'none') f.style.setProperty('animation', 'none', 'important');
         if (i && (el.scrollTop || el.scrollLeft)) f.setAttribute('data-review-scroll', `${el.scrollLeft},${el.scrollTop}`);
         if (el.localName === 'input') { if (/checkbox|radio/.test(el.type)) f.toggleAttribute('checked', el.checked); else if (el.type !== 'password') f.setAttribute('value', el.value); }
         else if (el.localName === 'textarea') f.textContent = el.value;
-        else if (el.localName === 'video') f.setAttribute('data-review-time', el.currentTime);
-        else if (el.localName === 'canvas') try { f.setAttribute('data-review-canvas', el.toDataURL('image/webp', .7)); } catch {}
+        else if (el.localName === 'video') { if (el.currentTime > 0) f.setAttribute('data-review-time', el.currentTime); }
+        else if (el.localName === 'canvas') try { const d = draw(el); if (d) f.setAttribute('data-review-canvas', d); } catch {}
         else if (el.localName === 'dialog' && el.open && el.matches(':modal')) f.setAttribute('data-review-modal', '');
       });
-      twin.querySelectorAll('script').forEach((s) => s.remove());
-      return '<!DOCTYPE html>' + twin.outerHTML;
+      twin.querySelectorAll('script,noscript').forEach((s) => s.remove());
+      return new XMLSerializer().serializeToString(twin);
     } catch { return null; }
   };
   const pack = async (text) => {
@@ -89,6 +97,8 @@
       if (last && r.w * r.h < last.w * last.h * 1.2) continue;
       out.push(r);
     }
+    // A tap on empty space finds only the page itself; offer a patch round the finger first.
+    if (!out[0] || out[0].w * out[0].h > innerWidth * innerHeight * .5) { const w = Math.min(200, innerWidth), h = 110; out.unshift({ x: Math.max(0, Math.min(innerWidth - w, x - w / 2)), y: Math.max(0, Math.min(innerHeight - h, y - h / 2)), w, h }); }
     return out.slice(0, 7);
   };
   const path = (el) => {
@@ -112,22 +122,25 @@
     }
     return out.join(' ').slice(0, 240);
   };
+  const film = () => { for (const v of document.querySelectorAll('video')) { const r = seen(rect(v)); if (v.currentTime > 0 && r.w > 40 && r.h > 40) return { file: (v.currentSrc || v.src).split('/').pop(), at: +v.currentTime.toFixed(2) }; } return null; };
   const facts = (b) => {
     const mid = b && document.elementFromPoint(b.x + b.w / 2, b.y + b.h / 2);
     let el = mid;
     while (el?.parentElement && b) { const r = rect(el); if (r.w >= b.w * .8 && r.h >= b.h * .8) break; el = el.parentElement; }
     return { page: location.pathname + location.search, title: document.title, scroll: { x: Math.round(scrollX), y: Math.round(scrollY) },
       view: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio, long: document.documentElement.scrollHeight },
-      after: Math.round((still ? since : now()) - born), words: b ? words(b) : '', el: el ? path(el) : '' };
+      after: Math.round((still ? since : now()) - born), words: b ? words(b) : '', film: film(), el: el ? path(el) : '' };
   };
 
   const inside = () => tell({ is: 'here', page: location.pathname + location.search, title: document.title });
-  const show = ({ y, box, el, w }) => {
+  const show = ({ y, box, el, w, was }) => {
     scrollTo({ top: y, behavior: 'instant' });
     later(() => {
       let b = box;
       if (box && w !== innerWidth) try { const t = document.querySelector(el); if (t) { t.scrollIntoView({ block: 'center', behavior: 'instant' }); b = seen(rect(t)); } } catch {}
-      tell({ is: 'shown', box: b });
+      // The page may be at another moment than when the note was made; only point at what is really there.
+      const same = !was || !b || (b === box ? words(b).slice(0, 40) === was.slice(0, 40) : true);
+      tell({ is: 'shown', box: same ? b : null, moved: !same });
     }, 350);
   };
   addEventListener('message', async (e) => {
@@ -137,7 +150,7 @@
     else if (m.do === 'freeze') { freeze(); tell({ is: 'still' }); }
     else if (m.do === 'thaw') thaw();
     else if (m.do === 'pick') tell({ is: 'picked', n: m.n, boxes: pick(m.x, m.y) });
-    else if (m.do === 'wheel') scrollBy({ top: m.y, left: m.x, behavior: 'instant' });
+    else if (m.do === 'wheel') { shot = null; scrollBy({ top: m.y, left: m.x, behavior: 'instant' }); }
     else if (m.do === 'facts') { const f = facts(m.box), s = shot || copy(); tell({ is: 'facts', n: m.n, facts: f, snap: await pack(s).catch(() => null) }); }
     else if (m.do === 'show') show(m);
   });

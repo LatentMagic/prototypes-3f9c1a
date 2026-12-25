@@ -24,4 +24,7 @@ const CONCEPTS = [
     { id: 'doors', name: 'Every game is a front door', kind: 'Before the cut', at: H4 + '3/index.html', shot: '3-p', look: 'Swap between the games at the top.' },
     { id: 'lines', name: 'Things you could say', kind: 'Before the cut', at: H4 + '4/index.html', shot: '4-p', look: 'Press a few lines. This one has the tinted words you liked.' },
     { id: 'days', name: 'Yesterday, today, next', kind: 'Before the cut', at: H4 + '6/index.html', shot: '6-p', look: 'Scroll from today to what comes next.' }] },
+  { group: 'The two films', about: 'Rough, silent first cuts.', items: [
+    { id: 'film-delve', name: 'Delve film', kind: 'Rough cut', at: H4 + 'films/watch-delve.html', shot: '../films/delve-still', look: 'Press Mark at the moment you mean. The film stops there.' },
+    { id: 'film-common', name: 'Common film', kind: 'Rough cut', at: H4 + 'films/watch-common.html', shot: '../films/common-still', look: 'Press Mark at the moment you mean. The film stops there.' }] },
 ];
