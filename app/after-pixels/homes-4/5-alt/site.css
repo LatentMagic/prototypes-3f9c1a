@@ -1,0 +1,213 @@
+/* One play, followed, with less to read. Sits on ../parts/parts.css and adds only what the concept needs. */
+:root{--soft:#d3cfc6;--gut:24px;--yours:#b9a9c4;--gap:72px}
+html{scroll-padding-top:88px}
+.ap-wrap{padding-inline:var(--gut)}
+.ap-main{gap:0;padding-block:0}
+.ap-foot{border-top:1px solid var(--line);padding-top:24px}
+.ap-foot .ap-foot-in :is(a,.ap-foot-contact){display:inline-flex;align-items:center;min-height:44px}
+p,h1,h2,h3,figure{margin:0}
+[hidden]{display:none!important}
+
+/* The large line is in the text face at regular weight. The title face is kept for section headings. */
+.say{font:400 clamp(32px,4.6vw,74px)/1.06 var(--font-text);letter-spacing:-.026em;text-wrap:balance}
+.fine{font:400 14px/1.45 var(--font-text);color:var(--muted);text-wrap:pretty}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+/* The one colour that means something: words a player chose, wherever they turn up */
+.yours{color:var(--yours)}
+
+/* A turn: the picture, what you said across its edge, the die, and the answer */
+.turn{display:grid;gap:14px;min-width:0}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.me{justify-self:end;max-width:min(85%,330px);padding:9px 16px;background:var(--popup);border-radius:20px;font-size:18px;line-height:1.35;text-wrap:balance}
+.pic+.me{position:relative;max-width:284px;text-wrap:pretty;margin:-44px 12px 0 0}
+.gm{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:18px;line-height:1.5;color:var(--soft)}
+.gm-m{margin-top:3px}.gm p{text-wrap:pretty}.gm p+p{margin-top:10px}
+.roll{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-left:27px;font:400 15px/1.3 var(--font-text);color:var(--muted);font-variant-numeric:tabular-nums}
+.roll svg{--dl-fill:var(--page)}
+.res{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;font:600 13px/1.2 var(--font-text)}
+.res.is-lost{background:var(--error);color:var(--error-on)}
+.res.is-part{background:var(--warning);color:var(--warning-on)}
+.res.is-won{background:var(--success);color:var(--success-on)}
+/* Once, on arrival: your words light, the die settles, the same words light in the answer. Nothing is hidden while it happens. */
+@keyframes lit{from{color:currentColor}}
+@keyframes die{from{transform:rotate(-60deg)}}
+.settle .yours{animation:lit 700ms .5s var(--ease) backwards}
+.settle .roll .hx{transform-origin:18px 20px;animation:die 500ms 1.1s var(--ease) backwards}
+.settle .gm .yours{animation-delay:1.7s}
+
+/* A line beside the play, where a stranger would wonder. Set as a chat app sets its own notices */
+.aside{display:flex;align-items:center;gap:14px;margin-block:8px;font:600 15px/1.35 var(--font-text);text-align:center}
+.aside::before,.aside::after{content:"";flex:1 1 16px;height:1px;background:var(--control-edge)}
+.pic{position:relative}
+.pic-n{position:absolute;top:12px;left:14px;font:600 15px/1.2 var(--font-text);color:var(--cover-cream)}
+
+/* The first screen: the message and its button together on the left, beside the middle of the play on the right */
+.hero{display:grid;grid-template:1fr auto auto 1fr/minmax(0,1fr) minmax(0,1fr);gap:0 var(--gap);padding-block:52px 56px}
+.hero>.turn,.hero>.film,.hero>.shot{grid-area:1/2/5/3}
+.hero>.top{grid-area:2/1}.hero>.act{grid-area:3/1;margin-top:28px}
+.pair{display:flex;flex-wrap:wrap;gap:12px}
+.act{display:grid;gap:14px;justify-items:start;align-content:start}
+:is(.act,.last,.side) .mcp-btn{width:auto;padding-inline:24px}
+.apps{font-size:17px;color:var(--soft);text-wrap:balance}
+
+.top{display:grid;gap:18px;align-content:start}
+.top .say,.is-start .say{font-size:clamp(32px,4.4vw,68px)}
+.tag-l a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.tag-l{display:flex;align-items:center;gap:14px;font:700 24px/1.2 var(--font-heading);letter-spacing:-.01em}
+.tag-c{width:66px;flex:none}.tag-c.mcp-art{aspect-ratio:3/2}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:12px 36px;width:100%;margin:14px 0 0;padding:16px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1.3}
+.stats b{display:block;font:400 30px/1.15 var(--font-text);letter-spacing:-.02em;color:var(--text)}
+.price{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:-6px;font-size:18px;color:var(--muted)}
+.price b{font:400 44px/1.1 var(--font-text);letter-spacing:-.025em;color:var(--text)}
+.shot{display:grid;gap:12px;align-content:start;min-width:0}
+.mcp-chat.is-inverted{--c-me:var(--popup)}
+.shot .typed,.first .typed{align-self:flex-end;line-height:24px}
+.turn>.typed{justify-self:end}
+.mcp-chat p{text-wrap:pretty}
+.mcp-chat .mcp-cb-tile{font-size:max(11px,1em)}
+
+/* Every game, sorted by what it costs */
+.games{border-top:1px solid var(--line);padding-block:40px 56px}
+.sets{display:grid;grid-template-columns:calc((100% - 128px)/3 + 32px) minmax(0,1fr);gap:16px;margin-top:28px}
+.set h3{padding:12px 0 14px;border-top:2px solid var(--off-white);font:600 17px/1.3 var(--font-text)}
+.set.is-pass h3{border-color:var(--control-edge)}
+.set h3 span{font-weight:400;color:var(--muted);margin-left:6px}
+.set h3 a{position:relative;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.set h3 a::after{content:"";position:absolute;inset:-11px 0}
+.set ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px}
+.set.is-pass ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+.set li{position:relative;min-width:0;display:grid;align-content:start;font:400 14px/1.35 var(--font-text)}
+.set .mcp-art{aspect-ratio:3/2;margin-bottom:9px}
+.set li :is(a,b){font-weight:600;font-size:16px;color:var(--text);text-decoration:none}
+.set li a::after{content:"";position:absolute;inset:0}
+.set li a{scroll-margin-block:180px 72px}.set li a:focus-visible{outline:none}
+.set li:has(a:focus-visible){outline:2px solid var(--off-white);outline-offset:4px}
+.set li span{color:var(--muted);text-wrap:balance}
+.set .is-soon .mcp-art{opacity:.45}.set .is-soon b{color:var(--muted)}
+@media (hover:hover){.set li:hover a{text-decoration:underline;text-decoration-thickness:1.5px}}
+
+/* Two halves: a film, and what goes with it */
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--gap);align-items:start;border-top:1px solid var(--line);padding-block:48px 64px}
+.row>h2{grid-column:1/-1}
+.last{display:grid;gap:18px;justify-items:start}
+.last .pic{width:100%}
+.ask{font:400 clamp(28px,3.2vw,44px)/1.13 var(--font-text);letter-spacing:-.022em}
+.side h2 span{display:inline-block}
+.side{display:grid;gap:28px;justify-items:start}
+.record{display:grid;gap:22px;width:100%}.record .tag-l{font-size:20px}.record .tag-c{width:48px}
+
+/* The free adventure, room by room: the picture stays beside the words */
+.play{border-top:1px solid var(--line);padding-block:48px 64px}
+.room{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--gap);align-items:start;margin-top:28px}
+.room+.room{margin-top:56px}
+.stage{position:sticky;top:96px;display:grid;gap:14px}
+.meter{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:600 14px/1.2 var(--font-text)}
+.meter .n{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.meter i{order:1;flex:0 0 100%;height:6px;background:linear-gradient(var(--success),var(--success)) 0/calc(var(--v)*100%) 100% no-repeat color-mix(in srgb,var(--control-edge) 34%,var(--page))}
+.turn>.meter{margin-left:32px}
+.cast{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:14px;line-height:1.4;color:var(--muted)}
+.cast li{display:grid;align-content:start}.cast b{font-size:16px;color:var(--text)}
+.cast .meter{margin-top:8px}.cast .meter .n{font-size:0}
+.gm b{font-weight:600;color:var(--text)}
+
+/* The days you finish, and what you earn */
+.side .mcp-streak-run{width:100%;grid-auto-columns:minmax(0,1fr)}
+.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;font:400 14px/1.3 var(--font-text)}
+.badges svg{display:block;width:100%;max-width:96px;margin-bottom:8px}
+
+/* The Pass, and How to start */
+.facts{border-top:1px solid var(--line);padding-block:36px 56px}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px;color:var(--muted)}
+.facts b{display:block;font-weight:600;color:var(--text)}
+.hero.is-start{grid-template-rows:auto auto 1fr;row-gap:32px}
+.is-start>*{grid-column:1}.hero.is-start>.film{grid-area:1/2/4/3;align-self:start;position:sticky;top:88px}
+.comes{padding-left:40px}
+/* Muse needs no film, so the answer takes its place */
+@media (min-width:720px){.is-start:has(>.film[hidden])>.comes{grid-area:1/2/4/3;padding:0}}
+.steps{list-style:none;margin:0;padding:0;display:grid;align-content:start}
+.steps>li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;padding-block:20px;border-top:1px solid var(--line)}
+.steps>li>div{display:grid;gap:14px;justify-items:start;min-width:0}
+.steps h2,.num{font:600 18px/1.35 var(--font-text)}.num{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}.btns .mcp-btn,.app .mcp-btn{width:auto}
+.tiles-a{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;padding:0 1.5px 1.5px 0}
+.tiles-a button{display:grid;justify-items:center;gap:8px;padding:12px 4px 11px;margin:0 -1.5px -1.5px 0;background:none;border:1.5px solid var(--control-edge);color:var(--text);font:600 14px/1.2 var(--font-text);cursor:pointer}
+.pick{display:flex;flex-wrap:wrap}
+.pick button{min-height:44px;padding:0 16px;background:none;border:1.5px solid var(--control-edge);color:var(--text);font:600 15px/1.2 var(--font-text);cursor:pointer}
+.pick button+button{margin-left:-1.5px}
+:is(.pick,.tiles-a) button[aria-pressed=true]{background:var(--off-white);color:var(--page)}
+@media (hover:hover){:is(.pick,.tiles-a) button[aria-pressed=false]:hover{background:color-mix(in srgb,var(--text) 8%,var(--page))}}
+.js :is(.app,.first):not(.is-on){display:none}
+.app{display:grid;gap:14px;justify-items:start;width:100%}
+.app h3{font:600 17px/1.3 var(--font-text)}.js .app h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.app ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:6px;color:var(--soft)}
+.app li{counter-increment:s;display:grid;grid-template-columns:20px minmax(0,1fr)}
+.app li::before{content:counter(s,lower-alpha);color:var(--muted)}
+.app b{font-weight:600;color:var(--text)}
+.addr{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:100%;min-height:48px;padding:8px 16px;border:1.5px solid var(--control-edge);background:none;color:var(--text);font:400 16px/1.2 var(--font-text);cursor:pointer}
+.addr{scroll-margin-block:100px 60px}
+.addr span{overflow-wrap:anywhere;text-align:left}.addr .mcp-say{margin:0;padding:4px 12px;display:block;line-height:1.35;white-space:normal;text-wrap:balance}.addr b{min-width:3.6em;text-align:right}
+.is-connect .film-w{aspect-ratio:1080/1350}
+.first{display:grid;gap:14px}
+.first>img,.first .mcp-art{display:block;width:100%;height:auto;aspect-ratio:3;object-fit:cover;object-position:36% 60%}
+.foot-n{padding-bottom:40px}.foot-n span{display:inline-block}.foot-n a{display:inline-block;padding-block:12px;font-weight:600}
+
+/* A film shows the inside of a chat window, and the page draws the frame */
+.film{position:relative;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.film-h{display:flex;align-items:center;gap:10px;height:48px;padding:0 4px 0 16px;border-bottom:1px solid var(--line);font:600 15px/1 var(--font-text)}
+.film-h a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.film-w{aspect-ratio:968/1080}
+.film-w video{display:block;width:100%;height:100%;object-fit:cover}
+.film-b{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:0;color:var(--muted);cursor:pointer}
+.film-b svg{width:16px;height:16px;fill:currentColor}
+@media (hover:hover){.film-b:hover{color:var(--text)}}
+
+/* The button that follows you on a phone */
+.bar{display:none}
+
+@media (min-width:1024px){
+ #h1 .yours{white-space:nowrap}.watch{display:none}
+ /* Films at the size of a chat, so their words match the page's */
+ .hero:has(>.film){grid-template-columns:minmax(0,1fr) 480px}
+ .row{grid-template-columns:440px minmax(0,1fr)}.row.is-flip{grid-template-columns:minmax(0,1fr) 440px}
+}
+@media (min-width:1600px){.ap-wrap{max-width:1360px}}
+@media (max-width:1023.98px){:root{--gap:36px}}
+@media (min-width:720px) and (max-width:1023.98px){
+ .sets{grid-template-columns:minmax(0,1fr);gap:28px}
+ .tiles-a{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .set ul,.set.is-pass ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (max-width:719.98px){
+ :root{--gut:16px}
+ .hero{grid-template:none/minmax(0,1fr);gap:16px;padding-block:18px 28px}
+ .hero>:is(.top,.act,.turn,.film,.shot),.hero.is-start>:is(.film,.comes){grid-area:auto}.hero.is-start>.film{position:relative;top:0}.comes{padding:0}.hero>.act{margin-top:0}
+ .pair{display:grid}
+ .turn{gap:10px}
+ .hero .pic img{height:clamp(110px,100svh - 452px,220px);aspect-ratio:auto;object-position:50% 58%}
+ .me{font-size:17px;max-width:264px;text-wrap:pretty}
+ .gm{font-size:17px;line-height:1.42;gap:10px}
+ .act{justify-items:stretch;gap:8px;text-align:center}.apps{font-size:15px}
+ .last .mcp-btn{width:100%}
+ .games{padding-block:32px 40px}
+ .sets{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:20px}
+ .set ul,.set.is-pass ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+ .side{display:contents}.side h2{order:-2}.is-flip>.film{order:-1}.side>.mcp-btn{width:100%}
+ .steps{margin-top:4px}
+ .hero.is-buy .pic img{object-position:50% 30%;height:clamp(100px,100svh - 528px,200px)}.is-buy .act{gap:10px}
+ .top{gap:12px}.tag-c{width:48px}.tag-l{font-size:20px}
+ .stats{display:grid;grid-auto-flow:column;justify-content:space-between;gap:12px;text-align:left;font-size:14px}.stats b{font-size:26px}
+ .price{justify-content:center}
+ .play{padding-block:36px 44px}.room{grid-template-columns:minmax(0,1fr);margin-top:20px}.room+.room{margin-top:44px}.stage{position:static}
+ .badges{gap:16px 12px}.badges svg{max-width:64px}
+ body:has(.bar) .ap-foot{padding-bottom:104px}
+ .facts ul{grid-template-columns:minmax(0,1fr);gap:16px}
+ .tiles-a{grid-template-columns:repeat(3,minmax(0,1fr))}.btns{width:100%}.btns .mcp-btn{width:100%}
+ .row{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:36px 44px}
+ html:has(.bar){scroll-padding-bottom:88px}
+ .bar:has(.mcp-btn-secondary){grid-template-columns:1fr 1fr;gap:12px}.bar.bar{display:grid}
+ .pic-n{font-size:14px}
+ .bar{position:fixed;inset:auto 0 0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--page);border-top:1px solid var(--line);transform:translateY(101%);visibility:hidden;transition:transform var(--time-popup) var(--ease),visibility 0s var(--time-popup)}
+ .bar.is-on{transform:none;visibility:visible;transition:transform var(--time-popup) var(--ease)}
+}
+@media (max-width:359.98px){.pic-n span{display:none}.roll{gap:4px 8px;font-size:13px}.res{padding-inline:6px}.addr{padding-inline:10px;gap:8px;font-size:15px}.pick button{padding-inline:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

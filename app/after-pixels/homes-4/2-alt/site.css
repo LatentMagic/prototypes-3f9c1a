@@ -1,0 +1,158 @@
+/* The shop, with less to read. Sits on ../parts/parts.css and uses its colours, spaces and parts.
+   Sentences are set in Hanken Grotesk at every size, and Bricolage is kept for names. */
+@font-face{font-family:"Chat";font-weight:400 700;font-display:swap;src:url(media/inter.woff2) format("woff2")}
+:root{--wide:1200px}
+.ap-wrap{max-width:var(--wide)}
+.site{padding-block:16px 72px;display:grid;grid-template-columns:minmax(0,1fr);gap:72px;align-content:start;flex:1}
+.site .mcp-btn{min-height:48px}
+.site ul,.site ol{list-style:none;margin:0;padding:0}
+.big{margin:0;font:500 26px/1.2 var(--font-text);letter-spacing:-.02em;text-wrap:balance}
+.mid{margin:0;font:600 17px/1.3 var(--font-text)}
+.pair{display:flex;flex-wrap:wrap;gap:12px}
+.cv,.cv .mcp-art,.cv .mcp-art-st{display:block}
+
+/* Your words, in the game's own colour: in the page's first line, in what you say, and in the answer. */
+[class*="g-"]{--lit:color-mix(in srgb,var(--cover-orange) 72%,var(--cover-cream))}
+.g-delve,.g-chain{--lit:color-mix(in srgb,var(--cover-lilac) 78%,var(--cover-cream))}.g-guess{--lit:var(--cover-green)}.g-where{--lit:var(--cover-amber)}.g-common{--lit:color-mix(in srgb,var(--cover-teal) 68%,var(--cover-cream))}
+.ec{background:none;color:var(--lit)}.msg .ec{transition:color 300ms linear}
+
+/* header */
+.ap-top .mcp-btn{align-self:center}
+.ap-top .top-go.mcp-btn.mcp-btn{display:none}
+.top-menu.mcp-btn.mcp-btn{padding:0;width:44px!important;min-height:44px}
+@media (max-width:819.98px){.ap-top-in{gap:10px}.ap-top .top-go.mcp-btn.mcp-btn{display:inline-flex;flex:none;width:auto!important;margin-left:auto;min-height:44px;padding:0 14px;font-size:15px}.ap-menu{margin-left:0}.top-menu.mcp-btn.mcp-btn:not(:focus-visible){border-color:transparent}}
+@media (max-width:359.98px){.ap-top .ap-brand{font-size:18px;gap:8px}.ap-top .top-go.mcp-btn.mcp-btn{padding:0 10px}}
+@media (max-width:309.98px){.ap-top .ap-brand span:last-child{display:none}}
+
+/* phrases that hold together */
+.ln{display:inline-block}
+
+/* what this is, and where it is played */
+.open,.gp,.ps{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.msg h1{margin:0;font:500 28px/1.14 var(--font-text);letter-spacing:-.022em;text-wrap:balance}
+.msg p{margin:6px 0 0;color:var(--muted);font:400 16px/1.4 var(--font-text);text-wrap:pretty}
+
+/* the game you picked, answering */
+.case{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line)}
+.pan{grid-area:1/1;display:flex;flex-direction:column;min-width:0;padding:0 12px 12px}.pan[hidden]{display:flex;visibility:hidden}
+.pan .chat{flex:1}
+.hd-l{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 -12px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font:400 14px/1.2 var(--font-text)}
+.hd-l b{font:700 17px/1.2 var(--font-heading);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--control-edge);text-underline-offset:4px}.hd-l span{color:var(--muted);flex:1}
+@media (hover:hover){.hd-l:hover span{color:var(--text)}}.hd-l:focus-visible{outline:2px solid var(--off-white);outline-offset:-2px}
+.chat .mcp-chat{border:0;border-radius:0;overflow:visible;background:none;font-family:"Chat",system-ui,sans-serif;--c-me:var(--popup)!important}
+.chat .mcp-chat-body{padding:12px 0;gap:10px}.chat .mcp-chat-body>:first-child{margin-top:0}.chat .mcp-chat p{text-wrap:pretty}
+.chat .mcp-chat-me{max-width:88%}.chat .mcp-chat-ai{max-width:100%;gap:8px;justify-self:stretch;justify-items:start}
+
+/* the shelf: the games, under what they cost */
+.shelf{--g:6px;display:flex;gap:16px;order:1}
+.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-content:start;min-width:0}.n1{flex:1 1 0}.n2{flex:2 1 var(--g)}.n4{flex:4 1 calc(3*var(--g))}
+.sh>p{margin:0;padding-bottom:5px;border-bottom:1px solid var(--control-edge);font:600 11px/1.2 var(--font-text);white-space:nowrap}.wide{display:none}
+.sh-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--g)}
+.tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;justify-items:center;align-content:start;padding:0;border:0;background:none;color:var(--muted);font:600 11px/1.2 var(--font-text);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tn{white-space:nowrap}.tile::after{content:"";position:absolute;inset:-4px}
+.tile .cv{width:100%;outline:2px solid transparent;outline-offset:2px;transition:outline-color var(--time-swap) var(--ease)}
+.tile[aria-selected=true],.tile[aria-current]{color:var(--text)}.tile[aria-selected=true] .cv,.tile[aria-current] .cv{outline-color:var(--off-white)}
+.tile:focus-visible{outline:2px solid var(--off-white);outline-offset:5px}
+@media (hover:hover){.tile:hover{color:var(--text)}}
+
+/* your first adventure */
+.roost{display:grid;gap:18px}.roost img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:52% 50%}
+.roost>div{display:grid;gap:4px;align-content:center;justify-items:start}.roost h2{margin:0;font:700 26px/1.15 var(--font-heading);letter-spacing:-.01em}.roost p{margin:0;color:var(--muted);font-size:17px}
+.roost .mcp-btn{margin-top:14px}
+.hero{margin-top:14px!important;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero li{padding-top:10px;border-top:1px solid var(--control-edge);color:var(--muted);font-size:15px}.hero b{display:block;color:var(--text);font-weight:600}
+
+/* the game answering back */
+.why{display:grid;gap:24px}.exs{display:grid;gap:20px}
+.exs li{padding-top:14px;border-top:1px solid var(--line)}.exs h2{margin:0;color:var(--muted);font:600 15px/1.3 var(--font-text)}.exs h3{margin:0;font:700 17px/1.2 var(--font-heading)}
+.exs .mcp-chat-body{padding-bottom:0}
+
+/* a week of it */
+.week{display:grid;gap:28px}.week>div:first-child{display:grid;gap:18px;justify-items:start;align-content:center}
+.wk{min-width:0}.wk p{margin:14px 0 2px;font:600 14px/1.2 var(--font-text)}
+.wr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;min-height:44px}
+.wn{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;color:var(--text);text-decoration:none;font:600 14px/1.2 var(--font-text)}.wn.is-soon{color:var(--muted)}.wn.is-soon .cv{opacity:.5}
+@media (hover:hover){a.wn:hover .wt{text-decoration:underline;text-underline-offset:4px}}.wn:focus-visible{outline:2px solid var(--off-white);outline-offset:-1px}
+.wd{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font:600 13px/1 var(--font-text)}
+.wr{--day:var(--cover-bg-wine)}.wr:is(.g-guess,.g-where){--day:var(--cover-bg-forest)}.wr:is(.g-salvage,.g-common){--day:var(--cover-bg-indigo)}
+.wd i{height:24px;background:color-mix(in srgb,var(--day) 91%,var(--cover-cream))}.is-run .wd{gap:0;background:var(--lit);color:var(--page)}.is-run .wd i{background:none}
+.wd b{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding:0 8px;font-weight:700}
+.wh{min-height:20px;color:var(--muted);text-align:center}.wh .wd{font-size:12px}
+.wd-b{display:flex;align-items:center;height:24px;padding:0 8px;background:color-mix(in srgb,var(--day) 91%,var(--cover-cream));font:600 13px/1 var(--font-text)}.wd-b.is-soon{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+
+/* the way in */
+.st{display:grid;gap:22px;padding-top:28px;border-top:1px solid var(--control-edge)}
+.st ol{counter-reset:s;display:grid;gap:14px}.st li{counter-increment:s;display:flex;align-items:center;gap:12px;min-height:32px;font-size:17px}.st li::before{content:counter(s);color:var(--muted);font-weight:600}
+.say{white-space:nowrap}
+.next{display:grid;gap:12px}.next p{margin:0;color:var(--muted);font-size:17px;max-width:60ch;text-wrap:pretty}
+.fine li{padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
+.foot2 .ap-wrap{display:grid;gap:12px}.foot-games{display:flex;flex-wrap:wrap;gap:0 24px;padding:12px 0;border-top:1px solid var(--line)}.foot2 .foot-games a{color:var(--text);font-size:14px;min-height:44px;display:inline-flex;align-items:center}.foot2 .ap-foot-in{width:100%}.foot2 .ap-foot-in a:not(.ap-brand){display:inline-flex;align-items:center;min-height:44px}
+
+/* a game's own page */
+.gp h1{display:flex;align-items:center;gap:12px;font:700 30px/1 var(--font-heading);letter-spacing:-.01em}.gp h1 .cv{width:40px;flex:none}
+.gp .gp-l{margin-top:12px;text-wrap:balance;color:var(--text);font:500 22px/1.25 var(--font-text);letter-spacing:-.015em}
+.gp .pan{padding-top:4px}.gp-a{display:grid;gap:12px}.fx{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:14px}
+
+/* the Pass */
+.ps{gap:18px}.ps-k{margin-top:18px}.ps-k h2{margin:0 0 14px;font:600 15px/1.3 var(--font-text);color:var(--muted)}
+
+/* how to start */
+.go{display:grid;gap:20px}.go-g{display:grid;gap:24px;align-items:start}.site .go .mcp-btn:not(.is-block){justify-self:start}
+.go-game:not(.is-set){display:none}.go-game>div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--line)}.go-game>div[hidden]{display:none}.go-game p{margin:0;display:grid;font-size:15px;line-height:1.35}
+.go-l{counter-reset:g;display:grid;min-width:0}.go-l>li{counter-increment:g;position:relative;padding:18px 0 22px 32px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:start;min-width:0}.go-l>li[hidden]{display:none}.go-l>li::before{content:counter(g);position:absolute;left:0;top:18px;font:600 17px/1.3 var(--font-text);color:var(--muted)}.go-l p{margin:0}.go-l>li:has(>.ap-sr:first-child)::before{top:32px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:520px}.apps label{position:relative;cursor:pointer}.apps input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.apps label>span{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:1px solid var(--line);font:600 15px/1.2 var(--font-text)}.apps svg{flex:none;color:var(--muted)}
+.apps input:checked+span{border-color:var(--off-white);box-shadow:inset 0 0 0 1px var(--off-white);background:var(--card)}.apps input:checked+span svg{color:var(--text)}.apps input:focus-visible+span{outline:2px solid var(--off-white);outline-offset:3px}@media (hover:hover){.apps label:hover input:not(:checked)+span{border-color:var(--control-edge)}}
+.app-s{width:100%;min-width:0;display:grid;gap:12px;margin-top:4px}.app-s[hidden]{display:none}.site .app-s ol{list-style:decimal;padding-left:18px;display:grid;gap:8px}.app-s li::marker{color:var(--muted)}
+.addr{display:flex;align-items:stretch;gap:8px;margin-top:8px;max-width:502px;color:var(--text)}.addr code{flex:1;min-width:0;font:500 12px/1.5 ui-monospace,monospace;padding:12px 8px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}.site .addr .mcp-btn.mcp-btn{width:auto!important;min-height:44px;align-self:auto;flex:none;padding-inline:12px}
+.go-f>div[hidden]{display:none}.go-l .say .mcp-say{font-size:18px;margin:0}.go-l .say{display:inline-flex;align-items:center;min-height:44px}.pk{display:grid;grid-template-columns:repeat(4,56px);gap:8px;font:600 12px/1.2 var(--font-text);text-align:center}.pk li{display:grid;gap:6px}.win{display:grid;gap:10px}.win p{margin:0;text-wrap:balance}.win-c[hidden]{display:none}.win-c{border-color:var(--line);border-radius:14px}
+.film{margin:0;display:grid;gap:8px;min-width:0}.film video{display:block;width:100%;height:auto;background:var(--page)}
+.film figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font:400 13px/1.5 var(--font-text);color:var(--muted)}
+.tr{flex:1;min-width:0}.tr summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px;list-style:none}.tr summary::-webkit-details-marker{display:none}.tr p{margin:0}
+.win-b{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:600 13px/1 var(--font-text);cursor:pointer}.win-b .i-a,.win-b.is-done .i-p{display:none}.win-b .i-p,.win-b.is-done .i-a{display:inline-flex}
+@media (hover:hover){.tr summary:hover,.win-b:hover{color:var(--text)}}
+
+/* pieces of the games, at chat size */
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;max-width:360px;font:600 14px/1.2 var(--font-text)}
+.four li{display:grid;place-items:center;min-height:36px;padding:4px 8px;background:var(--lit);color:var(--page)}.win .four li{background:color-mix(in srgb,var(--text) 14%,var(--page));color:var(--text)}.win .four .is-dim{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.sea{display:grid;grid-template-columns:20px repeat(8,minmax(0,26px)) 20px;gap:2px;width:100%;max-width:270px}
+.sea i{aspect-ratio:1;display:grid;place-items:center;font:600 12px/1 var(--font-text);font-style:normal;color:var(--muted)}
+.sea .k{aspect-ratio:auto}.sea .e{box-shadow:inset 0 0 0 1px var(--line)}.sea .h{background:var(--cover-orange);color:var(--page)}.sea .w{background:var(--cover-orange)}
+.chn{display:flex;flex-wrap:wrap;gap:4px;font:600 14px/1 var(--font-text)}
+.chn li{padding:9px 8px;background:color-mix(in srgb,var(--text) 14%,var(--page))}.chn .is-dim{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+
+/* On arrival everything can be read: the die turns and your words light up. Picking another game plays its answer once,
+   in the order a chat gives it: the die or the board, then the words. */
+@keyframes lit{from{color:var(--text)}}@keyframes turn{from{transform:rotate(-120deg)}}@keyframes show{from{opacity:0}}
+@keyframes found{from{background:color-mix(in srgb,var(--text) 14%,var(--page));color:var(--text)}}
+.is-first .ec{animation:lit 400ms linear 200ms both}.is-in .chat .ec{animation:lit 300ms linear calc(var(--b) + 200ms) both}
+:is(.is-first,.is-in) .hx{transform-box:fill-box;transform-origin:center;animation:turn 600ms var(--ease) both}
+.is-in .mcp-chat-me~.mcp-chat-ai>*{animation:show 160ms linear 80ms both}
+.is-in .nw{animation:show 200ms linear var(--b) both}.is-in .four li{animation:found 200ms linear var(--b) both}
+.is-in .w1{animation:show 160ms linear calc(var(--b) + var(--i)*14ms) both}
+.is-in :is(.nm,.mcp-cb-roll-eq>:not(.mcp-cb-roll-die),.mcp-cb-roll-out){animation:show 160ms linear 400ms both}
+
+@media (max-width:359.98px){.addr{flex-wrap:wrap}.addr code{flex:1 0 100%}.shelf{--g:8px;--w:calc((100% - 24px)/4);flex-wrap:wrap;gap:14px 16px;order:0}.n1{flex:0 0 var(--w)}.n2{flex:0 0 calc(2*var(--w) + 8px)}.n4{flex:1 0 100%}.tile{font-size:12px}.wr{grid-template-columns:96px minmax(0,1fr)}.wn{gap:8px}}
+@media (min-width:480px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){.sh>p{font-size:13px}.shelf{--g:12px;gap:24px}.site .pan .mcp-btn{width:auto!important;align-self:start}.tile{font-size:14px;gap:8px}.msg h1{font-size:40px;line-height:1.08}.msg p{font-size:18px}.open,.gp{gap:24px}
+.pan{padding:0 18px 18px}.hd-l{margin:0 -18px;padding:0 18px;min-height:52px;font-size:16px}.hd-l b{font-size:19px}.chat .mcp-chat-body{padding:18px 0;gap:14px}
+.gp h1{font-size:40px}.gp h1 .cv{width:56px}}
+@media (min-width:720px){.big{font-size:32px}
+.roost{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.exs{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.exs.is-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.st{grid-template-columns:minmax(0,1fr) auto;align-items:center}.st ol{display:flex;flex-wrap:wrap;gap:10px 32px}
+}
+@media (min-width:1024px){
+.site{padding-block:48px 112px;gap:128px}.big{font-size:40px;line-height:1.12}
+.open,.gp,.ps{grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:48px 72px;align-items:center}
+.msg h1{font-size:60px;line-height:1.05;letter-spacing:-.03em}.msg p{font-size:21px;margin-top:20px}
+.open .shelf{grid-column:1/-1}.shelf{--g:16px;gap:36px}.sh>p{font-size:14px;padding-bottom:8px}.sh{gap:12px}.tile{font-size:15px;gap:10px}
+.chat .mcp-chat{font-size:17px}
+:is(.gp,.ps){grid-template-rows:1fr auto auto 1fr;row-gap:32px}:is(.gp,.ps) .msg{grid-area:2/1}:is(.gp,.ps) .gp-a{grid-area:3/1}:is(.gp .case,.ps-k){grid-area:1/2/5/3}.ps-k{margin:0}.gp .chat .mcp-chat{font-size:19px}.gp h1{font-size:56px}.gp h1 .cv{width:72px}.gp h1{gap:20px}.gp .gp-l{font-size:30px;margin-top:22px}.fx{font-size:16px}
+.roost{gap:72px}.roost h2{font-size:36px}.roost p{font-size:20px}
+.exs{gap:48px}.exs h2{font-size:17px}.exs h3{font-size:20px}
+.week{grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:72px}.week .big{font-size:36px}.wr{grid-template-columns:128px minmax(0,1fr)}.wn{grid-template-columns:36px minmax(0,1fr);gap:12px;font-size:16px}.wd{gap:6px}.wd i,.wd-b{height:28px}
+.st li{font-size:18px}.next p{font-size:20px}.fine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.go{gap:36px}.go-g{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto 1fr;gap:28px 88px}.go-game,.go-l{grid-column:1}.go-f{grid-column:2;grid-row:1/4}}
+@media (min-width:1024px) and (max-width:1199.98px){.open,.gp,.ps,.week{grid-template-columns:minmax(0,1fr) minmax(0,540px);column-gap:48px}.msg h1{font-size:46px}.big{font-size:32px}.week .big{font-size:28px}}
+@media (min-width:1200px){.wide{display:inline}}
+@media (min-width:1600px){:root{--wide:1440px}.open,.gp,.ps,.week{grid-template-columns:minmax(0,1fr) minmax(0,720px);column-gap:96px}.msg h1{font-size:72px}.week .big{font-size:40px}.chat .mcp-chat{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.tile .cv,.msg .ec{transition:none}.open *{animation:none!important}}
