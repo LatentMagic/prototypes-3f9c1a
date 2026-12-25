@@ -1,0 +1,172 @@
+/* The first screen is the chat itself, so it takes the chat's pale ground. Pressing turns the lights off. */
+.stage{--g:#ede8df;--ink:#1b1917;--mut:#635d54;--tile:#cbc6bb;--card:#f6f2ec;--ln:#d2ccc0;--me:#d8d3c8;
+  height:100vh;height:100svh;min-height:540px;display:grid;background:var(--g);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  grid-template:auto auto auto minmax(0,1fr) auto/minmax(0,1fr);font:400 16px/1.45 var(--font-text);overflow:hidden}
+.stage.dk{--g:#1b1917;--ink:#f0eee8;--mut:#aba79e;--tile:#37332e;--card:#262320;--ln:#37332e;--me:#37332e}
+.stage.ease,.stage.ease .bar,.stage.ease .slab{transition:background-color .6s ease,color .6s ease}
+.stage button{font:inherit;color:inherit;cursor:pointer}
+.stage :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.bar{grid-row:1}.intro{grid-row:2}.rounds{grid-row:3}.chat{grid-row:4}.slabs{grid-row:5}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 16px;cursor:default;position:relative;z-index:5}
+.bar .ap-brand{color:var(--ink);font-size:18px;gap:10px}
+.bar-nav,.bar-in{display:none}
+.stage .bar-go.bar-go{background:var(--ink);color:var(--g);min-height:44px;margin-left:auto;padding:0 14px;width:auto!important;display:inline-flex!important;flex:none}
+.bar .ap-menu{margin:0;display:block;flex:none}
+.bar-menu{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;padding:0}
+.bar .ap-menu-panel{color:var(--text)}
+
+.intro{padding:4px 16px 8px}
+.intro h1{font:700 27px/1.1 var(--font-heading);letter-spacing:-.01em;margin:0 0 5px}
+.intro p{margin:0;font-size:14.5px;line-height:1.38;color:var(--mut)}.intro b{font-weight:600;color:var(--ink)}
+
+.rounds{display:flex;justify-content:space-between;gap:0;padding:0 12px;border-block:1px solid var(--ln)}
+.rounds>*{display:grid;align-content:center;justify-items:center;min-height:44px;padding:0 4px;background:none;border:0;color:var(--mut)!important;text-decoration:none;position:relative;font-size:13.5px!important;letter-spacing:-.01em}
+.rounds b{font-weight:600;line-height:1.2}.rounds span,.rounds small{display:none}
+.rounds i{font:500 11.5px/1.1 var(--font-text);font-style:normal;letter-spacing:0}
+/* The last three have no round here: they go down to the list, and say so. */
+.rounds a i::after{content:" ↓"}.rounds .cut::before{content:"";position:absolute;left:-3px;top:11px;bottom:11px;width:1px;background:var(--ln)}
+.rounds [aria-current]{color:var(--ink)!important}
+.rounds [aria-current]::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:3px;background:var(--ink)}
+
+.chat{min-height:0;display:flex;flex-direction:column;position:relative}
+.q{display:flex;align-items:center;gap:12px;padding:0 6px 0 16px;min-height:40px}
+.q h2{font:600 17px/1.2 var(--font-text);margin:0;flex:1}
+.q span{font-size:13px;color:var(--mut)}.q em{font-style:normal}.q:has(button[hidden]){padding-right:16px}
+.q button{background:none;border:0;min-height:44px;margin-block:-2px;padding:0 10px;color:var(--mut);font-size:14px;font-weight:600}
+/* The chat keeps its own place, so a swipe that lands on it moves the page. Only a mouse can scroll back through it. */
+.th{flex:1;min-height:0;overflow:hidden;position:relative;scrollbar-width:none}
+.th::-webkit-scrollbar{display:none}
+.tl{padding:4px 16px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;transform-origin:0 0}
+.tl p{margin:0}
+.stamp{align-self:center;font-size:12.5px;color:var(--mut);text-align:center}
+.me{align-self:flex-end;background:var(--me);padding:7px 13px;border-radius:18px 18px 5px 18px;max-width:82%;font-weight:500}
+.tl>*{flex:none}
+.in{animation:in .26s cubic-bezier(.16,1,.3,1) both}@keyframes in{from{transform:translateY(22px);opacity:0}}
+.tool{display:inline-flex;gap:7px;align-items:center;background:var(--me);border-radius:5px;padding:3px 9px 3px 7px;font-size:12.5px;color:var(--mut)}
+.tool b{font-weight:600;color:var(--ink)}
+.dk .tl>.say{font-size:17px;line-height:1.5}
+.dv .tl{min-height:100%;justify-content:flex-end}
+@media(min-width:600px) and (min-height:680px){.dv .tl>.say{font-size:21px}}
+.say s{text-decoration:none;opacity:0;animation:w .2s linear forwards}@keyframes w{to{opacity:1}}
+.brd{width:100%;display:grid;gap:4px;background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:7px}
+
+/* Common: tiles turn over, are read again in order, and close up on a guess. */
+.cm{perspective:600px;transition:gap .22s ease}
+.cm>div{display:grid;place-items:center;height:34px;font:600 16px/1 var(--font-text);letter-spacing:.01em;background:var(--tile);color:var(--ink)}
+.cm>.no{background:none;box-shadow:inset 0 0 0 1px var(--ln);color:var(--mut)}
+.cm>.turn{animation:turn .5s cubic-bezier(.45,0,.2,1) both}@keyframes turn{0%{transform:rotateX(0);background:transparent;color:transparent}49%{transform:rotateX(90deg);background:transparent;color:transparent}50%{transform:rotateX(-90deg)}100%{transform:none}}
+.cm>.look{animation:look .42s ease}@keyframes look{40%{background:var(--ink);color:var(--g)}}
+.cm.shut{gap:0}
+.cm>.ok{background:#a390b2;color:#1b1917}
+/* Where: each distance runs out like a tape and stops. */
+.wh{gap:0;padding:3px 10px}
+.wh>div{display:grid;grid-template-columns:16px auto minmax(12px,1fr) auto;gap:8px;align-items:center;min-height:31px;border-bottom:1px solid var(--ln);font-size:15px}
+.wh>div:last-child{border:0}
+.wh small{color:var(--mut);font-size:12.5px}.wh b{font-weight:600}.wh em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.wh u{display:block;height:12px;background:repeating-linear-gradient(90deg,transparent 0 7px,#1b1917 7px 8px) 0 0/100% 5px no-repeat #e5a63b;transform-origin:0 50%;width:var(--w)}
+.wh u.go{animation:tape var(--t,.9s) cubic-bezier(.3,.1,.2,1) both}@keyframes tape{from{width:0}}
+.wh .ok{background:#4cc38a;color:#08140e;margin:0 -10px;padding:0 10px}.wh .ok small{color:inherit}
+/* Chain: a word steps out to meet its neighbours, and slips back if it does not fit. */
+.ch{gap:0;padding:5px 10px}
+.ch>div{display:flex;align-items:center;gap:10px;height:29px}
+.ch small{color:var(--mut);font-size:12.5px;width:10px}.ch b{font-weight:600;font-size:16px;padding:2px 7px;letter-spacing:.02em;transition:transform .34s cubic-bezier(.16,1,.3,1),background-color .2s}
+.ch em{font-style:normal;font-size:12.5px;color:var(--mut)}
+.ch .try b{animation:slip .8s cubic-bezier(.45,0,.2,1)}@keyframes slip{0%{transform:none}30%{transform:translateX(74px);background:var(--tile)}55%{transform:translateX(74px);background:var(--tile)}65%{transform:translateX(66px)}72%{transform:translateX(78px)}100%{transform:none}}
+.ch .fit b{animation:fit .8s cubic-bezier(.45,0,.2,1)}@keyframes fit{35%,65%{transform:translateX(26px);background:var(--tile)}}
+.ch.stair b{background:#d66847;color:#1b1917;transform:translateX(calc(var(--i)*26px))}
+
+.box{margin:0 12px 8px;border:1.5px solid var(--ln);border-radius:22px;background:var(--card);min-height:44px;position:relative;overflow:hidden;flex:none}
+.line{display:flex;align-items:center;min-height:41px;padding:0 5px 0 14px;font-size:16px}
+.who{font-size:12.5px;font-weight:600;color:var(--mut);margin-right:9px;flex:none}
+.ty{white-space:pre;min-width:0;overflow:hidden;display:flex;justify-content:flex-end}.car{width:2px;height:19px;background:var(--ink);margin:0 5px 0 1px;flex:none;animation:bl 1.05s steps(1) infinite}@keyframes bl{55%{opacity:0}}
+.snd{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tile);color:var(--ink);flex:none}
+.box.full .snd{background:var(--ink);color:var(--g)}
+.big{display:none}
+
+.slabs{display:flex;gap:2px}
+.slab{flex:1;min-height:72px;border:0;padding:0;background:var(--ink)!important;color:var(--g)!important;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.slab>span{display:grid;gap:3px;justify-items:center}
+.slab b{font:600 23px/1.1 var(--font-text)}.slab small{font-size:13px;line-height:1.2;opacity:.76}.slab small:empty{display:none}
+.slab:active>span{transform:scale(.96)}
+html:not(.js) :is(.slabs,.box,.q button,.q span){display:none}
+.slab.soft{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 1.5px var(--ln)}
+.slab:focus-visible{outline-offset:-7px!important;outline-color:var(--g)!important}.slab.soft:focus-visible{outline-color:var(--ink)!important}
+.stage .slab[hidden]{display:none}
+
+/* Held: everything stops where it was. The reply box is the only thing left lit, and it is yours. */
+.held{cursor:default}
+.held>.bar,.held>.intro,.held>.rounds,.held .q{opacity:.22}
+.held .th{opacity:.3}
+.held .slab b,#b.soft b{font-size:18px}
+.yours .box{background:#ede8df;color:#1b1917;border-color:#ede8df;flex:0 0 auto}
+.yours .line{display:none}
+.yours .big{display:grid;align-content:center;gap:8px;padding:18px 20px;min-height:var(--bh,190px);animation:open .34s cubic-bezier(.16,1,.3,1)}@keyframes open{from{min-height:41px;padding-block:0}}
+.big h3{font:600 34px/1.08 var(--font-text);letter-spacing:-.02em;margin:0;color:#1b1917;text-wrap:balance}
+.big p{margin:0;font-size:15.5px;line-height:1.42;color:#4c473f}
+.big .car{height:34px;width:3px;background:#1b1917;margin:0}
+.ask .big h3,.told .big h3{font-size:24px}
+.stage.ask{--bh:96px}.stage.told{--bh:0px}
+.yours:not(.dk) .box{background:#1b1917;border-color:#1b1917}.yours:not(.dk) .big h3{color:#f0eee8}.yours:not(.dk) .big p{color:#c9c4ba}
+
+.sealed{background:var(--ink);color:var(--g);font-weight:600}
+.sealed.open{animation:pop .4s cubic-bezier(.16,1,.3,1)}@keyframes pop{from{transform:scale(.86)}}
+.sealed.miss{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+
+/* The step back: the whole play gets small enough to see, and the space between your line and theirs is the score. */
+.back .th{overflow:hidden}.back .tl{transition:transform .8s cubic-bezier(.45,0,.2,1);width:100%}
+.back .box{display:none}
+.gap{position:absolute;inset:0;pointer-events:none;animation:w2 .4s .65s both}@keyframes w2{from{opacity:0}}
+.gap i{position:absolute;border:2px solid var(--ink);border-left:0;width:14px}
+.gap div{position:absolute;right:16px;display:grid;gap:6px;transform:translateY(-50%)}
+.gap b{font:600 27px/1.06 var(--font-text);letter-spacing:-.02em;text-wrap:balance}.gap span{font-size:14.5px;color:var(--mut);line-height:1.35}
+
+.under{display:grid;gap:44px;padding-block:44px}.under h2{margin:0}.under section>p{margin:6px 0 0}
+.gl{list-style:none;margin:16px 0 0;padding:0;display:grid}
+.gl li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.gl h3{font:700 20px/1.2 var(--font-heading);margin:0}.gl h3 a{color:var(--text);text-decoration:none}.gl h3 a::after{content:"";position:absolute;inset:0}
+.gl p{margin:2px 0 0;color:var(--muted);font-size:15px;line-height:1.4}.gl li>span{font-size:14px;font-weight:600}
+.st{display:grid;gap:16px}.st ol{margin:0;padding-left:20px;display:grid;gap:10px}
+
+@media(max-width:374px){.q em{display:none}.q h2{font-size:15.5px}.q{gap:6px}.box .who{margin-right:7px}.rounds{display:grid;grid-template-columns:repeat(4,1fr)}.rounds>*{min-height:37px}.rounds .cut::before{display:none}.intro h1{font-size:24px}.bar .ap-brand>span:last-child{font-size:16px}}
+@media(min-height:680px) and (max-width:899px){.cm>div{height:40px;font-size:17px}.wh>div{min-height:36px}.ch>div{height:34px}.slab{min-height:84px}.intro p{font-size:15.5px}.intro h1{font-size:29px}.yours{--bh:230px}}
+
+/* Speaking at Delve on a short phone: the room you are answering stays in view. */
+@media(max-width:899px) and (max-height:679px) and (min-height:521px){.dv.told .intro{display:none}.dv.told .stamp,.dv.told .tool{display:none}.dv.told .tl>.say{font-size:16px;line-height:1.42}.dv.told .big{padding-block:12px;gap:4px}.dv.told .big h3{font-size:21px}.dv.told .big p{font-size:15px;line-height:1.36}}
+
+/* A phone on its side: the words and the button on the left, the chat beside them. */
+@media(max-height:520px) and (min-width:600px){
+.stage{min-height:300px;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.35fr)}
+.bar,.rounds{grid-column:1/-1}.bar{padding-block:2px}.rounds{grid-row:2;min-height:40px}.rounds>*{min-height:40px}
+.intro{grid-area:3/1;padding-top:10px;overflow:hidden}.chat{grid-area:3/2/5/3;border-left:1px solid var(--ln)}.slabs{grid-area:4/1}
+.intro h1{font-size:24px}.intro p{font-size:14px}.slab{min-height:64px}.yours{--bh:120px}.big h3{font-size:28px}}
+
+/* Wide: one screen, two people, a buzzer each side of the chat. */
+@media(min-width:900px) and (min-height:521px){
+.stage{grid-template:auto minmax(0,1fr) 136px/minmax(260px,1fr) minmax(480px,clamp(620px,40vw,760px)) minmax(260px,1fr);min-height:640px}
+.bar{grid-column:1/-1;padding:10px 32px;gap:28px;border-bottom:1px solid var(--ln)}.bar .ap-menu{display:none}
+.bar .ap-brand{font-size:20px}
+.bar-nav{display:flex;gap:28px;margin-left:12px}.bar-nav a,.bar-in{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600}.bar-nav a:hover,.bar-in:hover{text-decoration:underline;text-underline-offset:5px}
+.bar-in{margin-left:auto}.stage .bar-go.bar-go{margin:0}
+.intro{grid-area:2/1;padding:32px 32px 24px}.intro h1{font-size:33px;margin-bottom:14px;text-wrap:balance}.intro p{font-size:18px;line-height:1.45;max-width:34ch}.intro{position:relative}.intro .calm{position:absolute;left:32px;right:32px;bottom:20px;color:var(--ink);text-wrap:balance}
+.rounds{grid-area:2/3;display:grid;border:0;padding:18px 32px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.rounds>small{display:block;min-height:0;border:0!important;font-size:14px!important;padding:0 0 6px}.rounds>a+small,.rounds>button+small{padding-top:22px}.rounds .cut::before{display:none}
+.rounds>*{grid-template-columns:78px 1fr auto;justify-items:start;gap:0 10px;min-height:46px;padding:0;border-top:1px solid var(--ln);font-size:17px!important;text-align:left;align-items:baseline;align-content:center}
+.rounds span{display:block;font-size:15px}.rounds i{font-size:14px}.rounds [aria-current] span{color:var(--ink)}.rounds>*:hover b{text-decoration:underline;text-underline-offset:5px}
+.rounds [aria-current]::after{left:-14px;right:auto;top:11px;bottom:11px;width:4px;height:auto}
+.chat{grid-area:2/2/4/3;border-inline:1px solid var(--ln);padding-inline:20px}
+.q{min-height:64px}.q h2{font-size:22px}.tl{gap:12px;font-size:17px;padding-bottom:20px}
+.cm>div{height:clamp(46px,6.6vh,64px);font-size:21px}.wh>div{min-height:clamp(42px,5.2vh,50px);font-size:17px}.ch>div{height:clamp(38px,5vh,48px)}.ch b{font-size:19px}.wh u{height:14px}
+.dk .tl>.say{font-size:20px}.dv .tl>.say{font-size:23px;line-height:1.5}.box{margin:0 12px 20px;min-height:50px;border-radius:25px}.line{min-height:47px;font-size:17px}
+.slabs{display:contents}.slab{grid-row:3;min-height:0}#a{grid-column:1}#b{grid-column:3}
+.slab b{font-size:26px}.slab small{font-size:15px}.slab>span{gap:6px}
+.slab:hover>span b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.yours{--bh:270px}.big{padding-inline:32px!important}.big h3{font-size:52px}.big .car{height:48px}.ask .big h3,.told .big h3{font-size:32px}.big p{font-size:17px}
+.gap b{font-size:32px}.gap span{font-size:17px}.gap div{right:32px}
+.gl{grid-template-columns:1fr 1fr;column-gap:40px}.st{max-width:640px}
+}
+@media(prefers-reduced-motion:reduce){.stage *,.stage{animation:none!important;transition:none!important}.say s{opacity:1}}
+.stage [hidden]{display:none!important}
+@media(hover:hover) and (min-width:900px){.th{overflow-y:auto}.back .th{overflow:hidden}}
+.slab{padding-inline:12px!important}.slab small,.slab b{text-align:center;text-wrap:balance}
+@media(min-width:900px) and (max-width:1239px) and (min-height:521px){.stage{grid-template-columns:minmax(230px,1fr) minmax(440px,540px) minmax(230px,1fr)}.intro,.rounds{padding:20px}.intro .calm{left:20px;right:20px}.intro h1{font-size:26px}.intro p{font-size:15.5px}.rounds>*{grid-template-columns:1fr auto}.rounds span{display:none}.q h2{font-size:19px}.rounds [aria-current]::after{left:-12px}.slab b{font-size:22px}.big h3{font-size:42px}}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Pixels: games you play by talking</title>
+<meta name="description" content="Games you play by talking to ChatGPT, Claude or Muse. For once, you’re the game. How much do you tell the player?">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../homes-4/parts/img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../homes-4/parts/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../homes-4/parts/parts.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../homes-4/parts/parts.js" defer></script>
+<script src="script.js" defer></script>
+<noscript><style>.acts,.words{display:none!important}.ns{display:block!important}</style></noscript>
+</head>
+<body>
+<a class="ap-skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="ap-brand" href="index.html" aria-label="After Pixels, home"><span class="ap-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>After Pixels</span></a>
+  <p class="claim">Games you play by talking to ChatGPT, Claude or Muse.</p>
+  <a class="mcp-btn mcp-btn-main go" href="../../homes-4/2/start.html">Start free</a>
+</header>
+<main id="main">
+
+<section class="table" id="table" aria-label="You’re the game">
+  <div class="them" id="them">
+    <div class="in">
+      <p class="tag"><span>Someone is playing <span id="game">Delve</span></span><span class="n" id="src">From our own test play</span></p>
+      <div class="board" id="board"><p>Halvard the fighter has found a pot, wedged in a crack.</p></div>
+      <div class="chat" id="chat" tabindex="-1">
+        <p class="p">I pull off one gauntlet with my teeth and reach into the crack for the pot</p>
+        <p class="g" id="told"></p>
+      </div>
+      <p class="state" id="state" aria-live="polite">He’s reaching in.</p>
+    </div>
+  </div>
+
+  <div class="you" id="you">
+    <div class="in" id="ask">
+      <p class="tag"><span id="you-tag"><b>You’re the game.</b> Only you know this</span><span class="n" id="step">1 of 3</span></p>
+      <div class="secret"><span class="die" id="die" role="img" aria-label="The die says 3">3</span><h1 id="secret">There’s a crab in there.</h1></div>
+      <p class="why" id="why">He needed 10 and rolled 3. Do you tell him?</p>
+      <p class="words" id="words"><span class="w1 wn">Mind your fingers. Something in there bites. It’s a <b class="key">crab.</b> Gauntlet on.</span></p>
+      <div class="acts"><button type="button" class="hold" id="hold"><span id="hold-t">Hold to tell him</span><i id="fill"></i></button><button type="button" class="stop" id="stop">Say nothing</button></div>
+      <p class="ns" hidden>Our game had already said, “Reaching blindly could earn you a bite.” Then it let him reach.</p>
+    </div>
+    <div class="in" id="after" hidden>
+      <p class="said"><span id="how"></span><span class="n" id="step2"></span></p>
+      <h2 id="cap" tabindex="-1"></h2>
+      <div class="ours"><p class="tag"><span>What <span id="game2">Delve</span> said</span><span class="n">Real, from our own test play</span></p><p id="ours"></p><a class="mine" id="mine"></a></div>
+      <div class="acts"><button type="button" class="hold is-next" id="next"></button><button type="button" class="stop" id="again">Try again</button></div>
+    </div>
+  </div>
+
+  <div class="light" id="light" hidden aria-hidden="true"></div>
+
+  <div class="swap" id="swap" hidden>
+    <p class="shut"><span>The game knows.</span></p>
+    <div class="in" id="q">
+      <p class="tag" id="tally"></p>
+      <h2 id="q-h" tabindex="-1">Now you’re the one who doesn’t know.</h2>
+      <ul class="four" aria-label="Four things"><li>A crab</li><li>A knight</li><li>A tank</li><li>An armadillo</li></ul>
+      <p class="p" id="said" hidden></p>
+      <p class="reply" id="reply" role="status">What have they all got?</p>
+      <form id="say"><label class="sr" for="guess">Your guess</label><input id="guess" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" placeholder="Your guess"><button class="mcp-btn mcp-btn-main" type="submit">Say it</button></form>
+      <p class="tellme"><button type="button" id="tell">Just tell me</button><a href="../../homes-4/2/start.html">Play a real one free</a></p>
+    </div>
+    <div class="in won" id="won" hidden>
+      <h2 id="won-h" tabindex="-1">Armour. <span id="won-s">And nobody told&nbsp;you.</span></h2>
+      <p id="won-p">That’s how it goes in ChatGPT, Claude or Muse. You say it your way, and the game answers. Guess and Accuse are free every day. Delve’s first adventure is free too.</p>
+      <div class="acts"><a class="hold is-next" href="../../homes-4/2/start.html">Start free</a><button type="button" class="stop" id="back">Be the game again</button></div>
+    </div>
+  </div>
+</section>
+
+<nav class="strip" aria-label="All the games">
+  <a href="../../homes-4/2/delve.html" data-g="Delve"><b>Delve</b><small><span>First one</span> free</small></a>
+  <a href="../../homes-4/2/guess.html" data-g="Guess"><b>Guess</b><small>Free<span> daily</span></small></a>
+  <a href="../../homes-4/2/accuse.html" data-g="Accuse"><b>Accuse</b><small>Free<span> daily</span></small></a>
+  <a class="q" href="../../homes-4/2/where.html" data-g="Where"><b>Where</b><small><span>With the </span>Pass</small></a>
+  <a class="q" href="../../homes-4/2/salvage.html" data-g="Salvage"><b>Salvage</b><small><span>With the </span>Pass</small></a>
+  <a class="q" href="../../homes-4/2/chain.html" data-g="Chain"><b>Chain</b><small><span>With the </span>Pass</small></a>
+  <a class="q" href="../../homes-4/2/common.html" data-g="Common"><b>Common</b><small><span>With the </span>Pass</small></a>
+</nav>
+
+<section class="rest" id="games">
+  <div class="lead"><h2>What each game is keeping from&nbsp;you</h2>
+  <p>In a real game you’re the player. The game holds the answer. Say whatever you’d try, in your own words, and it answers back. Stuck? Think it through together.</p></div>
+  <ul class="keeps">
+    <li><a href="../../homes-4/2/delve.html"><b>Delve</b><span>What’s in the crack, behind the door or at the top of the stair</span><em>New every week. The first is free</em></a></li>
+    <li><a href="../../homes-4/2/guess.html"><b>Guess</b><span>One five-letter word</span><em>Free every day</em></a></li>
+    <li><a href="../../homes-4/2/accuse.html"><b>Accuse</b><span>Who did it, with what, and where</span><em>Free every day</em></a></li>
+    <li><a href="../../homes-4/2/where.html"><b>Where</b><span>Which country it is</span><em>Daily, with the Pass</em></a></li>
+    <li><a href="../../homes-4/2/salvage.html"><b>Salvage</b><span>Where five wrecks lie</span><em>Daily, with the Pass</em></a></li>
+    <li><a href="../../homes-4/2/chain.html"><b>Chain</b><span>The words in between</span><em>Daily, with the Pass</em></a></li>
+    <li><a href="../../homes-4/2/common.html"><b>Common</b><span>What four things share</span><em>Daily, with the Pass</em></a></li>
+    <li class="soon"><div><b>Escape</b><span>How the door opens</span><em>Coming soon</em></div></li>
+  </ul>
+  <div class="begin">
+    <p>Make a free account, add After Pixels once to ChatGPT, Claude or Muse, then type <span class="mcp-say is-wrap"><span class="mcp-say-in"><span class="a">Play After Pixels</span></span></span></p>
+    <p class="links"><a class="mcp-btn mcp-btn-main" href="../../homes-4/2/start.html">Start free</a><a class="mcp-lnk" href="../../homes-4/2/pass.html">The Pass, £3 a month for every game</a></p>
+  </div>
+  <p class="real"><b>Which lines are real?</b> After each turn, the words in quotes from Delve, Chain and Accuse are the games’ own, from plays we ran ourselves to test them. The first scene is one of those plays, shortened. The other players, all the puzzles and whatever happens after you speak were made up for this page.</p>
+</section>
+</main>
+<script src="../../homes-4/after.js" defer></script>
+</body>
+</html>

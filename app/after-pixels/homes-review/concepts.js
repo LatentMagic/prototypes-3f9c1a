@@ -1,7 +1,10 @@
 // What there is to review, in the order the arrows go. `look` is the one thing to do on the page.
 const H4 = 'homes-4/', H5 = 'homes-5/';
 const CONCEPTS = [
-  { group: 'Three odd ones', about: 'New, rough and for fun. As far from a normal homepage as I could get.', items: [] },
+  { group: 'Three odd ones', about: 'New, rough and for fun: as far from the usual homepage as possible.', items: [
+    { id: 'race', name: 'Get it before they do', kind: 'Odd one 1', at: H5 + '1/index.html', shot: '1', look: 'Someone is playing. Press “I know it” before they get it.' },
+    { id: 'you-are-the-game', name: 'You’re the game', kind: 'Odd one 2', at: H5 + '2/index.html', shot: '2', look: 'Hold “Hold to tell him” and let go halfway. Then try stopping one word later.' },
+    { id: 'say-more', name: 'Say a bit more', kind: 'Odd one 3', at: H5 + '3/index.html', shot: '3', look: 'Drag the lilac handle slowly right, then all the way left.' }] },
   { group: 'The board', about: 'From before the text was cut to the versions with magic.', items: [
     { id: 'board', name: 'The board', kind: 'Before the cut', at: H4 + '1/index.html', shot: '1-p', look: 'Scroll, then open a few of the pieces.' },
     { id: 'board-less', name: 'The board', kind: 'Less text', at: H4 + '1-alt/index.html', shot: '1-alt', look: 'Which words from before the cut do you miss?' },

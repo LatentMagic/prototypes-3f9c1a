@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Pixels: get it before they do</title><meta name="description" content="Games you play by talking to ChatGPT, Claude or Muse. Free to start."><meta name="robots" content="noindex"><meta name="theme-color" content="#ede8df">
+<link rel="icon" href="../../homes-4/parts/img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../homes-4/parts/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../homes-4/parts/parts.css"><link rel="stylesheet" href="race.css">
+<script src="../../homes-4/parts/parts.js" defer></script></head>
+<body class="ap-page"><a class="ap-skip" href="#games">Skip the race, go to the games</a>
+<div class="stage" id="stage">
+<header class="bar">
+  <a class="ap-brand" href="index.html" aria-label="After Pixels, home" style="--mark:28"><span class="ap-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>After Pixels</span></a>
+  <nav class="bar-nav" aria-label="Main"><a href="#games">Games</a><a href="#start">How to start</a><a href="../../homes-4/2/pass.html">The Pass</a></nav>
+  <a class="bar-in" href="https://www.afterpixels.com/sign-in">Sign in</a>
+  <a class="mcp-btn mcp-btn-main bar-go" href="../../homes-4/2/start.html">Start free</a>
+  <div class="ap-menu"><button type="button" class="bar-menu" aria-label="Menu" aria-expanded="false" aria-controls="ap-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 7H21M3 12H21M3 17H21"/></svg></button>
+    <div id="ap-menu" class="ap-menu-panel" role="group" aria-label="Menu" hidden><a href="#games">Games</a><a href="#start">How to start</a><a href="../../homes-4/2/pass.html">The Pass</a><a href="https://www.afterpixels.com/sign-in">Sign in</a></div></div>
+</header>
+<div class="intro"><h1>Get it before they do.</h1>
+<p>Games you play by talking to ChatGPT, Claude or Muse. Free to start. Add After Pixels once, then type <b>Play After Pixels</b>. <span class="calm">The real games wait for you.</span></p></div>
+<nav class="rounds" aria-label="The games">
+  <small>Race the player at these</small>
+  <button type="button" data-r="common"><b>Common</b><span>What four things share</span><i>Pass</i></button><button type="button" data-r="where"><b>Where</b><span>A hidden country</span><i>Pass</i></button><button type="button" data-r="chain"><b>Chain</b><span>Words that join up</span><i>Pass</i></button><button type="button" data-r="delve"><b>Delve</b><span>An adventure, every week</span><i>First free</i></button>
+  <small>And three more, further down</small>
+  <a href="#g-guess" class="cut"><b>Guess</b><span>A hidden word</span><i>Free</i></a><a href="#g-accuse"><b>Accuse</b><span>A murder to solve</span><i>Free</i></a><a href="#g-salvage"><b>Salvage</b><span>Five sunken wrecks</span><i>Pass</i></a>
+</nav>
+<section class="chat" aria-label="Someone playing in a chat">
+  <div class="q"><h2 id="q">What connects these?</h2><span id="mk">Made-up<em> round</em></span><button type="button" id="pause">Pause</button></div>
+  <div class="th" id="th"><div class="tl" id="tl"><p class="stamp">A round we made up</p><p class="me">Play Common on After Pixels</p><div class="brd cm"><div>A CASINO</div><div>A LAPTOP</div><div>A COOKIE</div><div>A PLATE OF FISH</div></div><p>One thing connects all four. Common has a new one every day.</p></div><div class="gap" id="gap" hidden></div></div>
+  <div class="box" id="box"><div class="line"><span class="who" id="who">Them</span><span class="ty" id="ty"></span><span class="car"></span><i class="snd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></i></div><div class="big" id="big" aria-live="assertive"></div></div>
+</section>
+<div class="slabs" id="slabs"><button type="button" class="slab" id="a"><span><b></b><small></small></span></button><button type="button" class="slab" id="b"><span><b></b><small></small></span></button></div>
+<p class="ap-sr" id="live" aria-live="polite"></p>
+</div>
+<main class="under ap-wrap">
+<section id="games"><h2 class="mcp-t-sec">All the games</h2><p class="ap-muted">Each one plays in your chat, and each one waits for you.</p>
+<ul class="gl" role="list">
+<li class="mcp-art-host" id="g-delve"><div class="mcp-art-1" data-art="delve"></div><div><h3><a href="../../homes-4/2/delve.html">Delve</a></h3><p>Say what you’d do. The dice decide, and the story carries on from there. A new adventure every week.</p></div><span>First one free</span></li>
+<li class="mcp-art-host" id="g-guess"><div class="mcp-art-1" data-art="guess"></div><div><h3><a href="../../homes-4/2/guess.html">Guess</a></h3><p>One hidden word a day, and someone to think out loud with.</p></div><span>Free</span></li>
+<li class="mcp-art-host" id="g-accuse"><div class="mcp-art-1" data-art="accuse"></div><div><h3><a href="../../homes-4/2/accuse.html">Accuse</a></h3><p>A murder a day. Work through the clues, then name one suspect.</p></div><span>Free</span></li>
+<li class="mcp-art-host" id="g-common"><div class="mcp-art-1" data-art="common"></div><div><h3><a href="../../homes-4/2/common.html">Common</a></h3><p>Four things, shown one at a time. Say what they share.</p></div><span>Pass</span></li>
+<li class="mcp-art-host" id="g-where"><div class="mcp-art-1" data-art="where"></div><div><h3><a href="../../homes-4/2/where.html">Where</a></h3><p>Name a country and hear how far off you are.</p></div><span>Pass</span></li>
+<li class="mcp-art-host" id="g-chain"><div class="mcp-art-1" data-art="chain"></div><div><h3><a href="../../homes-4/2/chain.html">Chain</a></h3><p>Find the words that join one end to the other.</p></div><span>Pass</span></li>
+<li class="mcp-art-host" id="g-salvage"><div class="mcp-art-1" data-art="salvage"></div><div><h3><a href="../../homes-4/2/salvage.html">Salvage</a></h3><p>Say where to dive. Five wrecks are down there.</p></div><span>Pass</span></li>
+</ul></section>
+<section id="start" class="st"><h2 class="mcp-t-sec">How to start</h2><ol><li>Make a free account.</li><li>Add After Pixels to ChatGPT, Claude or Muse. You do this once.</li><li>Type <span class="mcp-say"><span class="mcp-say-in"><span class="a">Play After Pixels</span></span></span></li></ol>
+<div class="mcp-btn-pair"><a class="mcp-btn mcp-btn-main" href="../../homes-4/2/start.html">Start free</a><a class="mcp-btn mcp-btn-secondary" href="../../homes-4/2/pass.html">The Pass, £3 a month</a></div>
+<p class="ap-muted ap-small">The rounds at the top, and the person playing them, were made up for this page. Delve’s words come from The Griffin’s Roost, the free first adventure.</p></section>
+</main>
+<footer class="ap-foot"><div class="ap-wrap ap-foot-in">
+  <a class="ap-brand" href="index.html" aria-label="After Pixels, home"><span class="ap-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>After Pixels</span></a>
+  <div class="ap-foot-copy"><p>© 2026 Harness Intent Ltd</p><p>Registered in England and Wales, No.&nbsp;17277971</p></div>
+  <h2>contact</h2><a class="ap-foot-contact" href="https://www.afterpixels.com/contact">Get in touch</a>
+  <h2>legal</h2><nav class="ap-foot-legal" aria-label="Legal"><a href="https://www.afterpixels.com/privacy">Privacy</a><span aria-hidden="true">·</span><a href="https://www.afterpixels.com/terms">Terms</a><span aria-hidden="true">·</span><a href="https://www.afterpixels.com/refunds">Refunds</a></nav>
+</div></footer>
+<script src="race.js"></script><script src="../../homes-4/after.js" defer></script></body></html>
