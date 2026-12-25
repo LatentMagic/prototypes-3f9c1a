@@ -1,0 +1,52 @@
+/* Name any country: the sample of Where, played on the first screen. Sits on ../2-alt/site.css. */
+.dl{flex:1;display:grid;grid-template:"far" auto "rd" 1fr "fd" auto/minmax(0,1fr);gap:12px;padding-top:12px}
+
+/* Where's cover, drawn wide: the needle stands as far from the hidden country as yours is. It shows how far and never which way. */
+.far{--k:84px;--sq:26px;--n:46px;--r:22px;--l:calc(var(--n)*.5 + 20px);--go:calc(100cqw - var(--l) - var(--r) - var(--sq) - var(--n)*.5 - 6px);--t:700ms;
+ grid-area:far;container-type:inline-size;position:relative;display:block;height:var(--k);overflow:hidden;background:var(--cover-bg-forest)}
+.far>*,.far i{position:absolute;top:50%}
+.far-g{z-index:1;inset:0;top:0!important;transition:transform var(--t) var(--ease-art);transform:translateX(calc((1 - var(--off,1))*var(--go)))}
+.far-n{left:calc(var(--l) - var(--n)*.14);width:calc(var(--n)*.2857);height:var(--n);margin-top:calc(var(--n)*-.5);background:linear-gradient(var(--cover-orange) 50%,var(--cover-cream) 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(45deg)}
+.far-a{right:var(--r);width:var(--sq);height:var(--sq);margin-top:calc(var(--sq)*-.5);background:var(--cover-amber);transition:border-radius var(--time-art) var(--ease-art)}
+.far-l{right:calc(var(--r) + var(--sq));left:var(--l);height:1px;background:var(--cover-cream);opacity:0;transform-origin:100% 50%;transform:scaleX(calc((var(--off,1)*var(--go) + var(--n)*.5 + 6px)/(var(--go) + var(--n)*.5 + 6px)));transition:transform var(--t) var(--ease-art),opacity 200ms linear}
+.is-read .far-l{opacity:.5}.is-found .far-l{opacity:0}
+.far-p{left:calc(var(--l) + (1 - var(--at))*var(--go));width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--cover-cream)}
+/* found: the square turns round, and one ring goes out over the places you tried */
+.is-found .far-a{border-radius:50%}
+.far-o{right:calc(var(--r) + var(--sq)*.5);width:2px;height:2px;margin:-1px;overflow:visible;fill:none;stroke:var(--cover-amber);stroke-width:1.5}
+.far-o circle{vector-effect:non-scaling-stroke;opacity:0;transform:scale(.13)}
+.is-found .far-p{background:var(--cover-amber);transition:background-color 200ms linear calc(var(--d,0)*1ms)}
+
+/* what the game says */
+.rd{grid-area:rd;display:grid;align-content:start;min-width:0;min-height:88px}.rd>*{grid-area:1/1;margin:0;min-width:0}.rd>[hidden]{display:block;visibility:hidden}
+.rd p{margin:0;outline:none}.rd-h{font:500 23px/1.25 var(--font-text);letter-spacing:-.015em;text-wrap:balance}.rd-h b{font-weight:500;white-space:nowrap}.rd mark{background:none;color:var(--lit);overflow-wrap:anywhere}
+.rd .rd-s{margin-top:5px;color:var(--muted);font:400 14px/1.4 var(--font-text)}.rd-s span{display:inline-block}.rd-s span:not(:last-child)::after{content:" ·"}
+.rd-no{font:400 17px/1.35 var(--font-text)}.rd-no button{display:inline-block;min-height:44px;margin:0 18px 0 0;padding:0;border:0;background:none;color:var(--text);font:600 17px/1.2 var(--font-text);text-decoration:underline;text-decoration-color:var(--control-edge);text-underline-offset:4px;cursor:pointer}
+.rd-no button:focus-visible{outline:2px solid var(--off-white);outline-offset:2px}
+
+.fd,.fd-end{grid-area:fd;display:grid;gap:8px;min-width:0}.fd{grid-template-columns:minmax(0,1fr) auto}.fd-end{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.dl [hidden]:is(.fd,.fd-end){visibility:hidden}
+.fd input{width:100%;min-width:0;min-height:48px;margin:0;padding:0 12px;border:1px solid var(--control-edge);border-radius:0;-webkit-appearance:none;appearance:none;background:var(--page);color:var(--text);font:400 17px/1.2 var(--font-text)}
+.fd input::placeholder{color:var(--muted);opacity:1}.fd input:focus{outline:2px solid var(--off-white);outline-offset:-1px}
+.site .dl .mcp-btn.mcp-btn{width:auto!important;padding-inline:14px;white-space:nowrap}
+
+/* The end of the page: the same needle closes in on the same square as you come to the way in. */
+.site .st.has-way{border-top:0;padding-top:0}
+.way{--n:30px;--sq:14px;grid-column:1/-1;container-type:inline-size;position:relative;height:30px;overflow:visible}
+.way i{position:absolute;top:50%}
+.way-l{inset:50% 0 auto;height:1px;background:var(--control-edge)}
+.way-g{position:absolute;inset:0;transform:translateX(calc(var(--p,1)*(100cqw - var(--n) - var(--sq) - 4px)))}
+.way-g i{left:calc(var(--n)*.357);width:calc(var(--n)*.2857);height:var(--n);margin-top:calc(var(--n)*-.5);background:linear-gradient(var(--cover-orange) 50%,var(--cover-cream) 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(90deg)}
+.way-a{right:0;width:var(--sq);height:var(--sq);margin-top:calc(var(--sq)*-.5);background:var(--cover-amber);transition:border-radius var(--time-art) var(--ease-art)}.way.is-there .way-a{border-radius:50%}
+
+.smp{margin:0;padding:0 12px 12px;color:var(--muted);font:400 14px/1.4 var(--font-text);text-wrap:pretty}.gp .case .dl{padding:12px}
+@media (max-width:359.98px){.open .shelf{order:1}.far{--k:72px;--n:40px;--sq:23px;--r:16px}.rd-h{font-size:21px}.fd input{padding:0 10px}.site .dl .mcp-btn.mcp-btn{padding-inline:10px}}
+@media (min-width:640px){.dl{gap:18px;padding-top:18px}.gp .case .dl{padding:18px}.far{--k:120px;--sq:34px;--n:60px;--r:34px;--l:calc(var(--n)*.5 + 30px)}.far-p{width:9px;height:9px;margin:-4.5px}.rd-h{font-size:32px;letter-spacing:-.02em}.rd .rd-s{font-size:16px}.rd-no,.rd-no button{font-size:19px}.rd{min-height:92px}.smp{padding:0 18px 18px;font-size:16px}.fd-end{justify-content:start;grid-auto-columns:auto}}
+@media (prefers-reduced-motion:no-preference){
+.is-new .rd-h b,.is-new .rd-s{animation:far-in 200ms linear 260ms both}.is-new .rd-h mark{animation:far-lit 400ms linear both}
+.is-won .far{--t:1100ms}.is-won .rd-h b,.is-won .rd-s{animation:far-in 240ms linear 1250ms both}
+.is-found.is-won .far-o circle{animation:far-ring 1400ms cubic-bezier(.2,.6,.35,1) 120ms both}
+.is-new .far-p:last-of-type{animation:far-in 200ms linear 200ms both}
+}
+@keyframes far-in{from{opacity:0}}@keyframes far-lit{from{color:var(--text)}}
+@keyframes far-ring{0%{opacity:0;transform:scale(.13)}8%{opacity:.9}100%{opacity:0;transform:scale(var(--o,3))}}
+@media (prefers-reduced-motion:reduce){.far *,.way *{transition:none!important}}

@@ -1,0 +1,27 @@
+/* The missing word: every answer is missing the words you said, and they cross from your message to fill it.
+   Sits on ../2-alt/site.css. As written here every answer is whole, which is what reduced motion and a page
+   without scripts show; words.js opens the gaps only when it is about to fill them. */
+
+/* a gap in an answer, and the word on its way to it */
+.gap{position:relative;display:inline-block}
+.gap::after{content:"";position:absolute;inset:auto 0 .08em;height:1.5px;background:var(--control-edge);transition:opacity 200ms linear}
+.gap.is-full::after{opacity:0}
+.gap b{position:relative;z-index:1;display:inline-block;font-weight:inherit;will-change:transform}
+
+/* picking a game: your message is there and lit, the answer comes with its gap, the words cross */
+.is-in .chat .mcp-chat-me .ec{animation:lit 200ms linear 40ms both}.is-in .chat .mcp-chat-ai .ec{animation:show 160ms linear var(--b) both}
+/* and the board moves only once they have: the wreck shows, the fourth thing is found, the link closes */
+.is-in :is(.nw,.four li){animation-delay:780ms}
+@keyframes hit{from{background:var(--page);box-shadow:inset 0 0 0 1px var(--line)}}.is-in .sea .nw{animation-name:hit}.is-in .sea :not(.nw)+.nw{animation:none}
+
+/* Delve: the spark, and the words it sets alight */
+.chat{position:relative}
+.sparks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sparks i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;background:var(--cover-amber);opacity:0}
+.sparks i:nth-child(2){scale:.8;background:var(--cover-orange)}.sparks i:nth-child(3){scale:.6;background:var(--cover-orange)}
+.flick{transition:color 500ms linear}.flick.is-struck{color:var(--cover-amber);transition:none}
+.is-tinder .h1{color:color-mix(in srgb,var(--cover-orange) 42%,var(--lit))}
+.is-tinder .h2{color:color-mix(in srgb,var(--cover-orange) 82%,var(--cover-cream))}
+.is-tinder .h3{color:var(--cover-amber)}
+.is-tinder .h4{color:color-mix(in srgb,var(--cover-amber) 45%,var(--cover-cream))}
+.is-tinder .cold{color:var(--text)}

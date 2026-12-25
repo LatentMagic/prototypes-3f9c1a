@@ -1,0 +1,37 @@
+/* The sail on the line. Sits on ../5-alt/site.css. The lines between the first parts of the page are water, and one galley, traced from the approved picture, comes in along them to the griffin. On the page it is in the page's own greys; the picture gives it its colours. */
+html{overflow-x:hidden}body{overflow-x:clip}
+.ship{--wood:var(--muted);--cloth:#8d8779;--sail:var(--off-white)}
+.ship.is-lit{--wood:#1e1b38;--cloth:#40346a;--sail:#c66145}
+.wood{fill:var(--wood)}.cloth{fill:var(--cloth)}.sail{fill:var(--sail)}
+
+/* A line of water: from the column's left edge to the right of the screen */
+.sea{position:relative;width:calc(50% + 50vw);height:var(--h)}
+.sea>svg{display:block;width:100%;height:100%;overflow:visible;clip-path:inset(-60px -100px 0 0);pointer-events:none}
+.sea>svg path{fill:var(--page);stroke:var(--control-edge)}
+/* A press on the water stills it, and another sets it going. The sign shows to a mouse, to the keyboard, and while it is still. */
+.hush{position:absolute;inset:auto auto 0 0;width:100%;min-width:44px;height:44px;padding:0;display:flex;align-items:center;background:none;border:0;color:var(--muted);cursor:pointer}
+html:not(.js) .is-near .ship{visibility:hidden}
+.hush svg{width:16px;height:16px;fill:currentColor;opacity:0;transition:opacity var(--time-dim) var(--ease)}
+.hush[aria-pressed=true] svg,.hush:focus-visible svg{opacity:1}
+@media (hover:hover){.hush:hover svg{opacity:1}}
+
+.hero{padding-bottom:0}.hero>.turn{grid-row:1/5}
+.hero>.sea{--h:40px;grid-area:5/1/6/3;margin-top:28px}
+.games{border-top:0;padding-top:36px}
+.is-near{display:none}
+
+/* The picture's own crest runs on across the page as the line */
+.bay{position:relative;width:100%}
+.bay svg{display:block;width:100%;height:auto;overflow:visible}
+.under{fill:var(--page)}
+.berth{position:absolute;left:60%;top:50%;width:16%;height:30%}
+
+@media (max-width:719.98px){
+ .hero{padding-bottom:12px}.hero>.turn{grid-row:auto}
+ .hero>.sea{--h:36px;grid-area:auto;margin-block:-8px}
+ .hero .pic img{height:clamp(100px,100svh - 470px,220px)}
+ .games{padding-top:32px;padding-bottom:0}
+ .is-near{--h:56px;display:block;margin-top:24px;margin-bottom:8px}
+ #play{border-top:0;padding-top:0}
+}
+@media (max-width:359.98px){.hero>.sea{margin-top:-28px}}

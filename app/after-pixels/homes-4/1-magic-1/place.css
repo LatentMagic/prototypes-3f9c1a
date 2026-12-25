@@ -1,0 +1,84 @@
+/* It kept your place. Sits on top of ../1-alt/board.css. */
+
+/* ---- the caret: the one thing always alive. It waits in the play while you are there. Once you have gone it waits in What you keep,
+   blinks four times and rests, because nothing there can pause it ---- */
+.car{display:inline-block;position:relative;width:0;height:1em}
+.car::after,.play-c.has .ty::after,.play .at{content:"";width:2px;height:1.16em;background:var(--yours)}
+.car::after{position:absolute;left:2px;bottom:-.24em}
+.play-c.has .ty::after{width:2px;height:1.16em;vertical-align:-.22em;margin:0 -3px 0 1px}
+.play .at{position:absolute;left:0;top:0;opacity:0}
+.play .at.here{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js:not(.is-paused) .play:not(.is-told) .ty::after{animation:wait 1.15s linear infinite}
+  .js:not(.is-paused) .play:not(.is-told) .at.here{animation:wait 1.15s linear infinite}
+  .js .is-back .play .ty::after,.js .is-back .play:not(.is-told) .at.here{animation:none!important}
+  .js:not(.is-paused) .play.is-done .at.here,.js:not(.is-paused) :is(.is-open,.is-back .pc-keep) .car::after{animation:wait 1.15s linear 4}
+  @keyframes wait{0%,52%{opacity:1}64%,88%{opacity:.08}100%{opacity:1}}
+}
+.play.is-on .w{transition-duration:.08s}
+/* the line that lands as you arrive is not shown and then taken away; if the script never comes, it is there after all */
+@media (prefers-reduced-motion:no-preference){
+  .js .play:not(.is-on) [data-k=crab]{animation:there 0s 2s both}
+  @keyframes there{from{visibility:hidden}}
+}
+
+/* a place come back to is there at once */
+.play.is-cut :is(.play-l,.play-c,[data-k],.w,.y){transition:none!important}
+
+/* ---- What you keep: the play in small, under the same picture. The picture lifts once you have left the play, and the line you left is there ---- */
+.pc-keep .win{--band:36px;display:block}
+.v-place{position:absolute;inset:var(--band) 0 0;padding:0 8px 2px 12px;display:grid;align-content:center;font:400 15px/1.36 var(--font-text);color:var(--text)}
+.v-place p{margin:0;text-wrap:pretty}
+.v-place .end{white-space:nowrap}
+.v-place .me{justify-self:end;background:var(--popup);border-radius:15px;padding:4px 10px 6px 12px}
+.lid{position:absolute;inset:0;overflow:hidden;transform:translateY(calc(var(--band) - 100%))}
+.lid img{transform:translateY(calc((100% - var(--band))/2))}
+@media (max-width:619.98px){.home :is(.pc-keep,.pc-pass) .win{height:120px}}
+@media (prefers-reduced-motion:no-preference){
+  .js .lid,.js .lid img{transition:transform .56s var(--ease2)}
+  .js .pc-keep:not(.is-open) :is(.lid,.lid img){transform:none}
+}
+/* where the board folds, the words are seen to arrive, so they have the piece to themselves. Kept in step with LIVE in place.js */
+@media (prefers-reduced-motion:no-preference) and (min-width:900px) and (min-height:700px),(prefers-reduced-motion:no-preference) and (min-width:620px) and (max-width:899.98px) and (min-height:940px){
+  .js .pc-keep .win{--band:0px}
+  .js .lid{display:none}
+  .js .home .pc-lead{background:var(--page)}
+}
+@media (min-width:900px){.v-place{padding:0 14px 2px 16px;font-size:17px}}
+@media (min-width:1500px){.v-place{font-size:min(1.15vw,22px)}}
+.v-place .me{transition:background .2s linear}
+.pc-keep.is-away .v-place :is(p,.y){color:transparent;background:none}
+.pc-keep.is-away .car{visibility:hidden}
+/* Delve's picture never grows over the words on its way back to its place */
+.js .home .is-back .pc-lead .win{height:calc(var(--h) - 70px);transition-duration:var(--t)}
+
+/* the same words on their way between the play and the piece */
+.fly{position:absolute;left:0;top:0;z-index:8;pointer-events:none;color:var(--text)}
+.fly span{position:absolute;left:0;top:0;white-space:pre;transform-origin:0 0;will-change:transform}
+.fly .y{color:var(--yours)}
+.play .is-away,.is-flying .at,.is-flying .ty::after{visibility:hidden}
+
+/* ---- What you keep: the same play goes on beside the hero it belongs to ---- */
+.on .play{height:226px;border-block:1px solid var(--line)}
+.on .sheet{padding-top:16px}
+.is-map>.pause{top:6px;right:6px}
+@media (max-width:379.98px){.on .play{height:248px}.is-map>.in h2{font-size:17px;line-height:25px}.is-map>.pause{right:0}}
+@media (min-width:1180px){
+  .on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+  .on .play{height:auto;border:0;border-right:1px solid var(--line)}
+  .on .play-v{contain:size}
+}
+/* on a phone the start row follows the play, and is already there when the page is first drawn */
+@media (max-width:619.98px){
+  .home .big{order:-3}.home .pc-lead{order:-2}.home .go{order:-1}
+  .js .duo:has(.play-b) .words .go{display:none}
+  .play-b>.win.win{height:92px}
+}
+@media (max-width:299.98px){.hd-m .mcp-btn-main{padding-inline:5px;font-size:14px}.ap-top .ap-brand{font-size:15px}}
+/* pieces change seats on a phone before the page settles, and the page must not follow them */
+.home{overflow-anchor:none}
+/* a piece opening: its small words are gone before the page's own arrive */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(piece){animation-duration:130ms}
+  ::view-transition-new(piece){animation-duration:240ms;animation-delay:110ms}
+}

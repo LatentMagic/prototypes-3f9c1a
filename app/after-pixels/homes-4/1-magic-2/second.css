@@ -1,0 +1,76 @@
+/* Second thoughts. Sits on top of ../1-alt/board.css.
+   Without the script, or with reduced motion, the exchange stands finished and nothing here moves. */
+:root{--spark:color-mix(in srgb,var(--cover-orange) 75%,var(--cover-cream));--hot:color-mix(in srgb,var(--cover-amber) 40%,var(--cover-cream))}
+:is(.play,.pg-delve){--yours:var(--spark)}
+
+/* ---- the box ---- */
+.play-l{padding-bottom:0}
+.play .play-c{transform:none;transition:none}
+.play .ty{position:relative;white-space:pre-wrap;overflow-wrap:break-word}
+.play .ty::before{content:"\200b"} /* an empty box still has a line for the caret to stand on */
+.play-c i{transition:background-color .16s var(--ease),color .16s var(--ease),scale .12s var(--ease)}
+.play-c:not(.is-full) i{background:var(--popup);color:var(--muted)}
+.play-c.is-sent i{scale:.86}
+.play .roll{white-space:nowrap}
+.play .roll b{background:var(--success);color:var(--success-on)}
+/* the start row is under Delve on a phone from the first paint, before the script seats it there */
+@media (max-width:619.98px){.home .big{order:-3}.home .pc-lead{order:-2}.home .go{order:-1}}
+@media (max-width:379.98px){.home .pc-lead .play,.play-b .play{height:240px}}
+@media (max-width:369.98px){.home .pc-lead .play,.play-b .play{height:250px}}
+@media (max-width:349.98px){.home .pc-lead .play,.play-b .play{height:266px}}
+@media (min-width:900px) and (max-width:1179.98px){.play-b .play{height:328px}}
+/* a short phone: the picture gives way, so that where to start is on the first screen */
+@media (max-width:619.98px) and (max-height:600px){.home .pc-lead .win{height:46px}.home{padding-top:6px}.home .big{margin-bottom:0}.home .go{margin-top:0}}
+
+/* what the game said before: it waits above the exchange, and is where the play begins */
+.was{position:absolute;left:0;right:0;bottom:100%;display:grid;gap:inherit;padding:inherit;opacity:0}
+.embers{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;border:0 solid var(--yours);color:var(--hot)}
+
+@media (prefers-reduced-motion:no-preference){
+  /* the caret is out of the flow, so it cannot move a word */
+  @keyframes caret{0%,46%{opacity:1}60%,86%{opacity:0}to{opacity:1}}
+  .js :is(.play .ty,.pc-start .a)::after{content:"";position:absolute;width:2px;height:1.2em;margin:.1em 0 0 1px;background:var(--yours);animation:caret 1.2s linear infinite}
+  .js .pc-start .a::after{background:var(--page);margin-top:.12em}
+  .js .is-key .ty::after{animation:none}
+
+  /* a letter of the better thought is typed hot, and cools */
+  @keyframes cool{from{color:var(--hot)}}
+  .js .ty .y{animation:cool .9s linear}
+
+  .js.is-held *,.js.is-held ::after,.js.is-held ::before{animation:none!important}
+
+  /* asked: the question, and an empty box */
+  .js:not(.is-told) .play:not([data-at]) :is(.me,.roll,.an),.play[data-at=was] :is(.me,.roll,.an){opacity:0}
+  .js:not(.is-told) .play:not([data-at]) .was,.play[data-at=was] .was{opacity:1}
+  .js:not(.is-told) .play:not([data-at]) .play-l{transform:translateY(100%)}
+  .js .play-l{transition:none}
+
+  /* said: the line rises out of the box and the question goes up ahead of it */
+  .play[data-at=said] .play-v{z-index:1}
+  .js .play[data-at=said] .play-l{transition:transform .56s var(--ease)}
+  .play[data-at=said] .was{transition:opacity .2s linear}
+  .play[data-at=said] :is(.roll,.roll b,.an .w){opacity:0}
+  .play[data-at=said] .roll .d{rotate:-150deg}
+  .play[data-at=said] .roll.up .d{rotate:0deg;transition:rotate .5s var(--ease)}
+  .play[data-at=said] :is(.roll,.roll b,.an .w).up{opacity:1;transition:opacity .16s linear}
+  .play[data-at=said] .an:not(.is-lit) .y{color:inherit}
+
+  /* told: the beard goes on smouldering */
+  @keyframes smoulder{0%,26%,to{color:var(--yours)}11%{color:var(--hot)}}
+  .js .play[data-at=told] .an .y .c{animation:smoulder 5s linear calc(1.2s + var(--i)*52ms) infinite}
+
+  /* the picture and the name open Delve; the chat is for touching */
+  .js .play{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .js .home .pc-lead .play{z-index:3}
+  .js .is-back .play{pointer-events:none}
+  .js .pc-delve:has(.play:is(:hover,:active)){border-color:var(--line)} /* it opens nothing there */
+}
+/* as LIVE in second.js: here the chat lies behind the picture and the name, so the link is laid over those two alone */
+@media (prefers-reduced-motion:no-preference) and (min-width:900px) and (min-height:700px),(prefers-reduced-motion:no-preference) and (min-width:620px) and (max-width:899.98px) and (min-height:940px){
+  .js .home .pc-lead .play{z-index:-1}
+  .js .home :not(.is-back)>.bd-l .pc-lead h3 a::after{bottom:auto;height:var(--a1)}
+  .js .home :not(.is-back)>.bd-l .pc-lead h3 a::before{content:"";position:absolute;inset:auto 0 0;height:68px;z-index:2}
+}
+
+/* ---- the puzzles: every word stands from the start, and only the colour of the answer arrives ---- */
+.is-dim .an .y{color:inherit}

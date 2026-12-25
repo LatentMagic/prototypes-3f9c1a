@@ -1,0 +1,80 @@
+/* The sentence builds the keep. Sits on ../5-alt/site.css.
+   The picture is whole by default. keep.js takes it apart while it is still below the screen, and the sentence puts it up, once. */
+.tale{border-top:1px solid var(--line);padding-block:48px 64px;--w:min((min(100vw,var(--wrap,1200px)) - 48px - var(--gap))/2,(100svh - 150px)*.947)}
+.scene{display:grid;grid-template:1fr auto auto 1fr/minmax(0,1fr) minmax(0,1fr);gap:0 var(--gap);margin-top:28px}
+.tell{grid-area:2/1;display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;max-width:520px;font:400 clamp(26px,2.7vw,40px)/1.22 var(--font-text);letter-spacing:-.02em;color:var(--text)}
+.tell .gm-m{margin-top:.34em}.tell p{text-wrap:pretty}.say-4{white-space:nowrap}
+.then{grid-area:3/1;display:grid;gap:18px;justify-items:start;margin:36px 0 0 36px}.then .mcp-btn{width:auto;padding-inline:24px}
+.then .ask{font-size:clamp(26px,2.7vw,40px)}
+.view{grid-area:1/2/5/3;width:var(--w);position:relative;overflow:hidden;aspect-ratio:900/950;background:#571f39}
+
+/* Every piece is cut from the one approved picture and sits where it was cut from */
+.keep{position:absolute;inset:0 0 auto;aspect-ratio:900/950}
+.keep :is(img,.up,.hoist,.air,.night){position:absolute}
+.keep img{display:block;height:auto}.keep>img:first-child{inset:0;width:100%}
+.keep .up img{position:static;width:100%}
+.air{inset:0 0 auto;height:32.842%;overflow:hidden}
+.sun{left:21.444%;bottom:0;width:40.556%}
+.glow{left:21.556%;top:32.737%;width:16.667%}
+.rings{left:16.333%;top:3.263%;width:47.111%}
+.tower{left:34.444%;top:15.789%;width:19.222%}.ruin{left:46.000%;top:18.526%;width:54.000%}.near{left:0.000%;top:56.526%;width:72.333%}
+.plank{left:19.000%;top:68.105%;width:36.444%}
+.hoist{left:56.667%;top:34.105%;width:25.889%;aspect-ratio:1/2}
+.hoist>div{height:100%;position:relative}.hoist img{left:8.584%;top:0;width:91.416%}
+.hoist svg{position:absolute;inset:0;width:100%;height:100%}
+.rope{fill:none;stroke:#fbe3d4;stroke-width:6.4;stroke-linecap:round}
+/* Night, thinnest where the sun will come up. Its light spreads from there over the stone */
+.night{left:41.8%;top:32.8%;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;background:radial-gradient(closest-side,transparent,var(--cover-bg-indigo) 34%);opacity:0;pointer-events:none}
+
+/* The wind: a knight's cape on the first screen, a loose rope in the keep. A press on the picture stills it; the sign shows to a mouse, to the keyboard, and while it is still */
+.hero .pic{overflow:hidden}
+.over{position:absolute;inset:0 auto auto -.335%;width:100.67%;aspect-ratio:1600/894;pointer-events:none}
+.cape{position:absolute;left:28.75%;top:49.217%;width:10%}
+.cape polygon{fill:url(#cloth)}.cape polygon:first-of-type{fill:#4a1b2e;stroke:#4a1b2e;stroke-width:10;stroke-linejoin:round}
+.hush{position:absolute;inset:0;display:grid;place-items:start end;padding:12px;border:0;background:none;color:var(--cover-cream);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hush svg{width:14px;height:14px;fill:currentColor;opacity:0;transition:opacity var(--time-dim) var(--ease)}
+.hush[aria-pressed=true] svg,.hush:focus-visible svg{opacity:1}
+.hush:focus-visible{outline:2px solid var(--off-white);outline-offset:-4px}
+@media (hover:hover){.hush:hover svg{opacity:1}}
+
+/* Only while the sentence is being told */
+.is-live{--e:cubic-bezier(.45,0,.2,1);--k:1}.is-quick{--k:.42}
+.is-live .tell span{transition:color .4s var(--e)}
+/* Stone goes up in courses from its own footing: the frame rises, the stone in it stays where it stands */
+.is-live .up{--t:.85s;transition:transform calc(var(--t)*var(--k)) var(--e);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.is-live .up img{transition:inherit}
+.is-live .ruin{--t:1s;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 486 763' preserveAspectRatio='none'%3E%3Cpath d='M0 763V20H36V30H58V20H94V40H116V20H152V10H174V0H190V10H226V20H248V30H264V40H280V20H296V10H318V20H334V30H362V40H384V30H406V40H434V30H450V40H466V30H486V763Z'/%3E%3C/svg%3E")}
+.is-live .near{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 651 413' preserveAspectRatio='none'%3E%3Cpath d='M0 413V20H22V30H38V10H54V0H70V10H92V0H108V10H144V0H166V10H202V0H218V10H234V20H270V0H292V10H314V0H350V10H366V20H394V30H416V10H438V0H454V10H470V20H486V30H508V40H544V30H580V40H616V30H644V20H651V413Z'/%3E%3C/svg%3E")}
+.is-live .tower{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 173 383' preserveAspectRatio='none'%3E%3Cpath d='M0 383V10H28V0H64V10H86V0H102V10H138V20H166V0H173V383Z'/%3E%3C/svg%3E")}
+.is-live .hoist{overflow:hidden}.is-live .hoist,.is-live .hoist>div{transition:transform calc(.6s*var(--k)) calc(.75s*var(--k)) var(--e)}
+.is-live:not(.has-1) :is(.ruin,.near),.is-live:not(.has-3) .tower{transform:translateY(100%)}
+.is-live:not(.has-1) :is(.ruin,.near) img,.is-live:not(.has-3) .tower img{transform:translateY(-100%)}
+.is-live:not(.has-1) .hoist{transform:translateY(-100%)}.is-live:not(.has-1) .hoist>div{transform:translateY(100%)}
+/* The roof timber falls */
+.is-live .plank{transform-origin:30% 50%;transition:transform calc(.5s*var(--k)) cubic-bezier(.5,0,.9,.55),opacity .1s}
+.is-live:not(.has-2) .plank{transform:translateY(-150%) rotate(-11deg);opacity:0}
+.is-live .sun{transition:transform calc(2.4s*var(--k)) cubic-bezier(.3,.35,.2,1)}
+.is-live .glow{transition:opacity calc(1.2s*var(--k)) calc(.45s*var(--k)) var(--e)}
+.is-live .rings{transform-origin:53.8% 100%;transition:opacity calc(1s*var(--k)) calc(1.2s*var(--k)) var(--e),transform calc(1.4s*var(--k)) calc(1.1s*var(--k)) cubic-bezier(.3,.35,.2,1)}
+.is-live .night{transform:scale(26);transition:transform calc(2.4s*var(--k)) cubic-bezier(.4,.1,.5,1),opacity calc(1.6s*var(--k)) calc(.7s*var(--k)) linear}
+.is-live:not(.has-4) .sun{transform:translateY(102%)}
+.is-live:not(.has-4) :is(.glow,.rings){opacity:0}
+.is-live:not(.has-4) .rings{transform:scale(.9)}
+.is-live:not(.has-4) .night{transform:scale(4);opacity:.44}
+.is-live:not(.has-1) .say-1,.is-live:not(.has-2) .say-2,.is-live:not(.has-3) .say-3,.is-live:not(.has-4) .say-4{color:var(--muted)}
+/* Below the screen, it is taken apart at once */
+.is-live:not(.has-1) *{transition:none!important}
+
+@media (min-width:1600px){.tale{--wrap:1360px}}
+@media (max-width:719.98px){
+ .tale{padding-block:36px 44px}
+ .scene{grid-template:none/minmax(0,1fr);gap:16px;margin-top:20px}
+ .tell,.view,.then{grid-area:auto}
+ .tell{gap:10px;max-width:none;font-size:20px;line-height:1.4;letter-spacing:0}.tell .gm-m{margin-top:4px}
+ .view{width:100%;aspect-ratio:auto;height:clamp(220px,100svh - 292px,(100vw - 32px)*1.0556)}
+ .then{margin:2px 0 0;justify-items:stretch}.then .mcp-btn{width:100%}
+ .over{--h:clamp(110px,100svh - 452px,220px);inset:58% auto auto 50%;width:max(100%,var(--h)*1.79);translate:-50% -58%}
+}
+/* A short hold, so the last words and the sunrise share one still screen */
+@media (max-width:719.98px) and (min-height:480px) and (prefers-reduced-motion:no-preference){.js .hold-on::after{content:"";display:block;height:120px}.js .scene{position:sticky;top:76px}}
+@media (max-width:359.98px){.view{height:clamp(200px,100svh - 322px,(100vw - 32px)*1.0556)}}
