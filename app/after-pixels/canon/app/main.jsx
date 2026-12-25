@@ -89,13 +89,14 @@ import { buildStates } from './gs-pass-aids.jsx';
 import { registerEscape } from './gs-escape.jsx';
 import { registerWord } from './gs-word.jsx';
 import { registerDelve } from './gs-delve.jsx';
-import { PgBar, pgActive, pgTabName, pgSubscribe } from './playground.jsx';
+import { PgBar, pgActive, pgFoot, pgTabName, pgSubscribe } from './playground.jsx';
 import { initGsSalvage } from './gs-salvage.jsx';
 import { initGsAccuse } from './gs-accuse.jsx';
 import { FitView, isFramed, isDemoHidden, useFit } from './fit.jsx';
 import { initGsWhere } from './gs-where.jsx';
 import { initGsChain } from './gs-chain.jsx';
 import { initGsCommon } from './gs-common.jsx';
+import { initSocial, SocScreen, SOC_ROUTES, SOC_MEMBER_ROUTES, socOn } from './social-wire.jsx';
 
 const { useState, useEffect, useRef } = React;
 
@@ -123,6 +124,7 @@ const gsWithout = (list, r) => list.includes(r.name) && r.page !== 'record';
 const GsScreen = ({ name }) => {
   const More = GS_MORE_SCREENS && GS_MORE_SCREENS[name]; // the games in app/gs-more-games.jsx
   if (More) return <More />;
+  if (socOn() && SOC_ROUTES.includes(name)) return <SocScreen name={name} />;
   switch (name) {
     case 'home': return <GsHome />;
     case 'signup': return <GsSignUp />;
@@ -325,7 +327,8 @@ const KitApp = () => {
     accountMade: (name, how, next, names) => {
       setSignedIn(true); setProvider(how || 'email'); setConnected(false);
       setUser({ username: name, locked: true, since: GS_DAY0.getTime(), fresh: true, ...(names && names.first ? { first: names.first, last: names.last } : {}) });
-      go(next === 'checkout' ? 'checkout' : 'connect', null, 'free');
+      // An account made from an invite link (social-wire.jsx) goes back to the invite.
+      if (next && next.name === 'join') go('join', next, 'free'); else go(next === 'checkout' ? 'checkout' : 'connect', null, 'free');
     },
     afterCheckout: () => go('subscribe'),
     // Back from checkout's "Cancel and return" returns to the subscribe page with the plan still chosen (MCPG-012 EF-01).
@@ -395,7 +398,7 @@ const KitApp = () => {
   const appTree = (
     <GsCtx.Provider value={gs}>
       <div className={'gs-root' + (fitted ? ' fitted' : '')} ref={rootRef}>
-        {GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() ? (!isDemoHidden() && <PgBar />) : !fitted && <GsTopBar />)}
+        {GS_ROUTES.includes(route.name) && !gsWithout(GS_BARE, route) && (pgActive() && !pgFoot() ? (!isDemoHidden() && <PgBar />) : !fitted && <GsTopBar />)}
         {fitted ? <FitView /> : <>
         {Cand && Cand.Screen
           ? <Cand.Screen api={gs} />
@@ -404,9 +407,10 @@ const KitApp = () => {
         <div id="gs-announce" className="gs-vh" role="status" aria-live="polite"></div>
         {!gsWithout(GS_LISTING, route) && <>
           <GsPlayPopup />
-          {!isDemoHidden() && <GsDemoBar />}
+          {!isDemoHidden() && !pgFoot() && <GsDemoBar />}
         </>}
         </>}
+        {pgFoot() && <PgBar />}
       </div>
     </GsCtx.Provider>
   );
@@ -475,6 +479,11 @@ GS_ROUTES = ['home', 'signup', 'signin', 'verify', 'username', 'recover', 'retur
 // A page loads as a page on arrival: the top bar and footer stand, the content waits.
 // Back does not repeat the wait (the page was already loaded). Discover with its own route.load keeps its own states.
 GS_ARRIVES = ['games', 'library', 'history', 'session', 'pass', 'subscribe', 'account', 'delve', 'word', 'groups', 'mystery', ...DP_IDS, 'escape', 'casebook', 'hunter', 'barrow', ...(GS_MORE_IDS || [])];
+// Friends, groups and leaderboards: routes that exist only under ?pg=friends. An invite link opens signed out; the rest are the player's own.
+if (socOn()) {
+  [GS_FOOTER, GS_ROUTES, GS_ARRIVES].forEach((l) => l.push(...SOC_ROUTES));
+  [GS_SIGNED_IN_ONLY, GS_GUARDED].forEach((l) => l.push(...SOC_MEMBER_ROUTES));
+}
 createRoot(document.getElementById('root')).render(<KitApp />);
 }
 
@@ -504,3 +513,4 @@ initMain();
 initGsWhere();
 initGsCommon();
 initGsSalvage();
+initSocial();

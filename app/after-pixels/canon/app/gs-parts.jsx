@@ -13,6 +13,7 @@ import { useGsBusy, GsInkSpin, GsGlyph, GsMark } from './gs-site.jsx';
 import { lbNow } from './gs-library.jsx';
 import { gsKind } from './gs-discover.jsx';
 import { GsPlayDialog } from './gs-connect.jsx';
+import { useSocNav, SocCount } from './social-wire.jsx';
 
 export const GsCover = ({ art, fit, fill }) => {
   const a = GS_ART[art] || {}; let svg = a.svg || '';
@@ -176,17 +177,18 @@ const GsIdentityHead = () => {
   );
 };
 const GsUserItems = ({ pick, role }) => {
-  const gs = useGs();
+  const gs = useGs(); const soc = useSocNav();
   const [busy, run] = useGsBusy();
   // Sign out holds the menu open, its item busy, until the staged wait ends.
-  const item = (key, icon, label, fn, work) => (
+  const item = (key, icon, label, fn, work, count) => (
     <button key={key} type="button" role={role} className="gs-menu-item gs-menu-ico" aria-busy={(work && busy) || undefined}
       onClick={() => (work ? run(() => pick(fn)) : pick(fn))}>
       {work && busy ? <span className="gs-ico-slot"><GsInkSpin /></span>
-        : icon ? (icon === 'logout' || icon === 'pass' ? <GsGlyph name={icon} /> : <DS.Icon name={icon} />) : <span className="gs-ico-space" />}{label}
+        : icon ? (icon === 'logout' || icon === 'pass' ? <GsGlyph name={icon} /> : <DS.Icon name={icon} />) : <span className="gs-ico-space" />}{label}<SocCount n={count} />
     </button>
   );
   return <>
+    {soc.account.map((x) => item('soc-' + x.id, x.icon, x.label, () => x.go(gs), false, x.count))}
     {item('acct', 'settings', 'Manage account', () => gs.go('account', { from: gs.route }))}
     {item('pass', 'pass', 'Pass', () => gs.go('pass'))}
     {item('ai', 'play', 'How it works', () => gs.go('connect'))}
@@ -205,19 +207,19 @@ export const gsUseMenuDismiss = (open, setOpen, wrap) => React.useEffect(() => {
   return () => { document.removeEventListener('pointerdown', onDoc); document.removeEventListener('keydown', onKey); };
 }, [open]);
 const GsUserMenu = ({ compact }) => {
-  const gs = useGs();
+  const gs = useGs(); const soc = useSocNav();
   const [open, setOpen] = React.useState(false);
   const wrap = React.useRef(null);
   gsUseMenuDismiss(open, setOpen, wrap);
   return (
     <div className="gs-acct" ref={wrap}>
       {compact ? (
-        <DS.Button variant="secondary" className="gs-acct-ico" aria-label={'Your account, ' + gsName(gs.user)} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)}>
-          <GsGlyph name="account" size={24} />
+        <DS.Button variant="secondary" className="gs-acct-ico" aria-label={'Your account, ' + gsName(gs.user) + (soc.accountCount ? ', ' + soc.accountCount + ' waiting' : '')} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)}>
+          <GsGlyph name="account" size={24} /><SocCount n={soc.accountCount} />
         </DS.Button>
       ) : (
         <button type="button" className="gs-acct-btn" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)}>
-          <GsAvatar />
+          <GsAvatar /><SocCount n={soc.accountCount} />
           <span className="gs-acct-who"><span className="gs-strong">{gsName(gs.user)}</span><span className="gs-small">{gs.user.email}</span></span>
           <DS.Icon name="down" />
         </button>
@@ -241,18 +243,19 @@ export const GsTopBar = () => {
   const out = gs.view === 'out';
   // Discover holds the store and every product page; Library holds the Library and every library game page.
   const r = gs.route;
-  const cur = !out && (r.name === 'library' || r.page === 'record') ? 'library'
+  const soc = useSocNav(); const socCur = soc.links.find((l) => (l.routes || [l.id]).includes(r.name));
+  const cur = socCur ? socCur.id : !out && (r.name === 'library' || r.page === 'record') ? 'library'
     : (r.name === 'games' || GS_GAME_ORDER.some((k) => GS_GAMES[k].route === r.name)) ? 'games' : r.name;
   const links = out
     ? [['games', 'Discover', () => gs.go('games')], ['how', 'How it works', gs.goHow], ['pass', 'Plans', () => gs.go('pass')]]
-    : [['games', 'Discover', () => gs.go('games')], ['library', 'Library', () => gs.go('library')], ['history', 'History', () => gs.go('history')]];
+    : [['games', 'Discover', () => gs.go('games')], ['library', 'Library', () => gs.go('library')], ['history', 'History', () => gs.go('history')], ...soc.links.map((l) => [l.id, l.label, () => l.go(gs), l.count])];
   const pick = (fn) => { setMenu(false); fn(); };
   return (
     <header className="gs-top">
       <div className="gs-wrap gs-top-in">
         <button type="button" className="gs-brand" aria-label="After Pixels, home" onClick={() => gs.go(out ? 'home' : 'games')}><GsMark /><span>After Pixels</span></button>
         <nav className="gs-nav" aria-label="Main">
-          {links.map(([id, l, fn]) => <button key={id} type="button" className="gs-navlink" aria-current={cur === id ? 'page' : undefined} onClick={fn}>{l}</button>)}
+          {links.map(([id, l, fn, n]) => <button key={id} type="button" className="gs-navlink" aria-current={cur === id ? 'page' : undefined} onClick={fn}>{l}<SocCount n={n} /></button>)}
         </nav>
         {/* the top bar's buttons keep their own width at every width, as menu triggers do (design system Layout); mcp-menu-wrap is the system's hook. */}
         <div className="gs-top-end mcp-menu-wrap">
@@ -263,10 +266,10 @@ export const GsTopBar = () => {
             </div>
           ) : <div className="gs-wide-only"><GsUserMenu /></div>}
           <div className="gs-narrow-only gs-menu-anchor" ref={mwrap}>
-            <DS.Button variant="secondary" aria-expanded={menu} aria-haspopup="menu" onClick={() => setMenu((m) => !m)}>Menu</DS.Button>
+            <DS.Button variant="secondary" aria-expanded={menu} aria-haspopup="menu" onClick={() => setMenu((m) => !m)}>Menu<SocCount n={soc.menuCount} /></DS.Button>
             {menu && (
               <div className="gs-pop" role="menu" aria-label="Menu" style={out ? undefined : { minWidth: 200 }}>
-                {links.map(([id, l, fn]) => <button key={id} type="button" role="menuitem" className="gs-menu-item" aria-current={cur === id ? 'page' : undefined} onClick={() => pick(fn)}>{l}</button>)}
+                {links.map(([id, l, fn, n]) => <button key={id} type="button" role="menuitem" className="gs-menu-item" aria-current={cur === id ? 'page' : undefined} onClick={() => pick(fn)}>{l}<SocCount n={n} /></button>)}
                 {out && <div className="gs-menu-div" role="separator" />}
                 {out && <div className="gs-pop-cta">
                   <DS.Button variant="secondary" block role="menuitem" onClick={() => pick(() => gs.go('signin'))}>Sign in</DS.Button>

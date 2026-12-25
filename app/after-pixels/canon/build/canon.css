@@ -3796,6 +3796,13 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .pg-config-label { font: 600 13px/1.2 var(--font-text); color: var(--muted); margin-bottom: 8px; }
 .pg-config-opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .pg-config-opt { text-align: left; }
+
+/* layout: 'foot'. The bar sits in the demo bar's place (gs-shell.css .gs-demo: same edge, layer and safe area), and its menus open upward. */
+.pg-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: var(--page); border-top: 1px dashed var(--control-edge); padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+.pg-foot-space { flex: none; height: calc(53px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
+.pg-foot .pg-pop, .pg-foot .pg-config-pop { top: auto; bottom: calc(100% + 8px); }
+/* An open menu covers the prototype pill (aids.css .kit-config-wrap, z-index 300), which otherwise sits on its last choices. */
+.pg-foot:has([aria-expanded="true"]) { z-index: 301; }
 /* Chain's now card on its library game page (app/gs-chain-now.jsx): Today's link, in the session page's tiles, joints and links
    (the design system's session/chain.css) and on Guess's tiles (the design system's session/guess.css: .wd-t, --wd-dash). */
 
@@ -3945,3 +3952,20 @@ details[open] > .wn-sum .wn-caret { transform: rotate(90deg); }
 .acn .acc-sent { font-size: 13px; line-height: 1.35; }
 .acn .acc-blank { height: 16px; margin-top: 4px; }
 .acn .acc-blank.is-s { height: 10px; }
+/* Friends, groups and leaderboards (?pg=friends): what the shared wiring needs, the count beside a menu control. Each concept's own styles are in social-<n>.css. */
+
+/* A square chip in the one accent, after the words it counts for; on the account control, on the corner of the picture. */
+.soc-count { display: inline-grid; place-items: center; flex: none; min-width: 20px; height: 20px; padding: 0 5px; background: var(--off-white); color: var(--page); font: 700 13px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.gs-navlink > .soc-count, .mcp-btn > .soc-count, .gs-menu-item > .soc-count { margin-left: 8px; }
+.gs-acct-btn, .mcp-btn.gs-acct-ico { position: relative; }
+.gs-acct-btn > .soc-count { position: absolute; top: 0; left: -8px; }
+.mcp-btn.gs-acct-ico > .soc-count { position: absolute; top: -6px; right: -6px; margin: 0; }
+.gs-pop .gs-menu-item:has(> .soc-count) { display: flex; align-items: center; }
+.gs-pop .gs-menu-item > .soc-count { margin-left: auto; }
+
+/* The stubs, until each concept is built: a labelled box in every place a concept can fill. */
+.soc-stub { padding: 16px; border: 1px solid var(--line); color: var(--muted); font: 600 14px/1.4 var(--font-text); overflow-wrap: anywhere; }
+.lb-lay > .soc-stub { grid-column: 1 / -1; }
+/* Concept 1 of friends, groups and leaderboards (social-1.jsx). Prefix every class soc1-. */
+/* Concept 2 of friends, groups and leaderboards (social-2.jsx). Prefix every class soc2-. */
+/* Concept 3 of friends, groups and leaderboards (social-3.jsx). Prefix every class soc3-. */

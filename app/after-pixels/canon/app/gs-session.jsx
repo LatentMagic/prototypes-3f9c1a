@@ -21,6 +21,7 @@ import { PH_FIRST, phThis } from './gs-history.jsx';
 import { cprFirstState } from './gs-pass-store.jsx';
 import { ES_SIDS } from './gs-escape.jsx';
 import { GS_SESSION_BODY } from './registry.js';
+import { SocSlot } from './social-wire.jsx';
 
 export const GsNeedsPass = ({ gid, text }) => {
   const gs = useGs();
@@ -181,9 +182,11 @@ const GsSessionRecord = () => {
           : s.live ? <DS.Button onClick={() => gs.play(s.game, sid)}>Play</DS.Button>
           : <>{again}{text && <DS.Button onClick={() => setShare(true)}>Share</DS.Button>}</>
       } />
+      <SocSlot at="session" s={s} sid={sid} pos="top" />
       {!Body && <DS.SessionResult s={s} title={title} />}
 
       {body}
+      <SocSlot at="session" s={s} sid={sid} pos="end" />
 
       {s.credit && <p className="gs-small gs-muted" style={{ overflowWrap: 'anywhere', maxWidth: '72ch' }}>{GS_BARROW_CREDIT}</p>}
 

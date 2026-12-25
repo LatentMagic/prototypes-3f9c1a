@@ -12,6 +12,7 @@ import { LbTools, LbChoice } from './gs-library.jsx';
 import { gsFind, gsKinds, gsKind } from './gs-discover.jsx';
 import { CPR_SHOWN, CPR_STAGE, cprLocked, cprFirstFree } from './gs-pass-store.jsx';
 import { GsCard, GsPick } from './gs-pass-home.jsx';
+import { SocSlot } from './social-wire.jsx';
 
 const CPR_PICKS = [['delve', 'A NEW RUN EVERY WEEK'], ['word', 'A NEW WORD EVERY DAY']];
 // The selection: Free to play (every game with free play, picks included; gone with the Pass). A row with nothing in it isn't shown.
@@ -70,6 +71,7 @@ export const GsGames = () => {
   return (<>
     <main className="gs-wrap gs-main">
       <h1 className="gs-h1">Discover</h1>
+      <SocSlot at="discover" />
       {load === 'hold' || load === 'loading' ? <div className="gs-inplace"><GsSpin /></div>
         : load === 'failed' ? <GsLoadFailed onRetry={() => setLoad(null)} />
         : <CprDiscoverBody f={f} setF={setF} />}

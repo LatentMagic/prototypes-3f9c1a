@@ -1,0 +1,14 @@
+/* Friends, groups and leaderboards (?pg=friends): what the shared wiring needs, the count beside a menu control. Each concept's own styles are in social-<n>.css. */
+
+/* A square chip in the one accent, after the words it counts for; on the account control, on the corner of the picture. */
+.soc-count { display: inline-grid; place-items: center; flex: none; min-width: 20px; height: 20px; padding: 0 5px; background: var(--off-white); color: var(--page); font: 700 13px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.gs-navlink > .soc-count, .mcp-btn > .soc-count, .gs-menu-item > .soc-count { margin-left: 8px; }
+.gs-acct-btn, .mcp-btn.gs-acct-ico { position: relative; }
+.gs-acct-btn > .soc-count { position: absolute; top: 0; left: -8px; }
+.mcp-btn.gs-acct-ico > .soc-count { position: absolute; top: -6px; right: -6px; margin: 0; }
+.gs-pop .gs-menu-item:has(> .soc-count) { display: flex; align-items: center; }
+.gs-pop .gs-menu-item > .soc-count { margin-left: auto; }
+
+/* The stubs, until each concept is built: a labelled box in every place a concept can fill. */
+.soc-stub { padding: 16px; border: 1px solid var(--line); color: var(--muted); font: 600 14px/1.4 var(--font-text); overflow-wrap: anywhere; }
+.lb-lay > .soc-stub { grid-column: 1 / -1; }

@@ -27,6 +27,7 @@ import { ChNow } from './gs-chain-now.jsx';
 import { SvNow } from './gs-salvage-now.jsx';
 import { AcNow } from './gs-accuse-now.jsx';
 import { GS_LIBRARY, GS_NOW } from './registry.js';
+import { SocSlot } from './social-wire.jsx';
 
 const CPR_SHIP_LIB = {};
 
@@ -124,8 +125,10 @@ const CprDvLibrary = () => {
         {cprNowCard(gs, 'delve', ach)}
         {!lapsed && <LbRunPass unit="weeks" weeks={lbRunOf(DV_ALL)} />}
         {lapsed && (() => { const list = dvRun(gs); const f = lbFrozen(lbRunOf(list), list, (s) => s.date); return <LbRun n={f.n} unit="weeks" weeks={f.weeks} />; })()}
+        <SocSlot at="library" id="delve" pos="after-now" />
         <LbAch items={ach} badges={DV_BADGES} access={access} ed={GS_GAMES.delve.ed} />
         <LbRecent title="Your runs" allLabel="See in History" empty="Your runs appear here once you have played one." />
+        <SocSlot at="library" id="delve" pos="end" />
       </div>
     </main>
   );
@@ -176,7 +179,7 @@ const cprPzLibrary = (id) => () => {
   const { recent } = c;
   const locked = cprLocked(gs, id); const had = locked && gsLapsed(gs) && phVisible(gs).some((p) => p.gid === id);
   // Never played and can't play it: the never-had Needs the Pass card alone, as 36,000 Summers Ago's.
-  if (locked && !had) return <main key={k} className="gs-wrap gs-main"><LbHead id={id} /><div className="lb-lay"><LbNeedsPass id={id} ach={c.ach} access="all" /></div></main>;
+  if (locked && !had) return <main key={k} className="gs-wrap gs-main"><LbHead id={id} /><div className="lb-lay"><LbNeedsPass id={id} ach={c.ach} access="all" /><SocSlot at="library" id={id} pos="after-now" /><SocSlot at="library" id={id} pos="end" /></div></main>;
   const never = gs.review.never === id || gsFresh(gs);
   const now = never ? null : lbNow(gs, id); // The broken streak changes yesterday's play only (phLog); today's head reads today's play.
   const none = !now;
@@ -190,8 +193,10 @@ const cprPzLibrary = (id) => () => {
       <div className="lb-lay">
         {locked ? <LbNeedsPass id={id} had ach={ach} access="all" /> : <PzNow c={c} done={lbWeekDone(gs)} none={none} id={id} />}
         <LbRun n={n} unit={c.weekly ? 'weeks' : 'days'} weeks={fz ? fz.weeks : lbRunOf(run)} />
+        <SocSlot at="library" id={id} pos="after-now" />
         <LbAch items={ach} badges={c.badges} access="all" />
         <LbRecent title={recent} allLabel="See in History" empty={recent + ' appear here once you have played one.'} />
+        <SocSlot at="library" id={id} pos="end" />
       </div>
       {gs.view !== 'pass' && !locked && <CprPassEnd className="gs-muted gs-pu-wrap" text={'Earlier ' + GS_GAMES[id].ed[1] + ' need the Pass.'} />}
     </main>
@@ -257,6 +262,7 @@ export const GsLibrary = () => {
   return (<>
     <main className="gs-wrap gs-main">
       <h1 className="gs-h1">Library</h1>
+      <SocSlot at="home-library" />
       <div className="lb-alllay" ref={lay}>
         <LbTools>
           <DS.SearchField label="Find a game" placeholder="Name" value={q} onChange={(e) => setQ(e.target.value)} />

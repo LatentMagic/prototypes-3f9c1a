@@ -4,6 +4,7 @@ import { lbAutoBadges, lbAccess, lbWeekDone, lbNow, LbHead, LbRun, lbStreak, lbR
 import { phVisible, phAch, LbRecent, edRuns } from './gs-history.jsx';
 import { DlNow, DlNowEmpty } from './gs-delve.jsx';
 import { GS_LIBRARY, GS_EDITIONS } from './registry.js';
+import { SocSlot } from './social-wire.jsx';
 
 export let DV_END;
 let DV_RUN1;
@@ -37,8 +38,10 @@ const DvLibrary = () => {
       <div className="lb-lay">
         {fresh ? <DlNowEmpty title="Not started" next={'Next run: ' + DV_NEXT} onPlay={() => gs.play('Delve')} /> : <DlNow s={lbWeekDone(gs) ? DV_DONE : DV_LIVE} />}
         <LbRun n={lbStreak(list)} unit="weeks" weeks={lbRunOf(list)} />
+        <SocSlot at="library" id="delve" pos="after-now" />
         <LbAch items={ach} badges={DV_BADGES} access={access} ed={GS_GAMES.delve.ed} />
         <LbRecent title="Your runs" allLabel="See in History" empty="Your runs appear here once you have played one." />
+        <SocSlot at="library" id="delve" pos="end" />
       </div>
     </main>
   );

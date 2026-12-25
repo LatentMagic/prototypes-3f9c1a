@@ -33,3 +33,10 @@
 .pg-config-label { font: 600 13px/1.2 var(--font-text); color: var(--muted); margin-bottom: 8px; }
 .pg-config-opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .pg-config-opt { text-align: left; }
+
+/* layout: 'foot'. The bar sits in the demo bar's place (gs-shell.css .gs-demo: same edge, layer and safe area), and its menus open upward. */
+.pg-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: var(--page); border-top: 1px dashed var(--control-edge); padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+.pg-foot-space { flex: none; height: calc(53px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
+.pg-foot .pg-pop, .pg-foot .pg-config-pop { top: auto; bottom: calc(100% + 8px); }
+/* An open menu covers the prototype pill (aids.css .kit-config-wrap, z-index 300), which otherwise sits on its last choices. */
+.pg-foot:has([aria-expanded="true"]) { z-index: 301; }

@@ -1,8 +1,8 @@
 // ============================================================================
 // After Pixels — playgrounds (PROTOTYPE AID). A playground compares options for one page. It registers its settings here
 // with pgRegister; with ?pg=<id> in the URL, a settings bar replaces the top bar (main.jsx), and nothing else changes.
-// Without ?pg= this file does nothing. Replacing the top bar suits a playground of one page; one that needs the top bar's
-// navigation needs another layout, not built yet.
+// Without ?pg= this file does nothing. Replacing the top bar suits a playground of one page. One that needs the top bar's navigation
+// sets layout: 'foot': the top bar stays and the settings bar takes the demo bar's place at the foot of the window, its menus opening upward.
 // A playground is one file, app/playground-<id>.jsx, with its CSS: it calls pgRegister in an init that main.jsx runs last,
 // and wraps or replaces the page part it changes only when pgActive() is true, so canon is untouched without ?pg=.
 //
@@ -26,7 +26,7 @@
 // ============================================================================
 import React from 'react';
 import { gsUseMenuDismiss } from './gs-parts.jsx';
-import { isFitted, isFramed, fitForward, useFit, setFit } from './fit.jsx';
+import { isFitted, isFramed, isDemoHidden, fitForward, useFit, setFit } from './fit.jsx';
 
 const PG = {};
 const PG_DESK = 1280;
@@ -36,6 +36,10 @@ const pgQuery = () => new URLSearchParams(window.location.search);
 export const pgActive = () => { const id = pgQuery().get('pg'); return id && PG[id] ? PG[id] : null; };
 const pgOption = (s, v) => s.options.find((o) => o.value === v) || s.options[0];
 const pgValue = (s) => pgOption(s, pgQuery().get(s.key)).value;
+// A setting's value read outside a component (usePgSetting is the hook); null without ?pg= or for a key it does not have.
+export const pgSetting = (key) => { const d = pgActive(); const s = d && d.settings.find((x) => x.key === key); return s ? pgValue(s) : null; };
+// layout: 'foot' keeps the product's top bar and puts the settings bar at the foot of the window, in the demo bar's place.
+export const pgFoot = () => { const d = pgActive(); return !!d && d.layout === 'foot'; };
 
 const pgSubs = new Set();
 // The tab title's name for the open playground: its registered title, else its id; null without ?pg=.
@@ -130,18 +134,24 @@ export const PgBar = () => {
     const url = new URL(window.location.href);
     def.settings.forEach((s) => pgOpen(pgOption(s, pgValue(s)), url, true));
     window.history.replaceState(null, '', url);
+    if (pgPending) bump((n) => n + 1); // a `go` with no state beside it still needs the render it waits for
   }, []);
   const framed = isFramed(); const fitted = useFit(); const narrow = usePgNarrow();
   const shown = def.settings.filter((s) => !s.when || pgValue(def.settings.find((x) => x.key === s.when.key)) === s.when.value);
   const concept = shown.find((s) => s.kind === 'concept'); const config = shown.filter((s) => s !== concept);
-  return (
-    <header className="gs-top pg-top" aria-label={'Playground: ' + def.title} {...(framed ? { inert: '', 'aria-hidden': 'true' } : {})}>
-      <div className="gs-wrap pg-top-in">
-        {concept && <PgPick s={concept} v={pgValue(concept)} />}
-        <div className="pg-tools">
-          {config.length > 0 && <PgConfig settings={config} />}
-          {(narrow || fitted) && <button type="button" className="pg-fit-btn" aria-pressed={fitted} onClick={() => setFit(!fitted)}>Fit</button>}
-        </div>
+  const row = (
+    <div className="gs-wrap pg-top-in">
+      {concept && <PgPick s={concept} v={pgValue(concept)} />}
+      <div className="pg-tools">
+        {config.length > 0 && <PgConfig settings={config} />}
+        {(narrow || fitted) && <button type="button" className="pg-fit-btn" aria-pressed={fitted} onClick={() => setFit(!fitted)}>Fit</button>}
       </div>
-    </header>);
+    </div>);
+  // At the foot it stays mounted under ?nodemo and inside Fit's frame, where it shows nothing, because it is what opens the situation the URL names.
+  // The spacer keeps the page's end clear of the fixed bar.
+  if (pgFoot()) return isDemoHidden() || framed ? null : <>
+    <div className="pg-foot-space" aria-hidden="true" />
+    <div className="pg-foot" role="region" aria-label={'Playground: ' + def.title}>{row}</div>
+  </>;
+  return <header className="gs-top pg-top" aria-label={'Playground: ' + def.title} {...(framed ? { inert: '', 'aria-hidden': 'true' } : {})}>{row}</header>;
 };

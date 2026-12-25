@@ -139,7 +139,7 @@ export const GsSignUp = () => {
   });
   const foot = <>
     <GsConsent lead="By creating an account you accept our" />
-    {step === 1 && <p>Already have an account? <button type="button" className="gs-inlink" onClick={() => gs.go('signin', next === 'checkout' ? { next: 'subscribe' } : undefined)}>Sign in</button> or <button type="button" className="gs-inlink" onClick={() => gs.go('home')}>learn more</button></p>}
+    {step === 1 && <p>Already have an account? <button type="button" className="gs-inlink" onClick={() => gs.go('signin', next === 'checkout' ? { next: 'subscribe' } : next && next.name === 'join' ? { next } : undefined)}>Sign in</button> or <button type="button" className="gs-inlink" onClick={() => gs.go('home')}>learn more</button></p>}
   </>;
   if (step === 1) return (
     <GsAuthFrame title="Create your account" subtitle="One account for every game you play." foot={foot}>
@@ -258,7 +258,7 @@ export const GsSignIn = () => {
   if (step === 1) return (
     <GsAuthFrame title="Sign in" subtitle={subtitle} foot={<>
       {consent}
-      <p>New here? <button type="button" className="gs-inlink" onClick={() => gs.go('signup', next === 'subscribe' ? { next: 'checkout' } : undefined)}>Create an account</button> or <button type="button" className="gs-inlink" onClick={() => gs.go('home')}>learn more</button></p>
+      <p>New here? <button type="button" className="gs-inlink" onClick={() => gs.go('signup', next === 'subscribe' ? { next: 'checkout' } : next && next.name === 'join' ? { next } : undefined)}>Create an account</button> or <button type="button" className="gs-inlink" onClick={() => gs.go('home')}>learn more</button></p>
     </>}>
       <GsProviders failed={failed} onProvider={onProvider} onEmail={() => { setFailed(null); toEmail(); }} />
     </GsAuthFrame>
