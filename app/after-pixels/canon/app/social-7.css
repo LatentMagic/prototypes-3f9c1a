@@ -1,1 +1,112 @@
-/* Concept 7 of friends, groups and leaderboards (social-7.jsx). Prefix every class soc7-. */
+/* Concept 7 of friends, groups and leaderboards (social-7.jsx): a column of cream squares, each run out into a row of the game's own ground, and one orange circle. Prefix every class soc7-.
+   --me is you and nothing else. --g is the game's ground, --gl a step up from it. --c is the column of squares, --d your circle and --d2 what it is in the lower half, --row a row's least height, --pad the inset of the page or card the board
+   runs to the edges of. Sizes follow the board's own width, so it is set the same on a page, in a card and beside a list. */
+.soc7-page, .soc7-card, .soc7-door, .soc7-grp { --me: var(--cover-orange); --me-ink: #140604; --pad: 16px; }
+.soc7-is-forest { --g: var(--cover-bg-forest); --gl: #24503f; } .soc7-is-wine { --g: var(--cover-bg-wine); --gl: #642c3f; } .soc7-is-indigo { --g: var(--cover-bg-indigo); --gl: #34315f; }
+body:has(.pg-foot) { --soc7-foot: 53px; }
+.soc7-shared { display: contents; }
+
+/* ---- Head ---- */
+.gs-root .soc7-page { gap: 40px; padding-top: 16px; } .gs-root .soc7-page.is-came { padding-top: 4px; }
+.soc7-page > *, .soc7-main { min-width: 0; }
+.soc7-title { display: flex; align-items: center; gap: 16px; }
+.soc7-art { flex: none; display: block; width: 44px; height: 33px; overflow: hidden; } .soc7-art > * { width: 100%; height: 100%; }
+.soc7-sub { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 56px; flex-wrap: wrap; } .soc7-sub > h2 { min-width: 0; overflow-wrap: anywhere; } .gs-root .soc7-page:not(.is-wide) .gs-h1 { font-size: 30px; }
+.soc7-days { display: flex; align-items: center; margin-left: auto; margin-right: -12px; font: 600 16px/20px var(--font-text); white-space: nowrap; } .soc7-days.is-one { margin-right: 0; } .soc7-days > .is-back > svg { transform: rotate(180deg); } .soc7-days > .gs-iconbtn + .gs-iconbtn { margin-left: -4px; } .soc7-days > [aria-disabled] { opacity: .3; cursor: default; }
+.soc7-bar { display: flex; gap: 3px; margin: 0 calc(-1 * var(--pad)); }
+.soc7-set { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; background: color-mix(in srgb, var(--text) 9%, var(--page)); border: 0; color: var(--text); font: 600 18px/22px var(--font-text); text-align: left; } .soc7-set.is-game { flex-grow: 1.15; } .soc7-set > span:last-of-type { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; } .soc7-set > svg { flex: none; } button.soc7-set { cursor: pointer; transition: background-color var(--time-press) var(--ease); }
+@media (hover: hover) { button.soc7-set:hover { background: color-mix(in srgb, var(--text) 15%, var(--page)); } } button.soc7-set:focus-visible { outline-offset: -4px; }
+
+/* ---- The board ---- */
+.soc7-board { container: soc7 / inline-size; min-width: 0; }
+.gs-root .soc7-colhead { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 12px 4px 8px 0; color: var(--muted); font: 400 14px/20px var(--font-text); }
+.gs-root .soc7-bd { --c: 76px; --row: 64px; --d: 124px; --d2: 92px; --s: 60px; --end: 20px; list-style: none; margin: -3px calc(-1 * var(--pad)) 0; padding: 0; position: relative; display: grid; grid-template-columns: var(--c) minmax(0, 1fr); }
+.soc7-row { grid-column: 1 / -1; min-width: 0; display: grid; min-height: var(--row); background: var(--g); color: var(--text); scroll-margin: 80px 0 calc(90px + var(--soc7-foot, 0px)); } .soc7-row.is-first, .soc7-tile, .soc7-quiet { margin-top: 3px; } .soc7-row.is-step.is-first, .soc7-tile.is-step { margin-top: 12px; } .soc7-row[data-me] { z-index: 1; } .soc7-bd > [data-me]:focus { outline: none; } .soc7-bd > [data-me]:focus-visible { outline: 2px solid var(--off-white); outline-offset: -4px; }
+.soc7-row.is-top { background: var(--cover-cream); color: var(--page); }
+.soc7-in { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; margin: 0; padding: 7px var(--end) 7px calc(var(--c) + 16px); background: none; border: 0; color: inherit; font: 600 20px/24px var(--font-text); text-align: left; }
+button.soc7-in { scroll-margin: 80px 0 calc(90px + var(--soc7-foot, 0px)); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--time-press) var(--ease); } button.soc7-in:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+@media (hover: hover) { button.soc7-in:hover { background: color-mix(in srgb, currentColor 9%, transparent); } } button.soc7-in:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.soc7-nm { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; } .gs-root h3.soc7-nm { margin: 0; } .soc7-nm > small { display: block; font: 400 14px/18px var(--font-text); color: color-mix(in srgb, currentColor 84%, transparent); } .soc7-nm > small:empty { display: none; } .gs-root .soc7-nm b { font-weight: 700; }
+.soc7-sc { flex: none; min-width: 20px; text-align: right; font: 700 30px/1 var(--font-heading); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; } .soc7-sc.is-word { font-size: 21px; letter-spacing: -.01em; }
+.soc7-u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font: 400 16px/20px var(--font-text); letter-spacing: 0; }
+.soc7-one { display: inline-block; } .soc7-row.is-more > .soc7-in { font-weight: 400; font-size: 16px; }
+
+/* ---- The squares ---- */
+.soc7-tile { grid-column: 1; z-index: 2; display: grid; justify-items: center; align-content: start; min-width: 0; background: var(--cover-cream); color: var(--page); pointer-events: none; }
+.soc7-pl { position: sticky; top: 65px; display: grid; align-content: center; justify-items: center; min-height: var(--row); font: 700 26px/1 var(--font-heading); letter-spacing: -.02em; white-space: nowrap; } .soc7-pl.is-mid { font-size: 22px; } .soc7-pl.is-long { font-size: 19px; } .soc7-pl > small { font: 600 13px/15px var(--font-text); letter-spacing: 0; } .soc7-pl > .is-under { font-weight: 400; }
+
+/* ---- You ---- */
+.soc7-o { grid-column: 1; z-index: 3; align-self: center; justify-self: center; pointer-events: none; box-sizing: border-box; flex: none; display: grid; place-items: center; width: var(--o, var(--s)); height: var(--o, var(--s)); margin-top: 3px; border-radius: 50%; background: var(--me); color: var(--me-ink); transform-origin: 0 0; } .soc7-o.is-big { --o: var(--d); justify-self: start; margin-left: 8px; } .soc7-o.is-low { --o: var(--d2); justify-self: start; margin-left: 8px; } .soc7-o.is-dot { --o: 36px; margin-top: 11px; } .is-step + .soc7-o { margin-top: 12px; }
+.soc7-o > .soc7-dr { width: calc(var(--o, var(--s)) * .4); margin: 0; }
+.soc7-say { display: grid; justify-items: center; } .soc7-say > small { font: 600 max(13px, calc(var(--o, var(--s)) * .115))/1.1 var(--font-text); white-space: nowrap; } .gs-root .soc7-say > b { font: 700 calc(var(--o, var(--s)) * var(--fit))/.95 var(--font-heading); letter-spacing: -.035em; white-space: nowrap; }
+.soc7-row.is-you { --in: var(--d); min-height: calc(var(--in) + 16px); } .soc7-row.is-you.is-low { --in: var(--d2); } .is-you > .soc7-in { padding-left: calc(var(--in) + 24px); } .gs-root .is-you .soc7-nm > b { display: block; font: 700 38px/1 var(--font-heading); letter-spacing: -.02em; } .is-you .soc7-nm > small { margin-top: 5px; font-size: 16px; line-height: 20px; } .is-you .soc7-sc { font-size: 44px; } .is-you .soc7-sc.is-word { font-size: 22px; }
+.gs-root .is-you.is-low .soc7-nm > b { font-size: 30px; } .is-you.is-low .soc7-sc { font-size: 36px; } .is-you.is-low .soc7-sc.is-word { font-size: 22px; } .gs-root .is-you.is-alone .soc7-nm > b { font-size: 32px; }
+
+/* ---- Whoever has no place, and whoever a card leaves out ---- */
+.soc7-quiet { grid-column: 1 / -1; min-width: 0; display: grid; scroll-margin: 80px 0 calc(90px + var(--soc7-foot, 0px)); } .soc7-quiet > .soc7-in { min-height: 52px; padding-block: 6px; font-size: 18px; line-height: 22px; } .soc7-row + .soc7-quiet { margin-top: 8px; } .soc7-quiet + .soc7-quiet { margin-top: 0; }
+.soc7-wait { flex: none; margin-left: auto; color: var(--muted); font: 400 16px/20px var(--font-text); } .is-wait .soc7-nm { font-weight: 400; color: var(--muted); } .is-out .soc7-wait { color: var(--text); }
+.soc7-quiet.is-fold { margin-top: 3px; } .is-fold > .soc7-in { justify-content: space-between; min-height: 48px; background: color-mix(in srgb, var(--text) 8%, var(--page)); font-size: 16px; }
+
+/* ---- Many people ---- */
+.gs-root .soc7-bd.is-many { --row: 48px; --s: 50px; --d2: 84px; } .is-many .soc7-row:not(.is-you) > .soc7-in { padding-block: 4px; font-size: 18px; line-height: 21px; } .is-many .soc7-row:not(.is-you) .soc7-sc { font-size: 26px; } .is-many .soc7-pl { font-size: 22px; } .is-many .soc7-tile { min-height: 54px; } .is-many .soc7-pl { min-height: 54px; padding-block: 3px; box-sizing: border-box; } .is-many .soc7-pl > small { line-height: 14px; } .is-many .soc7-row:not(.is-you).is-first { min-height: 54px; }
+.soc7-ride { position: sticky; bottom: var(--soc7-foot, 0px); z-index: 5; height: 0; margin: 0 calc(-1 * var(--pad)); clip-path: inset(-90px 0 0); }
+.soc7-ride > button { --s: 56px; position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 6px 20px 6px 10px; background: var(--gl); border: 0; border-top: 3px solid var(--page); color: var(--text); font: 700 24px/1 var(--font-heading); text-align: left; cursor: pointer; transform: translateY(110%); visibility: hidden; transition: transform .42s cubic-bezier(.16,1,.3,1), visibility 0s .42s; } .soc7-ride .soc7-o { margin: 0; } .soc7-ride .soc7-sc { margin-left: auto; }
+.soc7-ride.is-on > button { transform: none; visibility: visible; transition-delay: 0s; }
+
+/* ---- Delve ---- */
+.is-delve > .soc7-tile ~ .soc7-tile, .is-delve > .soc7-row ~ .soc7-row.is-first { margin-top: 12px; } .is-delve > .soc7-row ~ .soc7-o:not(.is-dot) { margin-top: 12px; }
+.soc7-tile.is-door { padding-top: 10px; } .soc7-dr { display: block; width: 38px; height: auto; margin-bottom: 10px; } .is-door > .soc7-dr { position: sticky; top: 75px; }
+
+/* ---- Everyone ---- */
+.soc7-row.is-range .soc7-sc { font-size: 26px; } .soc7-row.is-range.is-you .soc7-sc { font-size: 32px; }
+.soc7-board > .sp-line { margin-top: 20px; font: 400 16px/24px var(--font-text); }
+
+/* ---- Before you finish; nobody else ---- */
+.soc7-do { display: block; font: 700 24px/27px var(--font-heading); letter-spacing: -.01em; text-wrap: balance; } .is-gate .soc7-nm { font-size: 18px; line-height: 24px; }
+.is-ask .soc7-nm > b { font: 700 22px/26px var(--font-heading); letter-spacing: -.01em; } .is-ask .soc7-nm > small { font-size: 16px; line-height: 20px; }
+.soc7-ask { margin-top: 12px; overflow-wrap: anywhere; } .soc7-ask > .mcp-lnk { max-width: 100%; white-space: normal; text-align: left; } .soc7-board .gs-inlink { padding-block: 11px; }
+
+/* ---- Choosing ---- */
+.gs-root .soc7-picks, .mcp-pop .soc7-picks { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.soc7-pick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 16px; background: color-mix(in srgb, var(--text) 9%, var(--page)); border: 0; color: var(--text); font: 600 18px/22px var(--font-text); text-align: left; cursor: pointer; transition: background-color var(--time-press) var(--ease); }
+@media (hover: hover) { .soc7-pick:hover { background: color-mix(in srgb, var(--text) 15%, var(--page)); } } .soc7-pick.is-on { background: color-mix(in srgb, var(--text) 18%, var(--page)); } .soc7-pick:focus-visible { outline-offset: -4px !important; }
+.soc7-picknm { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; } .soc7-stand { flex: none; color: var(--muted); font: 400 15px/20px var(--font-text); font-variant-numeric: tabular-nums; } .gs-root .soc7-stand > b, .soc7-stand > b { color: var(--text); font: 700 20px/20px var(--font-heading); letter-spacing: -.01em; } .is-on > .soc7-stand { color: var(--text); }
+/* The rows run to a panel's edges, so the part of it that scrolls does too. */
+.gs-root .mcp-pop.is-panel .mcp-pop-body:has(.soc7-picks) { margin: -4px -16px; padding: 4px 0; } .mcp-pop .soc7-pick { background: none; } .mcp-pop .soc7-pick.is-on { background: color-mix(in srgb, var(--text) 18%, var(--popup)); } @media (hover: hover) { .mcp-pop .soc7-pick:not(.is-on):hover { background: color-mix(in srgb, var(--text) 12%, var(--popup)); } } .soc7-new { padding-top: 12px; } .mcp-pop .soc7-new { padding-inline: 16px; }
+
+/* ---- Your last seven days ---- */
+.gs-root .soc7-week > ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.soc7-week button { display: grid; justify-items: center; align-content: start; width: 100%; height: 100%; padding: 0 0 4px; background: none; border: 0; color: var(--muted); font: 400 14px/18px var(--font-text); cursor: pointer; } .soc7-week button > small { min-height: 18px; font: 400 13px/18px var(--font-text); } .soc7-week button[aria-current] > .soc7-wd { color: var(--text); font-weight: 600; } .soc7-wd { margin-top: 6px; }
+.soc7-day { box-sizing: border-box; display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: var(--g); color: var(--text); font: 700 19px/1 var(--font-heading); letter-spacing: -.02em; text-align: center; } .soc7-day small { display: block; white-space: pre-line; font: 600 13px/14px var(--font-text); letter-spacing: -.01em; } .soc7-day.is-none { background: color-mix(in srgb, var(--text) 5%, transparent); } .soc7-day.is-on { font-size: 17px; border-radius: 50%; background: var(--me); color: var(--me-ink); }
+@media (hover: hover) { .soc7-week button:hover .soc7-day:not(.is-on) { background: var(--gl); } .soc7-week button:hover { color: var(--text); } } .soc7-week button:focus-visible { outline-offset: 2px; }
+
+/* ---- The card ---- */
+.gs-root .soc7-card { --pad: var(--lb-pad); gap: 0; padding-bottom: 8px; } .soc7-cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin-top: -8px; min-height: 44px; } .soc7-card .soc7-colhead { padding-top: 4px; }
+.soc7-who { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; background: none; border: 0; color: var(--text); font: 600 16px/20px var(--font-text); text-align: left; overflow-wrap: anywhere; } button.soc7-who { cursor: pointer; } .soc7-who > svg { flex: none; }
+.gs-root .soc7-card .soc7-bd { --row: 58px; --s: 54px; --d: 116px; --d2: 88px; }
+.soc7-cardfoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-top: 8px; } .soc7-cardfoot > .mcp-lnk { min-height: 44px; } .soc7-cardfoot:empty { display: none; }
+.gs-root .soc7-card.is-wide { grid-template-columns: minmax(248px, 1fr) minmax(0, 2fr); gap: 32px; padding: 24px; align-items: stretch; } .soc7-card.is-wide .soc7-board { --pad: 0px; } .gs-root .soc7-card.is-wide .soc7-colhead { padding-top: 0; } .soc7-cardside { display: flex; flex-direction: column; gap: 14px; min-width: 0; } .is-wide .soc7-cardfoot { padding-top: 0; } .soc7-cardside > .soc7-week { margin-top: 18px; } .soc7-cardside > .soc7-cardfoot { margin-top: auto; } .soc7-cardside .soc7-pick { background: color-mix(in srgb, var(--text) 5%, var(--card)); } .soc7-cardside .soc7-pick.is-on { background: color-mix(in srgb, var(--text) 18%, var(--card)); }
+
+/* ---- The way in: your line of the board ---- */
+.soc7-door { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 0 16px; width: 100%; min-height: 76px; margin: -12px 0 0; padding: 0 16px 0 0; background: var(--g); border: 0; color: var(--text); font: 400 16px/21px var(--font-text); text-align: left; cursor: pointer; transition: background-color var(--time-press) var(--ease); }
+.soc7-doorsq { --s: 64px; align-self: stretch; display: grid; place-items: center; background: var(--cover-cream); } .soc7-doorsq > .soc7-o { grid-column: auto; align-self: auto; margin: 0; } .soc7-doorsay { min-width: 0; display: grid; gap: 1px; padding-block: 8px; overflow-wrap: anywhere; } .gs-root .soc7-doorsay > b { font: 700 20px/1.2 var(--font-heading); letter-spacing: -.01em; } .soc7-doorsay > span { color: color-mix(in srgb, var(--text) 84%, transparent); }
+@media (hover: hover) { .soc7-door:hover { background: var(--gl); } } .soc7-door:focus-visible { outline-offset: 2px; }
+
+/* ---- Friends, and a group's page ---- */
+.gs-root .soc7-shared.is-later .sp-seen { display: none; }
+.soc7-grp { min-width: 0; }
+.gs-root .soc7-shared.is-group .sp-cols > div:last-child > .sp-card { background: none; border: 0; box-shadow: none; padding: 0; --lb-pad: 0px; } .gs-root .soc7-shared.is-group .sp-people { column-gap: 24px; } @container gs (min-width: 900px) { .soc7-shared.is-group .sp-cols { grid-template-columns: minmax(0, 1fr) minmax(280px, 39%); gap: 56px; } .gs-root .soc7-shared.is-group .sp-people { grid-template-columns: minmax(0, 1fr); } .gs-root .soc7-shared.is-group .sp-cols > div:last-child .lb-sechead { min-height: 56px; align-items: center; } }
+
+/* ---- Wide boards, wherever they are ---- */
+@container soc7 (min-width: 480px) { .gs-root .soc7-bd { --c: 92px; --row: 68px; --d: 164px; --d2: 116px; --s: 62px; --end: 24px; } .gs-root .soc7-card .soc7-bd { --row: 60px; --d: 148px; --d2: 104px; --s: 54px; } .gs-root .soc7-card.is-wide .soc7-bd { --row: 56px; --d: 136px; } .gs-root .soc7-bd.is-many { --row: 48px; --s: 50px; } .soc7-in { padding-left: calc(var(--c) + 20px); font-size: 22px; } .soc7-pl { font-size: 28px; } .soc7-sc { font-size: 32px; } .soc7-sc.is-word { font-size: 26px; } .is-you .soc7-sc.is-word { font-size: 32px; } .gs-root .is-you .soc7-nm > b { font-size: 46px; } .is-you .soc7-sc { font-size: 54px; } .is-you > .soc7-in { padding-left: calc(var(--in) + 28px); } .gs-root .is-you.is-low .soc7-nm > b { font-size: 36px; } .is-you.is-low .soc7-sc { font-size: 42px; } .soc7-dr { width: 42px; } .soc7-do { font-size: 30px; line-height: 34px; } .gs-root .is-you.is-alone .soc7-nm > b { font-size: 40px; } .is-ask .soc7-nm > b { font-size: 24px; } }
+/* Wide enough that a name and its score stand far apart: the score brings its unit. */
+@container soc7 (min-width: 560px) { .soc7-u { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } .is-top .soc7-u { color: inherit; } }
+.gs-root .soc7-page.is-wide { --pad: 0px; padding-top: 32px; grid-template-columns: minmax(0, 1fr) minmax(280px, 39%); gap: 40px; align-items: start; } .soc7-page.is-wide .soc7-pick:not(.is-on) { background: none; } .soc7-page.is-wide .soc7-pick { min-height: 52px; } @media (hover: hover) { .soc7-page.is-wide .soc7-pick:not(.is-on):hover { background: color-mix(in srgb, var(--text) 8%, var(--page)); } } .gs-root .soc7-page.is-wide .soc7-picks { gap: 0; } .soc7-page.is-wide > aside { display: grid; gap: 32px; min-width: 0; } .soc7-page.is-wide > aside > section { display: grid; gap: 12px; min-width: 0; } .gs-root .soc7-page.is-wide .soc7-week > ol { margin-top: 0; } .soc7-page.is-wide .soc7-new { padding-top: 0; }
+.soc7-page.is-wide .soc7-art { width: 48px; height: 36px; } .soc7-page.is-wide .soc7-title .soc7-art { width: 64px; height: 48px; }
+@container gs (min-width: 600px) and (max-width: 899px) { :is(.soc7-page, .soc7-grp):not(.is-wide) { --pad: 24px; } } @container gs (min-width: 900px) { .soc7-grp { --pad: 0px; } } @container gs (max-width: 999px) { .soc7-main > .soc7-week { margin-top: 32px; } .gs-root .soc7-page.is-wide .soc7-main > .soc7-week > ol { margin-top: 12px; } }
+/* On a wide window it stands beside the page's title, over the second column, and takes no height of its own. */
+@container gs (min-width: 1000px) { .gs-main:has(> .soc7-door) { position: relative; } .soc7-door { position: absolute; top: 28px; right: 24px; width: calc(50% - 36px); margin: 0; } .gs-root .soc7-page.is-wide { gap: 56px; } .gs-root .soc7-page .gs-h1 { font-size: 40px; } }
+@container gs (min-width: 740px) and (max-width: 999px) { .soc7-page.is-wide .soc7-pick { padding-inline: 10px 12px; gap: 10px; font-size: 16px; } .soc7-page.is-wide .soc7-pick .soc7-art { width: 40px; height: 30px; } }
+@container soc7 (max-width: 300px) { .gs-root .soc7-bd { --c: 64px; --d: 104px; --d2: 80px; --s: 54px; --end: 16px; } .gs-root .soc7-card .soc7-bd { --c: 60px; --d: 96px; --d2: 76px; --s: 52px; --end: 14px; } .soc7-in { gap: 8px; padding-left: calc(var(--c) + 12px); font-size: 18px; line-height: 21px; } .soc7-pl { font-size: 22px; } .soc7-pl.is-mid { font-size: 19px; } .soc7-pl.is-long { font-size: 16px; } .is-you > .soc7-in { padding-left: calc(var(--in) + 18px); } .gs-root .is-you .soc7-nm > b { font-size: 32px; } .is-you .soc7-sc { font-size: 38px; } .soc7-do { font-size: 20px; line-height: 23px; } .soc7-wait { font-size: 15px; } .soc7-sc.is-word { font-size: 18px; } .is-you .soc7-sc.is-word { font-size: 18px; } .soc7-dr { width: 34px; } .gs-root .is-you.is-alone .soc7-nm > b { font-size: 24px; } .is-ask .soc7-nm > b { font-size: 19px; line-height: 22px; } }
+@container gs (max-width: 339px) { .gs-root .soc7-page:not(.is-wide) .gs-h1 { font-size: 22px; } .soc7-sub { column-gap: 8px; } .soc7-days { font-size: 15px; } .soc7-set { padding: 8px 10px; gap: 8px; font-size: 16px; } .soc7-set .soc7-art { width: 32px; height: 24px; } .gs-root .soc7-week > ol { margin-inline: calc(-1 * var(--pad)); gap: 1px; } .soc7-day { font-size: 17px; } .soc7-door { column-gap: 12px; padding-right: 10px; } }
+@media (prefers-reduced-motion: reduce) { .soc7-ride > button, .soc7-pick, .soc7-in, .soc7-set, .soc7-door { transition: none !important; } }

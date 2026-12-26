@@ -1,1 +1,147 @@
-/* Concept 9 of friends, groups and leaderboards (social-9.jsx). Prefix every class soc9-. */
+/* Concept 9 of friends, groups and leaderboards (social-9.jsx): a stack divided by you, in colour, across it. Prefix every class soc9-.
+   --out is how far your row runs past the stack on each side: to the edges of the window at any width, so it is worked out from the page's own width and handed down as a length.
+   Each ground gives three runs of tone: light (hi to lo) for whoever came before you or level with you, deep (up to dn) for whoever came after, and off for whoever has no place. */
+@property --soc9-out { syntax: '<length>'; inherits: true; initial-value: 16px; }
+.gs-root { --soc9-out: 16px; --soc9-ink: #100E0C; --soc9-hi: var(--cover-cream); --soc9-pad: 16px; }
+.on-forest { --soc9-lo: #9DB8A9; --soc9-up: #2E6652; --soc9-dn: #1A3B2F; --soc9-off: #1C2A23; }
+.on-wine { --soc9-lo: #C2A59F; --soc9-up: #74394B; --soc9-dn: #471D2C; --soc9-off: #301E22; }
+.on-indigo { --soc9-lo: #A9A4C2; --soc9-up: #484579; --soc9-dn: #262348; --soc9-off: #22202E; }
+.is-green { --soc9-lit: var(--cover-green); } .is-orange { --soc9-lit: var(--cover-orange); } .is-amber { --soc9-lit: var(--cover-amber); } .is-lilac { --soc9-lit: var(--cover-lilac); } .is-teal { --soc9-lit: var(--cover-teal); }
+
+/* ---- The stack ---- */
+/* Room for your row at each side, and an edge for it to come in from: clip, unlike hidden, leaves the page its own scrolling. */
+.soc9-clip { margin-inline: calc(-1 * var(--soc9-out)); padding-inline: var(--soc9-out); overflow-x: clip; isolation: isolate; }
+.gs-root .soc9-stack { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; container: soc9 / inline-size; }
+.soc9-row { position: relative; margin-top: 3px; background: var(--g); color: var(--ink); transition: background-color 420ms var(--ease), color 200ms var(--ease); } .soc9-row:first-child, .soc9-row.is-join { margin-top: 0; }
+/* The half pixel closes the seam a screen leaves between two slabs that touch. */
+.soc9-row.is-join { box-shadow: 0 -.5px 0 var(--g); }
+.in-up { --g: color-mix(in srgb, var(--soc9-lo) calc(var(--t) * 100%), var(--soc9-hi)); --ink: var(--soc9-ink); }
+.in-down { --g: color-mix(in srgb, var(--soc9-dn) calc(var(--t) * 100%), var(--soc9-up)); --ink: var(--cover-cream); }
+.in-out { --g: var(--soc9-off); --ink: var(--cover-cream); }
+.soc9-in { display: flex; align-items: center; gap: 0 12px; width: 100%; min-height: 58px; margin: 0; padding: 8px var(--soc9-pad); background: none; border: 0; color: inherit; scroll-margin: 124px 0 16px; font: 400 16px/20px var(--font-text); text-align: left; }
+button.soc9-in { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { button.soc9-in:hover { background: color-mix(in srgb, currentColor 7%, transparent); } }
+button.soc9-in:active { background: color-mix(in srgb, currentColor 14%, transparent); }
+.soc9-in:focus-visible { outline: 2px solid currentColor !important; outline-offset: -4px !important; }
+.soc9-in > svg { flex: none; }
+.soc9-place { position: relative; flex: none; width: 48px; font: 600 16px/28px var(--font-text); font-variant-numeric: tabular-nums; }
+.soc9-was, .soc9-is { display: block; } .soc9-was { position: absolute; inset: 0; opacity: 0; }
+.soc9-name { flex: 1 1 0; min-width: 0; font: 700 23px/28px var(--font-heading); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.soc9-name small { font: 400 16px/22px var(--font-text); letter-spacing: 0; } .gs-root .soc9-name .soc9-sub { display: block; font-size: 15px; line-height: 20px; } .soc9-sub b { font-weight: 600; }
+.soc9-tie, .soc9-miss { flex: none; font: 400 15px/28px var(--font-text); }
+.soc9-word { flex: none; font: 700 20px/28px var(--font-heading); letter-spacing: -.015em; }
+.soc9-n { flex: none; min-width: 18px; font: 700 26px/28px var(--font-heading); letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; }
+/* First place, where one or two people have it. */
+.is-first .soc9-in { min-height: 72px; } .is-first .soc9-name { font-size: 30px; line-height: 34px; letter-spacing: -.03em; } .is-first .soc9-n { font-size: 34px; line-height: 34px; }
+/* With no place to give there is no column for one, and a run is a line under the name. */
+.is-ends .soc9-row { min-width: 0; } .is-ends .soc9-in { min-height: 62px; }
+/* People are left out here, and counted. */
+.soc9-cut { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; padding: 0 var(--soc9-pad) 0 calc(var(--soc9-pad) + 60px); color: var(--muted); font: 400 15px/20px var(--font-text); } .is-mass .soc9-cut { padding-left: calc(var(--soc9-pad) + 66px); } .is-ends .soc9-cut { padding-left: var(--soc9-pad); } .soc9-cut + .soc9-row { margin-top: 0; }
+.is-long .soc9-row:not(.is-you, .is-first) .soc9-in { min-height: 48px; padding-block: 4px; } .is-long .soc9-row:not(.is-you, .is-first) :is(.soc9-name, .soc9-n) { font-size: 20px; line-height: 24px; } .is-long :is(.soc9-place, .soc9-tie) { line-height: 24px; } .is-long.is-ends .soc9-row:not(.is-you) .soc9-word { font-size: 18px; line-height: 24px; }
+.is-mass .soc9-place { width: 54px; } .is-mass .soc9-row:not(.is-you, .is-first) .soc9-name { font-size: 21px; line-height: 24px; } .is-mass .soc9-in { min-height: 62px; }
+
+/* ---- You ---- */
+/* Under the slabs beside it, so that they open over you as you come in. */
+.gs-root .soc9-row.is-you { z-index: 1; margin-inline: calc(-1 * var(--soc9-out)); background: var(--soc9-lit); color: var(--soc9-ink); }
+.is-you > .soc9-in { min-height: 64px; padding-inline: calc(var(--soc9-out) + var(--soc9-pad)); } .is-you .soc9-name { font-size: 26px; line-height: 30px; }
+/* No place to give: still across the stack, but deep and as low as anybody's, and only your name is lit. */
+.gs-root .soc9-row.is-quiet { background: var(--soc9-dn); color: var(--cover-cream); } .is-quiet .soc9-name { color: color-mix(in srgb, var(--soc9-lit) 74%, var(--cover-cream)); } .is-quiet .soc9-sub { color: var(--cover-cream); }
+.is-large > .soc9-in { flex-wrap: wrap; align-items: baseline; padding-block: 16px 18px; } .is-large .soc9-name { font-size: 23px; line-height: 28px; }
+.soc9-big { flex: 0 0 100%; display: block; margin-top: 4px; font: 700 min(88px, calc((100cqw - 32px) / var(--em)))/.92 var(--font-heading); letter-spacing: -.045em; white-space: nowrap; transform-origin: 0 100%; }
+.soc9-in.is-go > .soc9-big { margin-top: 0; } .soc9-say { display: flex; align-items: center; justify-content: space-between; flex: 0 0 100%; gap: 12px; margin-top: 12px; font: 600 16px/22px var(--font-text); } .soc9-say > svg { flex: none; }
+.is-locked .soc9-in { display: grid; gap: 4px; padding-block: 24px; } .is-locked .soc9-name { font-size: 30px; line-height: 34px; } .gs-root .soc9-stack .is-locked .sp-line { margin: 0; padding: 0; color: inherit; }
+
+/* ---- Over and under it ---- */
+.soc9-cap { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 16px 8px; color: var(--muted); font: 400 14px/20px var(--font-text); } .soc9-cap > :first-child { text-wrap: balance; } .soc9-cap > :last-child { flex: none; }
+.gs-root .soc9-left { margin: 0; padding: 12px 16px 0; color: var(--muted); font: 400 15px/22px var(--font-text); text-wrap: pretty; }
+.soc9-left > button { min-height: 44px; margin: -11px 0; padding: 11px 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .soc9-left > button > span { display: block; } .gs-root .soc9-left b { color: var(--text); font-weight: 600; } @media (hover: hover) { .soc9-left > button:hover { color: var(--text); } }
+.soc9-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
+.soc9-who { margin-top: 24px; }
+.gs-root .soc9-who > ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 3px; } .soc9-who li { display: grid; }
+.soc9-who button { min-height: 52px; padding: 8px 14px; background: var(--soc9-dn); border: 0; color: var(--cover-cream); font: 700 18px/22px var(--font-heading); letter-spacing: -.015em; text-align: left; overflow-wrap: anywhere; cursor: pointer; } @media (hover: hover) { .soc9-who button:hover { background: var(--soc9-up); } } .soc9-who button:focus-visible { outline-offset: -4px !important; } .soc9-who.is-off button { background: var(--soc9-off); }
+/* On a long board: takes no room of its own, and hangs under the bar. */
+.soc9-here { position: sticky; top: calc(64px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); z-index: 40; height: 0; margin-inline: calc(-1 * var(--soc9-out)); } .soc9-here.is-low { height: 48px; margin-bottom: 16px; } .soc9-top { display: block; height: 1px; margin-bottom: -1px; }
+.soc9-here > button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 48px; padding: 6px calc(var(--soc9-out) + var(--soc9-pad)); background: var(--soc9-lit); border: 0; color: var(--soc9-ink); font: 400 15px/20px var(--font-text); text-align: left; cursor: pointer; clip-path: inset(0 0 100%); visibility: hidden; transition: clip-path 260ms var(--ease), visibility 0s 260ms; }
+.soc9-here.is-on > button { clip-path: inset(0); visibility: visible; transition-delay: 0s; } .soc9-here b { font: 700 22px/28px var(--font-heading); letter-spacing: -.02em; } .soc9-here > button:focus-visible { outline: 2px solid currentColor !important; outline-offset: -4px !important; }
+
+/* ---- Choosing ---- */
+.soc9-switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: -6px 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; } .soc9-switch > svg { flex: none; }
+.soc9-set { font: 600 16px/22px var(--font-text); letter-spacing: 0; } .soc9-set > svg { width: 11px; height: 7px; } .soc9-set.is-page { justify-self: start; margin: 0; font: 700 20px/24px var(--font-heading); }
+.soc9-tabs { display: flex; flex-wrap: wrap; gap: 0 24px; grid-column: 1 / -1; }
+.soc9-tabs > button { min-width: 44px; min-height: 44px; padding: 10px 0 9px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); font: 600 16px/22px var(--font-text); text-align: left; cursor: pointer; transition: color var(--time-swap) var(--ease); }
+.soc9-tabs > button[aria-current] { border-color: var(--off-white); color: var(--text); } @media (hover: hover) { .soc9-tabs > button:hover { color: var(--text); } }
+.soc9-stand { flex: none; font: 400 15px/28px var(--font-text); } .soc9-stand b { font: 700 22px/28px var(--font-heading); letter-spacing: -.02em; }
+.soc9-choose { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; grid-column: 1 / -1; }
+.soc9-choose > button { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 24px; background: var(--card); border: 0; color: var(--muted); font: 600 17px/22px var(--font-text); text-align: left; cursor: pointer; transition: background-color var(--time-swap) var(--ease), color var(--time-swap) var(--ease); } .soc9-choose .soc9-stand { color: var(--muted); } .soc9-choose .soc9-stand b { color: var(--text); }
+@media (hover: hover) { .soc9-choose > button:hover { background: var(--popup); color: var(--text); } } .soc9-choose > button[aria-current] { color: var(--text); box-shadow: inset 0 -3px 0 var(--off-white); } .soc9-choose > button:focus-visible { outline-offset: -4px !important; }
+
+/* ---- The page ---- */
+.gs-main.soc9-page { gap: 20px; padding-top: 20px; }
+.soc9-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 16px; } .soc9-head > .lb-back { grid-column: 1 / -1; justify-self: start; }
+.gs-root .soc9-head > h1 { margin: 0; min-width: 0; font: 700 38px/44px var(--font-heading); letter-spacing: -.03em; } .soc9-kicker { display: block; font: 700 18px/22px var(--font-heading); letter-spacing: -.01em; }
+/* With no later day there is no arrow to leave room for, and the day stands on the page's edge. */
+.soc9-head .gs-iconbtn-space { display: none; } .gs-root .soc9-head .sp-step { margin-right: 0; } .soc9-head .sp-step:not(.is-one):not(:has(> .gs-iconbtn-space:last-child)) { margin-right: -16px; } .soc9-head .sp-step > span[aria-live] { min-width: 0; }
+.soc9-body { display: grid; align-content: start; min-width: 0; }
+.gs-root .soc9-week > h2, .gs-root .soc9-today > h2, .gs-root .soc9-cardhead > h2, .gs-root .soc9-who > h2, .gs-root .soc9-tophead > h2 { margin: 0; color: var(--text); font: 700 20px/24px var(--font-heading); letter-spacing: -.01em; }
+.soc9-page .soc9-foot { margin-top: 24px; } .gs-root .soc9-page .sp-line { padding: 12px 16px 0; }
+
+/* ---- Seven days ---- */
+.soc9-week { margin-top: 36px; } .gs-root .soc9-week > ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.soc9-week button { display: grid; gap: 6px; width: 100%; padding: 0 0 4px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); text-align: left; cursor: pointer; } .soc9-week button[aria-current] { border-color: var(--off-white); color: var(--text); } .soc9-week button:focus-visible { outline-offset: 0 !important; z-index: 1; position: relative; }
+.soc9-week small { padding-left: 6px; font: 600 13px/16px var(--font-text); }
+/* From the lowest a place can stand (its own slab, and a line under it) to the whole height. */
+.soc9-day { --h: 132px; --you: 32px; --least: 60px; display: flex; align-items: flex-end; height: var(--h); overflow: clip; font: 400 13px/16px var(--font-text); }
+.soc9-col { display: block; width: 100%; height: calc(var(--least) + var(--up) * (var(--h) - var(--least))); background: var(--soc9-dn); color: var(--cover-cream); } .soc9-col > * { display: block; padding: 6px 2px 0 6px; }
+.soc9-col > b { display: flex; align-items: center; height: var(--you); padding-top: 0; background: var(--soc9-up); font: 700 17px/22px var(--font-heading); letter-spacing: -.04em; transition: background-color 420ms var(--ease), color 200ms var(--ease); } .soc9-col > .is-tight { font-size: 15px; letter-spacing: -.055em; } button[aria-current] .soc9-col > b { background: var(--soc9-lit); color: var(--soc9-ink); }
+.soc9-col.is-low { height: 44px; } .soc9-off { padding: 0 2px 5px 6px; color: var(--muted); }
+@media (hover: hover) { .soc9-week button:hover { color: var(--text); } }
+
+/* ---- The card ---- */
+.lb-lay > .soc9-card { grid-column: 1 / -1; } .soc9-card { padding-block: 16px 8px; min-width: 0; }
+.soc9-card > .soc9-choose { margin-bottom: 20px; } .soc9-cardhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.soc9-card .soc9-foot { margin-top: 12px; } .soc9-card .soc9-big { font-size: min(72px, calc((100cqw - 32px) / var(--em))); } .soc9-card .soc9-in { min-height: 50px; } .soc9-card .is-first .soc9-in { min-height: 64px; } .soc9-card .is-ends .soc9-in { min-height: 58px; }
+
+/* ---- The way in ---- */
+/* The edges of the slabs either side of your row are its shadow, set in as the stack is, so nothing but the row itself is drawn. */
+.soc9-door { position: relative; display: flex; align-items: center; gap: 16px; width: auto; min-height: 72px; margin: 7px calc(-1 * var(--soc9-out)); padding: 10px calc(var(--soc9-out) + 14px) 12px calc(var(--soc9-out) + var(--soc9-pad)); background: var(--soc9-dn); border: 0; color: var(--cover-cream); text-align: left; cursor: pointer; } .soc9-door.is-lit { background: var(--soc9-lit); color: var(--soc9-ink); }
+.soc9-door::before, .soc9-door::after { content: ''; position: absolute; inset-inline: var(--soc9-out); height: 6px; transition: height var(--time-swap) var(--ease); } .soc9-door::before { bottom: calc(100% + 1px); background: var(--soc9-hi); } .soc9-door::after { top: calc(100% + 1px); background: var(--soc9-up); }
+.soc9-door > svg { flex: none; } .soc9-door > span { flex: 1; min-width: 0; font: 600 15px/20px var(--font-text); } .soc9-door > span > * { display: block; } .soc9-door b { margin-top: 1px; font: 700 24px/28px var(--font-heading); letter-spacing: -.025em; text-wrap: balance; } .soc9-door:focus-visible { outline: 2px solid currentColor !important; outline-offset: -5px !important; }
+@media (hover: hover) { .soc9-door:hover::before, .soc9-door:hover::after { height: 10px; } }
+
+/* ---- A group's day ---- */
+.soc9-group, .soc9-friends { display: contents; } .soc9-tophead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-right: 16px; margin-bottom: 12px; color: var(--muted); font: 400 14px/20px var(--font-text); } .soc9-today .soc9-foot { margin-top: 12px; padding-inline: 16px; }
+.gs-root .soc9-games { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 3px; } .soc9-games > li { --g: var(--soc9-dn); --ink: var(--cover-cream); display: grid; } .soc9-games > .is-lead { --g: var(--soc9-hi); --ink: var(--soc9-ink); }
+.soc9-games button { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 8px 12px 8px 16px; background: var(--g); border: 0; color: var(--ink); text-align: left; cursor: pointer; transition: background-color var(--time-swap) var(--ease); } @media (hover: hover) { .soc9-games button:hover { background: color-mix(in srgb, var(--ink) 9%, var(--g)); } } .soc9-games button:focus-visible { outline: 2px solid currentColor !important; outline-offset: -4px !important; } .soc9-games button > svg { flex: none; }
+.soc9-games :is(.soc9-sub, .soc9-stand) { color: color-mix(in srgb, var(--ink) 76%, var(--g)); } .soc9-games :is(.soc9-sub, .soc9-stand) b { color: var(--ink); }
+/* The people under it, in slabs too. */
+.gs-root .soc9-group .sp-cols > div:last-child > .sp-card { padding: 0; background: none; border: 0; box-shadow: none; gap: 12px; } .gs-root .soc9-group .sp-cols > div:last-child .sp-people { margin: 0; gap: 3px; clip-path: none; overflow: visible; } .soc9-group .sp-people > li { margin: 0; } .soc9-group .sp-people > li::before { content: none; } .soc9-group .sp-cell { min-height: 52px; padding-inline: 16px 10px; background: var(--card); }
+.soc9-friends.is-later .sp-seen { display: none; }
+
+@container gs (max-width: 359px) {
+  .soc9-clip, .soc9-here { --soc9-pad: 12px; } .soc9-name, .is-you .soc9-name, .is-long .soc9-row:not(.is-you, .is-first) .soc9-name { font-size: 18px; line-height: 24px; } .is-you .soc9-name { font-size: 20px; } .is-first .soc9-name { font-size: 22px; line-height: 28px; } .soc9-in { gap: 0 7px; } .soc9-place { width: 41px; font-size: 14px; } .is-mass .soc9-place { width: 47px; } .is-mass .soc9-row:not(.is-you) .soc9-name { font-size: 17px; } .gs-root .is-mass .soc9-sub { font-size: 14px; } .soc9-tie, .soc9-miss { font-size: 14px; } .soc9-word { font-size: 17px; } .soc9-cut { padding-left: 60px; } .is-mass .soc9-cut { padding-left: 66px; }
+  .soc9-cap, .gs-root .soc9-left { padding-inline: 12px; } .gs-root .soc9-week > ol { gap: 2px; } .soc9-col > *, .soc9-off { padding-left: 3px; padding-right: 0; letter-spacing: -.035em; } .soc9-col > b { font-size: 15px; } .soc9-col > .is-tight { font-size: 13px; } .soc9-week small { padding-left: 3px; } .soc9-head .sp-step { font-size: 15px; } .gs-root .soc9-head > h1 { font-size: 34px; } .soc9-head:has(.sp-step .gs-iconbtn ~ .gs-iconbtn) { grid-template-columns: minmax(0, 1fr); } .soc9-door b { font-size: 21px; line-height: 25px; }
+}
+
+/* ---- Desktop ---- */
+@container gs (min-width: 720px) {
+  .soc9-clip, .soc9-here, .soc9-door { --soc9-out: max(24px, (100cqw - 1152px) / 2); --soc9-pad: 24px; }
+  .soc9-in { min-height: 62px; gap: 0 20px; } .is-large > .soc9-in { padding-block: 16px 22px; }
+  .soc9-place { width: 88px; font-size: 18px; } .is-mass .soc9-place { width: 96px; } .soc9-name, .is-you .soc9-name { font-size: 27px; line-height: 32px; } .soc9-n { min-width: 24px; font-size: 30px; line-height: 32px; } .soc9-word { min-width: 104px; font-size: 24px; line-height: 32px; text-align: right; } .soc9-tie, .soc9-miss { font-size: 16px; }
+  .is-first .soc9-in { min-height: 84px; } .is-first .soc9-name { font-size: 40px; line-height: 44px; } .is-first .soc9-n { font-size: 44px; line-height: 44px; }
+  /* Across a wide row: you, then your place at one end and your result at the other. */
+  .is-large .soc9-name { flex-basis: 100%; } .is-large > .soc9-in:not(.is-go) > .soc9-big { flex: 1 1 0; min-width: 0; order: 1; font-size: min(128px, calc((100cqw - 260px) / var(--em))); } .is-large .soc9-tie { order: 2; } .is-large .soc9-n { order: 3; font-size: 64px; line-height: 64px; }
+  .is-go > .soc9-big { font-size: min(120px, calc((100cqw - 48px) / var(--em))); }
+  .soc9-cap, .gs-root .soc9-left, .gs-root .soc9-page .sp-line { padding-inline: 24px; } .soc9-cut { padding-left: 132px; } .is-mass .soc9-cut { padding-left: 140px; } .is-ends .soc9-cut { padding-left: 24px; } .is-ends .soc9-in { min-height: 70px; }
+  .soc9-day { --h: 176px; --you: 44px; --least: 78px; font-size: 15px; line-height: 20px; } .soc9-col > *, .soc9-off { padding-left: 14px; } .soc9-col > b { font-size: 24px; } .soc9-col > .is-tight { font-size: 21px; } .soc9-col.is-low { height: 36px; } .soc9-week small { padding-left: 14px; font-size: 14px; }
+  .soc9-card .soc9-in { min-height: 58px; } .soc9-card .is-first .soc9-in { min-height: 72px; } .soc9-card .is-ends .soc9-in { min-height: 66px; } .soc9-card .is-large > .soc9-in:not(.is-go) > .soc9-big { font-size: min(104px, calc((100cqw - 260px) / var(--em))); }
+  .gs-root .soc9-games { grid-template-columns: repeat(2, minmax(0, 1fr)); } .soc9-games button { padding: 10px 20px 10px 24px; } .soc9-today .soc9-foot { padding-inline: 24px; } .soc9-tophead { padding-right: 24px; }
+  /* Who ran it, and how long it took, in a column of their own. */
+  .is-ends .soc9-row:not(.is-you) .soc9-name:has(> .soc9-sub) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: center; } .gs-root .is-ends .soc9-name > .soc9-sub { font-size: 16px; }
+  /* As wide as the search under it. */
+  .soc9-door { --soc9-out: 12px; width: 515px; } .gs-root .soc9-who > ul { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+}
+@container gs (min-width: 900px) {
+  .gs-root .soc9-head > h1 { font-size: 48px; line-height: 52px; } .gs-main.soc9-page { padding-top: 32px; gap: 24px; } .soc9-head { grid-template-columns: auto minmax(0, 1fr); gap: 12px 32px; } .soc9-head > .sp-step { justify-self: start; } .soc9-head > .soc9-choose { margin-top: 8px; }
+  .gs-root .soc9-group .sp-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .soc9-row, .soc9-tabs > button, .soc9-here > button, .soc9-door::before, .soc9-door::after, .soc9-choose > button, .soc9-games button, .soc9-col > b { transition: none; } }
