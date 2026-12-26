@@ -7820,9 +7820,2247 @@
     screens: { friends: Soc3Page, group: Soc3Page, board: Soc3BoardPage, join: Soc3Join },
     nav: spNav
   };
-  const Soc4 = { ...Soc1, title: "4. A mark for everyone" };
-  const Soc5 = { ...Soc1, title: "5. Your place, lit" };
-  const Soc6 = { ...Soc1, title: "6. The score is the picture" };
+  const soc4Ci = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}Z`;
+  const soc4Re = (x, y, w, h = w) => `M${x} ${y}h${w}v${h}h${-w}Z`;
+  const soc4Qu = (x, y, r, sx, sy) => `M${x} ${y}H${x + sx * r}A${r} ${r} 0 0 ${sx * sy > 0 ? 1 : 0} ${x} ${y + sy * r}Z`;
+  const soc4Ha = (x, y, r, d) => d === "u" || d === "d" ? `M${x - r} ${y}A${r} ${r} 0 0 ${d === "u" ? 1 : 0} ${x + r} ${y}Z` : `M${x} ${y - r}A${r} ${r} 0 0 ${d === "r" ? 1 : 0} ${x} ${y + r}Z`;
+  const SOC4_FORMS = [
+    { a: soc4Qu(8, 56, 48, 1, -1), b: soc4Qu(8, 56, 22, 1, -1) },
+    { a: soc4Re(8, 8, 24) + soc4Re(32, 32, 24), b: soc4Ci(44, 20, 12) + soc4Ci(20, 44, 12) },
+    { a: soc4Ci(32, 32, 24), g: soc4Ci(32, 32, 14), b: soc4Ci(32, 32, 7) },
+    { a: soc4Qu(8, 32, 24, 1, -1) + soc4Qu(56, 32, 24, -1, 1), b: soc4Qu(32, 8, 24, 1, 1) + soc4Qu(32, 56, 24, -1, -1) },
+    { a: soc4Ha(32, 30, 20, "l"), b: soc4Ha(32, 34, 20, "r") },
+    { a: soc4Ha(32, 56, 24, "u"), b: soc4Ha(32, 32, 24, "u") },
+    { a: soc4Re(8, 24, 32), b: soc4Ci(44, 20, 12) },
+    { a: soc4Re(8, 8, 48, 16) + soc4Re(8, 32, 24), b: soc4Ci(44, 44, 12) },
+    { a: "M8 8A48 48 0 0 1 56 56A48 48 0 0 1 8 8Z", b: soc4Ci(47, 17, 9) + soc4Ci(17, 47, 9) },
+    { a: "M8 8V56H56Z", b: soc4Ci(43, 21, 13) },
+    { a: soc4Ha(32, 32, 24, "r"), b: soc4Re(8, 8, 18, 48) },
+    { a: soc4Ci(32, 32, 24), b: soc4Ci(32, 43, 13) },
+    { a: "M32 5L59 32L32 59L5 32Z", b: soc4Ci(32, 32, 10) },
+    { a: soc4Ha(8, 32, 24, "r"), b: soc4Ha(32, 32, 24, "r") },
+    { a: soc4Re(34, 8, 22, 48), b: soc4Ci(17, 16, 8) + soc4Ci(17, 32, 8) + soc4Ci(17, 48, 8) },
+    { a: soc4Qu(32, 32, 24, -1, -1) + soc4Qu(32, 32, 24, 1, 1), b: soc4Ci(46, 18, 9) + soc4Ci(18, 46, 9) },
+    { a: soc4Re(8, 8, 48), g: soc4Re(18, 18, 28), b: soc4Ci(32, 32, 8) },
+    { a: "M8 8H53L8 53Z", b: "M56 11V56H11Z" },
+    { a: soc4Re(8, 8, 24) + soc4Ci(44, 44, 12), b: soc4Qu(32, 32, 24, 1, -1) + soc4Qu(32, 32, 24, -1, 1) },
+    { a: soc4Qu(8, 32, 24, 1, -1) + soc4Qu(32, 56, 24, 1, -1), b: soc4Qu(32, 32, 24, 1, -1) + soc4Qu(8, 56, 24, 1, -1) },
+    { a: soc4Re(8, 8, 12, 48) + soc4Re(44, 8, 12, 48), b: soc4Re(26, 8, 12, 48) },
+    { a: soc4Qu(8, 56, 48, 1, -1), g: soc4Qu(8, 56, 35, 1, -1), b: soc4Qu(8, 56, 22, 1, -1) },
+    { a: soc4Re(8, 8, 48), b: soc4Qu(56, 56, 32, -1, -1) },
+    { a: soc4Ci(32, 32, 24), b: soc4Re(32, 8, 24) },
+    { a: soc4Ha(32, 8, 24, "d"), b: soc4Ha(32, 56, 24, "u") },
+    { a: soc4Re(8, 8, 48, 20), b: soc4Ci(20, 44, 12) + soc4Ci(44, 44, 12) },
+    { a: "M8 56L32 8L56 56Z", b: soc4Ci(32, 42, 9) },
+    { a: soc4Re(24, 8, 16, 48) + soc4Re(8, 24, 48, 16), b: soc4Ci(32, 32, 8) },
+    { a: soc4Re(8, 40, 16) + soc4Re(24, 24, 16, 32) + soc4Re(40, 8, 16, 48), b: soc4Ci(17, 17, 9) },
+    { a: "M8 8H56L32 32Z", b: "M8 56H56L32 32Z" },
+    { a: soc4Qu(8, 8, 48, 1, 1), b: soc4Re(42, 42, 14) },
+    { a: "M8 56V32A24 24 0 0 1 56 32V56Z", b: "M21 56V34A11 11 0 0 1 43 34V56Z" },
+    { a: "M8 8H32L56 32L32 56H8L32 32Z", b: soc4Ci(13, 32, 6) },
+    { a: "M8 8H28L56 36V56H36L8 28Z", b: soc4Ci(46, 18, 10) },
+    { a: soc4Ci(32, 32, 24), g: soc4Ci(41, 23, 18), b: soc4Ci(45, 19, 9) },
+    { a: soc4Ci(22, 32, 14), b: soc4Ci(42, 32, 14) },
+    { a: "M8 56V24L32 56V24L56 56Z", b: soc4Re(8, 8, 48, 10) },
+    { a: soc4Re(8, 8, 22) + soc4Re(34, 34, 22), b: soc4Re(34, 8, 22) + soc4Re(8, 34, 22) },
+    { a: "M18 22A14 14 0 0 1 46 22V42A14 14 0 0 1 18 42Z", b: soc4Ci(32, 22, 7) },
+    { a: soc4Re(8, 8, 48, 18), b: soc4Re(23, 30, 18, 26) },
+    { a: "M8 8H26V38H56V56H8Z", b: soc4Ci(44, 20, 12) },
+    { a: "M32 8L56 32H32ZM32 56L8 32H32Z", b: "M56 32L32 56V32ZM8 32L32 8V32Z" },
+    { a: "M32 8H56V32A24 24 0 1 1 32 8Z", b: soc4Ci(32, 32, 10) },
+    { a: soc4Qu(8, 8, 40, 1, 1), b: soc4Qu(56, 56, 26, -1, -1) },
+    { a: soc4Re(8, 34, 48, 22), b: soc4Ci(43, 19, 11) }
+  ];
+  const SOC4_GROUND = { f: "var(--cover-bg-forest)", w: "var(--cover-bg-wine)", i: "var(--cover-bg-indigo)" };
+  const SOC4_INK = { g: "var(--cover-green)", o: "var(--cover-orange)", a: "var(--cover-amber)", t: "var(--cover-teal)", l: "var(--cover-lilac)", c: "var(--cover-cream)" };
+  const SOC4_KEPT = {
+    slowburn88: [9, "fgc0"],
+    pipkin: [13, "wat0"],
+    the_last_biscuit: [12, "flo0"],
+    mossy_rock: [22, "wgl0"],
+    wren_abbey: [8, "ioc0"],
+    nightbus: [15, "fac0"],
+    Quillfeather: [0, "ila0"],
+    otterly: [1, "iga1"],
+    tin_drum: [4, "wco1"],
+    haddock7: [31, "ito0"],
+    paperclip_99: [33, "fag0"],
+    ravenous: [2, "wlc0"],
+    midweek_mel: [28, "iac0"],
+    MarmaladeMammoth: [3, "woa0"],
+    cloudberry: [34, "fal0"],
+    Tuppence: [10, "wol0"],
+    sixpence_none: [20, "wac1"],
+    harbour_lights: [11, "itc0"],
+    zigzag: [41, "igo0"],
+    a_quiet_lagoon: [44, "ftc0"],
+    Bramblewick: [30, "wga0"],
+    pebble: [16, "fgl0"],
+    umbrella_stand: [5, "fco0"],
+    Halfpast9: [21, "fgo3"],
+    velvet_moth: [24, "ilo1"],
+    gingernut: [17, "wal0"],
+    old_lighthouse: [32, "icg0"],
+    tealeaf22: [42, "wog0"],
+    Snowdrop_Lane: [25, "ilc0"],
+    rookery: [19, "flc0"],
+    thistle_and_oat: [18, "igl0"],
+    bold_as_brass: [27, "wcg0"],
+    Fennimoor: [26, "ita0"],
+    jigsaw_missing_1: [40, "ioa0"],
+    kettle_on: [6, "wtc0"],
+    saltmarsh: [7, "fta0"],
+    saffronwell: [23, "foa0"],
+    doorstop: [39, "ilt0"],
+    plumline: [14, "wlt0"],
+    Inkwell_Annie: [35, "fot0"],
+    brisket: [36, "wot0"],
+    copperbeech: [37, "ftl0"],
+    second_kettle: [38, "igt0"],
+    larkrise12: [43, "wgt0"]
+  };
+  const SOC4_PAIRS = { f: ["gc", "lo", "ac", "tc", "oa"], w: ["at", "oc", "la", "tc", "ga"], i: ["oc", "la", "tc", "ag", "lo"] };
+  const soc4Hash = (s) => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h ^ h >>> 13) >>> 0;
+  };
+  const soc4Gene = (name) => {
+    if (SOC4_KEPT[name]) return SOC4_KEPT[name];
+    const h = soc4Hash(name);
+    const g = "fwi"[h % 3];
+    return [(h >>> 3) % SOC4_FORMS.length, g + SOC4_PAIRS[g][(h >>> 11) % 5] + (h >>> 17) % 4];
+  };
+  const Soc4Mark = ({ name, me, off, on }) => {
+    if (me) return /* @__PURE__ */ React$1.createElement("svg", { className: "soc4-mk" + (off ? " is-off" : ""), viewBox: "0 0 64 64", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("path", { className: "soc4-you-g", d: "M0 0H64V64H0Z" }), /* @__PURE__ */ React$1.createElement("path", { className: "soc4-you-h", d: soc4Ci(24, 76, 44) }), /* @__PURE__ */ React$1.createElement("path", { className: "soc4-you-s", d: soc4Ci(46, 18, 9) }));
+    const [form, code] = soc4Gene(name);
+    const f = SOC4_FORMS[form];
+    const g = off ? "var(--soc4-off-g)" : code[0] === on ? "var(--soc4-step)" : SOC4_GROUND[code[0]];
+    return /* @__PURE__ */ React$1.createElement("svg", { className: "soc4-mk", viewBox: "0 0 64 64", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("path", { d: "M0 0H64V64H0Z", fill: g }), /* @__PURE__ */ React$1.createElement("g", { transform: `rotate(${code[3] * 90} 32 32)` }, /* @__PURE__ */ React$1.createElement("path", { d: f.a, fill: off ? "var(--soc4-off-a)" : SOC4_INK[code[1]] }), f.g && /* @__PURE__ */ React$1.createElement("path", { d: f.g, fill: g }), /* @__PURE__ */ React$1.createElement("path", { d: f.b, fill: off ? "var(--soc4-off-b)" : SOC4_INK[code[2]] })));
+  };
+  const soc4Num = (t) => +(/\d+/.exec(t) || [0])[0];
+  const soc4S = (n, one, many = one + "s") => (n ? spN(n) : "No") + " " + (n === 1 ? one : many);
+  const soc4Guesses = (gid) => gid === "word" || gid === "where";
+  const soc4Level = (gid, r) => {
+    const n = +r.mark;
+    const d = soc4Num(r.detail);
+    return gid === "common" ? d / 6 - n : soc4Guesses(gid) ? n + d / 2 : n;
+  };
+  const SOC4_MISSED = { where: "Not found", salvage: "Not all found" };
+  const SOC4_MISS = { where: "did not find it", salvage: "did not find all five" };
+  const soc4Base = (gid, n) => soc4Guesses(gid) ? soc4S(n, "guess", "guesses") : gid === "mystery" ? soc4S(n, "hint") : gid === "chain" ? n + " wrong" : gid === "salvage" ? soc4S(n, "dive") : n + " of 15";
+  const soc4Tie = (gid, r) => {
+    const d = soc4Num(r.detail);
+    return !d ? "" : soc4Guesses(gid) ? soc4S(d, "hint") : gid === "common" ? d + " wrong" : "";
+  };
+  const soc4Say = (gid, r) => r.ok ? [soc4Base(gid, +r.mark), soc4Tie(gid, r)].filter(Boolean).join(", ") : SOC4_MISSED[gid] || "Not solved";
+  const Soc4Says = ({ t }) => t.split(", ").map((x, i, l) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: x }, i > 0 && " ", /* @__PURE__ */ React$1.createElement("span", { className: "soc4-nb" }, x + (i < l.length - 1 ? "," : ""))));
+  const soc4Ord = (n) => {
+    const t = n % 100;
+    return n + (t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  };
+  const soc4And = (l) => l.length < 2 ? l : l.flatMap((x, i) => i ? [i === l.length - 1 ? " and " : ", ", x] : [x]);
+  const soc4Key = (p) => p.me ? "me" : p.name;
+  const soc4Nm = (p) => p.name || "1 person";
+  const soc4Each = (g) => [...g.people.map((p) => ({ k: soc4Key(p), ...p, say: soc4Tell(g, p) })), ...Array.from({ length: g.more }, (_, i) => ({ k: g.place + "+" + i, plain: true, say: soc4Tell(g, {}) }))];
+  const soc4Model = (soc, gid, who, back) => {
+    const b = soc.board(gid, who, back);
+    const my = soc.me && soc.me.name;
+    const up = [];
+    const off = [];
+    let offMore = 0;
+    const put = (place, r, people2, more) => up.push({ place, say: soc4Say(gid, r), n: +r.mark, tie: soc4Tie(gid, r), lv: soc4Level(gid, r), people: people2, more });
+    if (who !== "all" && !b.hidden && b.ranked) b.rows.forEach((r) => {
+      const p = { name: r.name, me: r.me };
+      if (!r.result.ok) {
+        off.push(p);
+        return;
+      }
+      const g = up[up.length - 1];
+      if (g && g.place === r.place) g.people.push(p);
+      else put(r.place, r.result, [p], 0);
+    });
+    else if (b.ranked) b.places.forEach((p) => {
+      const people2 = p.names.map((name) => ({ name, me: name === my }));
+      if (p.result.ok) put(p.place, p.result, people2, p.count - people2.length);
+      else {
+        off.push(...people2);
+        offMore += p.count - people2.length;
+      }
+    });
+    const low = up.length ? up[0].lv : 0;
+    up.forEach((g) => {
+      g.lv -= low;
+    });
+    const people = up.flatMap((g, i) => (g.more > 60 ? [] : soc4Each(g)).map((p) => ({ ...p, g: i })));
+    return { b, gid, who, back, up, off, offMore, people, count: up.reduce((n, g) => n + g.people.length + g.more, 0), range: up.length ? up[up.length - 1].lv : 0, mine: up.find((g) => g.people.some((p) => p.me)) || null };
+  };
+  const soc4Answer = (soc, m) => {
+    const { b, gid, who, back } = m;
+    const t = spStanding(soc, gid, who, back);
+    if (gid === "delve" && b.mine && b.total > 1) {
+      const end = b.mine.result.mark;
+      const n = (who === "all" ? (soc.spread(gid, back).find((x) => x.bin === SOC4_ENDS.find((y) => y[1] === end)[0]) || { count: 1 }).count : b.rows.filter((r) => r.result.mark === end).length) - 1;
+      return { big: end, of: n ? "with " + soc4S(n, "other") : spN(b.total) + " finished", kind: "big" };
+    }
+    const place = t.match(/^(.*\d\S*) (of .+)$/);
+    if (place && !/^Ahead/.test(t)) return { big: place[1], of: place[2], kind: "big" };
+    if (/^Ahead/.test(t)) return { big: t, of: "of " + spN(b.total) + " people", kind: "big" };
+    return { big: t, of: /^Not/.test(t) ? spN(b.total) + " played" : "", kind: /^First/.test(t) ? "big" : /^Not/.test(t) ? "soft" : "plain" };
+  };
+  let SOC4_PEN = null;
+  const SOC4_HEAD = '"Bricolage Grotesque", system-ui, sans-serif';
+  const SOC4_TEXT = '"Hanken Grotesk", system-ui, sans-serif';
+  const soc4Wide = (text, font) => {
+    SOC4_PEN = SOC4_PEN || document.createElement("canvas").getContext("2d");
+    SOC4_PEN.font = font;
+    return SOC4_PEN.measureText(text).width;
+  };
+  const soc4Text = (size, weight = 400) => `${weight} ${size}px ${SOC4_TEXT}`;
+  const soc4Name = (p, size) => p.me ? soc4Wide("You", `700 ${size + 6}px ${SOC4_HEAD}`) : soc4Wide(soc4Nm(p), soc4Text(size, 600));
+  const soc4Big = (text, size) => soc4Wide(text, `700 100px ${SOC4_HEAD}`) * size / 100 - text.length * size * 0.035;
+  const soc4Fit = (text, room, cap) => Math.max(20, Math.min(cap, Math.floor(room / soc4Big(text, 100) * 100)));
+  const soc4OfW = (a) => a.of ? soc4Wide(a.of, soc4Text(16)) + 14 : 0;
+  const SOC4_LAST = {};
+  const useSoc4Width = (key) => {
+    const el = React$1.useRef(null);
+    const [w, set] = React$1.useState(SOC4_LAST[key] || 0);
+    const [, bump] = React$1.useState(0);
+    React$1.useLayoutEffect(() => {
+      const f = () => {
+        const now = el.current ? el.current.clientWidth : 0;
+        if (now) {
+          SOC4_LAST[key] = now;
+          set(now);
+        }
+      };
+      f();
+      const ro = new ResizeObserver(f);
+      ro.observe(el.current);
+      return () => ro.disconnect();
+    }, []);
+    React$1.useEffect(() => {
+      let on = true;
+      Promise.all([`700 40px ${SOC4_HEAD}`, soc4Text(16, 600), soc4Text(14)].map((f) => document.fonts.load(f))).then(() => on && bump(1));
+      return () => {
+        on = false;
+      };
+    }, []);
+    return [el, w];
+  };
+  const soc4Lines = (words, font, room, gap = " ") => {
+    let n = 1;
+    let x = 0;
+    const g = gap ? soc4Wide(gap, font) : 0;
+    words.forEach((t) => {
+      const w = soc4Wide(t, font);
+      if (x && x + g + w > room) {
+        n += 1;
+        x = w;
+      } else x += (x ? g : 0) + w;
+    });
+    return n;
+  };
+  const soc4Bits = (name) => name.split(new RegExp("(?<=_)|(?<=[a-z])(?=[A-Z])|(?<=[a-z])(?=\\d)"));
+  const soc4NameLines = (p, size, room) => p.me || !p.name ? 1 : soc4Lines(soc4Bits(p.name), soc4Text(size, 600), room, "");
+  const soc4Longest = (p, size) => p.me || !p.name ? 0 : Math.max(...soc4Bits(p.name).map((t) => soc4Wide(t, soc4Text(size, 600))));
+  const SOC4_GAP = 4;
+  const soc4Tell = (g, p) => (p.me ? "You" : soc4Nm(p)) + ", " + (g.people.length + g.more > 1 ? "joint " : "") + soc4Ord(g.place) + ", " + g.say;
+  const Soc4Name = ({ p, size }) => p.me ? /* @__PURE__ */ React$1.createElement("b", { className: "soc4-me", style: { fontSize: size + 6 } }, "You") : p.name ? /* @__PURE__ */ React$1.createElement("b", { className: "soc4-nm", style: { fontSize: size } }, soc4Bits(p.name).map((t, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: i }, i > 0 && /* @__PURE__ */ React$1.createElement("wbr", null), t))) : /* @__PURE__ */ React$1.createElement("span", { style: { fontSize: size } }, "1 person");
+  const soc4Down = (m, W, a, { solo }) => {
+    const l = m.people;
+    const n = l.length;
+    const tiny = W < 340;
+    const z = tiny ? 15 : 16;
+    const pad = tiny ? 10 : 14;
+    const r = m.range;
+    if (n < 2 && l[0].me) {
+      const T2 = Math.min(W, solo ? 400 : 200);
+      return { h: T2 + 34, items: l.map((p) => ({ ...p, x: 0, y: 0, w: T2 })), labels: [{ k: "me", x: 0, y: T2 + 10, w: W, cls: "is-under is-alone", body: /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(Soc4Says, { t: m.up[0].say })) }] };
+    }
+    let T = n < 4 ? 96 : tiny ? 56 : n < 8 ? 72 : n < 11 ? 64 : 48;
+    const fit = r ? Math.floor((W - r * SOC4_GAP) / (r + 1)) : 0;
+    if (fit > T * 0.84 && fit < T * 1.2) T = fit;
+    const s = r ? Math.min((W - T) / r, T + SOC4_GAP) : 0;
+    const items = [];
+    const labels = [];
+    let y = 0;
+    let left = false;
+    l.forEach((p) => {
+      const g = m.up[p.g];
+      const x = Math.round(g.lv * s);
+      const need = Math.max(...g.people.map((q) => soc4Name(q, q.me ? 18 : z)), soc4Wide(g.say, soc4Text(14))) + pad;
+      const right = W - x - T;
+      if (need > right && x > right) left = true;
+      items.push({ ...p, x, y, w: T });
+      labels.push({ k: p.k, to: p.name && p.k, ...left ? { r: W - x + pad } : { x: x + T + pad }, y, w: (left ? x : right) - pad, h: T, cls: left ? "is-left" : "", body: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc4Name, { p, size: p.me ? 18 : z }), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(Soc4Says, { t: g.say }))) });
+      y += T + SOC4_GAP;
+    });
+    return { h: y - SOC4_GAP, items, labels, level: { x: 0 } };
+  };
+  const soc4Stand = (tiles, i, s, W, a, { cap, gap }) => {
+    const t = tiles[i];
+    const of = soc4OfW(a);
+    let size = soc4Fit(a.big, W - t.x - of, cap);
+    let x = t.x;
+    if (size < cap * 0.62) {
+      const z = soc4Fit(a.big, t.x + t.w - of, cap);
+      if (z > size) {
+        size = z;
+        x = t.x + t.w - soc4Big(a.big, z) - of;
+      }
+    }
+    const over = tiles.filter((q) => q.x < x + soc4Big(a.big, size) + of + 12 && q.x + q.w > x - 12);
+    const tall = size * 0.82 + gap;
+    const y0 = Math.max(0, ...over.map((q) => tall - q.l * s));
+    return { x: Math.round(x), size, y0, y: Math.round(Math.min(...over.map((q) => y0 + q.l * s)) - tall) };
+  };
+  const soc4Across = (m, W, a, o) => {
+    const l = m.people;
+    const n = l.length;
+    const T = Math.floor(Math.min((W + SOC4_GAP) / n, o.most + SOC4_GAP) - SOC4_GAP);
+    const P = T === o.most ? T + SOC4_GAP : (W + SOC4_GAP) / n;
+    const X = (i) => Math.round(i * P);
+    const lv = (p) => m.up[p.g].lv;
+    const z = [20, 18, 16, 15, 14].find((q) => l.every((p) => soc4Name(p, q) <= T)) || 14;
+    const lh = z > 17 ? 28 : 22;
+    const sz = z > 17 ? 16 : 14;
+    const sh = sz + 6;
+    const tall = m.up.map((g) => {
+      const names = Math.max(...g.people.map((p) => soc4NameLines(p, z, T)));
+      return { names, h: 10 + names * lh + soc4Lines(g.say.split(", "), soc4Text(sz), T) * sh };
+    });
+    const lab = o.named ? Math.max(...tall.map((q) => q.h)) : 0;
+    const me = o.headed ? l.findIndex((p) => p.me) : -1;
+    const at = (s2) => me < 0 ? null : soc4Stand(l.map((p, i) => ({ x: X(i), w: T, l: lv(p) })), me, s2, W, a, o);
+    let s = m.range ? o.step * T : 0;
+    let head = at(s);
+    while (s > 8 && (head ? head.y0 : 0) + m.range * s + T + lab > o.deep) {
+      s -= 1;
+      head = at(s);
+    }
+    const y0 = head ? head.y0 : 0;
+    const Y = (p) => Math.round(y0 + lv(p) * s);
+    const items = l.map((p, i) => ({ ...p, x: X(i), y: Y(p), w: T }));
+    const labels = o.named ? l.map((p, i) => ({ k: p.k, to: p.name && p.k, x: X(i), y: Y(p) + T + 10, w: T, cls: "is-under", body: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "soc4-line", style: { height: tall[p.g].names * lh, lineHeight: lh + "px" } }, /* @__PURE__ */ React$1.createElement(Soc4Name, { p, size: z })), /* @__PURE__ */ React$1.createElement("span", { style: { fontSize: sz, lineHeight: sh + "px" } }, /* @__PURE__ */ React$1.createElement(Soc4Says, { t: m.up[p.g].say }))) })) : [];
+    return { h: Math.max(...l.map((p) => Y(p) + T + (o.named ? tall[p.g].h : 0))), items, labels, head, level: { y: Y(l.find((p) => p.me) || l[0]) }, pitch: P, feet: l.map((p, i) => ({ x: X(i), w: T, y: Y(p) + T + (o.named ? tall[p.g].h : 0) })) };
+  };
+  const soc4Blocks = (m) => {
+    const l = [];
+    m.up.forEach((g) => {
+      const q = l[l.length - 1];
+      if (q && q.n === g.n) q.groups.push(g);
+      else l.push({ n: g.n, lv: g.lv, base: soc4Base(m.gid, g.n), groups: [g] });
+    });
+    return l;
+  };
+  const soc4Pack = (list, k, big = 2) => {
+    const full = /* @__PURE__ */ new Set();
+    let rows = 0;
+    const cells = list.map((p) => {
+      const z = p.me ? big : 1;
+      for (let i = 0; ; i += 1) {
+        const c = i % k;
+        const r = Math.floor(i / k);
+        if (c + z > k) continue;
+        let ok = true;
+        for (let a = 0; a < z && ok; a += 1) for (let b = 0; b < z; b += 1) if (full.has((r + a) * k + c + b)) {
+          ok = false;
+          break;
+        }
+        if (!ok) continue;
+        for (let a = 0; a < z; a += 1) for (let b = 0; b < z; b += 1) full.add((r + a) * k + c + b);
+        rows = Math.max(rows, r + z);
+        return { ...p, c, r, z };
+      }
+    });
+    return { cells, rows };
+  };
+  const soc4Under1 = (p, z, sub) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "soc4-line" }, /* @__PURE__ */ React$1.createElement(Soc4Name, { p, size: p.me ? 18 : z })), sub && /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(Soc4Says, { t: sub })));
+  const soc4Crowd = (m, W) => {
+    const z = W > 600 ? 14 : 13;
+    const all = m.people;
+    const k = Math.max(3, Math.min(W > 600 ? 6 : 4, Math.floor((W - 40) / (Math.max(...all.map((p) => soc4Longest(p, z))) + SOC4_GAP + 2))));
+    const shift = Math.min(W > 600 ? 200 : 64, W - k * 70);
+    const u = Math.min(108, Math.floor((W - shift + SOC4_GAP) / k));
+    const T = u - SOC4_GAP;
+    const s = m.range ? shift / m.range : 0;
+    const items = [];
+    const labels = [];
+    let y = 0;
+    soc4Blocks(m).forEach((q, i) => {
+      if (i) y += 10;
+      const x = Math.round(q.lv * s);
+      const list = q.groups.flatMap((g) => soc4Each(g).map((p) => ({ ...p, sub: p.me ? g.say : g.tie })));
+      labels.push({ k: "s" + q.n, x, y, w: W - x, cls: "is-score", body: /* @__PURE__ */ React$1.createElement("span", { className: "soc4-nb" }, q.base) });
+      y += 24;
+      const { cells, rows } = soc4Pack(list, Math.min(k, Math.max(list.length, list.some((p) => p.me) ? 2 : 1)));
+      const deep = Array.from({ length: rows }, (_, r) => u + 6 + Math.max(...cells.filter((p) => !p.me && p.r === r).map((p) => soc4NameLines(p, z, T - 3) * 17 + (p.sub ? 17 : 0)), 17));
+      const Y = (r) => y + deep.slice(0, r).reduce((a, b) => a + b, 0);
+      cells.forEach((p) => {
+        const t = p.z * u - SOC4_GAP;
+        items.push({ ...p, x: x + p.c * u, y: Y(p.r), w: t });
+        labels.push({ k: p.k, to: p.name && p.k, x: x + p.c * u, y: Y(p.r) + t + 4, w: t - 3, cls: "is-under is-packed", body: soc4Under1(p, z, p.sub) });
+      });
+      y = Y(rows);
+    });
+    return { h: y, items, labels, level: { x: 0 } };
+  };
+  const soc4Steps = (m, W, a, o) => {
+    const sets = soc4Blocks(m).map((q) => ({ lv: q.lv, head: q.base, mine: q.groups.includes(m.mine), list: q.groups.flatMap((g) => soc4Each(g).map((p) => ({ ...p, sub: p.me ? g.say : g.tie }))) }));
+    const CH = sets.length > 8 ? 8 : 14;
+    let best = null;
+    for (let R = 1; R < 7; R += 1) {
+      const packs2 = sets.map((q) => {
+        let k = Math.max(q.mine ? 2 : 1, Math.ceil((q.list.length + (q.mine ? 3 : 0)) / R));
+        let f = soc4Pack(q.list, k);
+        while (f.rows > Math.max(R, q.mine ? 2 : 1)) {
+          k += 1;
+          f = soc4Pack(q.list, k);
+        }
+        return { ...q, ...f, k };
+      });
+      const K = packs2.reduce((n, q) => n + q.k, 0);
+      const u2 = Math.min(136, Math.floor((W + SOC4_GAP - CH * (sets.length - 1)) / K));
+      const T2 = u2 - SOC4_GAP;
+      const z2 = [15, 14, 13].find((q) => m.people.every((p) => soc4Longest(p, q) <= T2 - 2));
+      if (!z2 || T2 < 60) continue;
+      const lh = 17;
+      let x = 0;
+      packs2.forEach((q) => {
+        q.x = x;
+        q.w = q.k * u2 - SOC4_GAP;
+        x += q.k * u2 + CH;
+        const deep = Array.from({ length: q.rows }, (_, r) => u2 + 10 + Math.max(lh, ...q.cells.filter((p) => p.r === r && !p.me).map((p) => soc4NameLines(p, z2, T2 - 3) * lh + (p.sub ? lh : 0))));
+        q.Y = (r) => deep.slice(0, r).reduce((a_, b_) => a_ + b_, 0);
+        q.hh = 6 + 18 * soc4Lines(q.head.split(", "), soc4Text(14), q.w);
+        q.h = Math.max(q.Y(q.rows), ...q.cells.filter((p) => p.me).map((p) => q.Y(p.r) + 2 * u2 + 50));
+      });
+      const i = packs2.findIndex((q) => q.mine);
+      const at = (s3) => i < 0 ? null : soc4Stand(packs2.map((q) => ({ x: q.x, w: q.w, l: q.lv })), i, s3, W, a, { ...o, gap: o.gap - 8 + packs2[i].hh });
+      const tall = (s3, head3) => Math.max(head3 ? head3.y0 : 0, packs2[0].hh) + Math.max(...packs2.map((q) => q.lv * s3 + q.h));
+      let s2 = m.range ? Math.min(T2 * 0.6, 220 / m.range) : 0;
+      let head2 = at(s2);
+      while (s2 * m.range > 90 && tall(s2, head2) > o.deep) {
+        s2 -= 1;
+        head2 = at(s2);
+      }
+      if (tall(s2, head2) <= o.deep && (!best || T2 > best.T)) best = { T: T2, u: u2, z: z2, lh, packs: packs2, s: s2, head: head2, mine: i };
+    }
+    if (!best) return null;
+    const { T, u, z, packs, s, head, mine } = best;
+    const y0 = Math.max(head ? head.y0 : 0, packs[0].hh);
+    const items = [];
+    const labels = [];
+    const feet = [];
+    const level = mine < 0 ? 0 : packs[mine].lv;
+    packs.forEach((q, i) => {
+      const y = Math.round(y0 + q.lv * s);
+      labels.push({ k: "c" + i, x: q.x, y: y - q.hh, w: Math.max(q.w, 66), cls: "is-score", body: /* @__PURE__ */ React$1.createElement("span", { className: "soc4-nb" }, q.head) });
+      q.cells.forEach((p) => {
+        const t = p.z * u - SOC4_GAP;
+        const top = y + q.Y(p.r);
+        items.push({ ...p, x: q.x + p.c * u, y: top, w: t, fy: top - Math.round((q.lv - level) * s) });
+        labels.push({ k: p.k, to: p.name && p.k, x: q.x + p.c * u, y: top + t + 6, w: t - 3, cls: "is-under is-packed", body: soc4Under1(p, z, p.sub) });
+      });
+      feet.push({ x: q.x, w: q.w + 14, y: y + q.h });
+    });
+    return { h: Math.max(...feet.map((f) => f.y)), items, labels, head, feet };
+  };
+  const soc4Strip = (m, W, o) => {
+    let c = 0;
+    const cells = [];
+    const R = o.rows || 3;
+    const at = m.mine ? m.mine.n : m.up[0].n;
+    const lv = (n) => Math.abs(n - m.up[0].n);
+    soc4Blocks(m).forEach((q) => {
+      const list = q.groups.flatMap(soc4Each);
+      const f = soc4Pack(list, Math.max(q.groups.includes(m.mine) ? 2 : 1, Math.ceil((list.length + (q.groups.includes(m.mine) ? 3 : 0)) / R)));
+      f.cells.forEach((p) => {
+        cells.push({ ...p, c: c + p.c, lv: lv(q.n) });
+      });
+      c = Math.max(...cells.map((p) => p.c + p.z));
+    });
+    const u = Math.min(o.most, Math.floor((W + SOC4_GAP) / c));
+    const G = u > 24 ? SOC4_GAP : 2;
+    const span = lv(m.up[m.up.length - 1].n) || 1;
+    const s = Math.min(u * 0.6, o.drop / span);
+    const items = cells.map((p) => ({ ...p, x: p.c * u, y: Math.round(p.lv * s) + p.r * u, fy: Math.round(lv(at) * s) + p.r * u, w: p.z * u - G }));
+    return { h: Math.max(...items.map((i) => i.y + i.w)), items, labels: [] };
+  };
+  const soc4Start = (m, W, { most, named, open }) => {
+    const l = m.b.locked ? Array.from({ length: m.b.total }, (_, i) => ({ k: "p" + i, plain: true })) : [...m.b.rows.map((r) => ({ k: r.name, name: r.name, say: r.name + ", " + (m.b.ranked ? "played" : "finished") })), ...Array.from({ length: Math.max(0, m.b.total - m.b.rows.length) }, (_, i) => ({ k: "p" + i, plain: true, say: "1 person, " + (m.b.ranked ? "played" : "finished") })), { k: "me", me: true, empty: true, open }];
+    const n = l.length;
+    const per = named ? Math.min(n < 9 ? n : 10, Math.floor((W + SOC4_GAP) / 104)) : Math.min(n, W > 600 ? 12 : 7, Math.floor((W + SOC4_GAP) / 48));
+    const P = Math.min((W + SOC4_GAP) / Math.max(per, 2), most + SOC4_GAP);
+    const T = Math.floor(P - SOC4_GAP);
+    const z = [18, 16, 15, 14].find((q) => l.every((p) => !p.name || soc4Name(p, q) <= T)) || 14;
+    const lab = named && !m.b.locked ? 10 + 24 * Math.max(...l.map((p) => p.name ? soc4NameLines(p, z, T) : 1)) + 12 : 0;
+    const X = (i) => Math.round(i % per * P);
+    const Y = (i) => Math.floor(i / per) * (T + SOC4_GAP + lab);
+    return { h: Y(n - 1) + T + lab, items: l.map((p, i) => ({ ...p, x: X(i), y: Y(i), w: T })), labels: lab ? l.map((p, i) => ({ k: p.k, to: p.k, x: X(i), y: Y(i) + T + 10, w: T, cls: "is-under", body: /* @__PURE__ */ React$1.createElement("span", { className: "soc4-line", style: { lineHeight: "24px" } }, /* @__PURE__ */ React$1.createElement(Soc4Name, { p, size: z })) })) : [] };
+  };
+  const soc4Dpr = (v) => {
+    const d = window.devicePixelRatio || 1;
+    return Math.round(v * d) / d;
+  };
+  const soc4Squares = (l) => l.map(([x, y, c]) => `M${x} ${y}h${c}v${c}h${-c}Z`).join("");
+  const soc4BinSay = (gid, x) => {
+    const t = /^\d+$/.test(x.label) ? soc4Base(gid, +x.label) : x.label.replace(/^Solved, /, "");
+    return gid === "common" && /\d$/.test(t) ? t + " of 15" : t.replace(/^no /, "No ");
+  };
+  const soc4Bins = (soc, m, a) => {
+    const { b, gid, back } = m;
+    const st = soc.standing(gid, "all", back);
+    const lit = !!(a.kind === "big" && b.mine && b.mine.result.ok && st);
+    let q = lit ? b.total - 1 - st.ahead : b.total;
+    const l = b.hidden ? [{ n: b.total, quiet: b.total, on: 0 }] : soc.spread(gid, back).filter((x) => x.count).map((x) => {
+      const n = x.count - (lit && x.me ? 1 : 0);
+      const quiet = Math.min(q, n);
+      q -= quiet;
+      return { n, quiet, on: n - quiet, me: lit && x.me, say: soc4BinSay(gid, x) };
+    });
+    return { l, lit };
+  };
+  const soc4Under2 = (l, W, h) => /* @__PURE__ */ React$1.createElement("svg", { className: "soc4-field", width: W, height: h, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("path", { className: "is-quiet", d: soc4Squares(l.quiet) }), /* @__PURE__ */ React$1.createElement("path", { className: "is-on", d: soc4Squares(l.on) }));
+  const soc4Gutter = (p) => {
+    const d = window.devicePixelRatio || 1;
+    return Math.max(1, Math.round(p * d * 0.24)) / d;
+  };
+  const soc4Field = (soc, m, W, a, o) => {
+    const { l, lit } = soc4Bins(soc, m, a);
+    const { b, gid } = m;
+    const d = window.devicePixelRatio || 1;
+    const open = b.hidden && !b.locked;
+    const tail = o.named && l.length > 1 ? soc4Wide(l[l.length - 1].say, soc4Text(14)) : 0;
+    let at = null;
+    for (let q = Math.round(18 * d); q >= 3 * d && !at; q -= 1) {
+      const p2 = q / d;
+      const g2 = soc4Gutter(p2);
+      for (let R2 = Math.floor(o.tall * 0.6 / p2); R2 * p2 <= o.tall; R2 += 1) {
+        const M2 = lit || open ? Math.min(R2, Math.round(o.mark / p2)) : 0;
+        const w = l.reduce((x2, e) => x2 + (Math.ceil(e.quiet / R2) + Math.ceil(e.on / R2)) * p2, 0) + M2 * p2 + (lit ? 8 : 0) + (tail ? Math.max(0, tail - Math.ceil(l[l.length - 1].n / R2) * p2) : 0);
+        const ch2 = l.length > 1 ? 4 + p2 / 3 : 0;
+        if (w + ch2 * (l.length - 1) - g2 <= W) {
+          at = { p: p2, g: g2, R: R2, M: M2, ch: l.length > 1 ? Math.min(p2 * 1.6, (W + g2 - w) / (l.length - 1)) : 0 };
+          break;
+        }
+      }
+    }
+    if (!at) at = { p: 3, g: 1, R: Math.ceil(o.tall / 3), M: Math.round(o.mark / 3), ch: 2 };
+    const { p, g, R, M, ch } = at;
+    const H = R * p - g;
+    const step = l.length > 1 ? o.drop / (l.length - 1) : 0;
+    let x = 0;
+    const parts = [];
+    l.forEach((e, i) => {
+      const from = x;
+      ["quiet", "on"].forEach((t) => {
+        if (t === "on" && e.me) {
+          if (e.quiet) x += 4;
+          parts.push({ me: true, x, w: M * p - g, i });
+          x += M * p + 4;
+        }
+        if (e[t]) {
+          parts.push({ t, n: e[t], x, w: Math.ceil(e[t] / R) * p - g, i });
+          x += Math.ceil(e[t] / R) * p;
+        }
+      });
+      e.x = from;
+      x += ch;
+    });
+    const mine = parts.findIndex((q) => q.me);
+    const named = o.named && !b.hidden;
+    const top = named ? 22 : 0;
+    const head = o.headed && mine >= 0 ? soc4Stand(parts.map((q, j) => ({ x: q.x, w: q.me || !named || j && parts[j - 1].i === q.i ? q.w : Math.max(q.w, soc4Wide(l[q.i].say, soc4Text(14))), l: q.i })), mine, step, W, a, { cap: o.cap, gap: o.gap }) : null;
+    const y0 = Math.max(top, head ? head.y0 : 0);
+    const Y = (i) => soc4Dpr(y0 + i * step);
+    const sq = { quiet: [], on: [] };
+    parts.forEach((q) => {
+      if (!q.me) for (let j = 0; j < q.n; j += 1) sq[q.t].push([soc4Dpr(q.x + Math.floor(j / R) * p), soc4Dpr(Y(q.i) + j % R * p), p - g]);
+    });
+    const items = [];
+    const labels = [];
+    let h = Y(l.length - 1) + H;
+    if (mine >= 0) {
+      const q = parts[mine];
+      items.push({ k: "me", me: true, x: soc4Dpr(q.x), y: Y(q.i), w: q.w, fx: 0, say: "You, " + soc4Say(gid, b.mine.result) });
+      if (named) {
+        labels.push({ k: "me", x: q.x, y: Y(q.i) + q.w + 10, w: 200, cls: "is-under", body: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "soc4-line" }, /* @__PURE__ */ React$1.createElement(Soc4Name, { p: { me: true }, size: 18 })), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(Soc4Says, { t: soc4Say(gid, b.mine.result) }))) });
+        h = Math.max(h, Y(q.i) + q.w + 62);
+      }
+    }
+    if (open) items.push({ k: "me", me: true, empty: true, open: o.open, x: soc4Dpr(Math.max(x - ch, W - (M * p - g))), y: 0, w: M * p - g });
+    if (named) l.forEach((e, i) => {
+      if (e.me && !e.quiet && !e.on) return;
+      const at_ = e.me && !e.quiet ? parts[mine].x + parts[mine].w + g : e.x;
+      const w = soc4Wide(e.say, soc4Text(14));
+      labels.push({ k: "b" + i, ...at_ + w > W ? { r: 0 } : { x: at_ }, y: Y(i) - 22, cls: "is-score", body: /* @__PURE__ */ React$1.createElement("span", { className: "soc4-nb" }, e.say) });
+    });
+    return { h, items, labels, head, under: soc4Under2(sq, W, h) };
+  };
+  const soc4FieldDown = (soc, m, W, a, o) => {
+    const { l } = soc4Bins(soc, m, a);
+    const { b, gid } = m;
+    const d = window.devicePixelRatio || 1;
+    const one = l.length < 2;
+    const words = one ? 0 : Math.max(...l.map((e) => Math.min(76, soc4Wide(e.say, soc4Text(14))))) + 12;
+    const BW = one ? W : W - 2 * words;
+    const M = o.mark;
+    let p;
+    let K;
+    let g;
+    const rows = () => l.reduce((n, e) => n + Math.ceil(e.quiet / K) + Math.ceil(e.on / K), 0);
+    for (let q = Math.round(14 * d); q >= 3 * d; q -= 1) {
+      p = q / d;
+      g = soc4Gutter(p);
+      K = Math.floor((BW + g) / p);
+      if (rows() * p <= o.tall) break;
+    }
+    const s = one ? 0 : (W - (K * p - g)) / (l.length - 1);
+    const sq = { quiet: [], on: [] };
+    const items = [];
+    const labels = [];
+    let y = 0;
+    let left = false;
+    l.forEach((e, i) => {
+      const x = soc4Dpr(i * s);
+      let said = false;
+      if (x > W - x - (K * p - g)) left = true;
+      ["quiet", "on"].forEach((t) => {
+        if (t === "on" && e.me) {
+          items.push({ k: "me", me: true, x, y, w: M, fx: 0, say: "You, " + soc4Say(gid, b.mine.result) });
+          labels.push({ k: "me", x: x + M + 14, y, w: W - x - M - 14, h: M, body: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc4Name, { p: { me: true }, size: 18 }), /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(Soc4Says, { t: soc4Say(gid, b.mine.result) }))) });
+          y += M + 6;
+        }
+        if (!e[t]) return;
+        const n = Math.ceil(e[t] / K);
+        for (let j = 0; j < e[t]; j += 1) sq[t].push([soc4Dpr(x + j % K * p), soc4Dpr(y + Math.floor(j / K) * p), p - g]);
+        let deep = n * p - g;
+        if (!one && !said) {
+          said = true;
+          const lines = soc4Lines(e.say.split(" "), soc4Text(14), words - 12);
+          labels.push({ k: "b" + i, ...left ? { r: W - x + 12 } : { x: soc4Dpr(x + Math.min(K, e[t]) * p - g + 12) }, y: y - 3, w: words - 6, cls: "is-score" + (left ? " is-left" : ""), body: /* @__PURE__ */ React$1.createElement("span", null, e.say) });
+          deep = Math.max(deep, lines * 18 - 2);
+        }
+        y = soc4Dpr(y + deep + 6);
+      });
+    });
+    if (b.hidden && !b.locked) {
+      items.push({ k: "me", me: true, empty: true, open: o.open, x: 0, y: y + 6, w: M });
+      labels.push({ k: "me", x: M + 14, y: y + 6, h: M, body: /* @__PURE__ */ React$1.createElement(Soc4Name, { p: { me: true }, size: 18 }) });
+      y += M + 12;
+    }
+    return { h: y - 6, items, labels, under: soc4Under2(sq, W, y) };
+  };
+  const SOC4_ENDS = [["won", "Rescued"], ["ritual", "Too late"], ["fell", "Fell"]];
+  const soc4Arch = (x, y, w, h) => `M${x} ${y + h}V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V${y + h}Z`;
+  const soc4Door = (way, mid, floor, h) => {
+    const w = Math.round(h * 0.62);
+    const x = Math.round(mid - w / 2);
+    const y = floor - h;
+    const t = Math.round(w * 0.18);
+    const iw = w - 2 * t;
+    const ih = h - t;
+    const bar = Math.max(3, Math.round(w * 0.1));
+    const st = Math.max(2, Math.round(h * 0.07));
+    return /* @__PURE__ */ React$1.createElement("g", { key: way, className: "soc4-door is-" + way }, /* @__PURE__ */ React$1.createElement("path", { className: "is-arch", d: soc4Arch(x, y, w, h) }), way === "won" && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("path", { className: "is-in", d: soc4Arch(x + t, y + t, iw, ih) }), [x - bar * 3, x + w + bar * 2].map((bx) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: bx }, /* @__PURE__ */ React$1.createElement("path", { className: "is-torch", d: soc4Re(bx, floor - h * 0.56, bar, h * 0.3) }), /* @__PURE__ */ React$1.createElement("path", { className: "is-fire", d: soc4Ci(bx + bar / 2, floor - h * 0.56 - bar * 0.9, bar * 1.15) })))), way === "ritual" && /* @__PURE__ */ React$1.createElement("path", { className: "is-in", d: soc4Re(mid - 1, y, 2, h) + soc4Re(mid - t * 0.7 - 2, floor - h * 0.42, 4) + soc4Re(mid + t * 0.7 - 2, floor - h * 0.42, 4) }), way === "fell" && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("path", { className: "is-in", d: soc4Arch(x + t, y + t, iw, ih) }), /* @__PURE__ */ React$1.createElement("path", { className: "is-step", d: [0, 1, 2].map((i) => soc4Re(x + t + i * iw * 0.1, floor - h * 0.42 + i * st * 2, iw * (1 - i * 0.2), st)).join("") })));
+  };
+  const soc4Pitch = (widths, tall, want) => {
+    const d = window.devicePixelRatio || 1;
+    for (let q = Math.round(16 * d); ; q -= 1) {
+      const p = q / d;
+      const g = soc4Gutter(p);
+      const { M, cells } = want(p);
+      const Ks = widths.map((w) => Math.floor((w + g + 0.01) / p));
+      if (q <= 3 * d || Math.max(...cells.map((c, i) => Math.ceil(c / Ks[i]) * p)) <= tall) return { p, g, M, Ks };
+    }
+  };
+  const soc4Scene = (soc, m, W, a, { card, wide, wall }) => {
+    const { b } = m;
+    const field = b.total > 60;
+    const G = SOC4_GAP;
+    const bins = soc.spread("delve", m.back);
+    const half = (W - G) / 2;
+    const split = !wide && !card;
+    const items = [];
+    const labels = [];
+    const walls = [];
+    const doors = [];
+    const lit = [];
+    const dim = [];
+    const deep = wall || (card ? 92 : 264);
+    const third = Math.round((W - 2 * G) * 0.27);
+    const at = split ? [[0, W, 168], [0, half, 112], [half + G, half, 112]] : [[0, W - 2 * (third + G), deep], [W - 2 * third - G, third, deep], [W - third, third, deep]];
+    const ends = SOC4_ENDS.map(([bin, name], i) => {
+      const people = b.rows.filter((r) => r.result.mark === name).map((r) => ({ k: soc4Key(r), name: r.name, me: r.me, say: (r.me ? "You" : r.name) + ", " + name })).sort((p, q) => (q.me || 0) - (p.me || 0));
+      const count = m.who === "all" ? (bins.find((q) => q.bin === bin) || { count: 0 }).count : people.length;
+      return { bin, name, count, mine: b.mine && b.mine.result.mark === name, x: at[i][0], w: at[i][1], wall: at[i][2], all: field ? [] : [...people, ...Array.from({ length: count - people.length }, (_, j) => ({ k: bin + j, plain: true, more: j ? "" : people.length ? soc4S(count - people.length, "other") : count + (count === 1 ? " person" : " people"), say: "1 person, " + name }))] };
+    });
+    let c = 0;
+    let f = null;
+    const per = (e) => Math.max(1, Math.floor((e.w + G + 0.5) / c));
+    const cells = (e, M) => e.count - (e.mine ? 1 : 0) + (e.mine ? M * M : 0);
+    if (field) {
+      f = soc4Pitch(ends.map((e) => e.w), card ? 60 : wall ? 96 : wide ? 190 : 104, (p) => {
+        const M = Math.max(3, Math.round((card || wall ? 40 : wide ? 88 : 64) / p));
+        return { M, cells: ends.map((e) => cells(e, M)) };
+      });
+    } else if (card) {
+      for (c = 60; c > 16; c -= 1) if (ends.every((e) => Math.ceil(e.count / per(e)) <= (c > 40 ? 1 : 2))) break;
+    } else if (wide) c = Math.max(100, Math.min(132, ...ends.filter((e) => e.count).map((e) => (e.w + G) / e.count)));
+    else c = (W + G) / Math.floor((W + G) / 84);
+    const row = (e) => field ? 0 : c + (card ? 0 : 8 + 18 * Math.max(1, ...e.all.filter((q) => q.name).map((q) => soc4NameLines(q, 14, c - G))) + 8);
+    let y = 0;
+    let h = 0;
+    ends.forEach((e, i) => {
+      const floor = y + e.wall;
+      const big = e.bin === "won";
+      walls.push(split || !i ? [e.x, y, split ? e.w : W, e.wall] : [0, 0, 0, 0]);
+      const door = Math.round(e.wall * (big ? 0.84 : split ? 0.74 : 0.56));
+      doors.push(soc4Door(e.bin, e.x + e.w / 2, floor, door));
+      let foot = floor;
+      if (field) {
+        const { p, g, M } = f;
+        const k = f.Ks[i];
+        const n = e.count - (e.mine ? 1 : 0);
+        let j = 0;
+        for (let q = 0; j < n; q += 1) {
+          const r = Math.floor(q / k);
+          const s = q % k;
+          if (e.mine && r < M && s < M) continue;
+          (big ? lit : dim).push([soc4Dpr(e.x + s * p), soc4Dpr(floor + G + r * p), soc4Dpr(p - g)]);
+          j += 1;
+        }
+        if (e.mine) items.push({ k: "me", name: soc.me.name, me: true, x: e.x, y: floor + G, w: M * p - g, say: "You, " + e.name });
+        foot += G + Math.max(e.mine ? M : 0, Math.ceil(cells(e, M) / k)) * p;
+      } else if (!card && !big) {
+        if (split) {
+          foot += 8;
+          e.all.forEach((q) => {
+            const t = q.me ? 72 : 44;
+            items.push({ ...q, x: e.x, y: foot, w: t, fx: Math.round(e.x + e.w / 2 - t / 2) });
+            if (q.name || q.more) labels.push({ k: q.k, to: q.name && q.k, x: e.x + t + 10, y: foot, w: e.w - t - 10, h: t, body: q.name ? /* @__PURE__ */ React$1.createElement(Soc4Name, { p: q, size: 14 }) : /* @__PURE__ */ React$1.createElement("span", null, q.more) });
+            foot += t + G;
+          });
+        } else {
+          const k = per(e);
+          let top = floor + G;
+          for (let j = 0; j < e.all.length; j += k) {
+            const line = e.all.slice(j, j + k);
+            const t = line.some((q) => q.me) ? Math.floor(c - G) : 56;
+            line.forEach((q, i2) => {
+              const z = q.me ? t : 56;
+              const x = Math.round(e.x + i2 * c);
+              items.push({ ...q, x, y: top, w: z, fx: Math.round(e.x + e.w / 2 - z / 2) });
+              if (q.name || q.more) labels.push({ k: q.k, to: q.name && q.k, x, y: top + z + 4, w: c - G, cls: "is-under is-small", body: q.name ? /* @__PURE__ */ React$1.createElement(Soc4Name, { p: q, size: 14 }) : /* @__PURE__ */ React$1.createElement("span", null, q.more) });
+            });
+            top += t + 12 + 18 * Math.max(1, ...line.map((q) => soc4NameLines(q, 14, c - G)));
+          }
+          foot = Math.max(foot, top);
+        }
+      } else {
+        const k = per(e);
+        e.all.forEach((q, j) => {
+          const x = Math.round(e.x + j % k * c);
+          const top = floor + G + Math.floor(j / k) * row(e);
+          items.push({ ...q, x, y: top, w: Math.floor(c - G), fx: Math.round(e.x + e.w / 2 - c / 2) });
+          if (!card && (q.name || q.more)) labels.push({ k: q.k, to: q.name && q.k, x, y: top + c, w: c - G, cls: "is-under is-small", body: q.name ? /* @__PURE__ */ React$1.createElement(Soc4Name, { p: q, size: 14 }) : /* @__PURE__ */ React$1.createElement("span", null, q.more) });
+        });
+        foot += e.count ? G + Math.ceil(e.count / k) * row(e) : 0;
+      }
+      if (!card && (field || e.name !== a.big)) labels.push({ k: e.bin, x: split ? e.x + 12 : e.x, y: split ? y + 10 : floor - door - 32, w: split ? void 0 : e.w, read: true, cls: "is-wall" + (split ? "" : " is-mid"), body: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, e.name), field && /* @__PURE__ */ React$1.createElement("span", null, spN(e.count))) });
+      if (split && !i) {
+        y = foot + 12;
+        h = foot;
+      } else h = Math.max(h, foot);
+    });
+    return { h, items, labels, under: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("svg", { className: "soc4-field", width: W, height: h, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("path", { className: "is-wall", d: walls.map(([x, t, w, d]) => soc4Re(x, t, w, d)).join("") }), doors, /* @__PURE__ */ React$1.createElement("path", { className: "is-dim", d: soc4Squares(dim) }), /* @__PURE__ */ React$1.createElement("path", { className: "is-on", d: soc4Squares(lit) }))) };
+  };
+  const soc4Still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SOC4_CAME = /* @__PURE__ */ new Set();
+  const Soc4Stage = ({ lay, id, room, once, open, children, after }) => {
+    const was = React$1.useRef(room);
+    const still = was.current !== room;
+    React$1.useEffect(() => {
+      was.current = room;
+    });
+    const el = React$1.useRef(null);
+    const came = React$1.useRef(false);
+    const ready = !!lay;
+    const wait = React$1.useRef(null);
+    React$1.useLayoutEffect(() => {
+      if (wait.current) {
+        wait.current();
+        wait.current = null;
+      }
+    }, [id, room]);
+    React$1.useLayoutEffect(() => {
+      if (!ready || came.current || !el.current) return void 0;
+      came.current = true;
+      if (soc4Still() || SOC4_CAME.has(once) || !(lay.level || lay.items.some((i) => i.fx !== void 0 || i.fy !== void 0))) return void 0;
+      const box = el.current;
+      const moves = [...box.querySelectorAll(".soc4-t")].map((e) => {
+        const x = +e.dataset.x;
+        const y = +e.dataset.y;
+        const from = e.dataset.fx ? [+e.dataset.fx, y] : e.dataset.fy ? [x, +e.dataset.fy] : !lay.level ? [x, y] : lay.level.y === void 0 ? [lay.level.x, y] : [x, lay.level.y];
+        return e.animate([{ transform: `translate(${from[0]}px,${from[1]}px)`, offset: 0 }], { duration: 760, delay: 80, easing: "cubic-bezier(.3,.9,.25,1)", fill: "backwards" });
+      });
+      box.querySelectorAll(".soc4-l:not(.is-wall)").forEach((e) => moves.push(e.animate([{ opacity: 0, offset: 0 }], { duration: 240, delay: 600, fill: "backwards" })));
+      const top = () => box.getBoundingClientRect().top;
+      const go = () => {
+        if (once) SOC4_CAME.add(once);
+        moves.forEach((x) => x.play());
+      };
+      if (top() < window.innerHeight) {
+        go();
+        return void 0;
+      }
+      const on = () => {
+        if (top() < window.innerHeight - 8) {
+          off();
+          wait.current = null;
+          go();
+        }
+      };
+      const off = () => window.removeEventListener("scroll", on, true);
+      moves.forEach((x) => x.pause());
+      wait.current = () => {
+        off();
+        moves.forEach((x) => x.cancel());
+      };
+      window.addEventListener("scroll", on, { capture: true, passive: true });
+      return off;
+    }, [ready]);
+    const press = (e) => {
+      if (open) {
+        open();
+        return;
+      }
+      const at = e.target.closest("[data-to]");
+      const to = at && el.current.querySelector(`button[data-k="${CSS.escape(at.dataset.to)}"]`);
+      if (to) {
+        to.focus({ preventScroll: true });
+        to.click();
+      }
+    };
+    return /* @__PURE__ */ React$1.createElement("div", { ref: el, className: "soc4-stage" + (still ? " is-still" : "") + (open ? " is-open" : ""), style: lay ? { height: lay.h } : room ? { display: "none" } : { height: 320 }, onClick: press }, children, lay && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, lay.under, lay.items.map((i) => {
+      const Tag = !open && (i.open || !i.me && i.name) ? "button" : "div";
+      const at = { width: i.w, height: i.w, transform: `translate(${i.x}px,${i.y}px)` };
+      return /* @__PURE__ */ React$1.createElement(Tag, { key: i.k, className: "soc4-t" + (i.plain ? " is-plain" : "") + (i.empty ? " is-empty" : ""), "data-k": i.k, "data-x": i.x, "data-y": i.y, "data-fx": i.fx, "data-fy": i.fy, style: at, ...Tag === "button" ? { type: "button", "aria-label": i.empty ? "Your place: finish to see results" : i.say, onClick: (e) => {
+        e.stopPropagation();
+        if (i.open) i.open();
+        else soc4Person(i.name);
+      } } : i.say && !open ? { role: "img", "aria-label": i.say } : { "aria-hidden": true } }, !i.plain && !i.empty && /* @__PURE__ */ React$1.createElement(Soc4Mark, { name: i.name, me: i.me }));
+    }), lay.labels.map((l) => /* @__PURE__ */ React$1.createElement("div", { key: id + l.k, "aria-hidden": l.read ? void 0 : true, "data-to": l.to || void 0, className: "soc4-l " + (l.cls || ""), style: { left: l.x, right: l.r, top: l.y, width: l.w, height: l.h } }, l.body))), after);
+  };
+  let SOC4_ON = null;
+  const soc4Person = (name, group) => spOpen.person(name, group ? { group } : void 0);
+  const Soc4Face = () => {
+    const soc = useSoc();
+    const [name, set] = React$1.useState(null);
+    const [hosts] = React$1.useState(() => ["soc4-face", "soc4-facesay"].map((c) => {
+      const e = document.createElement("div");
+      e.className = c;
+      return e;
+    }));
+    React$1.useEffect(() => {
+      const look = () => {
+        const body = [...document.querySelectorAll(".sp-pbody")].pop();
+        const head = body && body.previousElementSibling;
+        const h3 = head && head.querySelector("h3");
+        const n = h3 ? h3.textContent : null;
+        if (h3 && hosts[0].nextSibling !== head.querySelector(".sp-pheadtx")) {
+          head.querySelector(".sp-pheadtx").before(hosts[0]);
+          h3.after(hosts[1]);
+        }
+        set(n);
+      };
+      const seen = new MutationObserver(look);
+      seen.observe(document.body, { childList: true, subtree: true });
+      look();
+      return () => {
+        seen.disconnect();
+        hosts.forEach((e) => e.remove());
+      };
+    }, []);
+    if (!name) return null;
+    const at = SOC4_ON;
+    const b = at && soc.board(at.gid, at.who, at.back);
+    const r = b && !b.hidden && b.rows.find((x) => x.name === name);
+    const mine = b && (b.mine || b.late);
+    const said = (x) => b.ranked ? soc4Say(at.gid, x) : x.mark;
+    const day = b && (at.gid === "delve" ? "this week" : b.edition.back < 2 ? b.edition.day.toLowerCase() : b.edition.short);
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, client.createPortal(/* @__PURE__ */ React$1.createElement(Soc4Mark, { name }), hosts[0]), client.createPortal(r && r.result ? /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement("b", null, said(r.result)), " on ", GS_GAMES[at.gid].name + " " + day, mine && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("br", null), "You: ", said(mine.result))) : null, hosts[1]));
+  };
+  const soc4SetsWide = (soc, sets) => sets.reduce((a, w) => a + soc4Wide(spSetName(soc, w), soc4Text(16, 600)), 0);
+  const Soc4Sets = ({ gid, who, back, set, room }) => {
+    const soc = useSoc();
+    const sets = soc1Sets(soc);
+    if (sets.length < 2) return null;
+    const wide = soc4SetsWide(soc, sets);
+    const fits = wide + (sets.length - 1) * 14 <= room;
+    const gap = Math.min(28, fits ? (room - wide) / (sets.length - 1) : 24);
+    const one = (w) => /* @__PURE__ */ React$1.createElement("button", { key: w, type: "button", className: "soc4-set", "aria-current": w === who || void 0, onClick: () => set(w) }, /* @__PURE__ */ React$1.createElement("span", null, spSetName(soc, w)));
+    const group = who !== "friends" && who !== "all";
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc4-sets", role: "group", "aria-label": "Leaderboards", style: { columnGap: gap } }, fits ? sets.map(one) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, sets.includes("friends") && one("friends"), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc4-set is-pick", "aria-current": group || void 0, onClick: () => spOpen.who({ gid, back, who, onPick: set }) }, /* @__PURE__ */ React$1.createElement("span", null, group ? spSetName(soc, who) : "Groups"), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20 })), one("all")));
+  };
+  const soc4DaySay = (e, lead) => [lead, e.back < 2 ? lead ? e.day.toLowerCase() : e.day : e.short].filter(Boolean).join(", ");
+  const Soc4Day = ({ gid, back, lead, onChange }) => {
+    const soc = useSoc();
+    const l = soc.editions(gid);
+    const e = l[back];
+    if (l.length < 2) return /* @__PURE__ */ React$1.createElement("span", { className: "soc4-daynow" }, e.label);
+    const arrow = (to, label) => /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "gs-iconbtn" + (label === "Earlier" ? " is-back" : ""), "aria-label": l[to] ? label + ", " + l[to].day : label, "aria-disabled": l[to] ? void 0 : true, onClick: () => l[to] && onChange(to) }, /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "next" }));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc4-daynow", role: "group", "aria-label": "Edition" }, /* @__PURE__ */ React$1.createElement("span", { "aria-live": "polite" }, soc4DaySay(e, lead)), arrow(back + 1, "Earlier"), arrow(back - 1, "Later"));
+  };
+  const Soc4Answer = ({ a, Tag, size, under, style, lead, own }) => {
+    const words = /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Tag, { className: "soc4-big", style: { fontSize: size } }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, lead), a.big), own && own.say ? /* @__PURE__ */ React$1.createElement("span", { className: "soc4-own" }, !own.alone && /* @__PURE__ */ React$1.createElement("b", null, "You "), /* @__PURE__ */ React$1.createElement(Soc4Says, { t: own.say })) : a.of && /* @__PURE__ */ React$1.createElement("span", null, a.of));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc4-ans is-a-" + a.kind + (own ? " is-own" : under ? " is-under" : ""), style }, own ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("i", { style: { width: own.size, height: own.size } }, /* @__PURE__ */ React$1.createElement(Soc4Mark, { me: true })), /* @__PURE__ */ React$1.createElement("div", null, words)) : words);
+  };
+  const soc4Head = (a, W, cap, own) => {
+    const c = a.kind === "big" ? cap : Math.min(cap, W > 600 ? 72 : 44);
+    if (own) return { size: soc4Fit(a.big, W - own.size - (W > 600 ? 24 : 16), c), own };
+    const by = soc4Fit(a.big, W - soc4OfW(a), c);
+    const under = by < c * 0.72;
+    return { size: under ? soc4Fit(a.big, W, c) : by, under };
+  };
+  const soc4Own = (m, a, size) => {
+    const { b, gid } = m;
+    if (b.hidden || b.locked || gid === "delve") return null;
+    if (b.late) return { size, say: soc4Say(gid, b.late.result) + ", finished late" };
+    if (!b.mine) return null;
+    if (!b.mine.result.ok) return { size, say: a.kind === "soft" ? "" : SOC4_MISSED[gid] || "Not solved" };
+    return soc4IsField(m) && a.kind !== "big" ? { size, say: soc4Say(gid, b.mine.result) } : null;
+  };
+  const soc4Off = (soc, m, { field, most }) => {
+    const { b, gid, who } = m;
+    const out = [];
+    if (b.locked || b.hidden) return out;
+    const put = (names, more, say, off) => {
+      if (names.length + more > most) {
+        out.push({ k: say, many: names, more, say, off });
+        return;
+      }
+      names.forEach((n) => out.push({ k: n, name: n, say, off }));
+      for (let i = 0; i < more; i += 1) out.push({ k: say + i, plain: true, say });
+    };
+    if (!field) put(m.off.filter((p) => !p.me).map((p) => p.name), m.offMore, SOC4_MISSED[gid] || "Not solved");
+    if (who !== "all" && soc1Left(b)) put(b.unplayed, 0, "Still to play", true);
+    return out;
+  };
+  const Soc4Off = ({ W, cells, cell, mark, style }) => {
+    const one = cells.filter((c) => !c.many);
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc4-off", style }, one.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "soc4-offs", style: { gridTemplateColumns: `repeat(auto-fill, ${Math.floor(cell) - SOC4_GAP}px)`, width: Math.min(W || 9999, one.length * Math.floor(cell)) } }, one.map((c) => {
+      const Tag = c.name ? "button" : "div";
+      return /* @__PURE__ */ React$1.createElement(Tag, { key: c.k, className: "soc4-one", ...c.name ? { type: "button", onClick: () => soc4Person(c.name) } : {} }, /* @__PURE__ */ React$1.createElement("i", { className: c.plain ? "is-plain" : void 0, style: { width: mark, height: mark } }, !c.plain && /* @__PURE__ */ React$1.createElement(Soc4Mark, { name: c.name, off: c.off })), /* @__PURE__ */ React$1.createElement("span", { className: "soc4-words" }, /* @__PURE__ */ React$1.createElement(Soc4Name, { p: c, size: 14 }), /* @__PURE__ */ React$1.createElement("span", null, c.say)));
+    })), cells.filter((c) => c.many).map((c) => /* @__PURE__ */ React$1.createElement("button", { key: c.k, type: "button", className: "soc4-many", onClick: () => spOpen.people({ title: c.say, names: c.many, more: c.more }) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc4-minis" }, c.many.map((n) => /* @__PURE__ */ React$1.createElement("i", { key: n }, /* @__PURE__ */ React$1.createElement(Soc4Mark, { name: n, off: c.off }))), Array.from({ length: c.more }, (_, i) => /* @__PURE__ */ React$1.createElement("i", { key: i, className: "is-plain" }))), /* @__PURE__ */ React$1.createElement("span", null, spN(c.many.length + c.more) + " " + c.say.toLowerCase()))));
+  };
+  const soc4Under = (lay, cells, W, { cell, tall }) => {
+    if (!lay || !lay.feet || !cells.length || cells.some((c) => c.many)) return null;
+    const w = cells.length * cell;
+    const end = Math.max(...lay.feet.map((f) => f.x + f.w));
+    if (w > W) return null;
+    if (W - end >= w + 24) return { left: end + SOC4_GAP, bottom: 0, width: W - end, h: Math.max(lay.h, tall) };
+    const top = Math.max(...lay.feet.filter((f) => f.x < w).map((f) => f.y)) + 32;
+    const h = Math.max(lay.h, top + tall);
+    return { left: 0, bottom: 0, width: w, h };
+  };
+  const SOC4_TONE = { word: "is-forest is-green", where: "is-forest is-amber", mystery: "is-wine", chain: "is-wine is-amber", delve: "is-wine is-amber", salvage: "is-indigo", common: "is-indigo is-amber" };
+  const soc4IsField = (m) => m.who === "all" && m.b.total > 60 && (m.b.ranked || m.b.hidden);
+  const Soc4Board = ({ gid, who, back, W, play }) => {
+    const soc = useSoc();
+    const m = soc4Model(soc, gid, who, back);
+    const a = soc4Answer(soc, m);
+    const { b } = m;
+    const wide = W >= 680;
+    const field = soc4IsField(m);
+    const crowd = m.count > 10 || wide && m.people.some((p) => soc4Longest(p, 14) > (W + SOC4_GAP) / m.count - SOC4_GAP);
+    const e = b.edition;
+    let own = soc4Own(m, a, wide ? 144 : 80);
+    let cells = soc4Off(soc, m, { field, most: wide ? 6 : 3 });
+    const alone = wide && !own && m.count === 1 && m.mine && !b.hidden && gid !== "delve";
+    if (alone) own = { size: cells.length ? 240 : 360, say: [a.of, m.mine.say].filter(Boolean).join(", "), alone };
+    const o = { most: 285, step: 0.74, deep: 640, cap: Math.min(140, Math.round(W * 0.13)), gap: 36, headed: true, named: true, solo: !cells.length };
+    let lay = null;
+    if (W && b.total && !alone) lay = field ? wide ? soc4Field(soc, m, W, a, { ...o, tall: 216, mark: 216, drop: b.hidden ? 0 : 250, open: play }) : soc4FieldDown(soc, m, W, a, { tall: b.hidden ? 260 : 330, mark: 72, open: play }) : b.hidden ? soc4Start(m, W, { most: wide ? 240 : 96, named: wide, open: play }) : gid === "delve" ? soc4Scene(soc, m, W, a, { wide }) : !m.people.length ? null : crowd ? wide && soc4Steps(m, W, a, { ...o, deep: 780, gap: 30 }) || (m.up.length > m.count * 0.6 && !wide ? soc4Down : soc4Crowd)(m, W, a, o) : (wide ? soc4Across : soc4Down)(m, W, a, o);
+    const inside = lay && lay.head;
+    const h = soc4Head(a, W || 358, wide ? 140 : 76, own);
+    const seat = Math.max(120, lay && lay.pitch ? Math.min(lay.pitch, 165) : 132);
+    const seats = wide ? Math.min(6, Math.floor((W + SOC4_GAP) / seat + 0.1)) : 4;
+    let most = wide ? 6 : 3;
+    while (most > 1 && cells.filter((c) => !c.many).length > seats) {
+      most -= 1;
+      cells = soc4Off(soc, m, { field, most });
+    }
+    const mark = wide ? lay && lay.pitch ? Math.max(48, Math.min(80, Math.round(lay.pitch / 2))) : 56 : 48;
+    const cell = wide ? seat : (W + SOC4_GAP) / (cells.length > 3 ? 4 : 3);
+    const under = soc4Under(lay, cells, W, { cell, tall: mark + 72 });
+    const off = /* @__PURE__ */ React$1.createElement(Soc4Off, { W, cells, cell, mark, style: under ? { position: "absolute", left: under.left, bottom: under.bottom, width: under.width } : void 0 });
+    const lead = (gid === "delve" ? e.label : GS_GAMES[gid].name + " No. " + e.no) + ", " + spSetName(soc, who) + ": ";
+    const names = b.hidden && !b.locked && !wide && !field && b.total ? b.rows.map((r) => r.name) : [];
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc4-board " + SOC4_TONE[gid] + (wide ? " is-wide" : "") }, !inside && /* @__PURE__ */ React$1.createElement(Soc4Answer, { a, Tag: "h1", lead, ...h }), /* @__PURE__ */ React$1.createElement(Soc4Stage, { lay: lay && under ? { ...lay, h: under.h } : lay, id: who + back, room: W, after: under && off }, inside && /* @__PURE__ */ React$1.createElement(Soc4Answer, { a, Tag: "h1", lead, size: inside.size, style: { position: "absolute", left: inside.x, top: inside.y } })), field && !b.hidden && /* @__PURE__ */ React$1.createElement("ul", { className: "gs-vh" }, soc.spread(gid, back).map((x) => /* @__PURE__ */ React$1.createElement("li", { key: x.bin }, soc4BinSay(gid, x) + ": " + (x.count === 1 ? "1 person" : spN(x.count) + " people")))), names.length > 0 && /* @__PURE__ */ React$1.createElement("p", { className: "soc4-beat" }, /* @__PURE__ */ React$1.createElement(Soc4Names, { l: names, more: b.total - names.length, most: 5 }), b.total > 1 ? " have " : " has ", b.ranked ? "played" : "finished"), !under && cells.length > 0 && off);
+  };
+  let SOC4_PICK;
+  const Soc4Names = ({ l, more = 0, most = 3 }) => {
+    const cut = l.length + more > most + 1;
+    const shown = cut ? l.slice(0, most) : l;
+    const rest = l.length - shown.length + more;
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, soc4And([...shown.map((n) => /* @__PURE__ */ React$1.createElement("button", { key: n, type: "button", className: "soc4-in", onClick: () => soc4Person(n) }, n)), ...rest ? [/* @__PURE__ */ React$1.createElement("button", { key: "+", type: "button", className: "soc4-in is-more", onClick: () => spOpen.people({ title: "Everyone else", names: l.slice(shown.length), more }) }, spN(rest) + " more")] : []]).map((x, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: i }, x)));
+  };
+  const Soc4Beat = ({ m }) => {
+    const { b, gid, who } = m;
+    const i = m.up.indexOf(m.mine);
+    const first = m.up[0];
+    if (b.hidden || !b.total) return null;
+    if (gid === "delve") {
+      const l = b.mine && who !== "all" ? b.rows.filter((r) => !r.me && r.result.mark === b.mine.result.mark).map((r) => r.name) : [];
+      return l.length ? /* @__PURE__ */ React$1.createElement("p", { className: "soc4-beat" }, "With ", /* @__PURE__ */ React$1.createElement(Soc4Names, { l })) : null;
+    }
+    if (soc4IsField(m)) return null;
+    const off = m.off.filter((p) => !p.me).map((p) => p.name);
+    const n = off.length + m.offMore;
+    const miss = SOC4_MISS[gid] || "did not solve it";
+    const last = n > 0 && /* @__PURE__ */ React$1.createElement("p", { className: "soc4-beat is-last" }, n < 3 && !m.offMore ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc4Names, { l: off }), " ", miss) : spN(n) + " " + miss);
+    let line = null;
+    if (i < 0) line = first && first.people.length ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc4Names, { l: first.people.map((p) => p.name), more: first.more, most: 2 }), " came first") : null;
+    else {
+      const before = m.up.slice(0, i);
+      const ahead = before.flatMap((g) => g.people.map((p) => p.name));
+      const more = before.reduce((x, g) => x + g.more, 0);
+      const with_ = m.mine.people.filter((p) => !p.me).map((p) => p.name);
+      const next = m.up[i + 1];
+      const many = ahead.length + more > 3;
+      const level = with_.length || m.mine.more ? with_.length + m.mine.more > 2 ? spN(with_.length + m.mine.more) + " others" : /* @__PURE__ */ React$1.createElement(Soc4Names, { l: with_, more: m.mine.more }) : null;
+      line = ahead.length || more ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Behind ", /* @__PURE__ */ React$1.createElement(Soc4Names, { l: ahead, more, most: many ? 2 : 3 }), level && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, ", level with ", level)) : level ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Level with ", level) : next && next.people.length ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Next, ", /* @__PURE__ */ React$1.createElement(Soc4Names, { l: next.people.map((p) => p.name), more: next.more, most: 2 }), ", ", next.say) : null;
+    }
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, line && /* @__PURE__ */ React$1.createElement("p", { className: "soc4-beat" }, line), last);
+  };
+  const Soc4Card = ({ gid, back = 0, sid }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const [el, W] = useSoc4Width("card");
+    const [pick, setPick] = React$1.useState(SOC4_PICK);
+    const sets = soc1Sets(soc);
+    const wide = W >= 680;
+    const start = sets.find((w) => soc.board(gid, w, back).total > 1) || sets[0];
+    const who = sets.includes(pick) ? pick : start;
+    const m = soc4Model(soc, gid, who, back);
+    const { b } = m;
+    const a = soc4Answer(soc, m);
+    SOC4_ON = { gid, who, back };
+    const e = b.edition;
+    const from = sid ? gid === "delve" ? e.label : "No. " + e.no : void 0;
+    const field = soc4IsField(m);
+    const open = !b.hidden && (b.total > 1 || soc1Left(b));
+    const go = () => gs.go("board", { gid, who, back, from });
+    const o = wide ? { most: 161, step: 0.42, deep: 436, cap: 96, gap: 24, headed: true, named: true } : { most: 88, step: 0.6, deep: 176, cap: 60, gap: 12, headed: true };
+    let lay = null;
+    if (W && b.total) lay = field ? soc4Field(soc, m, W, a, wide ? { tall: 132, mark: 132, drop: b.hidden ? 0 : 120, headed: true, cap: 96, gap: 24 } : { tall: 128, mark: 56, drop: b.hidden ? 0 : 48 }) : b.hidden ? soc4Start(m, W, { most: wide ? 132 : 72, named: wide }) : gid === "delve" ? soc4Scene(soc, m, W, a, wide ? { wide, wall: 168 } : { card: true }) : !m.people.length ? null : m.count > 10 ? soc4Strip(m, W, { most: wide ? 72 : 40, drop: wide ? 90 : 44 }) : m.count < 2 ? { h: 88, items: m.people.map((p) => ({ ...p, x: 0, y: 0, w: 88 })), labels: [] } : soc4Across(m, W, a, o);
+    const inside = lay && lay.head;
+    const own = soc4Own(m, a, wide ? 120 : 72);
+    const prior = soc.editions(gid)[1] && soc.board(gid, who, 1);
+    const was = b.hidden && !b.locked && back === 0 && prior && !prior.hidden && prior.total > 1 ? spStanding(soc, gid, who, 1) : null;
+    const lead = spSetName(soc, who) + ": ";
+    const held = React$1.useRef(null);
+    React$1.useLayoutEffect(() => {
+      const h = held.current;
+      held.current = null;
+      if (!h || !el.current) return;
+      const box = el.current;
+      const top = box.getBoundingClientRect().top;
+      if (Math.abs(top - h.top) > 1) {
+        box.style.minHeight = h.h + "px";
+        (document.querySelector(".kit-phone-screen") || document.scrollingElement).scrollTop += box.getBoundingClientRect().top - h.top;
+      }
+    }, [who]);
+    const set = (w) => {
+      const box = el.current;
+      held.current = { top: box.getBoundingClientRect().top, h: box.offsetHeight };
+      SOC4_PICK = w;
+      setPick(w);
+    };
+    return /* @__PURE__ */ React$1.createElement("section", { ref: el, className: "soc4-card " + SOC4_TONE[gid] + (wide ? " is-wide" : ""), "aria-label": b.ranked ? "Leaderboard" : "How others fared" }, /* @__PURE__ */ React$1.createElement(Soc4Sets, { gid, who, back, set, room: W }), !inside && /* @__PURE__ */ React$1.createElement(Soc4Answer, { a, Tag: "h2", lead, ...soc4Head(a, W || 358, wide ? 88 : 60, own) }), lay && /* @__PURE__ */ React$1.createElement(Soc4Stage, { lay, id: who + back, room: W, once: (sid || "page") + gid + back, open: open ? go : void 0 }, inside && /* @__PURE__ */ React$1.createElement(Soc4Answer, { a, Tag: "h2", lead, size: inside.size, style: { position: "absolute", left: inside.x, top: inside.y } })), /* @__PURE__ */ React$1.createElement("div", { className: "soc4-says" }, /* @__PURE__ */ React$1.createElement("div", null, /* @__PURE__ */ React$1.createElement(Soc4Beat, { m })), /* @__PURE__ */ React$1.createElement("div", { className: "soc4-foot" }, b.locked ? sid && /* @__PURE__ */ React$1.createElement(SpPassLine, { gid }) : b.hidden ? /* @__PURE__ */ React$1.createElement("p", { className: "gs-muted" }, /* @__PURE__ */ React$1.createElement(Soc1Finish, { gid, e })) : open && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: go }, b.ranked ? "Full leaderboard" : "Full results"), was && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back: 1 }) }, was + " yesterday"), !b.locked && !was && soc.friends.length > 0 && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite(sid ? { sid } : {}) }, "Invite a friend"))), !b.locked && !soc.friends.length && /* @__PURE__ */ React$1.createElement(Soc1Invite, { sid }), /* @__PURE__ */ React$1.createElement(Soc4Face, null));
+  };
+  const Soc4Week = (p) => {
+    const soc = useSoc();
+    if (p.gid === "delve" || p.who === "all") return null;
+    const days = soc.editions(p.gid).map((e) => soc4Model(soc, p.gid, p.who, e.back)).reverse();
+    return days[0].b.locked || !days.some(({ b }) => b.total > 1 && !b.hidden && b.mine) ? null : /* @__PURE__ */ React$1.createElement(Soc4Days, { ...p, days });
+  };
+  const soc4Mini = (m, w, wide, crowd) => {
+    const M = wide ? 40 : w < 40 ? 20 : 24;
+    const sq = [];
+    let me = null;
+    const l = m.people;
+    const n = l.length;
+    const i = l.findIndex((p) => p.me);
+    const put = (x, y, z, j) => sq.push([soc4Dpr(x), soc4Dpr(y), z, i >= 0 && j > i]);
+    const r = m.range || 1;
+    if (crowd) {
+      const cols = wide ? soc4Blocks(m).reduce((c, q) => c + Math.ceil((q.groups.reduce((x2, g2) => x2 + g2.people.length + g2.more, 0) + (q.groups.includes(m.mine) ? 15 : 0)) / 4), 0) : 0;
+      const u = wide ? Math.max(6, Math.min(11, Math.floor((w - 3 * soc4Blocks(m).length) / (cols + 1)))) : 6;
+      const g = wide ? u > 8 ? 3 : 2 : 1.5;
+      const big = Math.round(M / u);
+      const s = Math.min((w - 4 * u) / r, u);
+      let x = 0;
+      let y = 0;
+      let j = 0;
+      const R = wide ? 4 : 99;
+      soc4Blocks(m).forEach((q) => {
+        const list = q.groups.flatMap(soc4Each);
+        const has = list.some((p) => p.me);
+        const f = soc4Pack(list, wide ? Math.max(has ? big : 1, Math.ceil((list.length + (has ? big * big - 1 : 0)) / Math.max(R, big))) : has || list.length > 3 ? big : list.length, big);
+        const x0 = wide ? x : q.lv * s;
+        const y0 = wide ? q.lv * 7 : y;
+        f.cells.forEach((p) => {
+          const at = [x0 + p.c * u, y0 + p.r * u];
+          if (p.me) me = [...at, big * u - g];
+          else put(...at, u - g, j);
+          j += 1;
+        });
+        x = x0 + Math.max(...f.cells.map((p) => p.c + p.z)) * u + 3;
+        y += f.rows * u + 2;
+      });
+    } else if (wide) {
+      const u = Math.min(16, (w - M - 4) / Math.max(1, n - 1));
+      const s = Math.min(16, 44 / r);
+      let x = 0;
+      l.forEach((p, j) => {
+        const y = m.up[p.g].lv * s;
+        if (p.me) {
+          me = [x, y, M];
+          x += M + 3;
+        } else {
+          put(x, y, u - 3, j);
+          x += u;
+        }
+      });
+    } else {
+      const u = 8;
+      const s = (w - M) / r;
+      let y = 0;
+      l.forEach((p, j) => {
+        const x = m.up[p.g].lv * s;
+        if (p.me) {
+          me = [x, y, M];
+          y += M + 2;
+        } else {
+          put(x, y, u - 2, j);
+          y += u;
+        }
+      });
+    }
+    const h = Math.max(0, ...sq.map((q) => q[1] + q[2]), me ? me[1] + me[2] : 0);
+    if (!me) me = [0, h ? h + 6 : 0, M];
+    return { sq, me: me.map(soc4Dpr), h: Math.max(h, me[1] + me[2]) };
+  };
+  const Soc4Days = ({ gid, back, days, pick, W }) => {
+    const wide = W > 600;
+    const day = W / 7;
+    const w = Math.floor(day - (wide ? 16 : 6));
+    const crowd = days.some((m) => m.count > 10);
+    const minis = days.map((m) => m.b.hidden ? null : soc4Mini(m, w, day > 130, crowd));
+    const h = Math.max(...minis.map((x) => x ? x.h : 0));
+    return /* @__PURE__ */ React$1.createElement("section", { className: "soc4-week " + SOC4_TONE[gid] }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Last seven days"), /* @__PURE__ */ React$1.createElement("div", { className: "soc4-days" }, days.map(({ b }, i) => {
+      const e = b.edition;
+      const on = e.back === back;
+      const ok = b.mine && b.mine.result.ok;
+      const x = minis[i];
+      const pathOf = (f) => soc4Squares(x.sq.filter(f));
+      const said = b.hidden ? e.back ? "Not played" : "Still to play" : !b.mine ? "Finished late" : !ok ? SOC4_MISSED[gid] || "Not solved" : b.total === 1 ? e.back ? "Only you" : "First to finish" : (b.mine.tied ? "Joint " : "") + soc4Ord(b.mine.place);
+      return /* @__PURE__ */ React$1.createElement("button", { key: e.back, type: "button", className: "soc4-day" + (on ? " is-on" : ""), "aria-current": on ? "date" : void 0, "aria-label": e.day + ", " + said, onClick: (y) => pick(e.back, y.currentTarget) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc4-climb", style: { height: h, width: w } }, x && /* @__PURE__ */ React$1.createElement("svg", { width: w, height: h, "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("path", { className: "is-quiet", d: pathOf((q) => !on || !q[3]) }), /* @__PURE__ */ React$1.createElement("path", { className: "is-on", d: pathOf((q) => on && q[3]) })), x && /* @__PURE__ */ React$1.createElement("i", { style: { left: x.me[0], top: x.me[1], width: x.me[2], height: x.me[2] } }, /* @__PURE__ */ React$1.createElement(Soc4Mark, { me: true, off: !on }))), /* @__PURE__ */ React$1.createElement("b", null, e.short.slice(0, 3)), /* @__PURE__ */ React$1.createElement("span", null, said === "First to finish" ? "First" : said === "Finished late" ? "Late" : W < 340 && said === "Not played" ? "" : said));
+    })));
+  };
+  const Soc4BoardPage = ({ gid, who, back }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const [el, W] = useSoc4Width("page");
+    const g = GS_GAMES[gid];
+    const { prev, from } = gs.route;
+    const library = () => gs.go(g.route, { page: "record" });
+    SOC4_ON = { gid, who, back };
+    const came = prev && from && (prev.name === "session" ? from : prev.name === "group" && spSetName(soc, from));
+    const fromLib = prev && prev.name === g.route && prev.page === "record";
+    const to = (x) => gs.go("board", { gid, who, back, from, ...x, replace: true });
+    const b = soc.board(gid, who, back);
+    const set = (w) => {
+      SOC4_PICK = w;
+      to({ who: w });
+    };
+    const play = () => {
+      const x = back && edList(gs, gid).find((y) => y.n === b.edition.no);
+      if (x) gs.go(g.route, { page: "record", list: true, pgeOpen: x.key });
+      else library();
+    };
+    const stay = (n, at) => {
+      const was = at.getBoundingClientRect().top;
+      to({ back: n });
+      setTimeout(() => {
+        const d = at.isConnected ? at.getBoundingClientRect().top - was : 0;
+        (document.querySelector(".kit-phone-screen") || document.scrollingElement).scrollTop += d;
+      }, 0);
+    };
+    const label = came || g.name;
+    const lead = came ? g.name : W && W < 330 ? "" : "No. " + b.edition.no;
+    const w600 = soc4Text(16, 600);
+    const dayW = Math.max(...soc.editions(gid).map((e) => soc4Wide(gid === "delve" ? e.label : soc4DaySay(e, lead), w600))) + 84;
+    const mid = W - soc4Wide(label, w600) - 28 - dayW - 96;
+    const sets = soc1Sets(soc);
+    const need = Math.min(soc4SetsWide(soc, sets) + (sets.length - 1) * 24, 250);
+    const one = W >= 680 && mid >= need;
+    const two = W > 0 && soc4Wide(label, w600) + 28 + 16 + dayW + 4 > W;
+    return /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap gs-main soc4-page" }, /* @__PURE__ */ React$1.createElement("div", { ref: el, className: "soc4-frame" }, /* @__PURE__ */ React$1.createElement("div", { className: "soc4-bar" + (one ? "" : " is-near") + (two ? " is-two" : "") }, /* @__PURE__ */ React$1.createElement(LbBack, { label, onClick: came || fromLib ? gs.back : library }), one && /* @__PURE__ */ React$1.createElement(Soc4Sets, { gid, who, back, set, room: mid }), /* @__PURE__ */ React$1.createElement(Soc4Day, { gid, back, lead, onChange: (n) => to({ back: n }) })), W > 0 && !one && /* @__PURE__ */ React$1.createElement(Soc4Sets, { gid, who, back, set, room: W }), /* @__PURE__ */ React$1.createElement(Soc4Board, { gid, who, back, W, play }), /* @__PURE__ */ React$1.createElement("div", { className: "soc4-notes" }, b.locked && /* @__PURE__ */ React$1.createElement(SpPassLine, { gid }), b.hidden && !b.locked && /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement(Soc1Finish, { gid, e: b.edition, go: play })), who === "all" && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back })), !soc.friends.length && /* @__PURE__ */ React$1.createElement(Soc1Invite, null), W > 0 && /* @__PURE__ */ React$1.createElement(Soc4Week, { gid, who, back, pick: stay, W }), /* @__PURE__ */ React$1.createElement(Soc4Face, null)));
+  };
+  const soc4On = (gid) => ({ forest: "f", wine: "w", indigo: "i" })[/is-(\w+)/.exec(SOC4_TONE[gid])[1]];
+  const Soc4Small = ({ m, W, most }) => {
+    const { b, gid } = m;
+    const on = soc4On(gid);
+    const flat = b.hidden || !b.ranked;
+    const mine = !b.hidden && !b.ranked && b.mine ? b.mine.result.mark : null;
+    const G = W > 200 ? 4 : 2;
+    let x0 = 0;
+    let l;
+    let door = null;
+    if (mine) {
+      const way = SOC4_ENDS.find((x) => x[1] === mine)[0];
+      const H = most > 60 ? 96 : 80;
+      const w = Math.round(H * 0.62);
+      door = /* @__PURE__ */ React$1.createElement("svg", { width: w, height: H, "aria-hidden": "true", className: "soc4-field" }, way === "won" ? /* @__PURE__ */ React$1.createElement("g", { className: "soc4-door is-won" }, /* @__PURE__ */ React$1.createElement("path", { className: "is-arch", d: soc4Arch(0, 0, w, H) }), /* @__PURE__ */ React$1.createElement("path", { className: "is-in", d: soc4Arch(w * 0.18, w * 0.18, w * 0.64, H - w * 0.18) })) : soc4Door(way, w / 2, H, H));
+      x0 = w + 8;
+      const who = b.rows.filter((r) => r.result.mark === mine).sort((p, q) => (q.me || 0) - (p.me || 0));
+      const room = W - x0;
+      const k = who.length > 4 || room < who.length * 24 ? Math.ceil(who.length / Math.ceil(who.length / Math.max(3, Math.floor(room / 26)))) : who.length;
+      const u = Math.min(44, Math.floor((room + G) / k));
+      const rows = Math.ceil(who.length / k);
+      l = who.map((p, i) => ({ ...p, x: x0 + i % k * u, y: H - (rows - Math.floor(i / k)) * u + G, w: u - G }));
+      return /* @__PURE__ */ React$1.createElement("span", { className: "soc4-small", style: { height: Math.max(H, rows * u) } }, door, l.map((p) => /* @__PURE__ */ React$1.createElement("i", { key: p.name, style: { left: p.x, top: p.y, width: p.w, height: p.w } }, /* @__PURE__ */ React$1.createElement(Soc4Mark, { name: p.name, me: p.me, on }))));
+    }
+    if (!flat && m.count > 8) {
+      const f = soc4Strip(m, W, { most: Math.min(most, 44), drop: most * 0.7 });
+      const end = Math.max(...f.items.map((p) => p.x + p.w));
+      const z = m.off.length ? Math.min(24, Math.floor(end / m.off.length)) : 0;
+      l = [...f.items, ...m.off.map((p, i) => ({ ...p, x: i * z, y: f.h + 6, w: z - 2 }))];
+    } else {
+      const all = b.locked ? Array.from({ length: b.total }, (_, i) => ({ k: "p" + i, plain: true, lv: 0 })) : flat ? b.rows.map((r2) => ({ name: r2.name, me: r2.me, lv: 0 })) : [...m.people.map((p) => ({ ...p, lv: m.up[p.g].lv })), ...m.off.map((p) => ({ ...p, lv: m.range + 1 }))];
+      const k = Math.max(3, Math.min(all.length, Math.max(8, Math.floor(W / 28))));
+      const u = Math.min(most, Math.floor((W + G) / k));
+      const r = Math.max(1, ...all.map((p) => p.lv));
+      const s = Math.min(u * 0.6, most * 1.3 / r);
+      l = all.map((p, i) => ({ ...p, x: i % k * u, y: Math.round(p.lv * s) + Math.floor(i / k) * u, w: u - G }));
+    }
+    return /* @__PURE__ */ React$1.createElement("span", { className: "soc4-small", style: { height: Math.max(0, ...l.map((p) => p.y + p.w)) } }, l.map((p, i) => /* @__PURE__ */ React$1.createElement("i", { key: p.name || "p" + i, className: p.plain ? "is-plain" : void 0, style: { left: p.x, top: p.y, width: p.w, height: p.w } }, !p.plain && /* @__PURE__ */ React$1.createElement(Soc4Mark, { name: p.name, me: p.me, on }))));
+  };
+  const Soc4Today = ({ id }) => {
+    const soc = useSoc();
+    const gs = useGs();
+    const [el, W] = useSoc4Width("group");
+    const list = SOC_GAMES.filter((g2) => g2 === "word" || g2 === "mystery" || soc.board(g2, id).total);
+    const cols = W >= 620 ? 4 : 2;
+    const w = (W - (cols - 1) * 4) / cols;
+    const g = soc.groups.find((x) => x.id === id);
+    const wide = list.length % cols ? cols - list.length % cols + 1 : 1;
+    const inner = (k) => k * w + (k - 1) * 4 - (W > 900 ? 32 : 24);
+    const per = W > 900 ? 7 : W > 600 ? 6 : 3;
+    SOC4_ON = { gid: "word", who: id, back: 0 };
+    const people = [...g.members].sort((a, b) => (b === soc.me.name) - (a === soc.me.name) || a.localeCompare(b, void 0, { sensitivity: "base" }));
+    return /* @__PURE__ */ React$1.createElement("section", { className: "soc4-today", ref: el }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Today"), /* @__PURE__ */ React$1.createElement("div", { className: "soc4-games", style: { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } }, W > 0 && list.map((k, i) => {
+      const m = soc4Model(soc, k, id, 0);
+      const { b } = m;
+      const span = i ? 1 : wide;
+      const stand = spStanding(soc, k, id);
+      const text = !b.ranked && b.mine && b.total > 1 ? soc4Answer(soc, m).big + " " + soc4Answer(soc, m).of : !b.ranked ? stand + " this week" : b.mine && !b.mine.result.ok && !/^Not/.test(stand) ? (SOC4_MISSED[k] || "Not solved") + ", " + stand.toLowerCase() : stand;
+      return /* @__PURE__ */ React$1.createElement("button", { key: k, type: "button", className: "soc4-game " + SOC4_TONE[k], style: span > 1 ? { gridColumn: "span " + span } : void 0, "aria-label": GS_GAMES[k].name + ", " + text, onClick: () => gs.go("board", { gid: k, who: id, back: 0, from: id }) }, /* @__PURE__ */ React$1.createElement(Soc4Small, { m, W: inner(span), most: span > 1 ? W > 900 ? 88 : 72 : 48 }), /* @__PURE__ */ React$1.createElement("b", null, GS_GAMES[k].name), /* @__PURE__ */ React$1.createElement("span", null, text));
+    })), /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "People"), /* @__PURE__ */ React$1.createElement("div", { className: "soc4-people", style: { gridTemplateColumns: `repeat(${per}, minmax(0, 1fr))` } }, people.map((p) => {
+      const me = p === soc.me.name;
+      const Tag = me ? "div" : "button";
+      return /* @__PURE__ */ React$1.createElement(Tag, { key: p, className: "soc4-one", ...me ? {} : { type: "button", onClick: () => soc4Person(p, id) } }, /* @__PURE__ */ React$1.createElement(Soc4Mark, { name: p, me }), /* @__PURE__ */ React$1.createElement("span", { className: "soc4-words" }, me ? /* @__PURE__ */ React$1.createElement("b", { className: "soc4-me" }, "You") : /* @__PURE__ */ React$1.createElement(Soc4Name, { p: { name: p }, size: 14 }), p === g.owner && /* @__PURE__ */ React$1.createElement("span", null, "Owner")));
+    })), /* @__PURE__ */ React$1.createElement(Soc4Face, null));
+  };
+  const Soc4 = {
+    ...Soc1,
+    title: "4. A mark for everyone",
+    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc4Card, { key: gid, gid }) : null,
+    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc4Card, { key: sid, gid, back, sid }) : null,
+    screens: { ...Soc1.screens, group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(Soc4Today, { id }) }), board: Soc4BoardPage }
+  };
+  const SOC5_INK = { word: "is-forest is-green", where: "is-forest is-amber", mystery: "is-wine is-orange", chain: "is-wine is-cream", delve: "is-wine is-amber", salvage: "is-indigo is-orange", common: "is-indigo is-lilac" };
+  const soc5Miss = (gid) => ({ where: "Not found", salvage: "Not all found" })[gid] || "Not solved";
+  const soc5MissedIt = (gid) => ({ where: " did not find it", salvage: " did not find them all" })[gid] || " did not solve it";
+  const soc5Ord = (n) => {
+    const t = n % 100;
+    return spN(n) + (t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  };
+  const soc5Score = (gid, r) => {
+    const n = r.mark;
+    const s = n === "1" ? "" : "s";
+    const tie = /^No /.test(r.detail) ? "" : r.detail.replace(/ wrong guess(es)?$/, " wrong");
+    if (gid === "mystery") return { n, unit: "hint" + s, tie: "" };
+    if (gid === "chain") return { n, unit: "wrong", tie: "" };
+    if (gid === "salvage") return { n, unit: "dive" + s, tie: "" };
+    if (gid === "common") return { n, unit: "of 15", tie };
+    return { n, unit: n === "1" ? "guess" : "guesses", tie };
+  };
+  const soc5Said = (gid, r) => {
+    const x = soc5Score(gid, r);
+    return (x.n === "0" ? "No" : x.n) + " " + x.unit + (x.tie ? ", " + x.tie : "");
+  };
+  const Soc5Names = ({ me, names, more = 0, flow }) => {
+    const l = [...me ? [/* @__PURE__ */ React$1.createElement("b", { className: "soc5-you" }, "You")] : [], ...names.map((n) => /* @__PURE__ */ React$1.createElement("span", { className: "soc5-nm" }, /* @__PURE__ */ React$1.createElement(SpName, { name: n })))];
+    if (more > 0) l.push(/* @__PURE__ */ React$1.createElement("span", { className: "soc5-nm" }, l.length ? spN(more) + " more" : spPeople(more)));
+    const and = (i) => i === l.length - 1 && i > 0 && (more > 0 || flow || me && l.length === 2);
+    return l.map((x, i) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: i }, i > 0 && " ", and(i) && "and ", /* @__PURE__ */ React$1.createElement("span", { className: "soc5-who1" }, x, i < l.length - 1 && !and(i + 1) && ",")));
+  };
+  const soc5Group = (who) => who === "friends" || who === "all" ? void 0 : who;
+  let SOC5_PEN;
+  const soc5Ink = (t) => {
+    if (!SOC5_PEN) SOC5_PEN = document.createElement("canvas").getContext("2d");
+    SOC5_PEN.font = '700 100px "Bricolage Grotesque"';
+    const m = SOC5_PEN.measureText(t);
+    const l = m.actualBoundingBoxLeft / 100;
+    return { em: l + m.actualBoundingBoxRight / 100 - 0.05 * (t.length - 1), left: l, up: m.actualBoundingBoxAscent / 100, down: Math.max(0, m.actualBoundingBoxDescent / 100), base: (1 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 100) / 2 };
+  };
+  const soc5Fit = (t, like = []) => {
+    const k = soc5Ink(t);
+    return { "--em": Math.max(k.em, ...like.map((x) => soc5Ink(x).em)).toFixed(3), "--tall": (k.up + k.down).toFixed(3) };
+  };
+  const Soc5Big = ({ t, like, className = "" }) => {
+    const k = soc5Ink(t);
+    return /* @__PURE__ */ React$1.createElement("span", { className: ("soc5-big " + className).trim(), style: { ...soc5Fit(t, like), "--dy": (k.up - k.base).toFixed(3), "--dx": k.left.toFixed(3) } }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-ink" }, t));
+  };
+  const useSoc5Face = () => {
+    const [, on] = React$1.useState(false);
+    React$1.useEffect(() => {
+      let live = true;
+      document.fonts.load('700 100px "Bricolage Grotesque"').then(() => live && on(true));
+      return () => {
+        live = false;
+      };
+    }, []);
+  };
+  const soc5Sheets = (soc, b, short) => {
+    const me = soc.me && soc.me.name;
+    const cap = b.who === "all" ? 3 : Infinity;
+    const ok = b.places.filter((p) => p.result.ok);
+    const l = [];
+    ok.forEach((p) => {
+      const mine = p.names.includes(me);
+      const all = p.names.filter((n) => n !== me);
+      const names = all.slice(0, short ? mine ? all.length > 3 ? 2 : 3 : all.length > 4 ? 3 : 4 : cap);
+      const x = soc5Score(b.gid, p.result);
+      const tie = b.gid !== "common" || ok.some((q) => q !== p && q.result.mark === p.result.mark) ? x.tie : "";
+      const line = { place: p.place, count: p.count, all, names, more: p.count - names.length - (mine ? 1 : 0), tie };
+      const last = l[l.length - 1];
+      if (last && !mine && !last.me && last.n === x.n) {
+        last.lines.push(line);
+        last.count += p.count;
+        last.all = [...last.all, ...all];
+      } else l.push({ me: mine, n: x.n, unit: x.unit, place: p.place, count: p.count, all, lines: [line], result: p.result });
+    });
+    if (!short) return l;
+    const at = l.findIndex((x) => x.me);
+    const fold = (part, few) => {
+      if (part.length < 2) return part;
+      const all = part.flatMap((x) => x.all);
+      const count = part.reduce((n, x) => n + x.count, 0);
+      const say = count <= few && all.length === count;
+      return [{ rest: true, n: part[0].n + " to " + part[part.length - 1].n, unit: part[part.length - 1].unit, count, all, lines: [{ count, all, names: say ? all : [], more: say ? 0 : count, tie: "" }] }];
+    };
+    if (at < 0) return l.length > 3 ? [...l.slice(0, 2), ...fold(l.slice(2), 2)] : l;
+    return [...at > 2 ? [l[0], ...fold(l.slice(1, at), 3)] : l.slice(0, at), l[at], ...fold(l.slice(at + 1), 3)];
+  };
+  const soc5Open = (who, x, title) => () => spOpen.people({ title, names: x.all, more: x.count - x.all.length - (x.me ? 1 : 0), group: soc5Group(who) });
+  const soc5Lay = (i, n) => ({ "--i": i, "--t": n > 1 ? (i / (n - 1)).toFixed(3) : 0 });
+  const soc5Nth = (x) => (x.count > 1 ? "Joint " : "") + soc5Ord(x.place);
+  const Soc5Mine = ({ x, i, n, b, who, tall }) => {
+    const tied = x.count > 1;
+    const { names, more } = x.lines[0];
+    const Tag = x.all.length ? "button" : "div";
+    const said = soc5Said(b.gid, x.result);
+    const nth = soc5Ord(x.place);
+    const act = x.all.length ? { type: "button", onClick: soc5Open(who, x, soc5Nth(x)), "aria-label": "You, " + soc5Nth(x) + ", " + said + ", with " + names.join(", ") + (more > 0 ? " and " + spN(more) + " more" : "") } : {};
+    return /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet is-you", "data-k": "you", style: soc5Lay(i, n) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement(Tag, { className: "soc5-in", ...act }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-top" }, tall && tied ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc5Big, { t: "Joint", className: "is-joint" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, " ")) : /* @__PURE__ */ React$1.createElement("b", { className: "soc5-you" }, "You"), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-said" }, said)), tall ? /* @__PURE__ */ React$1.createElement(Soc5Big, { t: nth }) : /* @__PURE__ */ React$1.createElement(Soc5Big, { t: soc5Nth(x), like: ["Joint " + nth] }), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-with" }, !tied ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "of ", spPeople(b.total)) : tall ? /* @__PURE__ */ React$1.createElement(Soc5Names, { me: true, flow: true, names, more }) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "with ", /* @__PURE__ */ React$1.createElement(Soc5Names, { flow: true, names, more })))));
+  };
+  const Soc5Sheet = ({ x, i, n, who, said }) => {
+    const Tag = x.all.length ? "button" : "div";
+    const act = x.all.length ? { type: "button", onClick: soc5Open(who, x, x.rest || x.lines.length > 1 ? spPeople(x.count) : soc5Nth(x)) } : {};
+    return /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet" + (x.rest && x.lines[0].names.length > 1 ? " is-few" : ""), "data-k": (x.rest ? "r" : "p") + i, style: soc5Lay(i, n) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement(Tag, { className: "soc5-in", ...act }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-names" }, x.lines.map((y, j) => /* @__PURE__ */ React$1.createElement("span", { key: j }, !x.rest && /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, soc5Nth(y) + ": "), /* @__PURE__ */ React$1.createElement(Soc5Names, { names: y.names, more: y.more }), y.tie && /* @__PURE__ */ React$1.createElement("span", { className: "soc5-tie" }, " with ", y.tie)))), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-n" }, /* @__PURE__ */ React$1.createElement("b", null, x.n), said ? " " : "", said ? /* @__PURE__ */ React$1.createElement("small", null, x.unit) : /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, " " + x.unit))));
+  };
+  const SOC5_EASE = "cubic-bezier(.16,1,.3,1)";
+  const SOC5_LAID = /* @__PURE__ */ new Set();
+  const useSoc5Laid = (key, once) => {
+    const box = React$1.useRef(null);
+    const was = React$1.useRef(null);
+    React$1.useLayoutEffect(() => {
+      const el = box.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const l = [...el.querySelectorAll("[data-k]")];
+      const before = was.current;
+      const now = {};
+      l.forEach((x) => {
+        const lay2 = x.querySelector(":scope > .soc5-lay") || x;
+        const r = lay2.getBoundingClientRect();
+        now[x.dataset.k] = { y: r.top - top, w: r.width };
+      });
+      was.current = { key, now };
+      const seen = !before && once && SOC5_LAID.has(once);
+      if (seen || before && before.key === key || !el.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const lay = () => soc5LayAll(l, before, now);
+      if (!once || before) {
+        lay();
+        return;
+      }
+      let held;
+      let wait;
+      const play = () => {
+        clearTimeout(wait);
+        eye.disconnect();
+        SOC5_LAID.add(once);
+        held.forEach((a) => a.play());
+      };
+      const eye = new IntersectionObserver(([x]) => {
+        if (!x.isIntersecting) return;
+        if (!held) {
+          held = lay();
+          held.forEach((a) => a.pause());
+          wait = setTimeout(play, 1200);
+        }
+        if (x.intersectionRatio >= 0.33 || x.intersectionRect.height > window.innerHeight * 0.5) play();
+      }, { threshold: [0, 0.1, 0.2, 0.33, 0.5] });
+      eye.observe(el);
+      return () => {
+        clearTimeout(wait);
+        eye.disconnect();
+        if (held) held.forEach((a) => a.finish());
+      };
+    }, once ? [key, once] : void 0);
+    return box;
+  };
+  const soc5LayAll = (l, before, now) => {
+    const all = [];
+    const run = (x, ...o) => {
+      const a = x.animate(...o);
+      all.push(a);
+      return a;
+    };
+    const gap = Math.min(70, 420 / Math.max(1, l.length));
+    const fade = (x, o) => run(x, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, fill: "backwards", ...o });
+    l.forEach((x, i) => {
+      const lay = x.querySelector(":scope > .soc5-lay");
+      const text = [...x.children].filter((c) => c !== lay && !c.dataset.k);
+      const k = x.dataset.k;
+      const old = before && before.now[k];
+      if (!lay) {
+        if (x.classList.contains("soc5-door") && !old) run(x, [{ transform: "translateY(101%)" }, { transform: "none" }], { duration: 440, delay: i * gap, easing: SOC5_EASE, fill: "backwards" });
+        text.forEach((c) => fade(c, { delay: before ? 0 : i * gap + 180 }));
+        return;
+      }
+      if (!before) {
+        run(lay, [{ transform: "translateX(-101%)" }, { transform: "none" }], { duration: 440, delay: i * gap, easing: SOC5_EASE, fill: "backwards" });
+        text.forEach((c) => fade(c, { delay: i * gap + 180 }));
+      } else if (old) {
+        run(x, [{ transform: "translateY(" + (old.y - now[k].y) + "px)" }, { transform: "none" }], { duration: 420, easing: SOC5_EASE });
+        run(lay, [{ width: old.w + "px" }, { width: now[k].w + "px" }], { duration: 420, easing: SOC5_EASE });
+        text.forEach((c) => fade(c));
+      } else {
+        run(lay, [{ transform: "translateX(-101%)" }, { transform: "none" }], { duration: 420, easing: SOC5_EASE });
+        text.forEach((c) => fade(c, { delay: 100 }));
+      }
+    });
+    return all;
+  };
+  const Soc5Out = ({ i, n, words, said, names = [], more = 0, who, short }) => {
+    const cap = short ? 3 : Infinity;
+    const open = names.length > 0;
+    const Tag = open ? "button" : "div";
+    return /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet is-out", "data-k": "you", style: soc5Lay(i, n) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement(Tag, { className: "soc5-in", ...open ? { type: "button", onClick: () => spOpen.people({ title: words, names, more, group: soc5Group(who) }) } : {} }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-top" }, /* @__PURE__ */ React$1.createElement("b", { className: "soc5-you" }, "You"), said && /* @__PURE__ */ React$1.createElement("span", { className: "soc5-said" }, said)), /* @__PURE__ */ React$1.createElement(Soc5Big, { t: words }), (open || more > 0) && /* @__PURE__ */ React$1.createElement("span", { className: "soc5-with" }, "with ", /* @__PURE__ */ React$1.createElement(Soc5Names, { flow: true, names: names.slice(0, cap), more: more + Math.max(0, names.length - cap) }))));
+  };
+  const Soc5Wait = ({ i, n, onClick, children }) => /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet is-out is-wait", "data-k": "wait", style: soc5Lay(i, n) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc5-in", onClick }, children));
+  const Soc5Total = ({ b, n = 2 }) => /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet", "data-k": "p0", style: soc5Lay(0, n) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement("div", { className: "soc5-in" }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-n" }, /* @__PURE__ */ React$1.createElement("b", null, spN(b.total)), " ", /* @__PURE__ */ React$1.createElement("small", null, b.ranked ? "played" : "finished"))));
+  const Soc5Shut = ({ b, who, onPlay, short }) => {
+    const line = useSoc1Wide(600);
+    const names = b.rows.map((r) => r.name);
+    const cap = short ? 5 : 40;
+    const shown = b.who === "all" ? [] : names.slice(0, names.length > cap ? cap - 1 : cap);
+    const done = b.ranked ? "played" : "finished";
+    const it = soc1Finish(b.gid, b.edition);
+    const say = line ? ["Finish " + it] : ["Finish", it];
+    const Tag = shown.length ? "button" : "div";
+    const Hole = onPlay && !b.locked ? "button" : "div";
+    return /* @__PURE__ */ React$1.createElement("ol", { className: "soc5-pile is-shut", style: { "--n": 2 } }, !shown.length && b.total > 0 ? /* @__PURE__ */ React$1.createElement(Soc5Total, { b }) : /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet", "data-k": "p0", style: soc5Lay(0, 2) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement(Tag, { className: "soc5-in", ...shown.length ? { type: "button", onClick: () => spOpen.people({ title: b.ranked ? "Played" : "Finished", names, more: b.total - names.length, group: soc5Group(who) }) } : {} }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-names" }, shown.length ? /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(Soc5Names, { names: shown, more: b.total - shown.length })) : "None yet"), b.total > 0 && /* @__PURE__ */ React$1.createElement("span", { className: "soc5-n" }, /* @__PURE__ */ React$1.createElement("b", null, spN(b.total)), " ", /* @__PURE__ */ React$1.createElement("small", null, done)))), /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet is-hole", "data-k": "you", style: soc5Lay(1, 2) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement(Hole, { className: "soc5-in", ...Hole === "button" ? { type: "button", onClick: onPlay } : {} }, /* @__PURE__ */ React$1.createElement("b", { className: "soc5-you" }, "You"), b.locked ? /* @__PURE__ */ React$1.createElement(SpPassLine, { gid: b.gid }) : short ? /* @__PURE__ */ React$1.createElement("p", null, /* @__PURE__ */ React$1.createElement(Soc1Finish, { gid: b.gid, e: b.edition })) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-lines" }, say.map((t) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: t }, /* @__PURE__ */ React$1.createElement(Soc5Big, { t, like: say }), " "))), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-with" }, "to see results")))));
+  };
+  const Soc5One = ({ top, tail, big, under, className = "", before, after }) => {
+    const n = 1 + !!before + !!after;
+    const i = before ? 1 : 0;
+    return /* @__PURE__ */ React$1.createElement("ol", { className: ("soc5-pile is-one " + className).trim(), style: { "--n": n } }, before, /* @__PURE__ */ React$1.createElement("li", { className: "soc5-sheet is-you", "data-k": "you", style: soc5Lay(i, n) }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement("div", { className: "soc5-in" }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-top" }, /* @__PURE__ */ React$1.createElement("b", { className: "soc5-you" }, "You"), top && /* @__PURE__ */ React$1.createElement("span", { className: "soc5-said" }, top), tail && /* @__PURE__ */ React$1.createElement("span", { className: "soc5-said", "aria-hidden": "true" }, tail)), /* @__PURE__ */ React$1.createElement(Soc5Big, { t: big }), tail && /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, ", " + tail), under && /* @__PURE__ */ React$1.createElement("span", { className: "soc5-with" }, under))), after && after(i + 1, n));
+  };
+  const Soc5Share = ({ b, st, tall }) => {
+    const near = st.place <= 10;
+    const pc = Math.floor(st.aheadShare * 100) + "%";
+    const over = near ? st.tied ? "Joint" : "" : "Ahead of";
+    const say = near ? soc5Ord(st.place) : pc;
+    const big = tall || !over ? say : over + " " + say;
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc5-share", style: { "--side": Math.sqrt(st.aheadShare).toFixed(4), ...soc5Fit(big) } }, /* @__PURE__ */ React$1.createElement("div", { className: "soc5-sharein", "data-k": "you" }, /* @__PURE__ */ React$1.createElement("i", { className: "soc5-lay" }), /* @__PURE__ */ React$1.createElement("div", { className: "soc5-in" }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-top" }, /* @__PURE__ */ React$1.createElement("b", { className: "soc5-you" }, "You"), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-said" }, soc5Said(b.gid, b.mine.result))), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-claim" }, tall && over && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc5Big, { t: over, className: "is-joint" }), /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, " ")), /* @__PURE__ */ React$1.createElement(Soc5Big, { t: big }), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-of" }, "of ", spPeople(b.total))))));
+  };
+  const soc5Best = (b) => {
+    const p = b.places[0];
+    return p && p.result.ok && p.count <= 12 && !(b.mine && b.mine.place === 1) ? { p, names: p.names.slice(0, p.count > 3 ? 1 : 3) } : null;
+  };
+  const Soc5Best = ({ b }) => {
+    const x = soc5Best(b);
+    return x ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Best: ", /* @__PURE__ */ React$1.createElement(Soc5Names, { flow: true, names: x.names, more: x.p.count - x.names.length }), ", ", soc5Said(b.gid, x.p.result).toLowerCase()) : null;
+  };
+  const Soc5Crowd = ({ b, st }) => {
+    const near = st.place <= 10;
+    const [score, tie] = soc5Said(b.gid, b.mine.result).split(", ");
+    const same = b.places.find((p) => p.place === b.mine.place).count - 1;
+    const others = spN(same) + (same === 1 ? " other" : " others");
+    return near ? /* @__PURE__ */ React$1.createElement(Soc5One, { className: "is-crowd", before: /* @__PURE__ */ React$1.createElement(Soc5Total, { b }), top: soc5Said(b.gid, b.mine.result), big: (st.tied ? "Joint " : "") + soc5Ord(st.place), under: st.tied ? "with " + others : null }) : /* @__PURE__ */ React$1.createElement(Soc5One, { className: "is-crowd", before: /* @__PURE__ */ React$1.createElement(Soc5Total, { b }), tail: tie, big: score, under: same ? "The same as " + others : null });
+  };
+  const SOC5_DOORS = [["won", "Rescued"], ["ritual", "Too late"], ["fell", "Fell"]];
+  const Soc5Doors = ({ b, short }) => {
+    const soc = useSoc();
+    const wide = useSoc1Wide(600);
+    const crowd = b.who === "all" && b.total >= 20;
+    const spread = soc.spread("delve", b.edition.back);
+    const doors = SOC5_DOORS.map(([bin, word]) => {
+      const l = b.rows.filter((r) => r.bin === bin);
+      const count = b.who === "all" ? spread.find((x) => x.bin === bin).count : l.length;
+      const others = l.filter((r) => !r.me).map((r) => r.name);
+      const names = others.slice(0, crowd ? 0 : short && others.length > 4 ? 3 : b.who === "all" ? 4 : void 0);
+      return { bin, word, count, me: l.some((r) => r.me), all: others, names };
+    }).filter((d) => d.count);
+    const mine = wide && doors.find((d) => d.me);
+    const pc = (d) => Math.round(d.count / b.total * 100) + "%";
+    const words = (d) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, d.me ? /* @__PURE__ */ React$1.createElement(Soc5Big, { t: d.word }) : /* @__PURE__ */ React$1.createElement("span", { className: "soc5-word" }, d.word), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-names" }, crowd ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, d.me && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "You", d.count > 1 && " and " + spN(d.count - 1) + " more", ", "), pc(d), d === mine && " of " + spPeople(b.total)) : /* @__PURE__ */ React$1.createElement(Soc5Names, { me: d.me, names: d.names, more: d.count - d.names.length - (d.me ? 1 : 0) })));
+    const put = (d, cls) => {
+      const open = !crowd && d.all.length > 0;
+      const Tag = open ? "button" : "div";
+      return /* @__PURE__ */ React$1.createElement(Tag, { className: cls, ...open ? { type: "button", onClick: soc5Open(b.who, d, d.word) } : {} }, words(d));
+    };
+    const draw = (i) => {
+      const d = doors[i];
+      if (!d) return null;
+      return /* @__PURE__ */ React$1.createElement("div", { className: "soc5-door" + (d.me ? " is-you" : ""), "data-k": d.bin, style: { "--i": i, "--t": (i / 2).toFixed(1) } }, d === mine ? null : put(d, "soc5-in"), draw(i + 1));
+    };
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc5-doors" + (mine ? " is-beside" : "") + (!crowd && b.total > 12 ? " is-many" : "") }, mine && /* @__PURE__ */ React$1.createElement("div", { className: "soc5-beside", "data-k": "mine" }, put(mine, "soc5-in")), draw(0));
+  };
+  const soc5Waiting = (b) => b.edition.back === 0 && (soc1Left(b) || !b.ranked) ? b.unplayed : [];
+  const Soc5Board = ({ b, short, onPlay, once }) => {
+    const soc = useSoc();
+    useSoc5Face();
+    const tall = !useSoc1Wide(600) && !short;
+    const { gid, who } = b;
+    const box = useSoc5Laid([gid, who, b.edition.back].join(), once);
+    const st = soc.standing(gid, who, b.edition.back);
+    const mine = b.mine;
+    const ok = !!mine && mine.result.ok;
+    const crowd = who === "all" && b.total >= 60;
+    const me = soc.me && soc.me.name;
+    const lost = b.places.filter((p) => !p.result.ok);
+    const missed = lost.flatMap((p) => p.names).filter((n) => n !== me);
+    const unsaid = lost.reduce((n, p) => n + p.count - p.names.length, 0);
+    const no = b.hidden || b.locked || !b.ranked ? null : b.late ? { words: "Finished late", said: soc5Said(gid, b.late.result) } : mine && !ok ? { words: soc5Miss(gid), names: crowd ? [] : missed, more: crowd ? 0 : unsaid, said: gid === "salvage" ? mine.result.short + " found" : null } : null;
+    const body = () => {
+      if (b.hidden || b.locked) return /* @__PURE__ */ React$1.createElement(Soc5Shut, { b, who, onPlay, short });
+      if (!b.ranked) return /* @__PURE__ */ React$1.createElement(Soc5Doors, { b, short });
+      if (b.total === 1 && ok) {
+        const first = b.edition.back === 0 && (who === "all" || b.unplayed.length > 0);
+        const [score, tie] = soc5Said(gid, mine.result).split(", ");
+        const left = soc5Waiting(b);
+        const cap = short ? 3 : 8;
+        const some = left.slice(0, left.length > cap ? cap - 1 : cap);
+        return first ? /* @__PURE__ */ React$1.createElement(Soc5One, { top: soc5Said(gid, mine.result), big: spStanding(soc, gid, who, 0), after: left.length ? (i, n2) => /* @__PURE__ */ React$1.createElement(Soc5Wait, { i, n: n2, onClick: () => spOpen.people({ title: "Still to play", names: left, group: soc5Group(who) }) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-names" }, /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(Soc5Names, { flow: true, names: some, more: left.length - some.length }), " still to play"))) : null }) : /* @__PURE__ */ React$1.createElement(Soc5One, { tail: tie, big: score, after: who === "friends" && !soc.friends.length ? (i, n2) => /* @__PURE__ */ React$1.createElement(Soc5Wait, { i, n: n2, onClick: () => spOpen.invite({}) }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-word" }, "Invite a friend")) : null });
+      }
+      if (crowd && ok) return st.aheadShare >= 0.5 ? /* @__PURE__ */ React$1.createElement(Soc5Share, { b, st, tall: !short && tall }) : /* @__PURE__ */ React$1.createElement(Soc5Crowd, { b, st });
+      if (crowd) return /* @__PURE__ */ React$1.createElement("ol", { className: "soc5-pile", style: { "--n": no ? 2 : 1 } }, /* @__PURE__ */ React$1.createElement(Soc5Total, { b, n: no ? 2 : 1 }), no && /* @__PURE__ */ React$1.createElement(Soc5Out, { ...no, i: 1, n: 2, who, short }));
+      const l = soc5Sheets(soc, b, short);
+      const n = l.length + (no ? 1 : 0);
+      if (!n) return null;
+      const unit = l.findIndex((x) => !x.me);
+      return /* @__PURE__ */ React$1.createElement("ol", { className: "soc5-pile", "data-long": l.length > 5 || void 0, style: { "--n": n } }, l.map((x, i) => x.me ? /* @__PURE__ */ React$1.createElement(Soc5Mine, { key: "you", x, i, n, b, who, tall }) : /* @__PURE__ */ React$1.createElement(Soc5Sheet, { key: i, x, i, n, who, said: i === unit || x.rest })), no && /* @__PURE__ */ React$1.createElement(Soc5Out, { key: "you", ...no, i: l.length, n, who, short }));
+    };
+    return /* @__PURE__ */ React$1.createElement("div", { ref: box, className: "soc5-board" }, body());
+  };
+  const Soc5Quiet = ({ b }) => {
+    const soc = useSoc();
+    const me = soc.me.name;
+    const { gid, who } = b;
+    if (b.hidden || b.locked) return null;
+    const out = [];
+    const crowd = who === "all" && b.total >= 60;
+    const say = (names, tail, more = 0) => out.push({ k: tail, names, all: names, more, body: /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(Soc5Names, { flow: true, names, more }), tail, ".") });
+    if (crowd) {
+      const x = b.ranked && soc5Best(b);
+      if (x) out.push({ k: "Best", names: x.names, all: x.p.names, more: x.p.count - x.p.names.length, body: /* @__PURE__ */ React$1.createElement(Soc5Best, { b }) });
+    } else {
+      const lost = b.places.filter((p) => !p.result.ok);
+      const missed = lost.flatMap((p) => p.names).filter((n) => n !== me);
+      const more = lost.reduce((n, p) => n + p.count - p.names.length, 0);
+      if (b.ranked && missed.length + more && !(b.mine && !b.mine.result.ok)) say(missed, soc5MissedIt(gid), more);
+      const left = soc5Waiting(b);
+      if (left.length && !(b.ranked && b.total === 1 && b.mine && b.mine.result.ok)) say(left, " still to play");
+    }
+    if (!out.length) return null;
+    const title = (k) => k === "Best" ? k : k === " still to play" ? "Still to play" : soc5Miss(gid);
+    return /* @__PURE__ */ React$1.createElement("ul", { className: "soc5-quiet" }, out.map((x) => {
+      const open = x.all.length > 0;
+      const Tag = open ? "button" : "div";
+      return /* @__PURE__ */ React$1.createElement("li", { key: x.k }, /* @__PURE__ */ React$1.createElement(Tag, { className: "soc5-line", ...open ? { type: "button", onClick: () => spOpen.people({ title: title(x.k), names: x.all, more: x.more || 0, group: soc5Group(who) }) } : {} }, x.body));
+    }));
+  };
+  const Soc5Week = ({ gid, who, back, onDay }) => {
+    const soc = useSoc();
+    const eds = soc.editions(gid);
+    if (eds.length < 2) return null;
+    const days = eds.slice(0, 7).map((e) => {
+      const x = soc.board(gid, who, e.back);
+      const m = x.mine;
+      const ok = !!m && m.result.ok;
+      const place = ok && x.total > 1 ? m.place : null;
+      return { e, ok, on: !!m || !!x.late, place, tied: ok && m.tied, say: ok && !place ? e.back ? "Only you" : "First to finish" : ok ? (m.tied ? "Joint " : "") + soc5Ord(m.place) : m ? soc5Miss(gid) : x.late ? "Finished late" : "Not played" };
+    }).reverse();
+    const at = days.map((d) => d.place).filter(Boolean);
+    if (!at.length) return null;
+    const best = Math.min(...at);
+    const low = Math.max(best + 3, ...at);
+    const high = (d) => d.place ? (low - d.place) / (low - best) : 1;
+    return /* @__PURE__ */ React$1.createElement("section", { className: "soc5-week" }, /* @__PURE__ */ React$1.createElement("h2", null, "Last seven days"), /* @__PURE__ */ React$1.createElement("ol", null, days.map((d) => {
+      const name = new Date(Date.UTC(2026, 9, 6 - d.e.back)).toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
+      return /* @__PURE__ */ React$1.createElement("li", { key: d.e.back }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc5-day" + (d.e.back ? "" : " is-now") + (d.ok ? "" : d.on ? " is-low" : " is-off"), "aria-current": d.e.back === back ? "date" : void 0, "aria-label": d.e.day + ", " + d.say, onClick: (ev) => onDay(d.e.back, ev.currentTarget), style: { "--h": d.ok ? high(d).toFixed(3) : 0 } }, /* @__PURE__ */ React$1.createElement("span", { className: "soc5-stand" }, d.place ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, d.tied && !d.e.back && /* @__PURE__ */ React$1.createElement("small", null, "Joint"), /* @__PURE__ */ React$1.createElement("b", null, soc5Ord(d.place))) : d.on ? /* @__PURE__ */ React$1.createElement("small", null, d.say === "Finished late" ? "Late" : d.say) : null), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-dname" }, name)));
+    })));
+  };
+  const Soc5Sets = ({ gid, back, who, onPick, as: H = "h2", label }) => {
+    const soc = useSoc();
+    const wide = useSoc1Wide();
+    const own = soc1Sets(soc);
+    const sets = own.includes(who) ? own : [who, ...own];
+    const groups = sets.filter((w) => w !== "friends" && w !== "all");
+    const name = spSetName(soc, who);
+    const list = () => spOpen.who({ gid, back, who, onPick });
+    const tri = /* @__PURE__ */ React$1.createElement("svg", { className: "soc5-tri", viewBox: "0 0 14 9", width: "14", height: "9", "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("path", { d: "M0 0h14L7 9z", fill: "currentColor" }));
+    if (sets.length < 2) return /* @__PURE__ */ React$1.createElement(H, { className: "soc5-who" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, label + ", "), /* @__PURE__ */ React$1.createElement("span", null, name));
+    if (!wide) return /* @__PURE__ */ React$1.createElement(H, { className: "soc5-who" }, /* @__PURE__ */ React$1.createElement("span", { className: "gs-vh" }, label + ", "), /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-haspopup": "dialog", onClick: list }, /* @__PURE__ */ React$1.createElement("span", null, name), tri));
+    const many = groups.length > 3;
+    const word = (w) => /* @__PURE__ */ React$1.createElement("button", { key: w, type: "button", "aria-current": w === who || void 0, onClick: () => onPick(w) }, spSetName(soc, w));
+    return /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement(H, { className: "gs-vh" }, label + ", " + name), /* @__PURE__ */ React$1.createElement("div", { className: "soc5-sets", role: "group", "aria-label": "Whose leaderboard" }, sets.includes("friends") && word("friends"), many ? /* @__PURE__ */ React$1.createElement("button", { type: "button", "aria-haspopup": "dialog", "aria-current": groups.includes(who) || void 0, onClick: list }, /* @__PURE__ */ React$1.createElement("span", null, groups.includes(who) ? name : "Groups"), tri) : groups.map(word), word("all")));
+  };
+  const Soc5Alone = ({ sid }) => /* @__PURE__ */ React$1.createElement("div", { className: "soc5-alone" }, /* @__PURE__ */ React$1.createElement("p", null, "Play with people you know"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => spOpen.invite(sid ? { sid } : {}) }, "Invite a friend"));
+  let SOC5_PICK;
+  const Soc5Card = ({ gid, back = 0, sid }) => {
+    const soc = useSoc();
+    const gs = useGs();
+    const [pick, setPick] = React$1.useState(SOC5_PICK);
+    const sets = soc1Sets(soc);
+    const total = (w) => soc.board(gid, w, back).total;
+    const who = sets.includes(pick) ? pick : sets.find((w) => total(w) > 1) || sets[0];
+    const b = soc.board(gid, who, back);
+    const e = b.edition;
+    const from = sid ? gid === "delve" ? e.label : "No. " + e.no : void 0;
+    const open = (x) => gs.go("board", { gid, who, back, from, ...x });
+    const was = b.hidden && !b.locked && back === 0 && soc.editions(gid)[1] && !soc.board(gid, who, 1).hidden ? spStanding(soc, gid, who, 1) : null;
+    const some = soc.friends.length || soc.groups.length;
+    return /* @__PURE__ */ React$1.createElement("section", { className: "soc5-card soc5 " + SOC5_INK[gid], "aria-label": b.ranked ? "Leaderboard" : "How others fared" }, /* @__PURE__ */ React$1.createElement("div", { className: "soc5-head" }, /* @__PURE__ */ React$1.createElement(Soc5Sets, { gid, back, who, label: b.ranked ? "Leaderboard" : "How others fared", onPick: (w) => {
+      SOC5_PICK = w;
+      setPick(w);
+    } })), /* @__PURE__ */ React$1.createElement(Soc5Board, { b, short: true, once: [gid, back, sid].join() }), /* @__PURE__ */ React$1.createElement("div", { className: "soc5-foot" }, !b.hidden || was || some ? /* @__PURE__ */ React$1.createElement("div", { className: "soc5-links" }, !b.hidden && (b.total > 1 || soc1Left(b) || soc.editions(gid).length > 1) && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open() }, b.ranked ? "Full leaderboard" : "Full results"), was && /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => open({ back: 1 }) }, "Yesterday"), " ", was), some ? /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => spOpen.invite(sid ? { sid } : {}) }, "Invite a friend") : null) : null, !some && /* @__PURE__ */ React$1.createElement(Soc5Alone, { sid })));
+  };
+  const Soc5Page = ({ gid, who, back }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const g = GS_GAMES[gid];
+    const b = soc.board(gid, who, back);
+    const e = b.edition;
+    const sets = soc1Sets(soc);
+    const { prev, from } = gs.route;
+    const library = () => gs.go(g.route, { page: "record" });
+    const came = prev && from && (prev.name === "session" ? from : prev.name === "group" && spSetName(soc, from));
+    const fromLib = prev && prev.name === g.route && prev.page === "record";
+    const to = (x) => gs.go("board", { gid, who, back, from, ...x, replace: true });
+    const held = React$1.useRef(null);
+    const stay = (x, el) => {
+      held.current = el ? { el, y: el.getBoundingClientRect().top } : null;
+      const at = window.scrollY;
+      to(x);
+      setTimeout(() => {
+        const h = held.current;
+        window.scrollTo(0, at);
+        if (h && h.el.isConnected) window.scrollBy(0, h.el.getBoundingClientRect().top - h.y);
+      }, 0);
+    };
+    const play = () => {
+      const x = back && edList(gs, gid).find((y) => y.n === e.no);
+      if (x) gs.go(g.route, { page: "record", list: true, pgeOpen: x.key });
+      else library();
+    };
+    const ed = gid === "delve" ? e.label : "No. " + e.no;
+    const title = [came ? g.name : null, came === ed ? null : ed].filter(Boolean).join(", ");
+    return /* @__PURE__ */ React$1.createElement("div", { className: "soc5-page soc5 " + SOC5_INK[gid] }, /* @__PURE__ */ React$1.createElement("div", { className: "soc5-bar" }, /* @__PURE__ */ React$1.createElement(LbBack, { label: came || g.name, onClick: came || fromLib ? gs.back : library }), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (n) => stay({ back: n }) })), /* @__PURE__ */ React$1.createElement("main", null, /* @__PURE__ */ React$1.createElement("div", { className: "soc5-head" }, /* @__PURE__ */ React$1.createElement(Soc5Sets, { as: "h1", gid, back, who, label: g.name + (b.ranked ? " leaderboard" : " results"), onPick: (w) => stay({ who: w }) }), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-ed" }, title)), /* @__PURE__ */ React$1.createElement(Soc5Board, { b, onPlay: play }), /* @__PURE__ */ React$1.createElement("div", { className: "soc5-foot" }, /* @__PURE__ */ React$1.createElement(Soc5Quiet, { b }), who === "all" && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back }), sets.length === 1 && !(who === "friends" && b.total === 1 && b.mine && b.mine.result.ok && b.ranked) && /* @__PURE__ */ React$1.createElement(Soc5Alone, null)), !b.locked && who !== "all" && /* @__PURE__ */ React$1.createElement(Soc5Week, { gid, who, back, onDay: (n, el) => stay({ back: n }, el) })));
+  };
+  const Soc5Mark = ({ b }) => {
+    const soc = useSoc();
+    const S = 64;
+    const tone = (t) => "color-mix(in oklab, var(--hi), var(--lo) " + Math.round(t * 100) + "%)";
+    const art = () => {
+      if (b.hidden || b.locked) return /* @__PURE__ */ React$1.createElement("rect", { x: "17.5", y: "17.5", width: "29", height: "29", fill: "none", stroke: "var(--soft)", strokeWidth: "3" });
+      if (!b.ranked) {
+        const l2 = SOC5_DOORS.filter(([bin]) => b.rows.some((r) => r.bin === bin));
+        const mine = b.mine && b.mine.bin;
+        return l2.map(([bin], i) => {
+          const x = 6 + i * 9;
+          const r = 32 - x;
+          return /* @__PURE__ */ React$1.createElement("path", { key: bin, d: "M" + x + " " + S + "V" + (x + r) + "a" + r + " " + r + " 0 0 1 " + r * 2 + " 0V" + S + "z", fill: bin === mine ? "var(--lit)" : tone(i / 2) });
+        });
+      }
+      const l = b.total > 1 ? soc5Sheets(soc, b) : [{ me: b.mine && b.mine.result.ok }];
+      const out = b.mine && !b.mine.result.ok;
+      const n = l.length + (out ? 1 : 0);
+      const step = Math.min(13, 48 / Math.max(1, n - 1));
+      return [
+        ...l.map((x, i) => {
+          const w = S - i * step;
+          return /* @__PURE__ */ React$1.createElement("rect", { key: i, x: "0", y: S - w, width: w, height: w, fill: x.me ? "var(--lit)" : tone(n > 1 ? i / (n - 1) : 0) });
+        }),
+        out ? /* @__PURE__ */ React$1.createElement("rect", { key: "out", x: "1", y: S - (S - l.length * step) + 1, width: S - l.length * step - 2, height: S - l.length * step - 2, fill: "var(--ground)", stroke: "var(--soft)", strokeWidth: "2", vectorEffect: "non-scaling-stroke" }) : null
+      ];
+    };
+    return /* @__PURE__ */ React$1.createElement("svg", { className: "soc5-mark", viewBox: "0 0 64 64", "aria-hidden": "true" }, art());
+  };
+  const Soc5Today = ({ id }) => {
+    const soc = useSoc();
+    const gs = useGs();
+    const list = SOC_GAMES.filter((g) => g === "word" || g === "mystery" || soc.board(g, id).total);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "soc5-today", "aria-labelledby": "soc5-today" }, /* @__PURE__ */ React$1.createElement("h2", { id: "soc5-today", className: "mcp-t-card" }, "Today"), /* @__PURE__ */ React$1.createElement("ul", null, list.map((g) => {
+      const b = soc.board(g, id);
+      const st = soc.standing(g, id);
+      const ok = b.mine && b.mine.result.ok;
+      const words = !b.mine || b.total === 1 && ok ? spStanding(soc, g, id) : !b.ranked ? b.mine.result.mark : !ok ? soc5Miss(g) : (st.tied ? "Joint " : "") + soc5Ord(st.place);
+      return /* @__PURE__ */ React$1.createElement("li", { key: g }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "soc5-game soc5 " + SOC5_INK[g] + (ok ? " is-lit" : ""), onClick: () => gs.go("board", { gid: g, who: id, back: 0, from: id }) }, /* @__PURE__ */ React$1.createElement(Soc5Mark, { b }), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-gname" }, GS_GAMES[g].name), /* @__PURE__ */ React$1.createElement("span", { className: "soc5-gsay" }, words)));
+    })));
+  };
+  const Soc5 = {
+    title: "5. Your place, lit",
+    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(Soc5Card, { key: gid, gid }) : null,
+    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(Soc5Card, { key: sid, gid, back, sid }) : null,
+    screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(Soc5Today, { id }) }), board: Soc5Page, join: SpJoin },
+    nav: spNav
+  };
+  const S6_TYPE = {
+    "0": [665, 49, 616, "M331 -14 0Q268 -14 0 216 9 0Q163 32 0 126 76 0Q89 119 0 69 182 0Q49 246 0 49 327 0L49 327 100Q49 441 100 86 518 100Q123 595 100 188 634 100Q253 673 100 335 673 100Q420 673 100 484 633 100Q547 593 100 582 516 100Q616 440 100 616 330 100L616 330 0Q616 247 0 596 182 0Q575 118 0 537 74 0Q499 31 0 447 8 0Q395 -14 0 331 -14 0ZM334 100 0Q360 100 0 384 112 0Q409 124 0 429 150 0Q449 177 0 461 220 0Q473 262 0 473 325 0L473 325 100Q473 400 100 455 452 100Q437 505 100 406 532 100Q375 560 100 333 560 100Q300 560 100 268 538 100Q236 517 100 214 467 100Q193 417 100 193 330 100L193 330 0Q193 269 0 204 226 0Q216 182 0 236 154 0Q255 127 0 280 114 0Q306 100 0 334 100 0Z"],
+    "1": [346, 31, 273, "M128 0 0L128 0 100L128 452 100L31 452 100L31 578 100Q78 578 100 108 594 100Q139 611 100 148 660 100L273 660 100L273 660 0L273 0 0Z"],
+    "2": [603, 43, 558, "M43 0 0L43 0 0L43 147 7L299 316 49Q317 327 52 336 342 55Q354 357 59 370 376 64Q385 395 69 395 418 74Q405 440 80 405 467 87L405 467 87Q405 494 93 392 514 98Q380 534 100 356 544 100Q333 555 100 299 555 100Q265 555 100 242 544 100Q220 534 100 206 514 98Q193 495 94 188 468 87Q182 441 80 182 409 72L44 437 79Q42 511 98 72 564 100Q103 618 100 161 647 100Q219 676 100 302 676 100Q374 676 100 430 654 100Q485 631 100 516 586 100Q547 542 100 547 477 89L547 477 89Q547 427 77 530 387 67Q514 347 57 488 316 49Q461 284 41 430 260 35Q398 236 29 368 218 24L210 121 0L210 121 0L210 112 0L558 117 0L558 0 0Z"],
+    "3": [606, 23, 565, "M289 -14 0Q224 -14 0 176 -1 0Q127 12 0 95 37 0Q63 62 0 45 98 0Q27 134 0 23 178 0L153 219 0Q155 188 0 166 165 0Q177 142 0 195 127 0Q213 112 0 238 105 0Q263 98 0 292 98 0Q330 98 0 360 109 0Q389 120 0 406 143 0Q422 166 0 422 201 0L422 201 60Q422 245 60 392 273 60Q362 301 60 303 312 60Q244 322 60 155 314 60L155 396 60L377 538 100L377 538 100L377 547 100L56 544 100L56 661 100L522 661 100L522 661 100L522 526 100L314 386 60L314 377 60Q409 382 60 464 358 60Q518 334 60 542 290 60Q565 247 60 565 196 60L565 196 0Q565 132 0 535 85 0Q505 38 0 444 12 0Q383 -14 0 289 -14 0Z"],
+    "4": [624, 24, 601, "M24 130 20L24 130 20L24 269 20Q73 326 34 111 378 44Q149 430 55 178 478 64Q206 525 73 226 571 82Q246 617 91 261 661 100L510 661 100L510 661 100L510 0 0L368 0 0L368 0 0L368 565 81L358 565 81Q333 503 69 302 448 58Q272 394 48 238 346 38Q203 298 29 165 254 20L165 254 20L165 244 20L601 244 20L601 130 20Z"],
+    "5": [610, 47, 563, "M300 -14 0Q225 -14 0 168 8 0Q111 30 0 80 70 0Q48 111 0 47 168 0L183 195 0Q189 148 0 221 124 0Q253 101 0 300 101 0Q355 101 0 385 132 0Q415 162 0 415 224 0L415 224 55Q415 252 55 409 275 55Q403 298 55 390 314 55Q378 331 55 358 340 55Q338 349 55 310 349 55Q291 349 55 276 344 55Q260 339 55 247 330 55Q234 322 55 223 309 55Q212 296 55 203 278 55L59 278 55L83 660 100L534 660 100L534 540 100L203 540 100L188 352 55L200 352 55Q221 403 55 266 428 55Q312 453 55 367 453 55Q432 453 55 476 425 55Q519 397 55 541 346 55Q563 296 55 563 227 55L563 227 0Q563 143 0 530 90 0Q497 36 0 438 11 0Q378 -14 0 300 -14 0Z"],
+    "6": [657, 49, 610, "M352 -16 0Q204 -16 0 126 72 0Q49 159 0 49 324 0L49 324 100Q49 439 100 85 518 100Q121 596 100 188 636 100Q255 676 100 347 676 100Q395 676 100 436 665 100Q477 654 100 508 631 100Q540 608 100 561 572 100Q582 537 100 590 490 100L455 455 100Q450 494 100 431 516 100Q412 537 100 388 546 100Q363 556 100 338 556 100Q300 556 100 272 538 100Q244 519 100 226 486 100Q208 454 100 200 412 100Q191 371 100 191 324 100L191 324 42Q191 302 42 194 274 42Q196 245 42 201 219 42L211 219 42Q210 273 42 228 310 42Q245 347 42 274 369 42Q303 391 42 338 400 42Q372 410 42 405 410 42Q460 410 42 506 388 42Q553 365 42 582 320 42Q610 275 42 610 209 42L610 209 0Q610 168 0 597 128 0Q584 89 0 554 56 0Q523 23 0 474 4 0Q425 -16 0 352 -16 0ZM346 100 0Q374 100 0 396 108 0Q418 116 0 434 130 0Q449 144 0 457 164 0Q465 183 0 465 206 0L465 206 42Q465 238 42 450 262 42Q435 285 42 410 298 42Q386 310 42 355 310 42Q321 310 42 294 296 42Q267 281 42 250 255 42Q234 229 42 234 195 42L234 195 0Q234 168 0 244 150 0Q254 132 0 270 120 0Q286 109 0 306 104 0Q326 100 0 346 100 0Z"],
+    "7": [509, 22, 489, "M120 0 0L120 0 0Q120 67 13 134 138 28Q149 208 42 178 278 56Q207 349 70 252 415 83Q298 481 96 361 538 100L361 538 100L361 547 100L22 543 100L22 661 100L489 661 100L489 661 100L489 541 100Q446 499 100 408 440 88Q369 380 76 340 310 62Q312 239 48 296 160 32Q279 82 16 279 0 0L279 0 0Z"],
+    "8": [656, 47, 608, "M328 -16 0Q243 -16 0 180 4 0Q117 24 0 82 66 0Q47 107 0 47 168 0L47 168 52Q47 215 52 66 248 52Q86 282 52 120 303 52Q155 324 52 200 329 52L200 337 52L328 360 52L456 338 52L456 329 52Q501 324 52 536 304 52Q570 284 52 589 250 52Q608 216 52 608 168 52L608 168 0Q608 107 0 574 66 0Q539 24 0 476 4 0Q413 -16 0 328 -16 0ZM329 104 0Q351 104 0 374 108 0Q398 113 0 418 123 0Q438 133 0 450 150 0Q463 167 0 463 192 0L463 192 52Q463 222 52 445 241 52Q427 260 52 396 269 52Q365 278 52 328 278 52Q290 278 52 260 269 52Q230 260 52 212 242 52Q194 223 52 194 193 52L194 193 0Q194 169 0 206 152 0Q219 134 0 239 124 0Q259 113 0 282 108 0Q306 104 0 329 104 0ZM328 385 52Q357 385 52 382 394 52Q406 402 52 422 421 52Q437 440 52 437 470 52L437 470 100Q437 495 100 426 512 100Q416 528 100 400 538 100Q383 548 100 364 552 100Q345 557 100 327 557 100Q301 557 100 276 549 100Q252 541 100 236 522 100Q219 503 100 219 471 100L219 471 52Q219 441 52 234 422 52Q248 402 52 273 394 52Q298 385 52 328 385 52ZM328 297 52L200 327 52L200 341 52Q157 348 52 128 367 52Q99 386 52 84 417 52Q70 448 52 70 488 52L70 488 100Q70 552 100 103 594 100Q136 635 100 194 656 100Q252 676 100 328 676 100Q406 676 100 464 654 100Q521 633 100 552 592 100Q584 550 100 584 488 100L584 488 52Q584 430 52 554 392 52Q523 354 52 456 341 52L456 328 52Z"],
+    "9": [652, 47, 603, "M303 -16 0Q251 -16 0 208 -5 0Q166 6 0 134 28 0Q102 51 0 81 84 0Q60 117 0 52 161 0L186 196 0Q193 168 0 206 150 0Q219 133 0 235 123 0Q251 113 0 269 109 0Q287 105 0 305 105 0Q346 105 0 376 122 0Q407 140 0 425 170 0Q443 201 0 452 242 0Q461 284 0 461 330 0L461 330 58Q461 347 58 460 366 58Q458 384 58 456 404 58Q453 424 58 450 442 58L439 442 58Q441 388 58 424 352 58Q407 315 58 378 292 58Q349 270 58 314 260 58Q280 251 58 248 251 58Q196 251 58 150 274 58Q104 297 58 76 342 58Q47 388 58 47 453 58L47 453 100Q47 493 100 60 532 100Q73 572 100 102 605 100Q132 638 100 180 657 100Q228 676 100 297 676 100Q397 676 100 464 635 100Q532 594 100 568 515 100Q603 436 100 603 325 100L603 325 0Q603 212 0 567 136 0Q531 60 0 464 22 0Q397 -16 0 303 -16 0ZM298 351 58Q330 351 58 356 366 58Q383 380 58 398 406 58Q414 431 58 414 466 58L414 466 100Q414 502 100 398 522 100Q381 543 100 356 552 100Q331 561 100 306 561 100Q280 561 100 258 553 100Q237 545 100 222 531 100Q208 517 100 200 498 100Q192 478 100 192 455 100L192 455 58Q192 424 58 206 400 58Q220 376 58 244 364 58Q268 351 58 298 351 58Z"],
+    I: [622, 41, 581, "M248 0 0L248 0 100L248 452 100L108 452 100L108 578 100Q162 578 100 195 585 100Q228 592 100 245 610 100Q262 628 100 268 660 100L394 660 100L394 660 0L394 0 0ZM41 0 0L41 120 0L581 120 0L581 0 0Z"],
+    "?": [421, 21, 403, "M104 212 0L104 212 35Q99 258 35 109 288 35Q119 318 35 137 338 35Q155 358 35 176 372 35Q198 387 35 218 401 35Q237 415 35 250 434 35Q262 452 35 262 480 35L262 480 100Q262 518 100 238 536 100Q215 554 100 177 554 100Q154 554 100 128 548 100Q103 542 100 78 531 100Q53 520 100 29 505 100L21 628 100Q48 644 100 77 654 100Q106 664 100 136 670 100Q166 675 100 194 675 100Q236 675 100 274 664 100Q312 653 100 340 630 100Q369 608 100 386 575 100Q403 542 100 403 496 100L403 496 35Q403 454 35 389 426 35Q375 398 35 354 378 35Q332 358 35 308 342 35Q284 326 35 263 309 35Q242 292 35 230 269 35Q217 246 35 219 212 35L219 212 0ZM168 -13 0Q121 -13 0 98 7 0Q74 27 0 74 69 0Q74 112 0 98 132 0Q121 152 0 168 152 0Q216 152 0 240 132 0Q263 112 0 263 69 0Q263 -13 0 168 -13 0Z"]
+  };
+  const S6_CAP = 660;
+  const s6Glyphs = (text) => {
+    let at = 0;
+    const list = (text === "1" ? ["I"] : [...text]).map((c) => {
+      const g = { c, at };
+      at += S6_TYPE[c][0];
+      return g;
+    });
+    const last = list[list.length - 1];
+    return { list, from: S6_TYPE[list[0].c][1], to: last.at + S6_TYPE[last.c][2] };
+  };
+  const s6Ink = (text) => {
+    const g = s6Glyphs(text);
+    return g.to - g.from;
+  };
+  const s6Path = (g, grow, z = 1) => g.list.map(({ c, at }) => S6_TYPE[c][3].replace(/(-?\d+) (-?\d+) (\d+)/g, (_, x, y, part) => (g.from + (+x + at - g.from) * z).toFixed(1) + " " + (-(+y + grow * part / 100) * z).toFixed(1))).join("");
+  const S6_MS = 700;
+  const s6Ease = (t) => 1 - Math.pow(1 - t, 4);
+  const S6Figure = ({ text, k, rise = 0, lit }) => {
+    const svg = React$1.useRef(null);
+    const path = React$1.useRef(null);
+    const now = React$1.useRef(null);
+    const g = React$1.useMemo(() => s6Glyphs(text), [text]);
+    React$1.useLayoutEffect(() => {
+      const w = g.to - g.from;
+      const h = S6_CAP * (1 + rise);
+      const s = svg.current;
+      s.setAttribute("width", (w * k).toFixed(2));
+      s.setAttribute("height", (h * k).toFixed(2));
+      s.setAttribute("viewBox", [g.from, -h, w, h].join(" "));
+      const draw = (size, up) => {
+        now.current = [size, up];
+        path.current.setAttribute("d", s6Path(g, S6_CAP * up, size / k));
+      };
+      const [k0, up0] = now.current || [k, 0];
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || s.getBoundingClientRect().bottom > window.innerHeight || k0 === k && up0 === rise) {
+        draw(k, rise);
+        return void 0;
+      }
+      let frame = 0;
+      let from;
+      const tick = (t) => {
+        from = from === void 0 ? t : from;
+        const p = Math.min(1, (t - from) / S6_MS);
+        const e = s6Ease(p);
+        draw(k0 + (k - k0) * e, up0 + (rise - up0) * e);
+        if (p < 1) frame = requestAnimationFrame(tick);
+      };
+      draw(k0, up0);
+      frame = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(frame);
+    }, [g, k, rise]);
+    return /* @__PURE__ */ React$1.createElement("svg", { ref: svg, className: "s6-fig" + (lit ? " is-lit" : ""), "aria-hidden": "true" }, /* @__PURE__ */ React$1.createElement("path", { ref: path }));
+  };
+  const s6Rise = (figs, all) => {
+    const most = Math.max(...figs.map((f) => f.n));
+    const step = most > 1 ? Math.min(all ? 0.25 : 0.2, (all ? 1 : 0.4) / (most - 1)) : 0;
+    return (f) => step * (f.n - 1);
+  };
+  let S6_PEN = null;
+  let S6_FACE = null;
+  const S6_KEPT = {};
+  const useS6Width = (keep) => {
+    const el = React$1.useRef(null);
+    const [w, set] = React$1.useState(S6_FACE && S6_KEPT[keep] || 0);
+    const [, turn] = React$1.useState(0);
+    React$1.useLayoutEffect(() => {
+      const f = () => {
+        const x = el.current && el.current.clientWidth;
+        if (!x) return;
+        S6_FACE = getComputedStyle(el.current).fontFamily;
+        if (keep) S6_KEPT[keep] = x;
+        set(x);
+      };
+      f();
+      const ro = new ResizeObserver(f);
+      ro.observe(el.current);
+      let on = true;
+      if (document.fonts.status !== "loaded") document.fonts.ready.then(() => on && turn(1));
+      return () => {
+        on = false;
+        ro.disconnect();
+      };
+    }, []);
+    const type = (text, size, weight = 600) => {
+      S6_PEN = S6_PEN || document.createElement("canvas").getContext("2d");
+      S6_PEN.font = weight + " " + size + "px " + S6_FACE;
+      return S6_PEN.measureText(text).width;
+    };
+    return [el, w, type];
+  };
+  const S6_TONE = { word: "is-forest is-green", where: "is-forest is-amber", mystery: "is-wine is-orange", chain: "is-wine is-cream", delve: "is-wine is-amber", salvage: "is-indigo is-orange", common: "is-indigo is-lilac" };
+  const s6Tone = (gid) => "s6 " + S6_TONE[gid];
+  const s6Score = (gid, r) => !r.ok ? /^\d of \d$/.test(r.short) ? r.short + " found" : "" : gid === "word" || gid === "where" ? r.mark + (r.mark === "1" ? " guess" : " guesses") : gid === "mystery" ? r.mark === "0" ? "No hints" : r.detail : gid === "chain" ? r.mark === "0" ? "No wrong guesses" : r.mark + " wrong" : r.short;
+  const s6Extra = (gid, r) => gid === "mystery" && r.ok ? "" : /^No |^$/.test(r.detail) ? "" : r.detail.replace(/ wrong guess(es)?$/, " wrong");
+  const s6Both = (gid, r) => [s6Score(gid, r), s6Extra(gid, r)].filter(Boolean).join(", ");
+  const s6MissWord = { where: "Not found", salvage: "Not all found" };
+  const s6Missed = (gid) => s6MissWord[gid] || "Not solved";
+  const s6Answer = (soc, gid, who, back) => {
+    const b = soc.board(gid, who, back);
+    const say = spStanding(soc, gid, who, back);
+    if (b.hidden) return { say };
+    if (b.late) return { say: "Finished late", note: s6Both(gid, b.late.result) };
+    if (!b.mine || !b.ranked) return { say };
+    const r = b.mine.result;
+    const both = s6Both(gid, r);
+    const played = who === "all" && b.total > 1 ? spN(b.total) + " played" : "";
+    if (!r.ok) return { say: s6Missed(gid), note: [both, played].filter(Boolean).join(". ") };
+    const place = say.match(/^((?:Joint )?\d\S*)( of .+)$/);
+    if (place) return { say: place[1], of: place[2] };
+    if (/%$/.test(say)) return { say: say.replace(" of ", " of "), of: " of " + spPeople(b.total), big: true };
+    if (say === played) return { say: s6Score(gid, r), note: [s6Extra(gid, r), played].filter(Boolean).join(". "), own: true };
+    return say === "Only you" ? null : { say };
+  };
+  const s6Figures = (b) => {
+    const figs = [];
+    const missed = [];
+    b.places.forEach((p) => {
+      if (!p.result.ok) {
+        missed.push(p);
+        return;
+      }
+      const last = figs[figs.length - 1];
+      const f = last && last.text === p.result.mark ? last : { text: p.result.mark, n: 0, places: [] };
+      if (f !== last) figs.push(f);
+      f.n += p.count;
+      f.places.push(p);
+    });
+    const mark = b.mine && b.mine.result.ok ? b.mine.result.mark : null;
+    figs.forEach((f) => {
+      f.lit = f.text === mark;
+    });
+    return { figs, missed };
+  };
+  const s6Group = (who) => who === "friends" || who === "all" ? void 0 : who;
+  const s6Open = (title, names, more, who) => () => spOpen.people({ title, names, more, group: s6Group(who) });
+  const S6Press = ({ open, label, className = "", style, children }) => open ? /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s6-press " + className, style, "aria-label": label, onClick: open }, children) : /* @__PURE__ */ React$1.createElement("div", { className, style, role: label ? "group" : void 0, "aria-label": label }, children);
+  const s6Few = (names, count, most) => {
+    const show = names.length > most ? names.slice(0, most - 1) : names;
+    const more = count - show.length;
+    return [...show, ...more > 0 ? [show.length ? spN(more) + " more" : spPeople(more)] : []];
+  };
+  const S6Names = ({ names, count = names.length, most = 3 }) => s6Few(names, count, most).map((x, i, l) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, { key: x }, i > 0 && (i === l.length - 1 ? " and " : ", "), x === "You" ? /* @__PURE__ */ React$1.createElement("strong", null, "You") : /* @__PURE__ */ React$1.createElement("b", null, names.includes(x) ? /* @__PURE__ */ React$1.createElement(SpName, { name: x }) : x)));
+  const S6Versus = ({ b }) => {
+    if (!b.ranked || !b.mine || b.total < 2) return null;
+    const me = b.mine.name;
+    const i = b.places.findIndex((p) => p.place === b.mine.place && p.result.ok === b.mine.result.ok);
+    const pick = (l) => ({ names: l.flatMap((p) => p.names).filter((n) => n !== me), count: l.reduce((n, p) => n + p.count, 0) });
+    if (!b.mine.result.ok) {
+      const did = pick(b.places.filter((p) => p.result.ok));
+      return did.count ? /* @__PURE__ */ React$1.createElement("p", { className: "s6-versus" }, b.gid === "where" || b.gid === "salvage" ? "Found by " : "Solved by ", /* @__PURE__ */ React$1.createElement(S6Names, { ...did }), ".") : null;
+    }
+    const ahead = pick(b.places.slice(0, i));
+    const level = pick([b.places[i]]);
+    level.count -= 1;
+    const after = pick(b.places.slice(i + 1).filter((p) => p.result.ok));
+    if (!ahead.count && !level.count && !after.count) return null;
+    return /* @__PURE__ */ React$1.createElement("p", { className: "s6-versus" }, ahead.count ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Behind ", /* @__PURE__ */ React$1.createElement(S6Names, { ...ahead }), level.count > 0 && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, ", level with ", /* @__PURE__ */ React$1.createElement(S6Names, { ...level }))) : level.count ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Level with ", /* @__PURE__ */ React$1.createElement(S6Names, { ...level })) : /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, "Ahead of ", /* @__PURE__ */ React$1.createElement(S6Names, { ...after })), ".");
+  };
+  const S6Sets = ({ gid, who, back, onPick }) => {
+    const soc = useSoc();
+    const sets = soc1Sets(soc);
+    const groups = sets.filter((w) => w !== "friends" && w !== "all");
+    const mine = groups.includes(who) ? who : null;
+    if (sets.length === 1) return /* @__PURE__ */ React$1.createElement("div", { className: "s6-sets" }, /* @__PURE__ */ React$1.createElement("span", { className: "s6-set is-on" }, spSetName(soc, who)));
+    const one = (w) => /* @__PURE__ */ React$1.createElement("button", { key: w, type: "button", className: "s6-set" + (w === who ? " is-on" : ""), "aria-current": w === who || void 0, onClick: () => w !== who && onPick(w) }, spSetName(soc, w));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s6-sets", role: "group", "aria-label": "Whose results" }, sets.includes("friends") && one("friends"), one("all"), groups.length === 1 ? one(groups[0]) : groups.length > 1 && /* @__PURE__ */ React$1.createElement("button", { type: "button", className: "s6-set" + (mine ? " is-on" : ""), "aria-current": !!mine || void 0, "aria-haspopup": "dialog", onClick: () => spOpen.who({ gid, back, who, onPick }) }, /* @__PURE__ */ React$1.createElement("span", null, mine ? spSetName(soc, mine) : "Groups"), /* @__PURE__ */ React$1.createElement(DS.Icon, { name: "down", size: 20 })));
+  };
+  const S6Head = ({ gid, who, back, go }) => {
+    const soc = useSoc();
+    const b = soc.board(gid, who, back);
+    const a = s6Answer(soc, gid, who, back);
+    if (!b.hidden && !b.ranked || !a) return null;
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s6-head", "aria-live": "polite" }, /* @__PURE__ */ React$1.createElement("p", { className: "s6-say" + (a.big ? " is-big" : "") }, /* @__PURE__ */ React$1.createElement("b", null, a.say), a.of && /* @__PURE__ */ React$1.createElement("span", null, a.of)), b.locked ? /* @__PURE__ */ React$1.createElement(SpPassLine, { gid }) : b.hidden ? /* @__PURE__ */ React$1.createElement("p", { className: "s6-note" }, /* @__PURE__ */ React$1.createElement(Soc1Finish, { gid, e: b.edition, go })) : a.note && /* @__PURE__ */ React$1.createElement("p", { className: "s6-note" }, a.note));
+  };
+  const s6Quiet = (soc, gid, who, back) => {
+    const b = soc.board(gid, who, back);
+    if (b.hidden) return [];
+    const { missed } = s6Figures(b);
+    const me = soc.me.name;
+    const names = missed.flatMap((p) => p.names).filter((n) => n !== me);
+    const count = missed.reduce((n, p) => n + p.count, 0);
+    const you = b.ranked && b.mine && !b.mine.result.ok ? ["You"] : [];
+    return [...b.ranked && count > you.length ? [{ title: s6Missed(gid), names: [...you, ...who === "all" && count > 3 ? [] : names], all: names, count, others: count - you.length }] : [], ...soc1Left(b) ? [{ title: "Still to play", names: b.unplayed, all: b.unplayed, count: b.unplayed.length, others: b.unplayed.length }] : []];
+  };
+  const S6Quiet = ({ list, who }) => list.map((q) => /* @__PURE__ */ React$1.createElement(S6Press, { key: q.title, className: "s6-quiet", open: q.others > 0 ? s6Open(q.title, q.all, q.others - q.all.length, who) : void 0 }, /* @__PURE__ */ React$1.createElement("span", null, q.title), " ", /* @__PURE__ */ React$1.createElement("span", null, /* @__PURE__ */ React$1.createElement(S6Names, { names: q.names, count: q.count, most: 5 }))));
+  const s6Lay = (figs, w, { all, crowd, closed, type }) => {
+    const n = figs.length;
+    const ink = Math.max(...figs.map((f) => s6Ink(f.text)));
+    const wide = w >= 560;
+    const sizes = wide ? crowd ? [16, 15] : [19, 17, 16, 15] : [16, 15, 14];
+    if (closed || crowd && !wide) {
+      const k2 = Math.min(closed ? wide ? 0.3 : 0.225 : 0.175, w * 0.34 / ink);
+      return { beside: true, k: k2, ink, size: closed && wide ? 19 : 16, each: true, lefts: [0, ink * k2 + (wide ? 32 : 20)] };
+    }
+    const pad = wide ? ink > 700 ? 48 : 28 : all ? 14 : 20;
+    const most = wide ? ink > 700 ? 5 : 6 : all && (n === 3 || n > 4) ? n === 5 && w > 340 ? 5 : 3 : 2;
+    const need = (f, size, each) => all ? 0 : Math.max(0, ...f.blocks.flatMap((x) => x.names.map((nm) => type(nm, size) + (x.say && !each ? 8 + type(x.say, wide ? 15 : 14, 400) : 0))));
+    const row = (size, each) => {
+      const inks = figs.map((f) => s6Ink(f.text));
+      const wants = figs.map((f) => need(f, size, each));
+      const sum = (l) => l.reduce((x, y) => x + y, 0);
+      const k2 = Math.min(wide ? 0.36 : all ? 0.3 : 0.285, (w - pad * (n - 1)) / sum(inks));
+      const last = Math.max(inks[n - 1] * k2, wants[n - 1]);
+      const set = (widths) => {
+        const gap = (w - last - sum(widths.slice(0, -1))) / (n - 1);
+        let x = 0;
+        return widths.map((y) => {
+          const at = x;
+          x += y + gap;
+          return at;
+        });
+      };
+      const fits = (lefts2) => figs.every((_, i) => i === n - 1 || wants[i] <= lefts2[i + 1] - lefts2[i] - 12 && inks[i] * k2 <= lefts2[i + 1] - lefts2[i] - pad * 0.8);
+      const lefts = [set(inks.map((x) => x * k2)), set(inks.map((x, i) => Math.max(x * k2, wants[i])))].find(fits);
+      return lefts && { per: n, k: k2, ink, size, each, lefts };
+    };
+    const fit = (per, size, each) => {
+      if (per === n && n > 2) return row(size, each);
+      const cols = Array.from({ length: per }, (_, c) => figs.filter((f, i) => i % per === c && !(n % per === 1 && i === n - 1)));
+      const inks = cols.map((c) => Math.max(0, ...c.map((f) => s6Ink(f.text))));
+      const wants = cols.map((c) => Math.max(0, ...c.map((f) => need(f, size, each))));
+      const rows = Math.ceil(n / per);
+      const k2 = Math.min(wide ? 0.36 : all ? 0.3 : rows < 3 ? 0.285 : rows < 4 ? 0.25 : 0.21, (w - pad * (per - 1)) / per / Math.max(...inks), per === 2 ? (w - pad) / (inks[0] + inks[1]) : 9);
+      const last = Math.max(inks[per - 1] * k2, wants[per - 1]);
+      const step = Math.min((w - last) / (per - 1), per === 2 && !all ? w * (wide ? 0.5 : 0.57) : w);
+      const ok = wants.every((x, i) => x <= (i < per - 1 ? step - 12 : w - step * i + 1)) && inks.every((x, i) => i === per - 1 || x * k2 <= step - pad * 0.6);
+      const left = n % per === 1 ? figs[n - 1] : null;
+      const beside = !left || need(left, size, true) <= w - Math.max(step, s6Ink(left.text) * k2 + 16);
+      return ok && beside && { per, k: k2, ink, size, each, lefts: cols.map((_, i) => step * i) };
+    };
+    if (n === 3 && !wide) for (const each of [false, true]) for (const size of [16, 15]) {
+      const x = fit(3, size, each);
+      if (x) return x;
+    }
+    if (n > 1) for (let per = Math.ceil(n / Math.ceil(n / most)); per > 1; per -= 1) for (const each of [false, true]) for (const size of sizes) {
+      const x = fit(per, size, each);
+      if (x) return x;
+    }
+    const k = Math.min(wide ? 0.36 : n > 1 ? 0.2 : 0.285, w * 0.42 / ink);
+    return { beside: true, k, ink, size: wide ? 19 : n > 1 ? 14 : 16, each: true, lefts: [0, ink * k + (wide ? 28 : 20)] };
+  };
+  const S6You = ({ say }) => /* @__PURE__ */ React$1.createElement("span", { className: "s6-you" }, /* @__PURE__ */ React$1.createElement("strong", null, "You"), say && /* @__PURE__ */ React$1.createElement("small", null, say));
+  const s6Each = (x) => x.say + (x.names.length + (x.you ? 1 : 0) > 1 ? " each" : "");
+  const S6People = ({ blocks, each, mine }) => /* @__PURE__ */ React$1.createElement("span", { className: "s6-who" }, blocks.map((x, j) => /* @__PURE__ */ React$1.createElement("span", { key: j, className: "s6-block" }, x.you && /* @__PURE__ */ React$1.createElement(S6You, { say: mine }), x.names.map((n) => /* @__PURE__ */ React$1.createElement("span", { key: n }, /* @__PURE__ */ React$1.createElement("span", { className: "s6-name" }, /* @__PURE__ */ React$1.createElement(SpName, { name: n })), x.say && !each && /* @__PURE__ */ React$1.createElement("small", null, x.say))), x.say && each && x.names.length > 0 && /* @__PURE__ */ React$1.createElement("small", null, s6Each(x)))));
+  const S6Board = ({ gid, who, back }) => {
+    const soc = useSoc();
+    const [el, w, type] = useS6Width();
+    const wide = useSoc1Wide();
+    const b = soc.board(gid, who, back);
+    const all = who === "all";
+    const me = soc.me.name;
+    const crowd = !all && b.total > 12;
+    const few = b.total < 20;
+    const say = (p, l) => gid === "common" && l.length < 2 ? "" : s6Extra(gid, p.result);
+    const own = b.mine && b.ranked && b.mine.result.ok ? s6Both(gid, b.mine.result) : "";
+    const told = all && (s6Answer(soc, gid, who, back) || {}).own;
+    const share = (f) => {
+      const pc = Math.round(f.n / b.total * 100);
+      return few ? spPeople(f.n) : pc ? pc + "%" : "<1%";
+    };
+    let figs;
+    if (b.hidden) {
+      const names = b.locked ? [] : b.rows.filter((r) => !all || r.friend).map((r) => r.name);
+      figs = [{ text: "?", n: 1, blocks: names.length ? [{ names }] : [], open: names.length && s6Open("Finished", names, 0, who), label: "Finished: " + names.join(", ") }];
+    } else figs = s6Figures(b).figs.map((f, i, l) => {
+      const names = f.places.flatMap((p) => p.names).filter((n2) => n2 !== me);
+      const title = s6Score(gid, f.places[0].result);
+      const others = f.n - (f.lit ? 1 : 0);
+      const blocks = all && b.total > 1 ? [] : f.places.map((p, j, ps) => ({ say: say(p, ps), you: p.names.includes(me), names: p.names.filter((n2) => n2 !== me) }));
+      return {
+        ...f,
+        blocks,
+        unit: i === 0 && !l.some((x) => x.lit) && title,
+        count: all && b.total > 1 && share(f),
+        open: others > 0 && s6Open(title, names, others - names.length, who),
+        label: title + ": " + (all ? spPeople(f.n) + (f.lit ? ", you among them" : "") : blocks.map((x) => [x.you && "you", ...x.names].filter(Boolean).join(", ") + (x.say ? " (" + s6Each(x) + ")" : "")).join("; "))
+      };
+    });
+    const quiet = wide ? [] : s6Quiet(soc, gid, who, back);
+    const tight = all && (figs.length > 6 || figs.length === 5 && w < 560 && figs.some((f) => f.text.length > 1));
+    const lay = w > 0 && figs.length && !tight ? s6Lay(figs, w, { all, crowd, closed: b.hidden, type }) : null;
+    const rise = figs.length ? s6Rise(figs, all) : null;
+    const n = figs.length;
+    const lone = (i) => lay.beside || n % lay.per === 1 && i === n - 1;
+    const tall = (i) => {
+      const l = Math.floor(i / lay.per) * lay.per;
+      return Math.ceil(S6_CAP * lay.k * (1 + Math.max(...figs.slice(l, l + lay.per).map(rise))));
+    };
+    const under = (f) => /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, f.unit && /* @__PURE__ */ React$1.createElement("span", { className: "s6-count" }, f.unit), f.count && /* @__PURE__ */ React$1.createElement("span", { className: "s6-count" }, f.count), f.count && f.lit && /* @__PURE__ */ React$1.createElement("span", { className: "s6-block" }, /* @__PURE__ */ React$1.createElement(S6You, { say: told ? "" : own })));
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s6-pic" + (b.hidden ? " is-closed" : ""), ref: el }, tight ? /* @__PURE__ */ React$1.createElement(S6Line, { figs, all: true, board: true, under: (f, top) => (f.lit || top) && /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("span", { className: "s6-count" }, f.count), f.lit && /* @__PURE__ */ React$1.createElement("strong", null, "You")) }) : lay && /* @__PURE__ */ React$1.createElement("ul", { className: "s6-figs" + (lay.beside ? " is-beside" : "") + (crowd ? " is-many" : ""), style: { "--s6-size": lay.size + "px", ...lay.beside ? {} : { gridTemplateColumns: lay.lefts.map((x, i) => (i < lay.per - 1 ? lay.lefts[i + 1] - x : w - x) + "px").join(" ") } } }, figs.map((f, i) => {
+      const by = lone(i);
+      return /* @__PURE__ */ React$1.createElement("li", { key: f.text, className: (f.lit ? "is-mine" : "") + (by ? " is-by" : i % lay.per < lay.per - 1 ? " is-in" : "") || void 0 }, /* @__PURE__ */ React$1.createElement(S6Press, { open: f.open || void 0, label: f.label, className: "s6-one", style: by ? { gridTemplateColumns: Math.max(lay.lefts[1], s6Ink(f.text) * lay.k + 16) + "px minmax(0, 1fr)" } : void 0 }, /* @__PURE__ */ React$1.createElement("span", { className: "s6-stand", style: by ? void 0 : { height: tall(i) } }, /* @__PURE__ */ React$1.createElement(S6Figure, { text: f.text, k: lay.k, rise: rise(f), lit: f.lit })), /* @__PURE__ */ React$1.createElement("span", { className: "s6-with" }, under(f), f.blocks.length > 0 && /* @__PURE__ */ React$1.createElement(S6People, { blocks: f.blocks, each: lay.each || by, mine: own }))));
+    })), quiet.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "s6-quiets", style: lay && !lay.beside && lay.per === 2 && quiet.length === 2 ? { gridTemplateColumns: lay.lefts[1] + "px minmax(0, 1fr)", columnGap: 0 } : void 0 }, /* @__PURE__ */ React$1.createElement(S6Quiet, { list: quiet, who })));
+  };
+  const s6Share = (figs, m, gap) => {
+    const wide = (i, j) => figs.slice(i, j).reduce((s, f) => s + s6Ink(f.text), 0);
+    const memo = {};
+    const best = (i, left) => {
+      const key = i + " " + left;
+      if (memo[key]) return memo[key];
+      let r = [Infinity, []];
+      if (left === 1) r = [wide(i, figs.length) + gap * (figs.length - i - 1), [figs.slice(i)]];
+      else for (let j = i + 1; j <= figs.length - left + 1; j += 1) {
+        const [far, rest] = best(j, left - 1);
+        const here = Math.max(far, wide(i, j) + gap * (j - i - 1));
+        if (here < r[0]) r = [here, [figs.slice(i, j), ...rest]];
+      }
+      memo[key] = r;
+      return r;
+    };
+    return best(0, m)[1];
+  };
+  const S6Line = ({ figs, all, board, under, caption }) => {
+    const [el, w, type] = useS6Width(board ? void 0 : "card");
+    const wide = w >= 480;
+    const rise = s6Rise(figs, all);
+    const two = figs.some((f) => f.text.length > 1);
+    const gap = wide ? two ? 36 : 26 : two ? 17 : 13;
+    const least = board ? wide ? 0.13 : 0.068 : wide ? 0.1 : 0.064;
+    const size = (ls) => Math.min(...ls.map((l) => (w - gap * (l.length - 1)) / l.reduce((s, f) => s + s6Ink(f.text), 0)));
+    let lines = [figs];
+    if (w > 0) for (let m = 2; size(lines) < least && m <= Math.ceil(figs.length / 2); m += 1) lines = s6Share(figs, m, gap / least);
+    const k = Math.min(wide ? lines.length > 1 ? 0.17 : 0.32 : lines.length > 1 ? 0.125 : 0.2, size(lines));
+    const most = Math.max(...figs.map((f) => f.n));
+    const ends = Math.max(...lines.map((l) => s6Ink(l[l.length - 1].text))) * k;
+    const same = lines.length > 1 && lines.every((l) => l.length === lines[0].length && l.every((f, i) => i === l.length - 1 || s6Ink(f.text) * k + gap * 0.8 <= (w - ends) / (l.length - 1)));
+    const place = (l) => {
+      const inks = l.map((f) => s6Ink(f.text) * k);
+      const spare = (w - inks.reduce((s, x2) => s + x2, 0)) / Math.max(1, l.length - 1);
+      if (same) return inks.map((_, i) => i * (w - ends) / Math.max(1, l.length - 1));
+      const g = lines.length > 1 && spare < gap * 4 ? spare : lines.length === 1 && spare < gap * 1.6 ? spare : gap;
+      let x = wide && !board && lines.length === 1 ? w - inks.reduce((s, y) => s + y, 0) - g * (l.length - 1) : 0;
+      return inks.map((y) => {
+        const at = x;
+        x += y + g;
+        return at;
+      });
+    };
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s6-line" + (board ? " is-board" : ""), ref: el }, w > 0 && lines.map((l, i) => {
+      const at = place(l);
+      const lit = l.findIndex((f) => f.lit);
+      const told = !board && (lit >= 0 ? /* @__PURE__ */ React$1.createElement(S6You, { say: caption }) : i === 0 && caption && !figs.some((f) => f.lit) && /* @__PURE__ */ React$1.createElement("small", null, caption));
+      const room = told ? (lit >= 0 ? type("You", 22, 700) + 8 : 0) + type(caption || "", 16, 400) + 1 : 0;
+      const span = (j) => {
+        const cw = l[j].count ? type(l[j].count, 17) : 0;
+        const a = j === l.length - 1 && cw > s6Ink(l[j].text) * k ? w - cw : at[j];
+        return [a, a + cw];
+      };
+      const clear = (j) => lit < 0 || j === lit || span(j)[0] > span(lit)[1] + 6 || span(j)[1] < span(lit)[0] - 6;
+      const has = under && l.some((f) => f.lit) ? " has-you" : under && l.some((f) => f.n === most) ? " has-most" : "";
+      return /* @__PURE__ */ React$1.createElement("div", { key: i, className: "s6-row" + has }, /* @__PURE__ */ React$1.createElement("div", { className: "s6-run" }, l.map((f, j) => {
+        const style = { marginLeft: j ? at[j] - at[j - 1] - s6Ink(l[j - 1].text) * k : at[0] };
+        const fig = /* @__PURE__ */ React$1.createElement(S6Figure, { text: f.text, k, rise: rise(f), lit: f.lit });
+        return board ? /* @__PURE__ */ React$1.createElement(S6Press, { key: f.text, className: "s6-char" + (f.lit ? " is-mine" : ""), open: f.open || void 0, label: f.label, style: { ...style, "--s6-air": gap / 2 - 1 + "px" } }, fig, /* @__PURE__ */ React$1.createElement("span", { className: "s6-under" + (f.count && j === l.length - 1 && type(f.count, 17) > s6Ink(f.text) * k ? " is-end" : "") }, under(f, f.n === most && clear(j)))) : /* @__PURE__ */ React$1.createElement("span", { key: f.text, style }, fig);
+      })), told && /* @__PURE__ */ React$1.createElement("p", { className: "s6-caption", style: { paddingLeft: Math.max(0, Math.min(at[Math.max(0, lit)], w - room)) } }, told));
+    }));
+  };
+  const S6_FATES = ["Rescued", "Too late", "Fell"];
+  const S6_BIN = { won: "Rescued", ritual: "Too late", fell: "Fell" };
+  const S6Word = ({ children: x, plain }) => /* @__PURE__ */ React$1.createElement("span", { className: "s6-word" + (plain ? " is-plain" : ""), style: { marginLeft: x[0] === "T" ? "-.018em" : "-.073em" } }, x);
+  const S6Fates = ({ gid, who, back, card }) => {
+    const soc = useSoc();
+    const [el, w, type] = useS6Width();
+    const b = soc.board(gid, who, back);
+    const all = who === "all";
+    const bins = soc.spread(gid, back);
+    const mine = b.mine ? b.mine.result.mark : b.late ? b.late.result.mark : "Rescued";
+    const me = soc.me.name;
+    const pc = (n) => b.total < 20 ? spPeople(n) : Math.round(n / b.total * 100) + "%";
+    const ends = S6_FATES.map((word) => {
+      const x = bins.find((y) => S6_BIN[y.bin] === word);
+      const names = b.rows.filter((r) => r.result.mark === word).map((r) => r.name);
+      return { word, names, n: all ? x ? x.count : 0 : names.length };
+    }).filter((x) => x.n || x.word === mine).sort((x, y) => (y.word === mine) - (x.word === mine));
+    const wants = w > 0 && w < 560 && !all ? Math.max(1, ...ends.filter((x) => x.word !== mine).flatMap((x) => x.names.map((n) => type(n, 17)))) : 1;
+    const size = Math.max(13, Math.min(17, Math.floor(17 * (w - 16) / 2 / wants * 2) / 2));
+    return /* @__PURE__ */ React$1.createElement("ul", { ref: el, style: wants > 1 ? { "--s6-size": size + "px" } : void 0, className: "s6-fates" + (card ? " is-card" : "") + (mine === "Rescued" ? "" : " is-other") }, ends.map((x) => {
+      const you = b.mine && x.word === mine;
+      const others = x.names.filter((n) => n !== me);
+      const more = x.n - others.length - (you ? 1 : 0);
+      const short = card ? s6Few(others, others.length, you ? 4 : 3) : others;
+      return /* @__PURE__ */ React$1.createElement("li", { key: x.word, className: x.word === mine ? "is-mine" : void 0 }, /* @__PURE__ */ React$1.createElement(S6Press, { className: "s6-one", label: x.word + ": " + (all ? spPeople(x.n) + (you ? ", you among them" : "") : [you && "you", ...others].filter(Boolean).join(", ")), open: !card && others.length + more > 0 ? s6Open(x.word, others, more, who) : void 0 }, /* @__PURE__ */ React$1.createElement(S6Word, null, x.word), all ? /* @__PURE__ */ React$1.createElement("span", { className: "s6-count" }, x.word === mine && b.total >= 20 ? pc(x.n) + " of " + spPeople(b.total) : pc(x.n)) : /* @__PURE__ */ React$1.createElement("span", { className: "s6-block" }, you && /* @__PURE__ */ React$1.createElement("strong", null, "You"), short.map((n) => /* @__PURE__ */ React$1.createElement("span", { key: n }, others.includes(n) ? /* @__PURE__ */ React$1.createElement("span", { className: "s6-name" }, /* @__PURE__ */ React$1.createElement(SpName, { name: n })) : "and " + n)))));
+    }));
+  };
+  const s6Late = (soc, gid, d) => {
+    const l = soc.board(gid, "all", d.back).late;
+    return l && { state: "done", mark: l.result.mark, long: l.result.long + ", finished late" };
+  };
+  const S6Days = (p) => {
+    const soc = useSoc();
+    if (p.gid === "delve") return null;
+    const days = spDays(soc, p.gid, "all").map((d) => ({ ...d, cell: s6Late(soc, p.gid, d) || d.cells[soc.me.name] || {} }));
+    return days.some((d) => d.cell.state === "done") ? /* @__PURE__ */ React$1.createElement(S6Week, { ...p, days }) : null;
+  };
+  const S6Week = ({ gid, who, back, onPick, days }) => {
+    const soc = useSoc();
+    const [el, w, type] = useS6Width();
+    const ok = (c) => c.state === "done" && c.mark !== "X";
+    const marks = days.map((d) => d.cell).filter(ok).map((c) => c.mark);
+    const ink = Math.max(...marks.map(s6Ink), s6Ink("4"));
+    const k = Math.min(0.072, w / 7 * 0.8 / ink);
+    const end = days[6];
+    const last = w > 0 ? Math.max(ok(end.cell) ? s6Ink(end.cell.mark) * k : 0, type(end.name, 14), end.cell.mark === "X" ? type("solved", 13) : 0) : 0;
+    const step = (w - last) / 6;
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s6-days" }, /* @__PURE__ */ React$1.createElement("h2", null, "Last seven days"), /* @__PURE__ */ React$1.createElement("ol", { ref: el, style: { gridTemplateColumns: "repeat(6, " + step + "px) minmax(0, 1fr)" } }, w > 0 && days.map((d) => {
+      const c = d.cell;
+      const on = d.back === back;
+      const played = c.state === "done";
+      const a = played && s6Answer(soc, gid, who, d.back) || {};
+      return /* @__PURE__ */ React$1.createElement("li", { key: d.back }, /* @__PURE__ */ React$1.createElement("button", { type: "button", className: on ? "is-on" : void 0, "aria-current": on ? "date" : void 0, "aria-label": soc.editions(gid)[d.back].day + ", " + (!played ? "not played" : c.mark === "X" ? s6Missed(gid) : c.long + (a.of ? ", " + a.say + a.of : "")), onClick: (x) => !on && onPick(d.back, x.currentTarget) }, /* @__PURE__ */ React$1.createElement("span", { className: "s6-stand", style: { height: Math.max(36, Math.ceil(S6_CAP * k)) } }, ok(c) ? /* @__PURE__ */ React$1.createElement(S6Figure, { text: c.mark, k, lit: on }) : played && /* @__PURE__ */ React$1.createElement("span", { className: "s6-not" }, s6Missed(gid).replace(/ (\S+)$/, "\n$1"))), /* @__PURE__ */ React$1.createElement("span", { className: "s6-day" }, d.name)));
+    })));
+  };
+  let S6_PICK = null;
+  const S6Card = ({ gid, back = 0, sid }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const [pick, setPick] = React$1.useState(S6_PICK);
+    const sets = soc1Sets(soc);
+    const total = (w) => soc.board(gid, w, back).total;
+    const who = sets.includes(pick) ? pick : sets.find((w) => total(w) > 1) || sets[0];
+    const b = soc.board(gid, who, back);
+    const all = who === "all";
+    const e = b.edition;
+    const g = GS_GAMES[gid];
+    const figs = b.hidden ? [{ text: "?", n: 1 }] : s6Figures(b).figs;
+    const choose = (w) => {
+      S6_PICK = w;
+      setPick(w);
+    };
+    const from = sid ? g.name + (gid === "delve" ? "" : " No. " + e.no) : void 0;
+    const own = b.mine && b.ranked && b.mine.result.ok;
+    const told = own ? all && (s6Answer(soc, gid, who, back) || {}).own ? "" : s6Both(gid, b.mine.result) : !b.hidden && b.ranked && figs[0] ? s6Score(gid, figs[0].places[0].result) : "";
+    const names = b.hidden && !b.locked ? b.rows.filter((r) => !all || r.friend).map((r) => r.name) : [];
+    const link = !b.hidden && (b.total > 1 || soc1Left(b));
+    const before = b.hidden && !b.locked && back === 0 && soc.editions(gid)[1] && !soc.board(gid, who, 1).hidden;
+    const invite = () => spOpen.invite(sid ? { sid } : {});
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s6-card " + s6Tone(gid) + (b.ranked || b.hidden ? "" : " is-fated"), "aria-label": b.ranked ? "Leaderboard" : "How others fared" }, /* @__PURE__ */ React$1.createElement(S6Sets, { gid, who, back, onPick: choose }), /* @__PURE__ */ React$1.createElement(S6Head, { gid, who, back }), !b.hidden && !b.ranked ? /* @__PURE__ */ React$1.createElement(S6Fates, { gid, who, back, card: true }) : figs.length > 0 && /* @__PURE__ */ React$1.createElement(S6Line, { figs, all, caption: told }), !all && !b.hidden && /* @__PURE__ */ React$1.createElement(S6Versus, { b }), names.length > 0 && /* @__PURE__ */ React$1.createElement("p", { className: "s6-versus" }, /* @__PURE__ */ React$1.createElement(S6Names, { names }), names.length === 1 ? " has" : " have", " finished."), /* @__PURE__ */ React$1.createElement("div", { className: "s6-foot" }, link ? /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back, from }) }, b.ranked ? "Full leaderboard" : "Full results") : before && /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: () => gs.go("board", { gid, who, back: 1 }) }, "Yesterday’s leaderboard"), !b.locked && (soc.friends.length ? /* @__PURE__ */ React$1.createElement(DS.TextLink, { onClick: invite }, "Invite a friend") : /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: invite }, "Invite a friend"))));
+  };
+  const s6Pane = () => document.querySelector(".kit-phone-screen") || document.scrollingElement;
+  const S6BoardPage = ({ gid, who, back }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const wide = useSoc1Wide();
+    const g = GS_GAMES[gid];
+    const e = soc.editions(gid)[back];
+    const b = soc.board(gid, who, back);
+    const all = who === "all";
+    const fated = !b.hidden && !b.ranked;
+    const { prev, from } = gs.route;
+    const library = () => gs.go(g.route, { page: "record" });
+    const came = prev && from && (prev.name === "session" ? from : prev.name === "group" && spSetName(soc, from));
+    const fromLib = prev && prev.name === g.route && prev.page === "record";
+    const label = came || g.name;
+    const named = gid !== "delve" && (!came || prev.name === "session");
+    const days = React$1.useRef(null);
+    const to = (x, held) => {
+      const pane = s6Pane();
+      const y = pane.scrollTop;
+      const at = held && days.current.getBoundingClientRect().top;
+      gs.go("board", { gid, who, back, from, ...x, replace: true });
+      setTimeout(() => {
+        pane.scrollTop = y;
+        if (held) pane.scrollTop += days.current.getBoundingClientRect().top - at;
+      }, 0);
+    };
+    const play = () => {
+      const x = back && edList(gs, gid).find((y) => y.n === e.no);
+      if (x) gs.go(g.route, { page: "record", list: true, pgeOpen: x.key });
+      else library();
+    };
+    const quiet = wide || fated ? s6Quiet(soc, gid, who, back) : [];
+    return /* @__PURE__ */ React$1.createElement("div", { className: "s6-page " + s6Tone(gid) + (fated ? " is-delve" : "") }, /* @__PURE__ */ React$1.createElement("div", { className: "gs-wrap s6-bar" }, /* @__PURE__ */ React$1.createElement(LbBack, { label, onClick: came || fromLib ? gs.back : library }), /* @__PURE__ */ React$1.createElement(SpStepper, { gid, back, onChange: (n) => to({ back: n }) })), /* @__PURE__ */ React$1.createElement("main", { className: "gs-wrap s6-main" }, /* @__PURE__ */ React$1.createElement("div", { className: "s6-top" }, /* @__PURE__ */ React$1.createElement("h1", { className: named ? "gs-vh" : "s6-title" }, gid === "delve" ? e.label : g.name), /* @__PURE__ */ React$1.createElement(S6Sets, { gid, who, back, onPick: (w) => to({ who: w }) })), /* @__PURE__ */ React$1.createElement("div", { className: "s6-sheet" + (fated ? " is-fated" : "") }, /* @__PURE__ */ React$1.createElement(S6Head, { gid, who, back, go: play }), fated ? /* @__PURE__ */ React$1.createElement(S6Fates, { gid, who, back }) : /* @__PURE__ */ React$1.createElement(S6Board, { gid, who, back }), (quiet.length > 0 || wide && !fated) && /* @__PURE__ */ React$1.createElement("div", { className: "s6-side" }, wide && !all && !b.hidden && /* @__PURE__ */ React$1.createElement(S6Versus, { b }), quiet.length > 0 && /* @__PURE__ */ React$1.createElement("div", { className: "s6-quiets" }, /* @__PURE__ */ React$1.createElement(S6Quiet, { list: quiet, who })))), !soc.friends.length && !b.locked && /* @__PURE__ */ React$1.createElement("div", { className: "s6-invite" }, /* @__PURE__ */ React$1.createElement("p", null, "Play with people you know"), /* @__PURE__ */ React$1.createElement(DS.Button, { variant: "secondary", onClick: () => spOpen.invite() }, "Invite a friend")), !b.locked && /* @__PURE__ */ React$1.createElement("div", { ref: days }, /* @__PURE__ */ React$1.createElement(S6Days, { gid, who, back, onPick: (n, el) => to({ back: n }, el) })), all && !b.hidden && /* @__PURE__ */ React$1.createElement(SpSeen, { gid, back })));
+  };
+  const S6Tile = ({ gid, id }) => {
+    const gs = useGs();
+    const soc = useSoc();
+    const [el, w] = useS6Width();
+    const b = soc.board(gid, id);
+    const a = s6Answer(soc, gid, id, 0) || { say: spStanding(soc, gid, id) };
+    const missed = b.ranked && b.mine && !b.mine.result.ok;
+    const r = b.mine && b.mine.result;
+    const text = b.ranked ? r ? r.ok ? r.mark : null : "?" : r ? null : "?";
+    const k = text && Math.min(0.13, (w - 32) / s6Ink(text));
+    return /* @__PURE__ */ React$1.createElement("li", { className: gid === "delve" ? "is-broad" : void 0 }, /* @__PURE__ */ React$1.createElement("button", { type: "button", ref: el, className: "s6-tile " + s6Tone(gid), "aria-label": [GS_GAMES[gid].name, !b.ranked && r && r.mark, a.say + (a.of || ""), a.note].filter(Boolean).join(", "), onClick: () => gs.go("board", { gid, who: id, back: 0, from: id }) }, /* @__PURE__ */ React$1.createElement("span", { className: "s6-tilename" }, GS_GAMES[gid].name), /* @__PURE__ */ React$1.createElement("span", { className: "s6-stand" }, w > 0 && text ? /* @__PURE__ */ React$1.createElement(S6Figure, { text, k, lit: !!r }) : !text && (missed ? /* @__PURE__ */ React$1.createElement("span", { className: "s6-tilenot" }, a.say) : /* @__PURE__ */ React$1.createElement(S6Word, { plain: r.mark !== "Rescued" }, r.mark))), /* @__PURE__ */ React$1.createElement("span", { className: "s6-tilesay" }, missed ? null : b.ranked ? /* @__PURE__ */ React$1.createElement(React$1.Fragment, null, /* @__PURE__ */ React$1.createElement("b", null, a.say), a.of && /* @__PURE__ */ React$1.createElement("span", null, a.of)) : spStanding(soc, gid, id) + " this week")));
+  };
+  const S6Today = ({ id }) => {
+    const soc = useSoc();
+    const list = SOC_GAMES.filter((g) => g === "word" || g === "mystery" || soc.board(g, id).total);
+    return /* @__PURE__ */ React$1.createElement("section", { className: "s6-today" }, /* @__PURE__ */ React$1.createElement("h2", { className: "mcp-t-card" }, "Today"), /* @__PURE__ */ React$1.createElement("ul", null, list.map((g) => /* @__PURE__ */ React$1.createElement(S6Tile, { key: g, gid: g, id }))));
+  };
+  const Soc6 = {
+    title: "6. The score is the picture",
+    Library: ({ gid, pos }) => pos === "after-now" ? /* @__PURE__ */ React$1.createElement(S6Card, { key: gid, gid }) : null,
+    Session: ({ gid, back, sid, pos }) => pos === "mid" ? /* @__PURE__ */ React$1.createElement(S6Card, { key: sid, gid, back, sid }) : null,
+    screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(S6Today, { id }) }), board: S6BoardPage, join: SpJoin },
+    nav: spNav
+  };
   const socOn = () => new URLSearchParams(window.location.search).get("pg") === "friends";
   const socStaged = (gs) => ({ ...gs, view: pgSetting("plan"), user: { ...gs.user, fresh: false } });
   const socConcept = (v) => ({ 1: Soc1, 2: Soc2, 3: Soc3, 4: Soc4, 5: Soc5, 6: Soc6 })[v] || Soc1;
@@ -7888,6 +10126,8 @@
       // Not played yet, there is no play to open: the game's Library page takes its place, as canon does.
       case "finished":
         return pgSetting("played") === "no" ? ["word", { page: "record" }] : ["session", { id: "word-today" }];
+      case "board":
+        return ["board", { gid: "word", who: "friends", back: 0 }];
       case "salvage":
         return ["salvage", { page: "record" }];
       case "delve":
@@ -7942,7 +10182,7 @@
   function initSocial() {
     pgRegister("friends", { title: "Friends and leaderboards", layout: "foot", settings: [
       { key: "concept", kind: "concept", label: "Concept", options: [["1", Soc1], ["2", Soc2], ["3", Soc3], ["4", Soc4], ["5", Soc5], ["6", Soc6]].map(([value, c]) => ({ value, label: c.title })) },
-      { key: "at", label: "Where to look", options: socOpts("at", [["discover", "Discover"], ["guess", "Guess in your Library"], ["finished", "Finished Guess"], ["salvage", "Salvage in your Library"], ["delve", "Delve in your Library"], ["friends", "Friends"], ["group", "A group"], ["invite", "Invite link"]]) },
+      { key: "at", label: "Where to look", options: socOpts("at", [["discover", "Discover"], ["guess", "Guess in your Library"], ["finished", "Finished Guess"], ["board", "Guess leaderboard"], ["salvage", "Salvage in your Library"], ["delve", "Delve in your Library"], ["friends", "Friends"], ["group", "A group"], ["invite", "Invite link"]]) },
       { key: "who", label: "Friends", options: socOpts("who", [["settled", "9 friends, 2 groups"], ["many", "30 friends, 8 groups"], ["none", "None yet"]]) },
       { key: "played", label: "Today", options: socOpts("played", [["yes", "You have finished"], ["no", "You have not played"], ["first", "You are the first of your friends"]]) },
       { key: "all", label: "Everyone", options: socOpts(null, [["many", "1,284 finished Guess"], ["few", "14 finished Guess"], ["one", "Only you"]]) },

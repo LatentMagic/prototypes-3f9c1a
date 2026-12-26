@@ -1,1 +1,130 @@
-/* Concept 6 of friends, groups and leaderboards (social-6.jsx). Prefix every class soc6-. */
+/* Concept 6 of friends, groups and leaderboards (social-6.jsx): the figures, the card, one edition's page and a group's day. Every class is prefixed s6-. */
+
+/* ---- Colour by game: the cover's ground, --s6-lit for yours, a colour of the same cover, and --s6-rest for everyone else's, the ground lifted until it reads at 3:1 on itself. ---- */
+.s6 { --muted: color-mix(in srgb, var(--text) 70%, var(--s6-ground)); --line: color-mix(in srgb, var(--text) 22%, var(--s6-ground)); background: var(--s6-ground); color: var(--text); }
+.s6.is-forest { --s6-ground: var(--cover-bg-forest); --s6-rest: #328562; } .s6.is-wine { --s6-ground: var(--cover-bg-wine); --s6-rest: #97667A; } .s6.is-indigo { --s6-ground: var(--cover-bg-indigo); --s6-rest: #6F6A9E; }
+.s6.is-green { --s6-lit: var(--cover-green); } .s6.is-amber { --s6-lit: var(--cover-amber); } .s6.is-orange { --s6-lit: #E07A5A; } .s6.is-cream { --s6-lit: var(--cover-cream); } .s6.is-lilac { --s6-lit: #C3AFD4; }
+
+/* ---- A figure, from its baseline to the top of its capitals; round ones pass both a little, as in the typeface. A word is the typeface itself. ---- */
+.s6-fig { display: block; flex: none; overflow: visible; fill: var(--s6-rest); transition: fill .4s var(--ease); }
+.s6-fig.is-lit { fill: var(--s6-lit); }
+.s6-stand { display: flex; align-items: flex-end; }
+.s6-word { display: block; color: var(--s6-rest); font: 700 1em/.9 var(--font-heading); letter-spacing: 0; white-space: nowrap; }
+
+/* ---- Which people: words, the chosen one underlined as in the top bar. ---- */
+.s6-sets { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-width: 0; }
+.s6-set { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0; padding: 10px 0; background: none; border: 0; color: var(--muted); font: 700 18px/24px var(--font-heading); letter-spacing: -.01em; text-align: left; overflow-wrap: anywhere; }
+button.s6-set { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s6-set.is-on { color: var(--text); }
+button.s6-set.is-on { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 100% 2px no-repeat; }
+.s6-set > svg { flex: none; }
+@media (hover: hover) { button.s6-set:hover { color: var(--text); } }
+
+/* ---- Your answer. ---- */
+.gs-root .s6-say { margin: 0; color: var(--muted); font: 400 17px/1.2 var(--font-text); }
+.gs-root .s6-say > b { color: var(--text); font: 700 min(52px, 13.3cqw)/1 var(--font-heading); letter-spacing: -.03em; white-space: nowrap; }
+.gs-root .s6-say > span { white-space: nowrap; }
+.gs-root .s6-say.is-big > b { display: block; padding-bottom: 4px; font-size: min(54px, 13.8cqw); letter-spacing: -.035em; }
+.gs-root .s6-note { margin: 0; color: var(--muted); font: 400 16px/22px var(--font-text); }
+.s6-head { display: grid; gap: 4px; }
+
+/* ---- People, under what they stand for. ---- */
+.s6-press { display: block; width: 100%; margin: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s6-figs > .is-in .s6-you { padding-right: 10px; }
+/* You, and your own result: the one word in your figure's colour. */
+.s6-you { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; } :is(.s6-block, .s6-under, .s6-caption) strong { color: var(--s6-lit); font: 700 22px/28px var(--font-heading); letter-spacing: -.01em; }
+.s6-with { display: block; min-width: 0; padding-top: 12px; }
+.s6-who { display: grid; gap: 8px; }
+.s6-block { display: grid; justify-items: start; font: 600 var(--s6-size, 17px)/26px var(--font-text); }
+.s6-name { white-space: nowrap; } .s6-name wbr { display: none; }
+.s6-block small { color: var(--muted); font: 400 14px/20px var(--font-text); } .s6-block > span:not(.s6-you) > small { padding-left: 8px; white-space: nowrap; }
+.s6-count { display: block; color: var(--muted); font: 400 15px/22px var(--font-text); font-variant-numeric: tabular-nums; }
+.is-mine .s6-count { color: var(--text); font-weight: 600; }
+.s6-quiet { padding: 10px 0; color: var(--muted); font: 400 16px/24px var(--font-text); }
+.s6-quiet > span:first-child { display: block; font-size: 14px; line-height: 20px; }
+.s6-quiet b { font-weight: 400; color: var(--text); } .s6-quiet strong { font-weight: 700; color: var(--text); } :is(.s6-quiet, .s6-versus) b { white-space: nowrap; }
+@media (hover: hover) { .s6-press:hover :is(.s6-name, .s6-count, b) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } }
+
+/* ---- The board. ---- */
+:is(.s6-figs, .s6-fates, .s6-days > ol, .s6-today > ul) { list-style: none; margin: 0; padding: 0; }
+.s6-pic { min-width: 0; }
+.s6-figs { display: grid; row-gap: 24px; align-items: start; }
+.s6-figs > li { min-width: 0; } .s6-figs > .is-by { grid-column: 1 / -1; }
+.is-by > .s6-one { display: grid; align-items: end; } .is-by .s6-with { padding: 0; margin-bottom: -7px; }
+.s6-figs.is-beside { row-gap: 20px; }
+.is-many .is-by .s6-block { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; line-height: 25px; }
+.is-closed .is-by > .s6-one { align-items: start; } .is-closed .s6-with { margin: -4px 0 0; }
+.s6-quiets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); align-items: start; gap: 0 16px; } .s6-pic > * + .s6-quiets { padding-top: 24px; }
+
+/* ---- Delve's endings. ---- */
+.s6-fates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; container: s6fates / inline-size; }
+.s6-fates > li { min-width: 0; } .s6-fates > .is-mine { grid-column: 1 / -1; }
+.s6-fates .s6-word { font-size: 12.1cqw; } .s6-fates > .is-mine .s6-word { color: var(--s6-lit); font-size: 24.2cqw; }
+.s6-fates > .is-mine .s6-block { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; } .s6-fates :is(.s6-block, .s6-count) { padding-top: 10px; }
+.s6-fates.is-other { --s6-lit: var(--text); } .s6-fates.is-other > li:not(.is-mine) .s6-word { font-size: 10.6cqw; }
+
+.s6 :is(.sp-line, .s6-note) .gs-inlink { position: relative; } .s6 :is(.sp-line, .s6-note) .gs-inlink::after { content: ''; position: absolute; inset: -12px -4px; }
+
+/* ---- Seven days. ---- */
+.gs-root .s6-days > h2 { margin: 0; font: 700 18px/24px var(--font-heading); letter-spacing: -.01em; }
+.s6-days > ol { display: grid; padding-top: 12px; }
+.s6-days button { display: block; width: 100%; margin: 0; padding: 0; background: none; border: 0; color: var(--muted); font: 400 14px/20px var(--font-text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s6-days button { position: relative; } .s6-days button::after { content: ''; position: absolute; inset: 0; } .s6-days li:last-child button::after { left: auto; right: -10px; width: max(100% + 12px, 48px); }
+.s6-days button.is-on { color: var(--text); font-weight: 600; }
+.s6-not { font-size: 13px; line-height: 15px; letter-spacing: -.01em; white-space: pre; margin-bottom: -3px; }
+.s6-day { display: block; padding: 8px 0; white-space: nowrap; }
+
+/* ---- One edition's page. ---- */
+.s6-page { flex: 1 0 auto; margin-bottom: 32px; }
+.s6-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; } .s6-bar > div:first-child { min-width: 0; } .s6-bar .lb-back { min-width: 0; text-align: left; overflow-wrap: anywhere; } .s6-bar .lb-back > svg { flex: none; }
+/* With no later day, today's name takes the room its arrow would have, and stands on the margin. */
+.s6-bar .sp-step:has(> .gs-iconbtn-space:last-child) { margin-right: 0; } .s6-bar .sp-step > .gs-iconbtn-space:last-child { display: none; } .s6-bar .sp-step:has(> .gs-iconbtn-space:last-child) > span[aria-live] { min-width: 116px; text-align: right; }
+.s6-main { display: grid; gap: 36px; padding-block: 0 48px; }
+.gs-root .s6-title { margin: 0; font: 700 28px/32px var(--font-heading); letter-spacing: -.01em; }
+.s6-main > .s6-top { margin-bottom: -20px; } .is-delve .s6-top { display: grid; gap: 4px; padding-top: 8px; }
+.s6-sheet { display: grid; gap: 18px; }
+.s6-invite { display: grid; gap: 12px; justify-items: start; }
+
+/* ---- The card. ---- */
+.s6-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 8px 16px 4px; min-width: 0; }
+.gs-root .s6-card .s6-say.is-big > b { font-size: min(50px, 12.6cqw); }
+.lb-lay > .s6-card { grid-column: 1 / -1; }
+.s6-line { display: grid; gap: 18px; min-width: 0; padding-top: 4px; } .s6-run { display: flex; align-items: flex-end; } .s6-run > * { flex: none; }
+.gs-root .s6-caption { display: flex; align-items: baseline; gap: 8px; margin: 0; padding-top: 8px; color: var(--muted); font: 400 16px/24px var(--font-text); white-space: nowrap; } .s6-caption small { font-size: 16px; line-height: 24px; }
+/* Among everyone, with more results than names could stand under: the share is said for yours and the commonest, and the rest open. */
+.s6-line.is-board { gap: 20px; } .s6-row.has-most { padding-bottom: 28px; } .s6-row.has-you { padding-bottom: 56px; }
+.s6-char { position: relative; width: auto; } .s6-press.s6-char::after { content: ''; position: absolute; inset: -6px calc(var(--s6-air) * -1); } .s6-under { position: absolute; left: 0; top: 100%; padding-top: 6px; white-space: nowrap; } .s6-under strong { display: block; } .s6-under.is-end { left: auto; right: 0; text-align: right; }
+.gs-root .s6-versus { margin: 0; color: var(--muted); font: 400 16px/24px var(--font-text); } .s6-versus b { color: var(--text); font-weight: 600; } :is(.s6-versus, .s6-quiet) wbr { display: none; }
+.s6-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; } .s6-foot > .mcp-btn { margin-bottom: 12px; }
+
+/* ---- A group's day. ---- */
+.s6-today > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 16px; }
+.s6-today .is-broad { grid-column: span 2; }
+.s6-tile { display: grid; align-content: space-between; gap: 16px; width: 100%; min-height: 172px; height: 100%; margin: 0; padding: 14px 16px; border: 0; font: 400 16px/22px var(--font-text); text-align: left; cursor: pointer; container-type: inline-size; -webkit-tap-highlight-color: transparent; }
+.s6-tile .s6-word.is-plain { --s6-lit: var(--text); } .s6-tile .s6-word { color: var(--s6-lit); font-size: min(24cqw, 90px); }
+.s6-tilename { font-weight: 600; } .s6-tilesay > span { white-space: pre; } .s6-tilenot { color: var(--text); font: 700 min(30px, 21cqw)/1.05 var(--font-heading); letter-spacing: -.02em; width: min-content; } .s6-tilesay > b { font: 700 18px/22px var(--font-heading); }
+
+/* ---- Under 360px. ---- */
+@container gs (max-width: 359px) { .s6-sets { column-gap: 14px; } .s6-card .s6-set { font-size: 17px; } }
+
+/* ---- From 900px: words on the left, figures on the right, on the card, the board and the week. ---- */
+@container gs (min-width: 900px) {
+  .s6-bar { padding-top: 16px; } .s6-main { gap: 56px; padding-bottom: 72px; } .s6-main > .s6-top { margin-bottom: -28px; }
+  .s6-set { font-size: 22px; line-height: 28px; } .s6-sets { gap: 0 28px; }
+  .s6-sheet:not(.is-fated), .s6-days { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; }
+  .s6-sheet:not(.is-fated) { grid-template-rows: auto 1fr; row-gap: 20px; } .s6-sheet > .s6-pic { grid-area: 1 / 2 / -1 / 2; } .s6-figs { row-gap: 32px; } .s6-figs.is-many .s6-block { line-height: 24px; }
+  .gs-root .s6-page .s6-say > b { font-size: 56px; } .gs-root .s6-page .s6-say.is-big > b { font-size: 88px; line-height: .92; white-space: normal; padding-bottom: 8px; } .gs-root .s6-page .s6-say { font-size: 20px; } .gs-root .s6-page .s6-note { font-size: 18px; line-height: 26px; }
+  .s6-side { display: grid; align-content: space-between; gap: 24px; } .s6-side .s6-quiets { grid-area: 2 / 1; grid-template-columns: none; } .s6-block { font-size: var(--s6-size, 19px); line-height: 28px; } .s6-page .s6-block strong { font-size: 26px; line-height: 32px; } .s6-page .s6-block small { font-size: 15px; } .gs-root .s6-page .s6-versus { font-size: 18px; line-height: 28px; }
+  .is-delve .s6-top { gap: 8px; padding-top: 16px; } .is-delve .s6-main > .s6-top { margin-bottom: 0; }
+  .s6-page .s6-fates.s6-fates > li .s6-word { font-size: 6.3cqw; } .s6-page .s6-fates.s6-fates > .is-mine .s6-word { font-size: 12.6cqw; } .s6-page .s6-fates { grid-template-columns: repeat(3, auto); justify-content: space-between; align-items: baseline; gap: 40px 32px; } .s6-page .s6-fates > .is-mine { grid-column: 1; } .s6-page .s6-fates .is-mine .s6-block { width: 0; min-width: 100%; } .s6-page .s6-count { font-size: 17px; line-height: 24px; }
+    .s6-days > ol { padding: 0; }
+  .s6-today > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .s6-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto auto 1fr; gap: 16px 48px; padding: 16px 24px 12px; container-type: inline-size; }
+  .s6-card > .s6-line { grid-area: 1 / 2 / -1 / 2; align-self: end; padding-block: 16px 20px; } .s6-line { gap: 24px; }
+  .s6-card.is-fated { grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 3.5fr)); } .s6-card.is-fated > .s6-sets { grid-column: 1 / -1; } .s6-card > .s6-fates { display: contents; }
+  .s6-card > .s6-fates > li { grid-row: 2; grid-column: auto; align-self: baseline; padding-bottom: 16px; } .s6-card > .s6-fates > .is-mine { grid-column: 1; }
+  .s6-card > .s6-fates > li:not(.is-mine) .s6-word { font-size: 5.8cqw; } .s6-card > .s6-fates > .is-mine .s6-word { font-size: 9.4cqw; }
+  .s6-card > .s6-foot { grid-row: 4; align-self: end; justify-content: flex-start; gap: 0 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .s6-fig { transition: none; } }

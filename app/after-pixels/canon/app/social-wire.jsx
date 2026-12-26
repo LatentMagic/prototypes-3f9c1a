@@ -82,6 +82,7 @@ const socPlace = (gs) => {
     case 'guess': return ['word', { page: 'record' }];
     // Not played yet, there is no play to open: the game's Library page takes its place, as canon does.
     case 'finished': return pgSetting('played') === 'no' ? ['word', { page: 'record' }] : ['session', { id: 'word-today' }];
+    case 'board': return ['board', { gid: 'word', who: 'friends', back: 0 }];
     case 'salvage': return ['salvage', { page: 'record' }];
     case 'delve': return ['delve', { page: 'record' }];
     case 'friends': return ['friends', {}];
@@ -114,7 +115,7 @@ const socOpts = (key, list) => list.map(([value, label]) => ({ value, label, ...
 export function initSocial() {
   pgRegister('friends', { title: 'Friends and leaderboards', layout: 'foot', settings: [
     { key: 'concept', kind: 'concept', label: 'Concept', options: [['1', Soc1], ['2', Soc2], ['3', Soc3], ['4', Soc4], ['5', Soc5], ['6', Soc6]].map(([value, c]) => ({ value, label: c.title })) },
-    { key: 'at', label: 'Where to look', options: socOpts('at', [['discover', 'Discover'], ['guess', 'Guess in your Library'], ['finished', 'Finished Guess'], ['salvage', 'Salvage in your Library'], ['delve', 'Delve in your Library'], ['friends', 'Friends'], ['group', 'A group'], ['invite', 'Invite link']]) },
+    { key: 'at', label: 'Where to look', options: socOpts('at', [['discover', 'Discover'], ['guess', 'Guess in your Library'], ['finished', 'Finished Guess'], ['board', 'Guess leaderboard'], ['salvage', 'Salvage in your Library'], ['delve', 'Delve in your Library'], ['friends', 'Friends'], ['group', 'A group'], ['invite', 'Invite link']]) },
     { key: 'who', label: 'Friends', options: socOpts('who', [['settled', '9 friends, 2 groups'], ['many', '30 friends, 8 groups'], ['none', 'None yet']]) },
     { key: 'played', label: 'Today', options: socOpts('played', [['yes', 'You have finished'], ['no', 'You have not played'], ['first', 'You are the first of your friends']]) },
     { key: 'all', label: 'Everyone', options: socOpts(null, [['many', '1,284 finished Guess'], ['few', '14 finished Guess'], ['one', 'Only you']]) },

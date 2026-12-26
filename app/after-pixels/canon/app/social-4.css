@@ -1,1 +1,102 @@
-/* Concept 4 of friends, groups and leaderboards (social-4.jsx). Prefix every class soc4-. */
+/* Concept 4 of friends, groups and leaderboards (social-4.jsx): the marks, the staircase and everything drawn with them. Prefix every class soc4-. */
+/* A game's own cover: its ground, and the colour lit on it. Whatever is not lit (somebody still to play, a day gone by, everyone ahead of you) is drawn in the ground, never in grey. */
+.is-forest { --soc4-g: var(--cover-bg-forest); --soc4-up: #7f9a8b; } .is-wine { --soc4-g: var(--cover-bg-wine); --soc4-up: #a98791; } .is-indigo { --soc4-g: var(--cover-bg-indigo); --soc4-up: #8d8bb0; }
+:is(.is-forest, .is-wine, .is-indigo) { --soc4-lit: color-mix(in srgb, var(--cover-orange) 90%, var(--soc4-g)); --soc4-quiet: color-mix(in srgb, var(--soc4-up) 52%, var(--soc4-g)); --soc4-step: color-mix(in srgb, var(--soc4-up) 24%, var(--soc4-g)); --soc4-off-g: color-mix(in srgb, var(--soc4-g) 62%, var(--page)); --soc4-off-a: color-mix(in srgb, var(--soc4-up) 24%, var(--soc4-g)); --soc4-off-b: color-mix(in srgb, var(--soc4-up) 50%, var(--soc4-g)); }
+:is(.is-forest, .is-wine, .is-indigo).is-green { --soc4-lit: color-mix(in srgb, var(--cover-green) 76%, var(--soc4-g)); } :is(.is-forest, .is-wine, .is-indigo).is-amber { --soc4-lit: color-mix(in srgb, var(--cover-amber) 84%, var(--soc4-g)); }
+
+/* ---- A mark. ---- */
+.soc4-mk { display: block; width: 100%; height: 100%; }
+.soc4-you-g { fill: var(--cover-cream); } .soc4-you-h { fill: var(--cover-bg-indigo); } .soc4-you-s { fill: var(--cover-amber); }
+.is-off > .soc4-you-g { fill: color-mix(in srgb, var(--cover-cream) 34%, var(--soc4-up)); } .is-off > .soc4-you-h { fill: var(--soc4-off-a); } .is-off > .soc4-you-s { fill: var(--soc4-g); }
+/* Your own place, still to be taken. */
+.soc4-t.is-empty { box-sizing: border-box; border: 2px solid var(--cover-cream); } button.is-empty:hover { background: color-mix(in srgb, var(--cover-cream) 12%, transparent); }
+
+/* ---- The page. ---- */
+.gs-root .soc4-page { gap: 0; padding-top: 8px; } .soc4-frame { min-width: 0; }
+.soc4-bar { display: flex; align-items: center; gap: 48px; min-height: 48px; }
+.soc4-daynow { display: flex; align-items: center; margin-left: auto; margin-right: -10px; font: 600 16px/20px var(--font-text); white-space: nowrap; } span.soc4-daynow { margin-right: 0; } .soc4-daynow > span { margin-right: 4px; }
+.soc4-daynow > .is-back > svg { transform: rotate(180deg); } .soc4-daynow > .is-back { margin-right: -4px; } .soc4-bar.is-near { gap: 16px; } .soc4-bar.is-two { flex-wrap: wrap; gap: 0; } .is-two > .soc4-daynow { flex-basis: 100%; margin-left: 0; justify-content: space-between; } .is-two > .soc4-daynow > span { margin-right: auto; }
+.soc4-daynow > [aria-disabled] { opacity: .3; cursor: default; }
+.soc4-board, .soc4-card, .soc4-week { min-width: 0; }
+
+/* ---- Whose board. ---- */
+.soc4-sets { display: flex; align-items: center; }
+.soc4-set { min-height: 44px; padding: 0; background: none; border: 0; color: var(--muted); font: 600 16px/20px var(--font-text); cursor: pointer; white-space: nowrap; transition: color var(--time-swap) var(--ease); }
+.soc4-set > span { display: inline-block; padding: 6px 0 4px; border-bottom: 2px solid transparent; }
+.soc4-set[aria-current=true] { color: var(--text); } .soc4-set[aria-current=true] > span { border-color: currentColor; }
+.soc4-set.is-pick { display: flex; align-items: center; gap: 4px; text-align: left; white-space: normal; text-wrap: balance; } .is-pick > svg { flex: none; }
+@media (hover: hover) { .soc4-set:hover { color: var(--text); } }
+
+/* ---- The answer. ---- */
+.soc4-ans { display: flex; align-items: baseline; gap: 12px; } .soc4-ans.is-under { flex-direction: column; gap: 4px; }
+.soc4-big { margin: 0 0 0 -.03em; font: 700 64px/1 var(--font-heading); letter-spacing: -.035em; white-space: nowrap; }
+.soc4-ans > span { color: var(--muted); font: 400 16px/20px var(--font-text); white-space: nowrap; }
+.gs-root .soc4-ans.is-a-soft > .soc4-big { color: var(--muted); } .soc4-ans.is-a-plain > .soc4-big, .soc4-ans.is-a-soft > .soc4-big { letter-spacing: -.02em; }
+.soc4-board > .soc4-ans { margin-top: 8px; } .soc4-board.is-wide { margin-top: 16px; }
+
+/* With your mark at its head, where you are not on the stair. */
+.soc4-ans.is-own { align-items: flex-end; gap: 16px; } .soc4-ans.is-own > i { flex: none; display: block; } .soc4-ans.is-own > div { display: grid; gap: 6px; } .is-wide > .soc4-ans.is-own { gap: 24px; } .soc4-ans.is-own > div > span { color: var(--muted); font: 400 16px/20px var(--font-text); } .gs-root .soc4-own > b { color: var(--text); font-weight: 600; } .gs-root .is-own.is-a-soft .soc4-big { color: var(--muted); } .is-own.is-a-plain .soc4-big, .is-own.is-a-soft .soc4-big { letter-spacing: -.02em; }
+
+.soc4-board > .soc4-ans.is-own + .soc4-stage, .soc4-card > .soc4-ans.is-own + .soc4-stage { margin-top: 28px; } .soc4-board.is-wide > .soc4-ans.is-own + .soc4-stage { margin-top: 48px; }
+
+/* ---- The stage. ---- */
+.soc4-stage { position: relative; margin-top: 16px; } .soc4-board.is-wide > .soc4-stage:first-child { margin-top: 0; } .soc4-board.is-wide > .soc4-ans + .soc4-stage { margin-top: 32px; }
+.soc4-stage.is-open { cursor: pointer; }
+.soc4-t { position: absolute; left: 0; top: 0; display: block; padding: 0; background: none; border: 0; transition: transform .5s var(--ease), width .5s var(--ease), height .5s var(--ease); }
+button.soc4-t { cursor: pointer; } .is-still > .soc4-t { transition: none; }
+/* Somebody whose name is not shown: a square a person, as in the field, on the game's own ground. */
+.is-plain { position: relative; background: var(--soc4-off-g); } .is-plain::after { content: ''; position: absolute; inset: 25%; background: var(--soc4-quiet); } .soc4-t.is-plain { position: absolute; }
+.soc4-l { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: var(--muted); font: 400 14px/20px var(--font-text); } .soc4-l[data-to]:not([data-to=me]), .soc4-l [data-to]:not([data-to=me]) { cursor: pointer; }
+.soc4-l.is-left { align-items: flex-end; text-align: right; }
+.soc4-l.is-under, .soc4-l.is-score { justify-content: flex-start; }
+.soc4-line { display: block; } .soc4-nb { white-space: nowrap; }
+.gs-root .soc4-nm { color: var(--text); font-weight: 600; font-family: var(--font-text); }
+.gs-root .soc4-me { color: var(--text); font: 700 24px/28px var(--font-heading); letter-spacing: -.01em; } .soc4-line > .soc4-me { line-height: inherit; }
+.soc4-l.is-names { justify-content: flex-start; white-space: nowrap; } .soc4-l.is-alone { font-size: 16px; line-height: 24px; } .soc4-l.is-packed { font-size: 13px; line-height: 17px; } .gs-root .is-packed .soc4-nm { line-height: 17px; } .gs-root .is-packed .soc4-me { line-height: 24px; } .soc4-l.is-small { padding-top: 2px; } .gs-root .is-small .soc4-nm, .is-small { line-height: 18px; } .gs-root .is-small .soc4-me { line-height: 18px; font-size: 18px; }
+.soc4-field { position: absolute; left: 0; top: 0; display: block; } .soc4-field > .is-quiet { fill: var(--soc4-quiet); } .soc4-field > .is-on { fill: var(--soc4-lit); } .soc4-field > .is-dim { fill: var(--soc4-quiet); }
+
+/* Delve's wall and doors. */
+.soc4-field > .is-wall { fill: var(--cover-bg-wine); }
+.is-won > .is-arch { fill: var(--cover-lilac); } .is-won > .is-in { fill: var(--cover-amber); } .is-torch { fill: var(--cover-cream); } .is-fire { fill: var(--cover-orange); }
+.is-ritual > .is-arch, .is-fell > .is-arch { fill: var(--soc4-off-b); } .is-ritual > .is-in { fill: var(--cover-bg-wine); } .is-fell > .is-in { fill: var(--cover-bg-indigo); } .is-step { fill: color-mix(in srgb, var(--cover-amber) 60%, var(--cover-bg-indigo)); }
+.soc4-l.is-wall { flex-direction: row; justify-content: flex-start; gap: 8px; white-space: nowrap; color: #cbbfc1; } .soc4-l.is-names.is-mid { justify-content: center; } .soc4-l.is-wall.is-mid { justify-content: center; } .gs-root .soc4-l.is-wall > b { color: #cbbfc1; font: 600 14px/20px var(--font-text); }
+
+/* ---- Off the stair. ---- */
+.soc4-off { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 16px; margin-top: 28px; } .soc4-stage > .soc4-off { margin: 0; }
+.soc4-offs { display: grid; max-width: 100%; gap: 16px 4px; align-items: start; }
+.soc4-one { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; padding: 0; background: none; border: 0; color: var(--muted); font: 400 14px/20px var(--font-text); text-align: left; } button.soc4-one { cursor: pointer; }
+.soc4-one > i { display: block; } .soc4-words { display: grid; margin-top: 8px; } .gs-root .soc4-one .soc4-nm { line-height: 20px; overflow-wrap: anywhere; } .gs-root .soc4-one .soc4-me { font-size: 20px; line-height: 20px; }
+.soc4-many { display: grid; gap: 8px; min-height: 44px; padding: 0; background: none; border: 0; color: var(--muted); font: 400 14px/20px var(--font-text); text-align: left; cursor: pointer; }
+.soc4-minis { display: flex; flex-wrap: wrap; gap: 2px; } .soc4-minis > i { width: 24px; height: 24px; }
+
+.soc4-notes { display: grid; gap: 4px; margin-top: 24px; } .soc4-notes:empty { display: none; } .soc4-notes .gs-inlink { margin: -10px 0; padding: 10px 0; min-width: 44px; } .gs-root .soc4-notes > p { margin: 0; color: var(--muted); font: 400 14px/24px var(--font-text); }
+
+/* ---- The card. ---- */
+.lb-lay > .soc4-card { grid-column: 1 / -1; }
+.soc4-card { width: 100%; padding: 8px 0; } .soc4-card > .soc4-sets { margin: 0 0 12px; } .soc4-card > .soc4-stage { margin-top: 0; } .soc4-card > .soc4-ans + .soc4-stage { margin-top: 20px; } .soc4-card .soc4-off { margin-top: 16px; }
+.soc4-says > div:first-child:empty { display: none; } .is-wide > .soc4-says { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: 8px; } .is-wide > .soc4-says .soc4-foot { flex: none; gap: 32px; }
+.gs-root .soc4-beat { margin: 16px 0 0; color: var(--muted); font: 400 16px/24px var(--font-text); text-wrap: pretty; } .gs-root .soc4-beat.is-last { margin-top: 4px; font-size: 14px; }
+/* Names in a sentence: a full target to press, on the line's own height. */
+.soc4-in { margin: -10px 0; padding: 10px 0; background: none; border: 0; color: var(--text); font: inherit; font-weight: 600; text-align: inherit; cursor: pointer; } .soc4-in.is-more { color: inherit; font-weight: 400; }
+.soc4-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 44px; margin-top: 8px; }
+
+/* ---- A group. The shared page's own list of its people gives way to their marks. ---- */
+.sp-cols:has(.soc4-today) { grid-template-columns: minmax(0, 1fr); } .sp-cols:has(.soc4-today) > div:last-child { display: none; }
+.soc4-games { display: grid; gap: 4px; margin: 16px 0 40px; }
+.soc4-game { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 168px; padding: 12px; background: var(--soc4-g); border: 0; color: var(--text); font: 400 14px/20px var(--font-text); text-align: left; cursor: pointer; }
+.gs-root .soc4-game > b { margin-top: 12px; font: 700 20px/24px var(--font-heading); }
+.soc4-small { position: relative; display: block; } .soc4-small > i { position: absolute; }
+.soc4-people { display: grid; align-items: start; gap: 20px 4px; margin-top: 16px; }
+
+@media (min-width: 960px) { .soc4-game { padding: 16px; min-height: 232px; } }
+
+/* ---- One person's panel. ---- */
+.soc4-face { flex: none; width: 88px; height: 88px; margin-right: 12px; } .gs-root .soc4-facesay > p, .soc4-facesay > p { margin: 0; color: var(--text); font: 400 14px/20px var(--font-text); }
+
+/* ---- The last seven days. ---- */
+.soc4-week { margin-top: 48px; } .soc4-page .soc1-invite, .soc4-card > .soc1-invite { margin-top: 28px; }
+.soc4-days { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 20px; }
+.soc4-day { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0; background: none; border: 0; color: var(--muted); font: 400 13px/17px var(--font-text); text-align: left; cursor: pointer; }
+.soc4-climb { position: relative; display: block; margin-bottom: 10px; } .soc4-climb > i { position: absolute; display: block; } .soc4-climb > svg { display: block; } .soc4-climb .is-quiet { fill: var(--soc4-off-b); } .is-on .soc4-climb .is-quiet { fill: var(--soc4-quiet); } .soc4-climb .is-on { fill: var(--soc4-lit); }
+.soc4-day > span:last-child { padding-right: 6px; } .gs-root .soc4-day > b { font: 600 14px/20px var(--font-text); } .soc4-day.is-on, .soc4-day.is-on > b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .soc4-t, .soc4-set { transition: none; } }

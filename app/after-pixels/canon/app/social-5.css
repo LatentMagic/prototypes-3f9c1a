@@ -1,1 +1,269 @@
-/* Concept 5 of friends, groups and leaderboards (social-5.jsx). Prefix every class soc5-. */
+/* Concept 5 of friends, groups and leaderboards (social-5.jsx): "Your place, lit". Prefix every class soc5-.
+   Sizes are worked out from the page's own width (100cqi of .gs-root), so nothing here may be made a container: --all is the pile's width, --in the margin its words keep on the left, --pad on the right.
+   Three widths: a phone; from 600px, where a place is one line and your ending in Delve stands beside its doors; from 900px, where the sets are words in a row. */
+
+/* ---- Colour: the cover's ground, two ends of a quiet tone made from it, and one bright colour from the same cover. --hi is the lightest off-white text can stand on. ---- */
+.soc5 { --cream: var(--cover-cream); background: var(--ground); color: var(--cream); }
+.soc5.is-forest { --ground: var(--cover-bg-forest); --hi: #347660; --lo: #1c4133; --soft: #a9c0b3; }
+.soc5.is-wine { --ground: var(--cover-bg-wine); --hi: #813e53; --lo: #4d1f30; --soft: #d0aeb4; }
+.soc5.is-indigo { --ground: var(--cover-bg-indigo); --hi: #58509a; --lo: #28254d; --soft: #b5b0cb; }
+.soc5.is-green { --lit: var(--cover-green); --ink: #0b1f17; }
+.soc5.is-amber { --lit: var(--cover-amber); --ink: #1f1206; }
+.soc5.is-orange { --lit: var(--cover-orange); --ink: #1c080b; }
+.soc5.is-cream { --lit: var(--cover-cream); --ink: #2b0f19; }
+.soc5.is-lilac { --lit: var(--cover-lilac); --ink: #100e24; }
+
+:where(.soc5) :where(button.soc5-in, .soc5-line, .soc5-day, .soc5-who button, .soc5-sets button) { appearance: none; background: none; border: 0; margin: 0; padding: 0; font: inherit; color: inherit; text-align: left; }
+.soc5 .sp-line { color: var(--soft); }
+.soc5 button { cursor: pointer; }
+.gs-root .soc5 :is(.soc5-in, .soc5-day):focus-visible, .gs-root .soc5-game:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+@media (hover: hover) { button:is(.soc5-in, .soc5-line):hover :is(.soc5-nm, .soc5-word) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } .soc5-sets button:hover { color: var(--cream); } }
+.soc5 .gs-inlink, .soc5 .mcp-lnk { color: inherit; }
+
+/* ---- The page, and the card ---- */
+.soc5-page { --all: 100cqi; --in: 16px; --pad: 16px; --most: 36px; --least: 224px; --row: 52px; --fig: 23px; --cap: 195px; --joint: 44px; --no: 50px; --field: 400px; --door: min(calc(100cqi - 32px), 440px); --jamb: 46px; --crown: calc(var(--door) * .2); flex: 1 0 auto; margin-bottom: 36px; }
+.soc5-page:not(:has(.soc5-week)) { padding-bottom: 20px; }
+.soc5-card { --all: calc(100cqi - 32px); --in: 16px; --pad: 16px; --most: 30px; --least: 224px; --row: 44px; --fig: 20px; --cap: 120px; --joint: 32px; --no: 38px; --field: 250px; --door: min(calc(100cqi - 64px), 400px); --jamb: 40px; --crown: calc(var(--door) * .2); grid-column: 1 / -1; min-width: 0; }
+.soc5-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: var(--in); min-height: 48px; }
+/* The site's own bar covers whatever stands above this one. */
+.gs-root .soc5-bar :focus-visible { outline-offset: 0; }
+.gs-root .soc5-bar > :first-child { padding-right: 6px; }
+/* With no later day, the day itself stands on the margin. */
+.soc5-bar > .sp-step:has(> .gs-iconbtn-space:last-child) { margin-right: 0; }
+.soc5-bar > .sp-step > .gs-iconbtn-space:last-child { display: none; }
+.soc5-bar > .sp-step:has(> .gs-iconbtn-space:last-child) > span[aria-live] { min-width: 0; padding-left: 8px; }
+.soc5-head { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; padding: 0 var(--in) 8px; }
+.soc5-card .soc5-head { padding-block: 6px; }
+.soc5-who { display: flex; align-items: center; min-height: 44px; margin: 0; min-width: 0; font: 700 28px/1.1 var(--font-heading); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.soc5-card .soc5-who { font-size: 22px; }
+.soc5-who button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; }
+.soc5-who button > span { min-width: 0; }
+.soc5-tri { flex: none; }
+.soc5-ed { flex: none; max-width: 50%; color: var(--soft); font-size: 15px; line-height: 20px; }
+
+/* ---- Big words: as wide as their sheet allows, as tall as their ink ---- */
+.soc5-big { display: block; height: calc(var(--tall) * 1em); font: 700 min(var(--cap), calc(var(--avail) / var(--em)))/1 var(--font-heading); letter-spacing: -.05em; white-space: nowrap; }
+.gs-root .soc5-big { font-weight: 700; }
+.soc5-ink { position: relative; top: calc(var(--dy) * 1em); display: block; width: max-content; margin-left: calc(var(--dx) * 1em); }
+.soc5-big.is-joint { font-size: var(--joint); }
+
+/* ---- The pile ---- */
+.soc5-board { position: relative; overflow: clip; width: var(--all); }
+.soc5 .soc5-pile { --step: min(var(--most), calc((var(--all) - var(--least)) / max(1, var(--n) - 1))); position: relative; overflow: clip; list-style: none; padding: 0; margin: 0; }
+.soc5-sheet { --w: calc(var(--all) - var(--i) * var(--step)); --avail: calc(var(--w) - var(--in) - var(--pad)); }
+/* A sheet starts at its own line and runs under everything after it: the pile cuts it off at the foot. It must have no top of its own, which would lift it to the pile's. */
+.soc5-sheet > .soc5-lay { position: absolute; left: 0; width: var(--w); height: 400vh; background: color-mix(in oklab, var(--hi), var(--lo) calc(var(--t) * 100%)); }
+.soc5-sheet > .soc5-in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px 14px; width: var(--w); min-height: var(--row); padding: 8px var(--pad) 8px var(--in); }
+.soc5-names { min-width: 0; font-size: 17px; line-height: 24px; }
+.soc5-sheet .soc5-names > span:not(.soc5-who1) { display: block; }
+.soc5-who1 { display: inline-block; max-width: 100%; }
+.soc5-nm { font-weight: 600; }
+.soc5-tie { white-space: nowrap; }
+.soc5-names .soc5-tie { font-size: 15px; }
+.soc5-you { font: 700 20px/24px var(--font-heading); letter-spacing: -.01em; }
+.gs-root .soc5-you { font-weight: 700; }
+.soc5-n { flex: none; display: flex; align-items: baseline; gap: 7px; }
+.soc5-n > b { font-size: var(--fig); line-height: 1; font-weight: 600; } .gs-root .soc5-n > b { font-weight: 600; }
+.soc5-n > small, .soc5-said { font-size: 15px; line-height: 20px; }
+
+.soc5 .soc5-sheet.is-you { color: var(--ink); }
+.soc5-sheet.is-you > .soc5-lay { background: var(--lit); }
+.soc5-sheet.is-you > .soc5-in, .soc5-sheet.is-hole > .soc5-in { display: grid; justify-content: stretch; align-items: start; gap: 16px; padding-block: 16px 14px; }
+.soc5-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.soc5-top > .is-joint ~ .soc5-said { margin-bottom: -5px; }
+.soc5-with, .soc5-of { display: block; font-size: 17px; line-height: 24px; }
+.soc5-card .soc5-sheet.is-you > .soc5-in { gap: 12px; padding-block: 12px; }
+.soc5-card .soc5-with { font-size: 16px; }
+
+/* Your own result, and no place: its words stand at the foot of the sheet. */
+.is-one > .is-you > .soc5-in { grid-template-rows: 1fr; min-height: 250px; }
+.soc5-card .is-one > .is-you > .soc5-in { min-height: 0; }
+
+/* No place: an outline on the ground, the last and innermost. Its words are well below the size of a place. */
+.soc5-sheet:is(.is-out, .is-hole) { position: relative; }
+.soc5-sheet:is(.is-out, .is-hole) > .soc5-lay { inset: 0 auto 0 0; height: auto; background: var(--ground); border: 3px solid var(--soft); }
+.soc5-sheet.is-out > .soc5-lay { border: 2px solid color-mix(in oklab, var(--soft), var(--ground) 35%); }
+.soc5-sheet.is-out:not(.is-wait) > .soc5-in { --cap: var(--no); display: grid; justify-content: stretch; align-items: start; gap: 14px; padding-block: 16px; }
+.soc5-card .soc5-sheet.is-out:not(.is-wait) > .soc5-in { gap: 10px; padding-block: 12px 14px; }
+.is-out .soc5-you, .is-hole .soc5-you { color: color-mix(in oklab, var(--lit), var(--cream) 18%); }
+.is-out .soc5-said { color: var(--soft); }
+.soc5-sheet.is-wait > .soc5-in { min-height: 64px; color: var(--cream); }
+.is-wait .soc5-nm { font-weight: 400; }
+.is-wait .soc5-names { color: var(--soft); font-size: 16px; }
+.soc5-word { display: block; font: 700 22px/26px var(--font-heading); letter-spacing: -.02em; }
+@media (hover: hover) { .is-wait > button:hover .soc5-word { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } }
+
+/* ---- Under it ---- */
+.soc5-foot { padding: 14px var(--in) 0; }
+.soc5-card .soc5-foot { padding-top: 0; }
+.soc5-foot > .sp-line { padding-block: 8px 11px; font-size: 15px; line-height: 22px; }
+/* A link inside a line keeps the line's height, and takes a finger's worth around it. */
+.soc5 .sp-line > .gs-inlink { position: relative; }
+.soc5 .sp-line > .gs-inlink::after { content: ''; position: absolute; inset: -11px 0; }
+.soc5 .soc5-quiet { list-style: none; margin: 0; padding: 0; }
+.soc5-line { position: relative; display: block; width: 100%; padding-block: 5px; color: var(--soft); font-size: 15px; line-height: 22px; }
+.soc5-line .soc5-nm { font-weight: 400; }
+/* Two lines lie close and still take a finger's worth each, the first above itself and the last below. */
+.soc5-line::after { content: ''; position: absolute; inset: 0 0 -12px; }
+.soc5-quiet > li:first-child > .soc5-line::after { inset: -12px 0 0; }
+.soc5-quiet:has(+ .sp-line) > li:first-child > .soc5-line::after { inset: -14px 0 2px; }
+.soc5-alone { display: grid; justify-items: start; gap: 12px; padding-block: 12px 16px; }
+.soc5-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 6px; }
+
+/* ---- Seven days: the first runs to the window's edge as the sheets do, and every day's words start on its own left margin, the first's on the page's. ---- */
+.soc5-week { --cell: 8px; --lead: calc(var(--in) - var(--cell)); --stub: 88px; --min: 104px; padding-top: 20px; }
+.soc5-week > h2 { margin: 0; padding-inline: var(--in); font: 700 20px/1.2 var(--font-heading); letter-spacing: -.01em; }
+.soc5 .soc5-week > ol { display: grid; grid-template-columns: calc(var(--lead) + (var(--all) - var(--lead)) / 7) repeat(6, minmax(0, 1fr)); height: 212px; list-style: none; margin: 16px 0 0; padding: 0; width: var(--all); }
+.soc5-week li { display: flex; align-items: flex-end; min-width: 0; }
+.soc5 .soc5-day { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; height: calc(var(--min) + var(--h) * (100% - var(--min))); padding: 12px 0 12px var(--cell); background: color-mix(in oklab, var(--lo), var(--hi) calc(25% + var(--h) * 60%)); }
+.soc5-week li:first-child > .soc5-day { padding-left: var(--in); }
+.soc5 .soc5-day.is-low { height: var(--stub); padding-block: 10px; background: none; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--soft), var(--ground) 55%); color: var(--soft); }
+.soc5-week li:has(> .is-low) + li > .is-low { margin-left: -2px; }
+.soc5 .soc5-day.is-off { background: none; color: var(--soft); }
+.soc5 .soc5-day.is-now:not(.is-low, .is-off) { background: var(--lit); color: var(--ink); }
+.soc5 .soc5-day.is-now:is(.is-low, .is-off) { color: var(--cream); }
+.soc5 .soc5-day.is-now.is-low { box-shadow: inset 0 0 0 2px var(--soft); }
+.soc5-stand { display: grid; justify-items: start; font-size: 13px; line-height: 16px; }
+.soc5-stand small { font-size: 13px; }
+.soc5-stand b { font: 700 21px/22px var(--font-heading); letter-spacing: -.03em; } .gs-root .soc5-stand b { font-weight: 700; }
+.soc5-dname { font-size: 14px; line-height: 20px; }
+.soc5-day.is-now > .soc5-dname { font-weight: 600; }
+.soc5-day[aria-current]:not(.is-now) > .soc5-dname { color: var(--cream); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@container gs (max-width: 379px) { .soc5-week { --cell: 5px; } .soc5-stand b { font-size: 17px; letter-spacing: -.04em; } .soc5-stand { letter-spacing: -.02em; } }
+
+/* ---- Everyone: the bright sheet is the share you are ahead of, its width and height each the root of it. The field is as tall as that share of it needs for its words. ---- */
+.soc5-share { --w: calc(var(--all) * var(--side)); --avail: calc(var(--w) - var(--in) - var(--pad)); --words: 168px; position: relative; height: max(var(--field), calc((min(var(--cap), var(--avail) / var(--em)) * var(--tall) + var(--words)) / var(--side))); background: color-mix(in oklab, var(--hi), var(--lo) 45%); }
+.soc5-sharein { position: absolute; left: 0; bottom: 0; width: var(--w); height: calc(var(--side) * 100%); color: var(--ink); overflow: clip; }
+.soc5-sharein > .soc5-lay { position: absolute; inset: 0; background: var(--lit); }
+.soc5-sharein > .soc5-in { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 16px var(--pad) 14px var(--in); }
+.soc5-claim { display: grid; gap: 14px; }
+.soc5-claim > .is-joint { font-size: 32px; }
+.soc5-card .soc5-share { --words: 136px; }
+
+/* ---- Not finished yet: the outline your sheet will fill ---- */
+.soc5-sheet.is-hole > .soc5-in { min-height: 260px; align-content: space-between; padding-block: 18px 16px; }
+.soc5-card .soc5-sheet.is-hole > .soc5-in { min-height: 0; padding-block: 16px 18px; gap: 6px; font-size: 16px; line-height: 24px; }
+.soc5-lines { display: grid; gap: 10px; }
+.is-hole .soc5-lines .soc5-big { --tall: .92 !important; }
+.gs-root .is-hole p { color: inherit; }
+.soc5-page .is-hole .sp-line { color: var(--cream); font: 700 30px/1.1 var(--font-heading); letter-spacing: -.02em; }
+.soc5-page .is-hole .sp-line > .gs-inlink { text-underline-offset: 6px; }
+@media (hover: hover) { .soc5-sheet.is-hole:has(> button:hover) > .soc5-lay { border-color: var(--cream); } }
+
+/* ---- Delve: true doorways, with sides as well as an arch. One with no words in it is all light, and shows only its own width around the next. ---- */
+.soc5-doors { position: relative; }
+.soc5-door { --dw: calc(var(--door) - 2 * var(--i) * var(--jamb)); width: var(--dw); min-height: calc(var(--dw) / 2 + 20px); border-radius: 999px 999px 0 0; background: color-mix(in oklab, var(--hi), var(--lo) calc(var(--t) * 100%)); }
+/* The innermost always stands on straight sides. */
+.soc5-door:not(:has(> .soc5-door)) { min-height: calc(var(--dw) * .86); }
+.soc5-door > .soc5-door { margin-inline: auto; }
+.soc5-doors > .soc5-door { margin-inline: auto; }
+.soc5 .soc5-door.is-you { background: var(--lit); color: var(--ink); }
+.soc5-door.is-you > .soc5-door { color: var(--cream); }
+.soc5-door > .soc5-in { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; gap: 10px; padding: var(--crown) 10px 26px; }
+.soc5-door > .soc5-in > .soc5-word { font-size: 28px; line-height: 30px; }
+.soc5-door > .soc5-in > .soc5-big { --avail: calc(var(--dw) * .66); --cap: 88px; }
+/* As wide as the arch is where the names begin. */
+.soc5-door .soc5-names { max-width: calc(var(--dw) * .94 - 20px); }
+/* The ring takes the doorway's own shape. */
+.gs-root .soc5 .soc5-door > .soc5-in:focus-visible { outline: none; }
+.soc5-door:has(> .soc5-in:focus-visible) { outline: 2px solid currentColor; outline-offset: -6px; }
+@container gs (max-width: 599px) { .soc5-doors.is-many { --jamb: 30px; } }
+@container gs (max-width: 379px) { .soc5 .soc5-doors { --jamb: 26px; } .soc5-doors .soc5-names { font-size: 15px; line-height: 21px; } }
+
+/* ---- A group's day: each game's leaderboard as a picture on its own ground, a line each on a phone, a row of tiles with the width for them ---- */
+.soc5-today { display: grid; gap: 14px; }
+.soc5-today > h2 { margin: 0; }
+.gs-root .soc5-today > ul { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.soc5-game { display: grid; grid-template-columns: 84px auto minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; padding: 0 16px 0 0; border: 0; margin: 0; font: inherit; text-align: left; }
+.soc5-mark { display: block; width: 84px; height: 84px; }
+.soc5-gname { font-size: 17px; line-height: 22px; font-weight: 600; }
+.soc5-gsay { text-align: right; color: var(--soft); font-size: 15px; line-height: 20px; }
+.soc5-game.is-lit > .soc5-gsay { color: var(--cream); font: 700 22px/1 var(--font-heading); letter-spacing: -.02em; }
+.gs-root .soc5-game.is-lit > .soc5-gsay { font-weight: 700; }
+@container gs (min-width: 720px) {
+  .gs-root .soc5-today > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .soc5-today li { display: grid; }
+  .soc5-game { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; padding: 0 0 16px; }
+  .soc5-mark { width: 100%; height: auto; margin-bottom: 10px; }
+  .soc5-game > :is(.soc5-gname, .soc5-gsay) { padding-inline: 16px; text-align: left; }
+  .soc5-gname { color: var(--soft); font-size: 16px; }
+  .soc5-gsay { font-size: 16px; line-height: 26px; }
+  .soc5-game.is-lit > .soc5-gsay { font-size: 24px; line-height: 26px; }
+}
+
+/* A few people named together on a card: what they scored stands in two lines beside their two. */
+@container gs (max-width: 599px) { .soc5-sheet.is-few .soc5-n { flex-direction: column; align-items: flex-end; gap: 2px; } }
+@container gs (max-width: 599px) { .soc5-pile[data-long] { --row: 44px; --fig: 21px; } .soc5-pile[data-long] > .soc5-sheet:not(.is-you) > .soc5-in { padding-block: 9px; } .soc5-pile[data-long] .soc5-names { font-size: 15px; line-height: 21px; } }
+@container gs (min-width: 720px) { .soc5-card { --all: calc(100cqi - 48px); } }
+
+/* ---- From 600px ---- */
+@container gs (min-width: 600px) {
+  .soc5-page { --in: 24px; --pad: 24px; --most: 6cqi; --least: 420px; --row: 60px; --fig: 26px; --cap: 30cqi; --no: 76px; --field: 380px; --door: 48cqi; --jamb: 5cqi; padding-top: 4px; }
+  .soc5-card { --in: 24px; --pad: 24px; --most: 5cqi; --least: 420px; --row: 48px; --fig: 22px; --cap: 150px; --no: 56px; --field: 230px; --door: 300px; --jamb: 34px; }
+  .soc5-card .soc5-share { --words: 120px; }
+  .soc5-page .soc5-share { --words: 170px; }
+  .soc5-sheet.is-you > .soc5-in { gap: 24px; padding-block: 20px; }
+  .soc5-sheet.is-hole > .soc5-in { min-height: 0; gap: 40px; padding-block: 24px; }
+  .soc5-page .is-hole .sp-line { font-size: 44px; }
+  .soc5-sheet.is-out:not(.is-wait) > .soc5-in { gap: 18px; padding-block: 20px; }
+  .soc5-sheet .soc5-names { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  /* Yours beside the drawing, its words on the floor the doorways stand on. */
+  .soc5-doors.is-beside { display: grid; grid-template-columns: minmax(0, 1fr) var(--door); gap: 40px; align-items: end; padding-inline: var(--in) var(--pad); }
+  .soc5-beside > .soc5-in { display: grid; gap: 20px; width: 100%; padding-bottom: 4px; }
+  .soc5-beside .soc5-big { --avail: calc(var(--all) - var(--in) - var(--pad) - var(--door) - 40px); --cap: 200px; color: var(--lit); }
+  .soc5-beside .soc5-names { font-size: 18px; line-height: 26px; }
+  .gs-root .soc5 .soc5-beside > .soc5-in:focus-visible { outline-offset: 10px; }
+  .soc5-door:not(:has(> .soc5-in)) { padding-top: var(--jamb); }
+  .soc5-door > .soc5-in { padding: calc(var(--dw) * .2) 0 44px; }
+  .soc5 .soc5-quiet { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .soc5-week { --cell: 12px; --stub: 84px; --min: 112px; }
+  .soc5 .soc5-week > ol { height: 240px; }
+  .soc5-stand b { font-size: 28px; line-height: 30px; } .soc5-stand, .soc5-stand small { font-size: 15px; line-height: 20px; } .soc5-dname { font-size: 16px; }
+  .soc5 .soc5-day { padding-block: 14px; }
+  .soc5-links { justify-content: flex-start; gap: 0 32px; }
+  .soc5-alone { grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 24px; }
+}
+
+/* ---- From 900px: the pile runs the width of the window, its words on the page's own margins ---- */
+@container gs (min-width: 900px) {
+  .soc5-page { --in: max(24px, calc((100cqi - 1200px) / 2 + 24px)); --pad: min(64px, var(--in)); --most: 7cqi; --least: max(620px, calc(var(--in) + 440px)); --row: 68px; --fig: 32px; --no: 104px; --field: 460px; --door: min(44cqi, 560px); --jamb: min(5cqi, 64px); padding-top: 12px; }
+  .soc5-card { --all: calc(min(100cqi, 1200px) - 48px); --in: 32px; --pad: 32px; --most: 72px; --least: 560px; --row: 56px; --fig: 24px; --cap: 120px; --no: 72px; --field: 260px; --door: 360px; --jamb: 42px; }
+  /* Your sheet on a card lies low: its words stand beside each other. */
+  .soc5-card .soc5-pile > .soc5-sheet.is-you > .soc5-in { grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: end; gap: 0 8px; padding-block: 24px; }
+  .soc5-card .soc5-pile .soc5-top { display: contents; }
+  .soc5-card .soc5-pile > .is-you .soc5-big { margin: 0 16px 0 0; --avail: calc((var(--w) - var(--in) - var(--pad)) * .6); }
+  .soc5-card .soc5-pile > .is-you .soc5-you { order: 1; font-size: 20px; line-height: 24px; }
+  .soc5-card .soc5-pile > .is-you .soc5-with { order: 2; }
+  .soc5-card .is-one > .is-you > .soc5-in { grid-template-rows: none; }
+  .soc5-card .soc5-pile > .is-you .soc5-said { order: 3; grid-column: 4; line-height: 24px; }
+  .soc5-card .soc5-share { --cap: 160px; }
+  .soc5-page .is-one > .is-you { --cap: 20cqi; }
+  .soc5-page .is-one > .is-you > .soc5-in { min-height: 340px; }
+  /* The seven days keep the page's margins on the left, and today runs out to the right edge. */
+  .soc5-week { --cell: 16px; --stub: 88px; --min: 120px; }
+  .soc5 .soc5-week > ol { width: calc(var(--all) - var(--lead)); margin-left: var(--lead); grid-template-columns: repeat(7, minmax(0, 1fr)); height: 260px; }
+  .soc5-week li:first-child > .soc5-day { padding-left: var(--cell); }
+  .soc5-stand b { font-size: 32px; line-height: 36px; }
+  .soc5-page .soc5-head { padding-block: 8px 20px; }
+  .soc5-card .soc5-head { padding-block: 12px; }
+  .soc5-sets { display: flex; flex-wrap: wrap; gap: 0 28px; min-width: 0; }
+  .soc5-sets button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; font: 700 clamp(26px, 3cqi, 34px)/1.1 var(--font-heading); letter-spacing: -.02em; color: var(--soft); overflow-wrap: anywhere; }
+  .soc5-card .soc5-sets button { font-size: 24px; }
+  .soc5-sets button[aria-current] { color: var(--cream); }
+  .soc5-ed { font-size: 16px; }
+  .soc5-names, .soc5-with, .soc5-of { font-size: 18px; } .soc5-n > small, .soc5-said { font-size: 17px; line-height: 24px; }
+  .soc5-you { font-size: 24px; line-height: 28px; }
+  .soc5-page .soc5-sheet.is-you > .soc5-in { padding-block: 24px; }
+  .soc5-page .soc5-sheet.is-out:not(.is-wait) > .soc5-in { gap: 22px; padding-block: 24px; }
+  .soc5-page .is-wait > .soc5-in { min-height: 84px; } .soc5-page .is-wait .soc5-names { font-size: 18px; } .soc5-page .is-wait .soc5-word { font-size: 28px; line-height: 32px; }
+  .soc5-line, .soc5-foot > .sp-line { font-size: 16px; }
+  .soc5-page .soc5-foot { padding-top: 18px; }
+  .soc5-page .soc5-sheet.is-hole > .soc5-in { min-height: 300px; }
+  .soc5-page .is-hole .sp-line { font-size: 64px; }
+  .soc5-page .soc5-door > .soc5-in > .soc5-word { font-size: 40px; line-height: 44px; }
+  .soc5-page .soc5-door > .soc5-in { padding-bottom: 60px; }
+  .soc5-page .soc5-beside .soc5-names { font-size: 20px; line-height: 28px; }
+}
+/* A group's tiles are at their narrowest just after its people move beside them. */
+@container gs (min-width: 900px) and (max-width: 1099px) { .soc5-game > :is(.soc5-gname, .soc5-gsay) { padding-inline: 12px; } .soc5-game.is-lit > .soc5-gsay { font-size: 20px; line-height: 24px; } }

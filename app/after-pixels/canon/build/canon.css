@@ -4704,6 +4704,504 @@ button.soc1-set:active { background: color-mix(in srgb, var(--text) 10%, var(--c
 /* Balanced lines this short would send the arrow to a line of its own. */
 @container gs (max-width: 319px) { :is(.soc3-h1, .soc3-set) { text-wrap: wrap; } }
 @container gs (max-width: 310px) { .gs-root .soc3-games .soc3-row { --art: 40px; column-gap: 8px; } }
-/* Concept 4 of friends, groups and leaderboards (social-4.jsx). Prefix every class soc4-. */
-/* Concept 5 of friends, groups and leaderboards (social-5.jsx). Prefix every class soc5-. */
-/* Concept 6 of friends, groups and leaderboards (social-6.jsx). Prefix every class soc6-. */
+/* Concept 4 of friends, groups and leaderboards (social-4.jsx): the marks, the staircase and everything drawn with them. Prefix every class soc4-. */
+/* A game's own cover: its ground, and the colour lit on it. Whatever is not lit (somebody still to play, a day gone by, everyone ahead of you) is drawn in the ground, never in grey. */
+.is-forest { --soc4-g: var(--cover-bg-forest); --soc4-up: #7f9a8b; } .is-wine { --soc4-g: var(--cover-bg-wine); --soc4-up: #a98791; } .is-indigo { --soc4-g: var(--cover-bg-indigo); --soc4-up: #8d8bb0; }
+:is(.is-forest, .is-wine, .is-indigo) { --soc4-lit: color-mix(in srgb, var(--cover-orange) 90%, var(--soc4-g)); --soc4-quiet: color-mix(in srgb, var(--soc4-up) 52%, var(--soc4-g)); --soc4-step: color-mix(in srgb, var(--soc4-up) 24%, var(--soc4-g)); --soc4-off-g: color-mix(in srgb, var(--soc4-g) 62%, var(--page)); --soc4-off-a: color-mix(in srgb, var(--soc4-up) 24%, var(--soc4-g)); --soc4-off-b: color-mix(in srgb, var(--soc4-up) 50%, var(--soc4-g)); }
+:is(.is-forest, .is-wine, .is-indigo).is-green { --soc4-lit: color-mix(in srgb, var(--cover-green) 76%, var(--soc4-g)); } :is(.is-forest, .is-wine, .is-indigo).is-amber { --soc4-lit: color-mix(in srgb, var(--cover-amber) 84%, var(--soc4-g)); }
+
+/* ---- A mark. ---- */
+.soc4-mk { display: block; width: 100%; height: 100%; }
+.soc4-you-g { fill: var(--cover-cream); } .soc4-you-h { fill: var(--cover-bg-indigo); } .soc4-you-s { fill: var(--cover-amber); }
+.is-off > .soc4-you-g { fill: color-mix(in srgb, var(--cover-cream) 34%, var(--soc4-up)); } .is-off > .soc4-you-h { fill: var(--soc4-off-a); } .is-off > .soc4-you-s { fill: var(--soc4-g); }
+/* Your own place, still to be taken. */
+.soc4-t.is-empty { box-sizing: border-box; border: 2px solid var(--cover-cream); } button.is-empty:hover { background: color-mix(in srgb, var(--cover-cream) 12%, transparent); }
+
+/* ---- The page. ---- */
+.gs-root .soc4-page { gap: 0; padding-top: 8px; } .soc4-frame { min-width: 0; }
+.soc4-bar { display: flex; align-items: center; gap: 48px; min-height: 48px; }
+.soc4-daynow { display: flex; align-items: center; margin-left: auto; margin-right: -10px; font: 600 16px/20px var(--font-text); white-space: nowrap; } span.soc4-daynow { margin-right: 0; } .soc4-daynow > span { margin-right: 4px; }
+.soc4-daynow > .is-back > svg { transform: rotate(180deg); } .soc4-daynow > .is-back { margin-right: -4px; } .soc4-bar.is-near { gap: 16px; } .soc4-bar.is-two { flex-wrap: wrap; gap: 0; } .is-two > .soc4-daynow { flex-basis: 100%; margin-left: 0; justify-content: space-between; } .is-two > .soc4-daynow > span { margin-right: auto; }
+.soc4-daynow > [aria-disabled] { opacity: .3; cursor: default; }
+.soc4-board, .soc4-card, .soc4-week { min-width: 0; }
+
+/* ---- Whose board. ---- */
+.soc4-sets { display: flex; align-items: center; }
+.soc4-set { min-height: 44px; padding: 0; background: none; border: 0; color: var(--muted); font: 600 16px/20px var(--font-text); cursor: pointer; white-space: nowrap; transition: color var(--time-swap) var(--ease); }
+.soc4-set > span { display: inline-block; padding: 6px 0 4px; border-bottom: 2px solid transparent; }
+.soc4-set[aria-current=true] { color: var(--text); } .soc4-set[aria-current=true] > span { border-color: currentColor; }
+.soc4-set.is-pick { display: flex; align-items: center; gap: 4px; text-align: left; white-space: normal; text-wrap: balance; } .is-pick > svg { flex: none; }
+@media (hover: hover) { .soc4-set:hover { color: var(--text); } }
+
+/* ---- The answer. ---- */
+.soc4-ans { display: flex; align-items: baseline; gap: 12px; } .soc4-ans.is-under { flex-direction: column; gap: 4px; }
+.soc4-big { margin: 0 0 0 -.03em; font: 700 64px/1 var(--font-heading); letter-spacing: -.035em; white-space: nowrap; }
+.soc4-ans > span { color: var(--muted); font: 400 16px/20px var(--font-text); white-space: nowrap; }
+.gs-root .soc4-ans.is-a-soft > .soc4-big { color: var(--muted); } .soc4-ans.is-a-plain > .soc4-big, .soc4-ans.is-a-soft > .soc4-big { letter-spacing: -.02em; }
+.soc4-board > .soc4-ans { margin-top: 8px; } .soc4-board.is-wide { margin-top: 16px; }
+
+/* With your mark at its head, where you are not on the stair. */
+.soc4-ans.is-own { align-items: flex-end; gap: 16px; } .soc4-ans.is-own > i { flex: none; display: block; } .soc4-ans.is-own > div { display: grid; gap: 6px; } .is-wide > .soc4-ans.is-own { gap: 24px; } .soc4-ans.is-own > div > span { color: var(--muted); font: 400 16px/20px var(--font-text); } .gs-root .soc4-own > b { color: var(--text); font-weight: 600; } .gs-root .is-own.is-a-soft .soc4-big { color: var(--muted); } .is-own.is-a-plain .soc4-big, .is-own.is-a-soft .soc4-big { letter-spacing: -.02em; }
+
+.soc4-board > .soc4-ans.is-own + .soc4-stage, .soc4-card > .soc4-ans.is-own + .soc4-stage { margin-top: 28px; } .soc4-board.is-wide > .soc4-ans.is-own + .soc4-stage { margin-top: 48px; }
+
+/* ---- The stage. ---- */
+.soc4-stage { position: relative; margin-top: 16px; } .soc4-board.is-wide > .soc4-stage:first-child { margin-top: 0; } .soc4-board.is-wide > .soc4-ans + .soc4-stage { margin-top: 32px; }
+.soc4-stage.is-open { cursor: pointer; }
+.soc4-t { position: absolute; left: 0; top: 0; display: block; padding: 0; background: none; border: 0; transition: transform .5s var(--ease), width .5s var(--ease), height .5s var(--ease); }
+button.soc4-t { cursor: pointer; } .is-still > .soc4-t { transition: none; }
+/* Somebody whose name is not shown: a square a person, as in the field, on the game's own ground. */
+.is-plain { position: relative; background: var(--soc4-off-g); } .is-plain::after { content: ''; position: absolute; inset: 25%; background: var(--soc4-quiet); } .soc4-t.is-plain { position: absolute; }
+.soc4-l { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: var(--muted); font: 400 14px/20px var(--font-text); } .soc4-l[data-to]:not([data-to=me]), .soc4-l [data-to]:not([data-to=me]) { cursor: pointer; }
+.soc4-l.is-left { align-items: flex-end; text-align: right; }
+.soc4-l.is-under, .soc4-l.is-score { justify-content: flex-start; }
+.soc4-line { display: block; } .soc4-nb { white-space: nowrap; }
+.gs-root .soc4-nm { color: var(--text); font-weight: 600; font-family: var(--font-text); }
+.gs-root .soc4-me { color: var(--text); font: 700 24px/28px var(--font-heading); letter-spacing: -.01em; } .soc4-line > .soc4-me { line-height: inherit; }
+.soc4-l.is-names { justify-content: flex-start; white-space: nowrap; } .soc4-l.is-alone { font-size: 16px; line-height: 24px; } .soc4-l.is-packed { font-size: 13px; line-height: 17px; } .gs-root .is-packed .soc4-nm { line-height: 17px; } .gs-root .is-packed .soc4-me { line-height: 24px; } .soc4-l.is-small { padding-top: 2px; } .gs-root .is-small .soc4-nm, .is-small { line-height: 18px; } .gs-root .is-small .soc4-me { line-height: 18px; font-size: 18px; }
+.soc4-field { position: absolute; left: 0; top: 0; display: block; } .soc4-field > .is-quiet { fill: var(--soc4-quiet); } .soc4-field > .is-on { fill: var(--soc4-lit); } .soc4-field > .is-dim { fill: var(--soc4-quiet); }
+
+/* Delve's wall and doors. */
+.soc4-field > .is-wall { fill: var(--cover-bg-wine); }
+.is-won > .is-arch { fill: var(--cover-lilac); } .is-won > .is-in { fill: var(--cover-amber); } .is-torch { fill: var(--cover-cream); } .is-fire { fill: var(--cover-orange); }
+.is-ritual > .is-arch, .is-fell > .is-arch { fill: var(--soc4-off-b); } .is-ritual > .is-in { fill: var(--cover-bg-wine); } .is-fell > .is-in { fill: var(--cover-bg-indigo); } .is-step { fill: color-mix(in srgb, var(--cover-amber) 60%, var(--cover-bg-indigo)); }
+.soc4-l.is-wall { flex-direction: row; justify-content: flex-start; gap: 8px; white-space: nowrap; color: #cbbfc1; } .soc4-l.is-names.is-mid { justify-content: center; } .soc4-l.is-wall.is-mid { justify-content: center; } .gs-root .soc4-l.is-wall > b { color: #cbbfc1; font: 600 14px/20px var(--font-text); }
+
+/* ---- Off the stair. ---- */
+.soc4-off { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 16px; margin-top: 28px; } .soc4-stage > .soc4-off { margin: 0; }
+.soc4-offs { display: grid; max-width: 100%; gap: 16px 4px; align-items: start; }
+.soc4-one { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; padding: 0; background: none; border: 0; color: var(--muted); font: 400 14px/20px var(--font-text); text-align: left; } button.soc4-one { cursor: pointer; }
+.soc4-one > i { display: block; } .soc4-words { display: grid; margin-top: 8px; } .gs-root .soc4-one .soc4-nm { line-height: 20px; overflow-wrap: anywhere; } .gs-root .soc4-one .soc4-me { font-size: 20px; line-height: 20px; }
+.soc4-many { display: grid; gap: 8px; min-height: 44px; padding: 0; background: none; border: 0; color: var(--muted); font: 400 14px/20px var(--font-text); text-align: left; cursor: pointer; }
+.soc4-minis { display: flex; flex-wrap: wrap; gap: 2px; } .soc4-minis > i { width: 24px; height: 24px; }
+
+.soc4-notes { display: grid; gap: 4px; margin-top: 24px; } .soc4-notes:empty { display: none; } .soc4-notes .gs-inlink { margin: -10px 0; padding: 10px 0; min-width: 44px; } .gs-root .soc4-notes > p { margin: 0; color: var(--muted); font: 400 14px/24px var(--font-text); }
+
+/* ---- The card. ---- */
+.lb-lay > .soc4-card { grid-column: 1 / -1; }
+.soc4-card { width: 100%; padding: 8px 0; } .soc4-card > .soc4-sets { margin: 0 0 12px; } .soc4-card > .soc4-stage { margin-top: 0; } .soc4-card > .soc4-ans + .soc4-stage { margin-top: 20px; } .soc4-card .soc4-off { margin-top: 16px; }
+.soc4-says > div:first-child:empty { display: none; } .is-wide > .soc4-says { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: 8px; } .is-wide > .soc4-says .soc4-foot { flex: none; gap: 32px; }
+.gs-root .soc4-beat { margin: 16px 0 0; color: var(--muted); font: 400 16px/24px var(--font-text); text-wrap: pretty; } .gs-root .soc4-beat.is-last { margin-top: 4px; font-size: 14px; }
+/* Names in a sentence: a full target to press, on the line's own height. */
+.soc4-in { margin: -10px 0; padding: 10px 0; background: none; border: 0; color: var(--text); font: inherit; font-weight: 600; text-align: inherit; cursor: pointer; } .soc4-in.is-more { color: inherit; font-weight: 400; }
+.soc4-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 44px; margin-top: 8px; }
+
+/* ---- A group. The shared page's own list of its people gives way to their marks. ---- */
+.sp-cols:has(.soc4-today) { grid-template-columns: minmax(0, 1fr); } .sp-cols:has(.soc4-today) > div:last-child { display: none; }
+.soc4-games { display: grid; gap: 4px; margin: 16px 0 40px; }
+.soc4-game { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 168px; padding: 12px; background: var(--soc4-g); border: 0; color: var(--text); font: 400 14px/20px var(--font-text); text-align: left; cursor: pointer; }
+.gs-root .soc4-game > b { margin-top: 12px; font: 700 20px/24px var(--font-heading); }
+.soc4-small { position: relative; display: block; } .soc4-small > i { position: absolute; }
+.soc4-people { display: grid; align-items: start; gap: 20px 4px; margin-top: 16px; }
+
+@media (min-width: 960px) { .soc4-game { padding: 16px; min-height: 232px; } }
+
+/* ---- One person's panel. ---- */
+.soc4-face { flex: none; width: 88px; height: 88px; margin-right: 12px; } .gs-root .soc4-facesay > p, .soc4-facesay > p { margin: 0; color: var(--text); font: 400 14px/20px var(--font-text); }
+
+/* ---- The last seven days. ---- */
+.soc4-week { margin-top: 48px; } .soc4-page .soc1-invite, .soc4-card > .soc1-invite { margin-top: 28px; }
+.soc4-days { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 20px; }
+.soc4-day { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 0; background: none; border: 0; color: var(--muted); font: 400 13px/17px var(--font-text); text-align: left; cursor: pointer; }
+.soc4-climb { position: relative; display: block; margin-bottom: 10px; } .soc4-climb > i { position: absolute; display: block; } .soc4-climb > svg { display: block; } .soc4-climb .is-quiet { fill: var(--soc4-off-b); } .is-on .soc4-climb .is-quiet { fill: var(--soc4-quiet); } .soc4-climb .is-on { fill: var(--soc4-lit); }
+.soc4-day > span:last-child { padding-right: 6px; } .gs-root .soc4-day > b { font: 600 14px/20px var(--font-text); } .soc4-day.is-on, .soc4-day.is-on > b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .soc4-t, .soc4-set { transition: none; } }
+/* Concept 5 of friends, groups and leaderboards (social-5.jsx): "Your place, lit". Prefix every class soc5-.
+   Sizes are worked out from the page's own width (100cqi of .gs-root), so nothing here may be made a container: --all is the pile's width, --in the margin its words keep on the left, --pad on the right.
+   Three widths: a phone; from 600px, where a place is one line and your ending in Delve stands beside its doors; from 900px, where the sets are words in a row. */
+
+/* ---- Colour: the cover's ground, two ends of a quiet tone made from it, and one bright colour from the same cover. --hi is the lightest off-white text can stand on. ---- */
+.soc5 { --cream: var(--cover-cream); background: var(--ground); color: var(--cream); }
+.soc5.is-forest { --ground: var(--cover-bg-forest); --hi: #347660; --lo: #1c4133; --soft: #a9c0b3; }
+.soc5.is-wine { --ground: var(--cover-bg-wine); --hi: #813e53; --lo: #4d1f30; --soft: #d0aeb4; }
+.soc5.is-indigo { --ground: var(--cover-bg-indigo); --hi: #58509a; --lo: #28254d; --soft: #b5b0cb; }
+.soc5.is-green { --lit: var(--cover-green); --ink: #0b1f17; }
+.soc5.is-amber { --lit: var(--cover-amber); --ink: #1f1206; }
+.soc5.is-orange { --lit: var(--cover-orange); --ink: #1c080b; }
+.soc5.is-cream { --lit: var(--cover-cream); --ink: #2b0f19; }
+.soc5.is-lilac { --lit: var(--cover-lilac); --ink: #100e24; }
+
+:where(.soc5) :where(button.soc5-in, .soc5-line, .soc5-day, .soc5-who button, .soc5-sets button) { appearance: none; background: none; border: 0; margin: 0; padding: 0; font: inherit; color: inherit; text-align: left; }
+.soc5 .sp-line { color: var(--soft); }
+.soc5 button { cursor: pointer; }
+.gs-root .soc5 :is(.soc5-in, .soc5-day):focus-visible, .gs-root .soc5-game:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+@media (hover: hover) { button:is(.soc5-in, .soc5-line):hover :is(.soc5-nm, .soc5-word) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } .soc5-sets button:hover { color: var(--cream); } }
+.soc5 .gs-inlink, .soc5 .mcp-lnk { color: inherit; }
+
+/* ---- The page, and the card ---- */
+.soc5-page { --all: 100cqi; --in: 16px; --pad: 16px; --most: 36px; --least: 224px; --row: 52px; --fig: 23px; --cap: 195px; --joint: 44px; --no: 50px; --field: 400px; --door: min(calc(100cqi - 32px), 440px); --jamb: 46px; --crown: calc(var(--door) * .2); flex: 1 0 auto; margin-bottom: 36px; }
+.soc5-page:not(:has(.soc5-week)) { padding-bottom: 20px; }
+.soc5-card { --all: calc(100cqi - 32px); --in: 16px; --pad: 16px; --most: 30px; --least: 224px; --row: 44px; --fig: 20px; --cap: 120px; --joint: 32px; --no: 38px; --field: 250px; --door: min(calc(100cqi - 64px), 400px); --jamb: 40px; --crown: calc(var(--door) * .2); grid-column: 1 / -1; min-width: 0; }
+.soc5-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: var(--in); min-height: 48px; }
+/* The site's own bar covers whatever stands above this one. */
+.gs-root .soc5-bar :focus-visible { outline-offset: 0; }
+.gs-root .soc5-bar > :first-child { padding-right: 6px; }
+/* With no later day, the day itself stands on the margin. */
+.soc5-bar > .sp-step:has(> .gs-iconbtn-space:last-child) { margin-right: 0; }
+.soc5-bar > .sp-step > .gs-iconbtn-space:last-child { display: none; }
+.soc5-bar > .sp-step:has(> .gs-iconbtn-space:last-child) > span[aria-live] { min-width: 0; padding-left: 8px; }
+.soc5-head { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; padding: 0 var(--in) 8px; }
+.soc5-card .soc5-head { padding-block: 6px; }
+.soc5-who { display: flex; align-items: center; min-height: 44px; margin: 0; min-width: 0; font: 700 28px/1.1 var(--font-heading); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.soc5-card .soc5-who { font-size: 22px; }
+.soc5-who button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; }
+.soc5-who button > span { min-width: 0; }
+.soc5-tri { flex: none; }
+.soc5-ed { flex: none; max-width: 50%; color: var(--soft); font-size: 15px; line-height: 20px; }
+
+/* ---- Big words: as wide as their sheet allows, as tall as their ink ---- */
+.soc5-big { display: block; height: calc(var(--tall) * 1em); font: 700 min(var(--cap), calc(var(--avail) / var(--em)))/1 var(--font-heading); letter-spacing: -.05em; white-space: nowrap; }
+.gs-root .soc5-big { font-weight: 700; }
+.soc5-ink { position: relative; top: calc(var(--dy) * 1em); display: block; width: max-content; margin-left: calc(var(--dx) * 1em); }
+.soc5-big.is-joint { font-size: var(--joint); }
+
+/* ---- The pile ---- */
+.soc5-board { position: relative; overflow: clip; width: var(--all); }
+.soc5 .soc5-pile { --step: min(var(--most), calc((var(--all) - var(--least)) / max(1, var(--n) - 1))); position: relative; overflow: clip; list-style: none; padding: 0; margin: 0; }
+.soc5-sheet { --w: calc(var(--all) - var(--i) * var(--step)); --avail: calc(var(--w) - var(--in) - var(--pad)); }
+/* A sheet starts at its own line and runs under everything after it: the pile cuts it off at the foot. It must have no top of its own, which would lift it to the pile's. */
+.soc5-sheet > .soc5-lay { position: absolute; left: 0; width: var(--w); height: 400vh; background: color-mix(in oklab, var(--hi), var(--lo) calc(var(--t) * 100%)); }
+.soc5-sheet > .soc5-in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px 14px; width: var(--w); min-height: var(--row); padding: 8px var(--pad) 8px var(--in); }
+.soc5-names { min-width: 0; font-size: 17px; line-height: 24px; }
+.soc5-sheet .soc5-names > span:not(.soc5-who1) { display: block; }
+.soc5-who1 { display: inline-block; max-width: 100%; }
+.soc5-nm { font-weight: 600; }
+.soc5-tie { white-space: nowrap; }
+.soc5-names .soc5-tie { font-size: 15px; }
+.soc5-you { font: 700 20px/24px var(--font-heading); letter-spacing: -.01em; }
+.gs-root .soc5-you { font-weight: 700; }
+.soc5-n { flex: none; display: flex; align-items: baseline; gap: 7px; }
+.soc5-n > b { font-size: var(--fig); line-height: 1; font-weight: 600; } .gs-root .soc5-n > b { font-weight: 600; }
+.soc5-n > small, .soc5-said { font-size: 15px; line-height: 20px; }
+
+.soc5 .soc5-sheet.is-you { color: var(--ink); }
+.soc5-sheet.is-you > .soc5-lay { background: var(--lit); }
+.soc5-sheet.is-you > .soc5-in, .soc5-sheet.is-hole > .soc5-in { display: grid; justify-content: stretch; align-items: start; gap: 16px; padding-block: 16px 14px; }
+.soc5-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.soc5-top > .is-joint ~ .soc5-said { margin-bottom: -5px; }
+.soc5-with, .soc5-of { display: block; font-size: 17px; line-height: 24px; }
+.soc5-card .soc5-sheet.is-you > .soc5-in { gap: 12px; padding-block: 12px; }
+.soc5-card .soc5-with { font-size: 16px; }
+
+/* Your own result, and no place: its words stand at the foot of the sheet. */
+.is-one > .is-you > .soc5-in { grid-template-rows: 1fr; min-height: 250px; }
+.soc5-card .is-one > .is-you > .soc5-in { min-height: 0; }
+
+/* No place: an outline on the ground, the last and innermost. Its words are well below the size of a place. */
+.soc5-sheet:is(.is-out, .is-hole) { position: relative; }
+.soc5-sheet:is(.is-out, .is-hole) > .soc5-lay { inset: 0 auto 0 0; height: auto; background: var(--ground); border: 3px solid var(--soft); }
+.soc5-sheet.is-out > .soc5-lay { border: 2px solid color-mix(in oklab, var(--soft), var(--ground) 35%); }
+.soc5-sheet.is-out:not(.is-wait) > .soc5-in { --cap: var(--no); display: grid; justify-content: stretch; align-items: start; gap: 14px; padding-block: 16px; }
+.soc5-card .soc5-sheet.is-out:not(.is-wait) > .soc5-in { gap: 10px; padding-block: 12px 14px; }
+.is-out .soc5-you, .is-hole .soc5-you { color: color-mix(in oklab, var(--lit), var(--cream) 18%); }
+.is-out .soc5-said { color: var(--soft); }
+.soc5-sheet.is-wait > .soc5-in { min-height: 64px; color: var(--cream); }
+.is-wait .soc5-nm { font-weight: 400; }
+.is-wait .soc5-names { color: var(--soft); font-size: 16px; }
+.soc5-word { display: block; font: 700 22px/26px var(--font-heading); letter-spacing: -.02em; }
+@media (hover: hover) { .is-wait > button:hover .soc5-word { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } }
+
+/* ---- Under it ---- */
+.soc5-foot { padding: 14px var(--in) 0; }
+.soc5-card .soc5-foot { padding-top: 0; }
+.soc5-foot > .sp-line { padding-block: 8px 11px; font-size: 15px; line-height: 22px; }
+/* A link inside a line keeps the line's height, and takes a finger's worth around it. */
+.soc5 .sp-line > .gs-inlink { position: relative; }
+.soc5 .sp-line > .gs-inlink::after { content: ''; position: absolute; inset: -11px 0; }
+.soc5 .soc5-quiet { list-style: none; margin: 0; padding: 0; }
+.soc5-line { position: relative; display: block; width: 100%; padding-block: 5px; color: var(--soft); font-size: 15px; line-height: 22px; }
+.soc5-line .soc5-nm { font-weight: 400; }
+/* Two lines lie close and still take a finger's worth each, the first above itself and the last below. */
+.soc5-line::after { content: ''; position: absolute; inset: 0 0 -12px; }
+.soc5-quiet > li:first-child > .soc5-line::after { inset: -12px 0 0; }
+.soc5-quiet:has(+ .sp-line) > li:first-child > .soc5-line::after { inset: -14px 0 2px; }
+.soc5-alone { display: grid; justify-items: start; gap: 12px; padding-block: 12px 16px; }
+.soc5-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 6px; }
+
+/* ---- Seven days: the first runs to the window's edge as the sheets do, and every day's words start on its own left margin, the first's on the page's. ---- */
+.soc5-week { --cell: 8px; --lead: calc(var(--in) - var(--cell)); --stub: 88px; --min: 104px; padding-top: 20px; }
+.soc5-week > h2 { margin: 0; padding-inline: var(--in); font: 700 20px/1.2 var(--font-heading); letter-spacing: -.01em; }
+.soc5 .soc5-week > ol { display: grid; grid-template-columns: calc(var(--lead) + (var(--all) - var(--lead)) / 7) repeat(6, minmax(0, 1fr)); height: 212px; list-style: none; margin: 16px 0 0; padding: 0; width: var(--all); }
+.soc5-week li { display: flex; align-items: flex-end; min-width: 0; }
+.soc5 .soc5-day { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; height: calc(var(--min) + var(--h) * (100% - var(--min))); padding: 12px 0 12px var(--cell); background: color-mix(in oklab, var(--lo), var(--hi) calc(25% + var(--h) * 60%)); }
+.soc5-week li:first-child > .soc5-day { padding-left: var(--in); }
+.soc5 .soc5-day.is-low { height: var(--stub); padding-block: 10px; background: none; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--soft), var(--ground) 55%); color: var(--soft); }
+.soc5-week li:has(> .is-low) + li > .is-low { margin-left: -2px; }
+.soc5 .soc5-day.is-off { background: none; color: var(--soft); }
+.soc5 .soc5-day.is-now:not(.is-low, .is-off) { background: var(--lit); color: var(--ink); }
+.soc5 .soc5-day.is-now:is(.is-low, .is-off) { color: var(--cream); }
+.soc5 .soc5-day.is-now.is-low { box-shadow: inset 0 0 0 2px var(--soft); }
+.soc5-stand { display: grid; justify-items: start; font-size: 13px; line-height: 16px; }
+.soc5-stand small { font-size: 13px; }
+.soc5-stand b { font: 700 21px/22px var(--font-heading); letter-spacing: -.03em; } .gs-root .soc5-stand b { font-weight: 700; }
+.soc5-dname { font-size: 14px; line-height: 20px; }
+.soc5-day.is-now > .soc5-dname { font-weight: 600; }
+.soc5-day[aria-current]:not(.is-now) > .soc5-dname { color: var(--cream); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@container gs (max-width: 379px) { .soc5-week { --cell: 5px; } .soc5-stand b { font-size: 17px; letter-spacing: -.04em; } .soc5-stand { letter-spacing: -.02em; } }
+
+/* ---- Everyone: the bright sheet is the share you are ahead of, its width and height each the root of it. The field is as tall as that share of it needs for its words. ---- */
+.soc5-share { --w: calc(var(--all) * var(--side)); --avail: calc(var(--w) - var(--in) - var(--pad)); --words: 168px; position: relative; height: max(var(--field), calc((min(var(--cap), var(--avail) / var(--em)) * var(--tall) + var(--words)) / var(--side))); background: color-mix(in oklab, var(--hi), var(--lo) 45%); }
+.soc5-sharein { position: absolute; left: 0; bottom: 0; width: var(--w); height: calc(var(--side) * 100%); color: var(--ink); overflow: clip; }
+.soc5-sharein > .soc5-lay { position: absolute; inset: 0; background: var(--lit); }
+.soc5-sharein > .soc5-in { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 16px var(--pad) 14px var(--in); }
+.soc5-claim { display: grid; gap: 14px; }
+.soc5-claim > .is-joint { font-size: 32px; }
+.soc5-card .soc5-share { --words: 136px; }
+
+/* ---- Not finished yet: the outline your sheet will fill ---- */
+.soc5-sheet.is-hole > .soc5-in { min-height: 260px; align-content: space-between; padding-block: 18px 16px; }
+.soc5-card .soc5-sheet.is-hole > .soc5-in { min-height: 0; padding-block: 16px 18px; gap: 6px; font-size: 16px; line-height: 24px; }
+.soc5-lines { display: grid; gap: 10px; }
+.is-hole .soc5-lines .soc5-big { --tall: .92 !important; }
+.gs-root .is-hole p { color: inherit; }
+.soc5-page .is-hole .sp-line { color: var(--cream); font: 700 30px/1.1 var(--font-heading); letter-spacing: -.02em; }
+.soc5-page .is-hole .sp-line > .gs-inlink { text-underline-offset: 6px; }
+@media (hover: hover) { .soc5-sheet.is-hole:has(> button:hover) > .soc5-lay { border-color: var(--cream); } }
+
+/* ---- Delve: true doorways, with sides as well as an arch. One with no words in it is all light, and shows only its own width around the next. ---- */
+.soc5-doors { position: relative; }
+.soc5-door { --dw: calc(var(--door) - 2 * var(--i) * var(--jamb)); width: var(--dw); min-height: calc(var(--dw) / 2 + 20px); border-radius: 999px 999px 0 0; background: color-mix(in oklab, var(--hi), var(--lo) calc(var(--t) * 100%)); }
+/* The innermost always stands on straight sides. */
+.soc5-door:not(:has(> .soc5-door)) { min-height: calc(var(--dw) * .86); }
+.soc5-door > .soc5-door { margin-inline: auto; }
+.soc5-doors > .soc5-door { margin-inline: auto; }
+.soc5 .soc5-door.is-you { background: var(--lit); color: var(--ink); }
+.soc5-door.is-you > .soc5-door { color: var(--cream); }
+.soc5-door > .soc5-in { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; gap: 10px; padding: var(--crown) 10px 26px; }
+.soc5-door > .soc5-in > .soc5-word { font-size: 28px; line-height: 30px; }
+.soc5-door > .soc5-in > .soc5-big { --avail: calc(var(--dw) * .66); --cap: 88px; }
+/* As wide as the arch is where the names begin. */
+.soc5-door .soc5-names { max-width: calc(var(--dw) * .94 - 20px); }
+/* The ring takes the doorway's own shape. */
+.gs-root .soc5 .soc5-door > .soc5-in:focus-visible { outline: none; }
+.soc5-door:has(> .soc5-in:focus-visible) { outline: 2px solid currentColor; outline-offset: -6px; }
+@container gs (max-width: 599px) { .soc5-doors.is-many { --jamb: 30px; } }
+@container gs (max-width: 379px) { .soc5 .soc5-doors { --jamb: 26px; } .soc5-doors .soc5-names { font-size: 15px; line-height: 21px; } }
+
+/* ---- A group's day: each game's leaderboard as a picture on its own ground, a line each on a phone, a row of tiles with the width for them ---- */
+.soc5-today { display: grid; gap: 14px; }
+.soc5-today > h2 { margin: 0; }
+.gs-root .soc5-today > ul { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.soc5-game { display: grid; grid-template-columns: 84px auto minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; padding: 0 16px 0 0; border: 0; margin: 0; font: inherit; text-align: left; }
+.soc5-mark { display: block; width: 84px; height: 84px; }
+.soc5-gname { font-size: 17px; line-height: 22px; font-weight: 600; }
+.soc5-gsay { text-align: right; color: var(--soft); font-size: 15px; line-height: 20px; }
+.soc5-game.is-lit > .soc5-gsay { color: var(--cream); font: 700 22px/1 var(--font-heading); letter-spacing: -.02em; }
+.gs-root .soc5-game.is-lit > .soc5-gsay { font-weight: 700; }
+@container gs (min-width: 720px) {
+  .gs-root .soc5-today > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .soc5-today li { display: grid; }
+  .soc5-game { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; padding: 0 0 16px; }
+  .soc5-mark { width: 100%; height: auto; margin-bottom: 10px; }
+  .soc5-game > :is(.soc5-gname, .soc5-gsay) { padding-inline: 16px; text-align: left; }
+  .soc5-gname { color: var(--soft); font-size: 16px; }
+  .soc5-gsay { font-size: 16px; line-height: 26px; }
+  .soc5-game.is-lit > .soc5-gsay { font-size: 24px; line-height: 26px; }
+}
+
+/* A few people named together on a card: what they scored stands in two lines beside their two. */
+@container gs (max-width: 599px) { .soc5-sheet.is-few .soc5-n { flex-direction: column; align-items: flex-end; gap: 2px; } }
+@container gs (max-width: 599px) { .soc5-pile[data-long] { --row: 44px; --fig: 21px; } .soc5-pile[data-long] > .soc5-sheet:not(.is-you) > .soc5-in { padding-block: 9px; } .soc5-pile[data-long] .soc5-names { font-size: 15px; line-height: 21px; } }
+@container gs (min-width: 720px) { .soc5-card { --all: calc(100cqi - 48px); } }
+
+/* ---- From 600px ---- */
+@container gs (min-width: 600px) {
+  .soc5-page { --in: 24px; --pad: 24px; --most: 6cqi; --least: 420px; --row: 60px; --fig: 26px; --cap: 30cqi; --no: 76px; --field: 380px; --door: 48cqi; --jamb: 5cqi; padding-top: 4px; }
+  .soc5-card { --in: 24px; --pad: 24px; --most: 5cqi; --least: 420px; --row: 48px; --fig: 22px; --cap: 150px; --no: 56px; --field: 230px; --door: 300px; --jamb: 34px; }
+  .soc5-card .soc5-share { --words: 120px; }
+  .soc5-page .soc5-share { --words: 170px; }
+  .soc5-sheet.is-you > .soc5-in { gap: 24px; padding-block: 20px; }
+  .soc5-sheet.is-hole > .soc5-in { min-height: 0; gap: 40px; padding-block: 24px; }
+  .soc5-page .is-hole .sp-line { font-size: 44px; }
+  .soc5-sheet.is-out:not(.is-wait) > .soc5-in { gap: 18px; padding-block: 20px; }
+  .soc5-sheet .soc5-names { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  /* Yours beside the drawing, its words on the floor the doorways stand on. */
+  .soc5-doors.is-beside { display: grid; grid-template-columns: minmax(0, 1fr) var(--door); gap: 40px; align-items: end; padding-inline: var(--in) var(--pad); }
+  .soc5-beside > .soc5-in { display: grid; gap: 20px; width: 100%; padding-bottom: 4px; }
+  .soc5-beside .soc5-big { --avail: calc(var(--all) - var(--in) - var(--pad) - var(--door) - 40px); --cap: 200px; color: var(--lit); }
+  .soc5-beside .soc5-names { font-size: 18px; line-height: 26px; }
+  .gs-root .soc5 .soc5-beside > .soc5-in:focus-visible { outline-offset: 10px; }
+  .soc5-door:not(:has(> .soc5-in)) { padding-top: var(--jamb); }
+  .soc5-door > .soc5-in { padding: calc(var(--dw) * .2) 0 44px; }
+  .soc5 .soc5-quiet { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .soc5-week { --cell: 12px; --stub: 84px; --min: 112px; }
+  .soc5 .soc5-week > ol { height: 240px; }
+  .soc5-stand b { font-size: 28px; line-height: 30px; } .soc5-stand, .soc5-stand small { font-size: 15px; line-height: 20px; } .soc5-dname { font-size: 16px; }
+  .soc5 .soc5-day { padding-block: 14px; }
+  .soc5-links { justify-content: flex-start; gap: 0 32px; }
+  .soc5-alone { grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 24px; }
+}
+
+/* ---- From 900px: the pile runs the width of the window, its words on the page's own margins ---- */
+@container gs (min-width: 900px) {
+  .soc5-page { --in: max(24px, calc((100cqi - 1200px) / 2 + 24px)); --pad: min(64px, var(--in)); --most: 7cqi; --least: max(620px, calc(var(--in) + 440px)); --row: 68px; --fig: 32px; --no: 104px; --field: 460px; --door: min(44cqi, 560px); --jamb: min(5cqi, 64px); padding-top: 12px; }
+  .soc5-card { --all: calc(min(100cqi, 1200px) - 48px); --in: 32px; --pad: 32px; --most: 72px; --least: 560px; --row: 56px; --fig: 24px; --cap: 120px; --no: 72px; --field: 260px; --door: 360px; --jamb: 42px; }
+  /* Your sheet on a card lies low: its words stand beside each other. */
+  .soc5-card .soc5-pile > .soc5-sheet.is-you > .soc5-in { grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: end; gap: 0 8px; padding-block: 24px; }
+  .soc5-card .soc5-pile .soc5-top { display: contents; }
+  .soc5-card .soc5-pile > .is-you .soc5-big { margin: 0 16px 0 0; --avail: calc((var(--w) - var(--in) - var(--pad)) * .6); }
+  .soc5-card .soc5-pile > .is-you .soc5-you { order: 1; font-size: 20px; line-height: 24px; }
+  .soc5-card .soc5-pile > .is-you .soc5-with { order: 2; }
+  .soc5-card .is-one > .is-you > .soc5-in { grid-template-rows: none; }
+  .soc5-card .soc5-pile > .is-you .soc5-said { order: 3; grid-column: 4; line-height: 24px; }
+  .soc5-card .soc5-share { --cap: 160px; }
+  .soc5-page .is-one > .is-you { --cap: 20cqi; }
+  .soc5-page .is-one > .is-you > .soc5-in { min-height: 340px; }
+  /* The seven days keep the page's margins on the left, and today runs out to the right edge. */
+  .soc5-week { --cell: 16px; --stub: 88px; --min: 120px; }
+  .soc5 .soc5-week > ol { width: calc(var(--all) - var(--lead)); margin-left: var(--lead); grid-template-columns: repeat(7, minmax(0, 1fr)); height: 260px; }
+  .soc5-week li:first-child > .soc5-day { padding-left: var(--cell); }
+  .soc5-stand b { font-size: 32px; line-height: 36px; }
+  .soc5-page .soc5-head { padding-block: 8px 20px; }
+  .soc5-card .soc5-head { padding-block: 12px; }
+  .soc5-sets { display: flex; flex-wrap: wrap; gap: 0 28px; min-width: 0; }
+  .soc5-sets button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; font: 700 clamp(26px, 3cqi, 34px)/1.1 var(--font-heading); letter-spacing: -.02em; color: var(--soft); overflow-wrap: anywhere; }
+  .soc5-card .soc5-sets button { font-size: 24px; }
+  .soc5-sets button[aria-current] { color: var(--cream); }
+  .soc5-ed { font-size: 16px; }
+  .soc5-names, .soc5-with, .soc5-of { font-size: 18px; } .soc5-n > small, .soc5-said { font-size: 17px; line-height: 24px; }
+  .soc5-you { font-size: 24px; line-height: 28px; }
+  .soc5-page .soc5-sheet.is-you > .soc5-in { padding-block: 24px; }
+  .soc5-page .soc5-sheet.is-out:not(.is-wait) > .soc5-in { gap: 22px; padding-block: 24px; }
+  .soc5-page .is-wait > .soc5-in { min-height: 84px; } .soc5-page .is-wait .soc5-names { font-size: 18px; } .soc5-page .is-wait .soc5-word { font-size: 28px; line-height: 32px; }
+  .soc5-line, .soc5-foot > .sp-line { font-size: 16px; }
+  .soc5-page .soc5-foot { padding-top: 18px; }
+  .soc5-page .soc5-sheet.is-hole > .soc5-in { min-height: 300px; }
+  .soc5-page .is-hole .sp-line { font-size: 64px; }
+  .soc5-page .soc5-door > .soc5-in > .soc5-word { font-size: 40px; line-height: 44px; }
+  .soc5-page .soc5-door > .soc5-in { padding-bottom: 60px; }
+  .soc5-page .soc5-beside .soc5-names { font-size: 20px; line-height: 28px; }
+}
+/* A group's tiles are at their narrowest just after its people move beside them. */
+@container gs (min-width: 900px) and (max-width: 1099px) { .soc5-game > :is(.soc5-gname, .soc5-gsay) { padding-inline: 12px; } .soc5-game.is-lit > .soc5-gsay { font-size: 20px; line-height: 24px; } }
+/* Concept 6 of friends, groups and leaderboards (social-6.jsx): the figures, the card, one edition's page and a group's day. Every class is prefixed s6-. */
+
+/* ---- Colour by game: the cover's ground, --s6-lit for yours, a colour of the same cover, and --s6-rest for everyone else's, the ground lifted until it reads at 3:1 on itself. ---- */
+.s6 { --muted: color-mix(in srgb, var(--text) 70%, var(--s6-ground)); --line: color-mix(in srgb, var(--text) 22%, var(--s6-ground)); background: var(--s6-ground); color: var(--text); }
+.s6.is-forest { --s6-ground: var(--cover-bg-forest); --s6-rest: #328562; } .s6.is-wine { --s6-ground: var(--cover-bg-wine); --s6-rest: #97667A; } .s6.is-indigo { --s6-ground: var(--cover-bg-indigo); --s6-rest: #6F6A9E; }
+.s6.is-green { --s6-lit: var(--cover-green); } .s6.is-amber { --s6-lit: var(--cover-amber); } .s6.is-orange { --s6-lit: #E07A5A; } .s6.is-cream { --s6-lit: var(--cover-cream); } .s6.is-lilac { --s6-lit: #C3AFD4; }
+
+/* ---- A figure, from its baseline to the top of its capitals; round ones pass both a little, as in the typeface. A word is the typeface itself. ---- */
+.s6-fig { display: block; flex: none; overflow: visible; fill: var(--s6-rest); transition: fill .4s var(--ease); }
+.s6-fig.is-lit { fill: var(--s6-lit); }
+.s6-stand { display: flex; align-items: flex-end; }
+.s6-word { display: block; color: var(--s6-rest); font: 700 1em/.9 var(--font-heading); letter-spacing: 0; white-space: nowrap; }
+
+/* ---- Which people: words, the chosen one underlined as in the top bar. ---- */
+.s6-sets { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-width: 0; }
+.s6-set { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0; padding: 10px 0; background: none; border: 0; color: var(--muted); font: 700 18px/24px var(--font-heading); letter-spacing: -.01em; text-align: left; overflow-wrap: anywhere; }
+button.s6-set { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s6-set.is-on { color: var(--text); }
+button.s6-set.is-on { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 100% 2px no-repeat; }
+.s6-set > svg { flex: none; }
+@media (hover: hover) { button.s6-set:hover { color: var(--text); } }
+
+/* ---- Your answer. ---- */
+.gs-root .s6-say { margin: 0; color: var(--muted); font: 400 17px/1.2 var(--font-text); }
+.gs-root .s6-say > b { color: var(--text); font: 700 min(52px, 13.3cqw)/1 var(--font-heading); letter-spacing: -.03em; white-space: nowrap; }
+.gs-root .s6-say > span { white-space: nowrap; }
+.gs-root .s6-say.is-big > b { display: block; padding-bottom: 4px; font-size: min(54px, 13.8cqw); letter-spacing: -.035em; }
+.gs-root .s6-note { margin: 0; color: var(--muted); font: 400 16px/22px var(--font-text); }
+.s6-head { display: grid; gap: 4px; }
+
+/* ---- People, under what they stand for. ---- */
+.s6-press { display: block; width: 100%; margin: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s6-figs > .is-in .s6-you { padding-right: 10px; }
+/* You, and your own result: the one word in your figure's colour. */
+.s6-you { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; } :is(.s6-block, .s6-under, .s6-caption) strong { color: var(--s6-lit); font: 700 22px/28px var(--font-heading); letter-spacing: -.01em; }
+.s6-with { display: block; min-width: 0; padding-top: 12px; }
+.s6-who { display: grid; gap: 8px; }
+.s6-block { display: grid; justify-items: start; font: 600 var(--s6-size, 17px)/26px var(--font-text); }
+.s6-name { white-space: nowrap; } .s6-name wbr { display: none; }
+.s6-block small { color: var(--muted); font: 400 14px/20px var(--font-text); } .s6-block > span:not(.s6-you) > small { padding-left: 8px; white-space: nowrap; }
+.s6-count { display: block; color: var(--muted); font: 400 15px/22px var(--font-text); font-variant-numeric: tabular-nums; }
+.is-mine .s6-count { color: var(--text); font-weight: 600; }
+.s6-quiet { padding: 10px 0; color: var(--muted); font: 400 16px/24px var(--font-text); }
+.s6-quiet > span:first-child { display: block; font-size: 14px; line-height: 20px; }
+.s6-quiet b { font-weight: 400; color: var(--text); } .s6-quiet strong { font-weight: 700; color: var(--text); } :is(.s6-quiet, .s6-versus) b { white-space: nowrap; }
+@media (hover: hover) { .s6-press:hover :is(.s6-name, .s6-count, b) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } }
+
+/* ---- The board. ---- */
+:is(.s6-figs, .s6-fates, .s6-days > ol, .s6-today > ul) { list-style: none; margin: 0; padding: 0; }
+.s6-pic { min-width: 0; }
+.s6-figs { display: grid; row-gap: 24px; align-items: start; }
+.s6-figs > li { min-width: 0; } .s6-figs > .is-by { grid-column: 1 / -1; }
+.is-by > .s6-one { display: grid; align-items: end; } .is-by .s6-with { padding: 0; margin-bottom: -7px; }
+.s6-figs.is-beside { row-gap: 20px; }
+.is-many .is-by .s6-block { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; line-height: 25px; }
+.is-closed .is-by > .s6-one { align-items: start; } .is-closed .s6-with { margin: -4px 0 0; }
+.s6-quiets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); align-items: start; gap: 0 16px; } .s6-pic > * + .s6-quiets { padding-top: 24px; }
+
+/* ---- Delve's endings. ---- */
+.s6-fates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; container: s6fates / inline-size; }
+.s6-fates > li { min-width: 0; } .s6-fates > .is-mine { grid-column: 1 / -1; }
+.s6-fates .s6-word { font-size: 12.1cqw; } .s6-fates > .is-mine .s6-word { color: var(--s6-lit); font-size: 24.2cqw; }
+.s6-fates > .is-mine .s6-block { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; } .s6-fates :is(.s6-block, .s6-count) { padding-top: 10px; }
+.s6-fates.is-other { --s6-lit: var(--text); } .s6-fates.is-other > li:not(.is-mine) .s6-word { font-size: 10.6cqw; }
+
+.s6 :is(.sp-line, .s6-note) .gs-inlink { position: relative; } .s6 :is(.sp-line, .s6-note) .gs-inlink::after { content: ''; position: absolute; inset: -12px -4px; }
+
+/* ---- Seven days. ---- */
+.gs-root .s6-days > h2 { margin: 0; font: 700 18px/24px var(--font-heading); letter-spacing: -.01em; }
+.s6-days > ol { display: grid; padding-top: 12px; }
+.s6-days button { display: block; width: 100%; margin: 0; padding: 0; background: none; border: 0; color: var(--muted); font: 400 14px/20px var(--font-text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s6-days button { position: relative; } .s6-days button::after { content: ''; position: absolute; inset: 0; } .s6-days li:last-child button::after { left: auto; right: -10px; width: max(100% + 12px, 48px); }
+.s6-days button.is-on { color: var(--text); font-weight: 600; }
+.s6-not { font-size: 13px; line-height: 15px; letter-spacing: -.01em; white-space: pre; margin-bottom: -3px; }
+.s6-day { display: block; padding: 8px 0; white-space: nowrap; }
+
+/* ---- One edition's page. ---- */
+.s6-page { flex: 1 0 auto; margin-bottom: 32px; }
+.s6-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; } .s6-bar > div:first-child { min-width: 0; } .s6-bar .lb-back { min-width: 0; text-align: left; overflow-wrap: anywhere; } .s6-bar .lb-back > svg { flex: none; }
+/* With no later day, today's name takes the room its arrow would have, and stands on the margin. */
+.s6-bar .sp-step:has(> .gs-iconbtn-space:last-child) { margin-right: 0; } .s6-bar .sp-step > .gs-iconbtn-space:last-child { display: none; } .s6-bar .sp-step:has(> .gs-iconbtn-space:last-child) > span[aria-live] { min-width: 116px; text-align: right; }
+.s6-main { display: grid; gap: 36px; padding-block: 0 48px; }
+.gs-root .s6-title { margin: 0; font: 700 28px/32px var(--font-heading); letter-spacing: -.01em; }
+.s6-main > .s6-top { margin-bottom: -20px; } .is-delve .s6-top { display: grid; gap: 4px; padding-top: 8px; }
+.s6-sheet { display: grid; gap: 18px; }
+.s6-invite { display: grid; gap: 12px; justify-items: start; }
+
+/* ---- The card. ---- */
+.s6-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 8px 16px 4px; min-width: 0; }
+.gs-root .s6-card .s6-say.is-big > b { font-size: min(50px, 12.6cqw); }
+.lb-lay > .s6-card { grid-column: 1 / -1; }
+.s6-line { display: grid; gap: 18px; min-width: 0; padding-top: 4px; } .s6-run { display: flex; align-items: flex-end; } .s6-run > * { flex: none; }
+.gs-root .s6-caption { display: flex; align-items: baseline; gap: 8px; margin: 0; padding-top: 8px; color: var(--muted); font: 400 16px/24px var(--font-text); white-space: nowrap; } .s6-caption small { font-size: 16px; line-height: 24px; }
+/* Among everyone, with more results than names could stand under: the share is said for yours and the commonest, and the rest open. */
+.s6-line.is-board { gap: 20px; } .s6-row.has-most { padding-bottom: 28px; } .s6-row.has-you { padding-bottom: 56px; }
+.s6-char { position: relative; width: auto; } .s6-press.s6-char::after { content: ''; position: absolute; inset: -6px calc(var(--s6-air) * -1); } .s6-under { position: absolute; left: 0; top: 100%; padding-top: 6px; white-space: nowrap; } .s6-under strong { display: block; } .s6-under.is-end { left: auto; right: 0; text-align: right; }
+.gs-root .s6-versus { margin: 0; color: var(--muted); font: 400 16px/24px var(--font-text); } .s6-versus b { color: var(--text); font-weight: 600; } :is(.s6-versus, .s6-quiet) wbr { display: none; }
+.s6-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; } .s6-foot > .mcp-btn { margin-bottom: 12px; }
+
+/* ---- A group's day. ---- */
+.s6-today > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 16px; }
+.s6-today .is-broad { grid-column: span 2; }
+.s6-tile { display: grid; align-content: space-between; gap: 16px; width: 100%; min-height: 172px; height: 100%; margin: 0; padding: 14px 16px; border: 0; font: 400 16px/22px var(--font-text); text-align: left; cursor: pointer; container-type: inline-size; -webkit-tap-highlight-color: transparent; }
+.s6-tile .s6-word.is-plain { --s6-lit: var(--text); } .s6-tile .s6-word { color: var(--s6-lit); font-size: min(24cqw, 90px); }
+.s6-tilename { font-weight: 600; } .s6-tilesay > span { white-space: pre; } .s6-tilenot { color: var(--text); font: 700 min(30px, 21cqw)/1.05 var(--font-heading); letter-spacing: -.02em; width: min-content; } .s6-tilesay > b { font: 700 18px/22px var(--font-heading); }
+
+/* ---- Under 360px. ---- */
+@container gs (max-width: 359px) { .s6-sets { column-gap: 14px; } .s6-card .s6-set { font-size: 17px; } }
+
+/* ---- From 900px: words on the left, figures on the right, on the card, the board and the week. ---- */
+@container gs (min-width: 900px) {
+  .s6-bar { padding-top: 16px; } .s6-main { gap: 56px; padding-bottom: 72px; } .s6-main > .s6-top { margin-bottom: -28px; }
+  .s6-set { font-size: 22px; line-height: 28px; } .s6-sets { gap: 0 28px; }
+  .s6-sheet:not(.is-fated), .s6-days { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; }
+  .s6-sheet:not(.is-fated) { grid-template-rows: auto 1fr; row-gap: 20px; } .s6-sheet > .s6-pic { grid-area: 1 / 2 / -1 / 2; } .s6-figs { row-gap: 32px; } .s6-figs.is-many .s6-block { line-height: 24px; }
+  .gs-root .s6-page .s6-say > b { font-size: 56px; } .gs-root .s6-page .s6-say.is-big > b { font-size: 88px; line-height: .92; white-space: normal; padding-bottom: 8px; } .gs-root .s6-page .s6-say { font-size: 20px; } .gs-root .s6-page .s6-note { font-size: 18px; line-height: 26px; }
+  .s6-side { display: grid; align-content: space-between; gap: 24px; } .s6-side .s6-quiets { grid-area: 2 / 1; grid-template-columns: none; } .s6-block { font-size: var(--s6-size, 19px); line-height: 28px; } .s6-page .s6-block strong { font-size: 26px; line-height: 32px; } .s6-page .s6-block small { font-size: 15px; } .gs-root .s6-page .s6-versus { font-size: 18px; line-height: 28px; }
+  .is-delve .s6-top { gap: 8px; padding-top: 16px; } .is-delve .s6-main > .s6-top { margin-bottom: 0; }
+  .s6-page .s6-fates.s6-fates > li .s6-word { font-size: 6.3cqw; } .s6-page .s6-fates.s6-fates > .is-mine .s6-word { font-size: 12.6cqw; } .s6-page .s6-fates { grid-template-columns: repeat(3, auto); justify-content: space-between; align-items: baseline; gap: 40px 32px; } .s6-page .s6-fates > .is-mine { grid-column: 1; } .s6-page .s6-fates .is-mine .s6-block { width: 0; min-width: 100%; } .s6-page .s6-count { font-size: 17px; line-height: 24px; }
+    .s6-days > ol { padding: 0; }
+  .s6-today > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .s6-card { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto auto 1fr; gap: 16px 48px; padding: 16px 24px 12px; container-type: inline-size; }
+  .s6-card > .s6-line { grid-area: 1 / 2 / -1 / 2; align-self: end; padding-block: 16px 20px; } .s6-line { gap: 24px; }
+  .s6-card.is-fated { grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 3.5fr)); } .s6-card.is-fated > .s6-sets { grid-column: 1 / -1; } .s6-card > .s6-fates { display: contents; }
+  .s6-card > .s6-fates > li { grid-row: 2; grid-column: auto; align-self: baseline; padding-bottom: 16px; } .s6-card > .s6-fates > .is-mine { grid-column: 1; }
+  .s6-card > .s6-fates > li:not(.is-mine) .s6-word { font-size: 5.8cqw; } .s6-card > .s6-fates > .is-mine .s6-word { font-size: 9.4cqw; }
+  .s6-card > .s6-foot { grid-row: 4; align-self: end; justify-content: flex-start; gap: 0 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .s6-fig { transition: none; } }
