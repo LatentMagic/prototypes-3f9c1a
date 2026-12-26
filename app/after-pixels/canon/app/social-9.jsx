@@ -5,9 +5,10 @@
 //   - A row a person: place, name, result, always in the same columns. Slabs that touch share a place, and a gap is the next place.
 //   - A place is an ordinal ("=5th" where it is shared) and a result a bare figure under the word for it, so neither is taken for the other.
 //   - Whoever shares your place is light and over you, touching you: nobody is drawn as beaten who was not.
-//   - Colour is you, and it is said of a place. With none to give, your row still runs past the stack, but deep and low, and only your name is lit.
+//   - Colour is kept to the people's rows. Everything round them, the way in and the other games is the site's own dark card, and a game is told by its cover, small.
+//   - The lit colour is you, and it is said of a place. With none to give, your row still runs past the stack, but deep and low, and only your name is lit.
 //   - Delve has no places, so none is given: its slabs are how a run ended, light for a rescue and deep for the rest, and the word stands where a figure would.
-//   - Whoever is left out is counted where they are missing. There are no pictures on a board.
+//   - Whoever is left out is counted where they are missing. There are no pictures in a row.
 //   - Coming in is played once for a board. After that people only travel from where they were to where they are.
 // How it is built: soc9Model reads one board of the store into rows; Soc9Stack draws rows and moves them; the card, the page, the door and the seven days are made of those.
 // The store: social-data.jsx. What each part is given: social-wire.jsx. Styles: social-9.css. Friends, groups, inviting and the panels are the shared parts (social-people.jsx).
@@ -15,7 +16,8 @@
 import React from 'react';
 import { useGs, DS, GS_GAMES } from './gs-data.jsx';
 import { LbBack } from './gs-library.jsx';
-import { edList } from './gs-history.jsx';
+import { edList, PhLead } from './gs-history.jsx';
+import { GsArt } from './gs-parts.jsx';
 import { useSoc, SOC_GAMES } from './social-data.jsx';
 import { SpStepper, SpSeen, SpPassLine, SpFriends, SpGroup, SpJoin, SpName, spNav, spOpen, spSetName, spStanding, spN, spPeople } from './social-people.jsx';
 import { soc1Finish, soc1Sets, useSoc1Wide } from './social-1.jsx';
@@ -200,8 +202,11 @@ const Soc9Here = ({ m, name }) => {
   return <><i className="soc9-top" aria-hidden="true" /><div ref={ref} className={'soc9-here' + soc9Look(m.gid) + (low ? ' is-low' : '') + (on ? ' is-on' : '')}>{long && <button type="button" tabIndex={on ? 0 : -1} aria-hidden={!on} onClick={() => { const x = row(); if (!x) return; x.firstElementChild.focus({ preventScroll: true }); x.scrollIntoView({ block: 'center', behavior: soc9Still() ? 'auto' : 'smooth' }); }}><b>{r.big || r.miss}</b><span>{name}</span></button>}</div></>;
 };
 
+// The game's own cover, small: the one picture on a page of a leaderboard, and what says which game it is wherever a game is named to be opened.
+const Soc9Cover = ({ gid, square }) => <span className={'soc9-cover' + (square ? ' is-square' : '')} aria-hidden="true">{square ? <GsArt art={GS_GAMES[gid].art} shape="square" /> : <PhLead gid={gid} />}</span>;
+
 // ---- Choosing ------------------------------------------------------------------------------------------
-const soc9Rows = (list) => <div className="sp-dos sp-who">{list.map((x) => <button key={x.id} type="button" className={'sp-do' + (x.on ? ' is-on' : '')} aria-current={x.on || undefined} onClick={x.go}><span>{x.name}</span><span className="sp-stand">{x.stand}</span></button>)}</div>;
+const soc9Rows = (list) => <div className="sp-dos sp-who">{list.map((x) => <button key={x.id} type="button" className={'sp-do' + (x.on ? ' is-on' : '')} aria-current={x.on || undefined} onClick={x.go}>{x.art && <Soc9Cover gid={x.art} />}<span>{x.name}</span><span className="sp-stand">{x.stand}</span></button>)}</div>;
 // A word that opens a list of the others, each with where you stand.
 // wrap: what the word stands in, so that the list it opens is not inside a heading.
 const Soc9Switch = ({ className = '', title, name, list, onPick, wrap = (x) => x }) => {
@@ -210,15 +215,14 @@ const Soc9Switch = ({ className = '', title, name, list, onPick, wrap = (x) => x
     <DS.Popup kind="panel" open={open} onClose={() => set(false)} title={title}>{soc9Rows(list.map((x) => ({ ...x, go: () => { set(false); onPick(x.id); } })))}</DS.Popup></>;
 };
 const soc9SetList = (soc, gid, who, back) => soc9Sets(soc).map((w) => ({ id: w, name: spSetName(soc, w), stand: soc9Stand(soc, gid, w, back), on: w === who }));
-const soc9GameList = (soc, who, gid) => SOC_GAMES.map((g) => ({ id: g, name: GS_GAMES[g].name, stand: soc9Stand(soc, g, who), on: g === gid }));
+const soc9GameList = (soc, who, gid) => SOC_GAMES.map((g) => ({ id: g, art: g, name: GS_GAMES[g].name, stand: soc9Stand(soc, g, who), on: g === gid }));
 const Soc9Tabs = ({ list, label, onPick }) => <div className="soc9-tabs" role="group" aria-label={label}>{list.map((x) => <button key={x.id} type="button" aria-current={x.on || undefined} onClick={() => onPick(x.id)}>{x.name}</button>)}</div>;
 // The sets as words where a phone has room for them all, else one word that opens the list.
 const soc9Fits = (list) => list.length < 5 && list.reduce((n, x) => n + x.name.length * 8.4 + 24, -24) <= 340;
 // A place is the figure of its row; anything else is said quietly.
-const Soc9Stand = ({ t }) => { const p = t.match(/^((?:Joint )?\d\S*(?:st|nd|rd|th))( of .+)$/) || t.match(/^(Ahead of \d+%)()$/); return p ? <span className="soc9-stand"><b>{p[1]}</b>{p[2]}</span> : <span className="soc9-stand">{t}</span>; };
-// Over a board on desktop: every set of people side by side, and where you stand in each. In the one you are looking at your place is on the board, so here it is how many played. More than four are a list, as on a phone.
-const Soc9Choose = ({ gid, who, back, list, onPick }) => { const soc = useSoc(); if (list.length > 4) return <Soc9Switch className="soc9-set is-page" title="Leaderboards" name={spSetName(soc, who)} list={list} onPick={onPick} />; const n = soc.board(gid, who, back).total;
-  return <div className={'soc9-choose' + soc9Look(gid)} role="group" aria-label="Whose leaderboard">{list.map((x) => <button key={x.id} type="button" aria-current={x.on || undefined} onClick={() => onPick(x.id)}><span>{x.name}</span><Soc9Stand t={x.on ? spN(n) + ' ' + soc9Did(gid) : x.stand} /></button>)}</div>; };
+const Soc9Stand = ({ t }) => { const p = t.match(/^((?:Joint )?\d\S*(?:st|nd|rd|th))( of .+)$/) || t.match(/^(Ahead of \d+%)()$/); return p ? <span className="soc9-stand"><b>{p[1]}</b>{p[2] && <span>{p[2]}</span>}</span> : <span className="soc9-stand">{t}</span>; };
+// Beside a board on desktop: every set of people that has one, and where you stand in each, under a line level with the board's own.
+const Soc9Choose = ({ list, onPick }) => <div className="soc9-choose" role="group" aria-label="Whose leaderboard"><div className="soc9-cap" aria-hidden="true"><span>Friends and groups</span></div>{list.map((x) => <button key={x.id} type="button" aria-current={x.on || undefined} onClick={() => onPick(x.id)}><span>{x.name}</span><Soc9Stand t={x.stand} /></button>)}</div>;
 
 // ---- The last seven days ------------------------------------------------------------------------------
 // A column a day, as high as you came: your place is the slab on top of it and the deep ground under it is whoever you were ahead of. The day on show is the one in colour. They rise when they are first seen, and go from height to height for another game or group.
@@ -243,11 +247,11 @@ let SOC9_WHO = 'friends'; let SOC9_GAME = null;
 const soc9More = (m) => (m.b.hidden || m.b.locked || soc9Piece(m.rows).some((r) => r.cut) ? 'Full leaderboard' : 'All leaderboards');
 const Soc9Card = ({ gid, back = 0, sid }) => {
   const gs = useGs(); const soc = useSoc(); const wide = useSoc1Wide(); const sets = soc9Sets(soc); const [pick, set] = React.useState(SOC9_WHO);
-  const who = sets.includes(pick) ? pick : sets[0] || 'friends'; const m = soc9Model(soc, gid, who, back); const { b } = m; const choose = (w) => { SOC9_WHO = w; set(w); }; const list = soc9SetList(soc, gid, who, back); const from = sid ? (gid === 'delve' ? soc.editions(gid)[0].label : 'No. ' + b.edition.no) : undefined; const alone = !sets.length; const row = wide && list.length > 1 && list.length < 5;
-  return <section className="soc9-card" aria-label="Leaderboard"><div className="soc9-cardhead"><h2 className="mcp-t-section">Leaderboard</h2>{!row && !alone && <Soc9Switch className="soc9-set" title="Leaderboards" name={spSetName(soc, who)} list={list} onPick={choose} />}</div>
-    {row && <Soc9Choose gid={gid} who={who} back={back} list={list} onPick={choose} />}
-    <Soc9Cap m={m} /><Soc9Stack m={m} piece sid={sid} /><Soc9Who m={m} alone={alone} />{b.hidden && !b.locked && <p className="soc9-left">{'Finish ' + soc1Finish(gid, b.edition) + ' to see results'}</p>}<Soc9Left m={m} />
-    {!alone && <div className="soc9-foot"><DS.TextLink onClick={() => gs.go('board', { gid, who, back, from })}>{soc9More(m)}</DS.TextLink><DS.TextLink onClick={() => spOpen.invite(sid ? { sid } : {})}>Invite a friend</DS.TextLink></div>}</section>;
+  const who = sets.includes(pick) ? pick : sets[0] || 'friends'; const m = soc9Model(soc, gid, who, back); const { b } = m; const choose = (w) => { SOC9_WHO = w; set(w); }; const list = soc9SetList(soc, gid, who, back); const from = sid ? (gid === 'delve' ? soc.editions(gid)[0].label : 'No. ' + b.edition.no) : undefined; const alone = !sets.length; const beside = wide && list.length > 1;
+  const foot = !alone && <div className="soc9-foot"><DS.TextLink onClick={() => gs.go('board', { gid, who, back, from })}>{soc9More(m)}</DS.TextLink><DS.TextLink onClick={() => spOpen.invite(sid ? { sid } : {})}>Invite a friend</DS.TextLink></div>;
+  return <section className="soc9-card" aria-label="Leaderboard"><div className="soc9-cardhead"><h2 className="mcp-t-section">Leaderboard</h2>{!beside && !alone && <Soc9Switch className="soc9-set" title="Leaderboards" name={spSetName(soc, who)} list={list} onPick={choose} />}</div>
+    <div className="soc9-split"><div className="soc9-main"><Soc9Cap m={m} /><Soc9Stack m={m} piece sid={sid} /><Soc9Who m={m} alone={alone} />{b.hidden && !b.locked && <p className="soc9-left">{'Finish ' + soc1Finish(gid, b.edition) + ' to see results'}</p>}<Soc9Left m={m} />{!beside && foot}</div>
+      {beside && <div className="soc9-side"><Soc9Choose list={list} onPick={choose} />{foot}</div>}</div></section>;
 };
 
 // ---- One edition's whole leaderboard ----------------------------------------------------------------------
@@ -263,41 +267,44 @@ const Soc9Page = ({ gid, who: asked, back }) => {
   const play = () => { const x = back && edList(gs, gid).find((y) => y.n === e.no); if (x) gs.go(g.route, { page: 'record', list: true, pgeOpen: x.key }); else library(); };
   const games = soc9GameList(soc, who, gid); const list = soc9SetList(soc, gid, who, back); const pickGame = (x) => to({ gid: x, back: 0 }); const pickSet = (w) => to({ who: w }); const alone = sets.length === 0;
   const week = !alone && !b.locked && <Soc9Week gid={gid} who={who} back={back} onDay={toDay} />; const group = soc9Group(who);
+  const beside = wide && (list.length > 1 || !!week);
   const board = <><Soc9Cap m={m} /><Soc9Stack m={m} onPlay={play} /><Soc9Who m={m} alone={alone} /><Soc9Left m={m} />{who === 'all' && !b.hidden && <SpSeen gid={gid} back={back} />}</>;
   const invite = !alone && <div className="soc9-foot">{group && <DS.TextLink onClick={() => gs.go('group', { id: group })}>{'Go to ' + spSetName(soc, group)}</DS.TextLink>}<DS.TextLink onClick={() => spOpen.invite(group ? { kind: 'group', id: group } : {})}>{group ? 'Invite someone' : 'Invite a friend'}</DS.TextLink></div>;
   return <main className="gs-wrap gs-main soc9-page">
     <div className="soc9-head">
       {came && <LbBack label={came} onClick={gs.back} />}
+      <Soc9Cover gid={gid} square />
       {(() => { const head = (x) => <h1><span className="soc9-kicker">Leaderboard</span>{x}</h1>; return wide ? head(<span>{g.name}</span>) : <Soc9Switch title="Games" name={g.name} list={games} onPick={pickGame} wrap={head} />; })()}
       <SpStepper gid={gid} back={back} onChange={(n) => to({ back: n })} />
       {wide && <Soc9Tabs label="Games" list={games} onPick={pickGame} />}
-      {(list.length > 1 || who === 'all') && (wide && list.length > 1 ? <Soc9Choose gid={gid} who={who} back={back} list={list} onPick={pickSet} /> : soc9Fits(list) && list.length > 1 ? <Soc9Tabs label="Whose leaderboard" list={list} onPick={pickSet} /> : <Soc9Switch className="soc9-set is-page" title="Leaderboards" name={spSetName(soc, who)} list={list} onPick={pickSet} />)}
+      {!wide && (list.length > 1 || who === 'all') && (soc9Fits(list) && list.length > 1 ? <Soc9Tabs label="Whose leaderboard" list={list} onPick={pickSet} /> : <Soc9Switch className="soc9-set is-page" title="Leaderboards" name={spSetName(soc, who)} list={list} onPick={pickSet} />)}
     </div>
-    <div className="soc9-body"><Soc9Here m={m} name={g.name + ', ' + soc9Set(soc, who)} />{board}{week}{invite}</div>
+    <div className="soc9-split"><div className="soc9-main">{!wide && <Soc9Here m={m} name={g.name + ', ' + soc9Set(soc, who)} />}{board}{!beside && week}{!beside && invite}</div>
+      {beside && <div className="soc9-side">{list.length > 1 && <Soc9Choose list={list} onPick={pickSet} />}{week}{invite}</div>}</div>
   </main>;
 };
 
 // ---- The way in ----------------------------------------------------------------------------------------------
 // Both ways in open the same one: the leaderboard you looked at last, else the first of today's games you have finished, else Guess; never one your plan keeps shut.
 const soc9Way = (soc) => { const sets = soc9Sets(soc); const who = sets.includes(SOC9_WHO) ? SOC9_WHO : sets[0] || 'friends'; const open = (g) => { const b = soc.board(g, who, 0); return !b.hidden && !b.locked; }; return { who, gid: SOC9_GAME && !soc.board(SOC9_GAME, who, 0).locked ? SOC9_GAME : SOC_GAMES.find(open) || 'word' }; };
-// Under the title of Discover and of the Library: your own row, taken from the stack, with the edges of the slabs either side of it.
+// Under the title of Discover and of the Library, on the site's own dark ground: the game's cover and where you came in it.
 const Soc9Door = () => {
   const gs = useGs(); const soc = useSoc(); const { who, gid } = soc9Way(soc); const b = soc.board(gid, who, 0); const name = GS_GAMES[gid].name; const ok = !b.hidden && !!b.mine && b.mine.result.ok;
-  const when = gid === 'delve' ? ' this week' : ' today'; const n = b.total - (b.mine ? 1 : 0); const of = who === 'friends' ? (n === 1 ? ' friend' : ' friends') : who === 'all' ? (n === 1 ? ' person' : ' people') : ' in ' + spSetName(soc, who);
+  const when = gid === 'delve' ? ' this week' : ' today'; const n = b.total - (b.mine ? 1 : 0); const of = who === 'friends' ? (n === 1 ? ' friend' : ' friends') : who === 'all' ? (n === 1 ? ' person' : ' people') : '';
   const stand = ok && b.ranked && b.total > 1 ? soc9Stand(soc, gid, who).replace(/ of \d+$/, '') : null; const alone = !soc9Sets(soc).length;
-  const say = alone ? 'Play with people you know' : stand && !/ played$/.test(stand) ? stand + ' in ' + name + when : ok && b.total === 1 ? 'First to finish ' + name + when : ok && !b.ranked ? b.mine.result.mark + ' in ' + name + when : n ? spN(n) + of + ' ' + soc9Did(gid) + ' ' + name + when : 'Nobody has played ' + name + when;
-  return <button type="button" className={'soc9-door' + soc9Look(gid) + (ok && !alone ? ' is-lit' : '')} onClick={() => gs.go('board', { gid, who, back: 0 })}><span><span>Leaderboards</span><b>{say}</b></span><DS.Icon name="next" size={24} /></button>;
+  const say = alone ? 'Play with friends' : stand && !/ played$/.test(stand) ? stand + when : ok && b.total === 1 ? 'First to finish' : ok && !b.ranked ? b.mine.result.mark + when : n ? spN(n) + of + ' ' + soc9Did(gid) : 'Nobody has played yet';
+  return <button type="button" className="soc9-door" onClick={() => gs.go('board', { gid, who, back: 0 })}><Soc9Cover gid={gid} square /><span className="soc9-doorsay"><span>{alone ? 'Leaderboards' : name + (soc9Group(who) ? ', ' + spSetName(soc, who) : ' leaderboard')}</span><b>{say}</b></span><DS.Icon name="next" size={24} /></button>;
 };
 const soc9Nav = (soc, gs) => { const s = spNav(soc, gs); return { ...s, links: [{ id: 'board', label: 'Leaderboards', go: (x) => x.go('board', { ...soc9Way(soc), back: 0 }) }, ...s.links] }; };
 
 // ---- A group's day --------------------------------------------------------------------------------------------
-// The group's leaderboard itself, for the first of today's games that has one to show, then the other games: who is first, and where you are. Each lies on its own game's ground, and the ones you lead are cream, as a first place is on any board.
+// The group's leaderboard itself, for the first of today's games that has one to show, then the other games, each by its cover: who is first, and where you are. On desktop they stand beside it.
 const Soc9Today = ({ id }) => {
   const soc = useSoc(); const gs = useGs(); const top = SOC_GAMES.find((g) => { const b = soc.board(g, id); return !b.hidden && !b.locked && b.total > 1; }) || 'word'; const m = soc9Model(soc, top, id, 0); const l = SOC_GAMES.filter((g) => g !== top && (g === 'word' || g === 'mystery' || soc.board(g, id).total)); const open = (g) => gs.go('board', { gid: g, who: id, back: 0, from: id });
-  return <section className="soc9-today"><div className="soc9-tophead"><h2 className="mcp-t-section">{GS_GAMES[top].name + (top === 'delve' ? ' this week' : ' today')}</h2>{!m.b.hidden && <span>{SOC9_HEAD[top]}</span>}</div><Soc9Stack m={m} piece onPlay={() => gs.go(GS_GAMES[top].route, { page: 'record' })} /><Soc9Who m={m} /><Soc9Left m={m} /><div className="soc9-foot"><DS.TextLink onClick={() => open(top)}>{GS_GAMES[top].name + ' leaderboard'}</DS.TextLink></div>
-    <ol className="soc9-games">{l.map((g) => { const b = soc.board(g, id); const st = soc.standing(g, id); const lead = !!st && st.place === 1 && b.mine.result.ok && b.total > 1; const tops = b.places && b.places[0] && b.places[0].result.ok ? b.places[0].names.filter((n) => n !== soc.me.name) : [];
+  return <section className="soc9-today soc9-split"><div className="soc9-main"><div className="soc9-tophead"><h2 className="mcp-t-section"><Soc9Cover gid={top} />{GS_GAMES[top].name + (top === 'delve' ? ' this week' : ' today')}</h2>{!m.b.hidden && <span>{SOC9_HEAD[top]}</span>}</div><Soc9Stack m={m} piece onPlay={() => gs.go(GS_GAMES[top].route, { page: 'record' })} /><Soc9Who m={m} /><Soc9Left m={m} /><div className="soc9-foot"><DS.TextLink onClick={() => open(top)}>{GS_GAMES[top].name + ' leaderboard'}</DS.TextLink></div></div>
+    <div className="soc9-side"><div className="soc9-tophead"><h2 className="mcp-t-section">Other games</h2></div><ol className="soc9-games">{l.map((g) => { const b = soc.board(g, id); const st = soc.standing(g, id); const lead = !!st && st.place === 1 && b.mine.result.ok && b.total > 1; const tops = b.places && b.places[0] && b.places[0].result.ok ? b.places[0].names.filter((n) => n !== soc.me.name) : [];
       const who = g === 'delve' && !b.hidden ? b.rows.filter((r) => r.bin === 'won').length + ' of ' + b.total + ' rescued' : !tops.length ? null : lead ? <>Level with {soc9List(tops.slice(0, 2))}</> : tops.length > 2 ? spPeople(tops.length) + ' joint first' : <>{soc9List(tops)}{tops.length > 1 ? ' joint first' : ' first'}</>;
-      return <li key={g} className={(lead ? 'is-lead' : 'is-game') + soc9Look(g)}><button type="button" onClick={() => open(g)}><span className="soc9-name">{GS_GAMES[g].name}{who && <small className="soc9-sub">{who}</small>}</span>{b.mine && !b.ranked ? <span className="soc9-stand"><b>{b.mine.result.mark}</b></span> : <Soc9Stand t={soc9Stand(soc, g, id)} />}<DS.Icon name="next" size={20} /></button></li>; })}</ol></section>;
+      return <li key={g}><button type="button" onClick={() => open(g)}><Soc9Cover gid={g} /><span className="soc9-name">{GS_GAMES[g].name}{who && <small className="soc9-sub">{who}</small>}</span>{b.mine && !b.ranked ? <span className="soc9-stand"><b>{b.mine.result.mark}</b></span> : <Soc9Stand t={soc9Stand(soc, g, id)} />}<DS.Icon name="next" size={20} /></button></li>; })}</ol></div></section>;
 };
 // With no leaderboard of everyone, nobody has strangers to be seen by, and the page does not ask.
 const Soc9Friends = () => { const soc = useSoc(); return <div className={'soc9-friends' + (soc.everyone ? '' : ' is-later')}><SpFriends /></div>; };

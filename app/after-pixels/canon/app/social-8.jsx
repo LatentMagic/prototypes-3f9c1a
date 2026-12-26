@@ -1,8 +1,8 @@
 // ============================================================================
-// After Pixels — friends, groups and leaderboards, concept 8 (?pg=friends&concept=8): "One block a place". Everybody who played is one solid block on the game's own cover ground, and a
-// leaderboard is that block sawn into places. What every board keeps:
+// After Pixels — friends, groups and leaderboards, concept 8 (?pg=friends&concept=8): "One block a place". A leaderboard is one solid block sawn into places. What every board keeps:
+//   - Colour is for people. A person's row stands on the game's own cover ground, strongest at first place; everything round the rows, pickers, panel, headings and links, is the site's warm neutral.
 //   - A place is one slab, as tall as the people in it: a tie is one slab with two names. Every cut is the same width; the results say how far apart people are.
-//   - The page's head is the top of the same block: the game, whose results, which day, and the cover's shapes cropped to the page's own margins. On desktop it stands beside the places.
+//   - One badge a page: the game's own art, small, with no ground round it. On a phone it stands beside the game's name, on desktop in the panel at the left of the places.
 //   - One line over the columns says the rule at the left and what the figures count at the right, so no row has to.
 //   - Only your own bar is lit, and where you came is the largest thing in it. With no place to give (not solved, finished late) the same bar lies unlit under the block.
 //   - Name and result are the largest things on a row; the place is an ordinal and the result a plain figure, with any hint beside it, so the figures keep one line and one edge.
@@ -108,7 +108,10 @@ const soc8Short = (m) => {
 };
 
 // ---- Drawing it -------------------------------------------------------------------------
-const Soc8Art = ({ gid, on }) => { const [x, y, w, h] = SOC8_CROP[gid]; return <div className={'soc8-art gs-host' + (on ? ' is-on' : '')} aria-hidden="true" style={{ '--ar': w / h }}><div style={{ width: 16000 / w + '%', left: -x / w * 100 + '%', top: -y / h * 100 + '%' }}><GsArt art={GS_GAMES[gid].art} shape="landscape" /></div></div>; };
+// The badge: the game's own art, small in a corner of its board, with no ground of its own. One a page. on: its movement is playing.
+const Soc8Badge = ({ gid, on }) => { const [x, y, w, h] = SOC8_CROP[gid]; return <span className={'soc8-badge gs-host' + (on ? ' is-on' : '')} aria-hidden="true" style={{ '--ar': w / h }}><span style={{ width: 16000 / w + '%', left: -x / w * 100 + '%', top: -y / h * 100 + '%' }}><GsArt art={GS_GAMES[gid].art} shape="landscape" /></span></span>; };
+// Its cover, which marks a game in a list of games, as the Library's own list has it.
+const Soc8Cover = ({ gid }) => <span className="soc8-cover gs-host" aria-hidden="true"><GsArt art={GS_GAMES[gid].art} shape="landscape" /></span>;
 // A result: the figure, and what parts it from its equals beside it. The unit is over the column, and said with each figure to a screen reader.
 const Soc8Fig = ({ gid, fig, tie, unit }) => (fig ? <span className="soc8-fig" data-m=""><b>{fig}</b>{unit ? <small>{' ' + soc8Unit(gid, fig)}</small> : <span className="gs-vh">{' ' + soc8Unit(gid, fig)}</span>}{tie && <small className="soc8-tie">{' ' + tie}</small>}</span> : null);
 const Soc8Lab = ({ s }) => <span className="soc8-lab" data-m="">{s.joint && <small>Joint </small>}{s.place}</span>;
@@ -117,8 +120,8 @@ const Soc8Go = () => <DS.Icon name="next" size={16} />;
 // Your bar: you, where you came as the largest thing on it, and your result in the same column as everybody's.
 const Soc8Spot = ({ s, r }) => (s.place ? <span className="soc8-spot">{(s.joint ? 'Joint ' : '') + s.place}<small>{' of ' + r.of}</small></span> : r.sub ? <span className="soc8-spot is-said">{r.sub}</span> : null);
 const Soc8You = ({ gid, s, r }) => <div className="soc8-yours"><span className={'soc8-ghost' + (s.place || r.sub ? '' : ' is-bare')} aria-hidden="true">You</span><div className={'soc8-you' + (s.place || r.sub ? '' : ' is-bare')} data-p="you" tabIndex={-1}><span className="soc8-who"><Soc8Name /> <Soc8Spot s={s} r={r} /></span> {r.note ? <span className="soc8-note">{r.note}</span> : <Soc8Fig gid={gid} fig={r.fig} tie={r.tie} />}</div></div>;
-// The slab's own ground: the cover's at the top of the block, deepening to the last place.
-const soc8Tone = (i, n) => 'color-mix(in srgb, var(--hi) ' + Math.round((n > 1 ? 1 - i / (n - 1) : 1) * 100) + '%, var(--gr))';
+// The slab's own ground: the cover's, strongest at first place and falling quiet towards the last.
+const soc8Tone = (i, n) => 'color-mix(in srgb, var(--hi) ' + Math.round((n > 1 ? 1 - i / (n - 1) : 1) * 100) + '%, var(--lo))';
 const Soc8Known = ({ s, m, cap }) => { const l = s.known.length > cap + 1 ? s.known.slice(0, cap) : s.known; const n = s.known.length - l.length;
   return <button type="button" className="soc8-known" onClick={() => spOpen.people({ title: s.fig + ' ' + soc8Unit(m.gid, s.fig), names: s.known.map((k) => k.name), more: 0 })}><span>{l.map((k, i) => <React.Fragment key={k.name}>{i > 0 && ', '}<b><SpName name={k.name} /></b>{k.mark && ' ' + k.mark}</React.Fragment>)}{n > 0 && ' and ' + spN(n) + ' more'}</span><Soc8Go /></button>; };
 // onMore: where people a card leaves out are found; on the page there is nowhere more to go.
@@ -126,7 +129,7 @@ const Soc8Slab = ({ s, i, n, m, onMore }) => {
   const { gid } = m; const More = onMore ? 'button' : 'span'; const go = onMore ? { type: 'button', onClick: onMore } : {}; const big = i === 0 && m.b.ranked && !m.crowd && s.rows.length < 3; const Cap = m.crowd ? 'div' : 'h2';
   const me = s.rows.find((r) => r.me); const rest = s.rows.filter((r) => !r.me); const say = s.place ? (s.joint ? 'Joint ' : '') + s.place + ', ' : '';
   return <>{s.skip > 0 && <li className="soc8-skip"><More {...go}>{spN(s.skip) + ' more'}</More></li>}
-    <li className={'soc8-slab' + (big ? ' is-first' : '') + (s.skip ? ' is-apart' : '')} data-s={s.key} style={{ '--tone': m.crowd ? 'var(--gr)' : soc8Tone(i, n), '--prev': m.crowd ? 'var(--gr)' : soc8Tone(Math.max(0, i - 1), n) }}><i className="soc8-bg" /><i className="soc8-saw" />
+    <li className={'soc8-slab' + (big ? ' is-first' : '') + (s.skip ? ' is-apart' : '')} data-s={s.key} style={{ '--tone': m.crowd ? 'var(--bed)' : soc8Tone(i, n), '--prev': m.crowd ? 'var(--bed)' : soc8Tone(Math.max(0, i - 1), n) }}><i className="soc8-bg" /><i className="soc8-saw" />
       {m.crowd && <i className="soc8-share" style={{ width: s.share * 100 + '%' }} />}
       {(s.word || s.count) && <div className="soc8-cap"><Cap className="soc8-n" data-m="">{s.word || spPeople(s.count)}</Cap>{s.word ? <span data-m="">{spPeople(s.count)}</span> : <Soc8Fig gid={gid} fig={s.fig} />}{s.why && <p data-m="">{s.why}</p>}</div>}
       {s.known && s.known.length > 0 && <Soc8Known s={s} m={m} cap={onMore ? 2 : 4} />}
@@ -220,11 +223,13 @@ const useSoc8Wide = (from) => {
 
 // ---- Choosing a game, a set or a day ----------------------------------------------------------------------
 const Soc8At = ({ s }) => <span className="soc8-at">{s.place ? <>{s.joint && 'Joint '}<b>{s.place}</b><i>{' of ' + s.of}</i></> : s.word ? <b>{s.word}</b> : s.say}</span>;
-const Soc8List = ({ items, on, onPick }) => <ul className="soc8-list">{items.map(({ id, name, s }) => <li key={id}><button type="button" className={'soc8-item' + (id === on ? ' is-here' : '')} aria-current={id === on || undefined} onClick={() => onPick(id)}><b>{name}</b><Soc8At s={s} /></button></li>)}</ul>;
-const soc8Games = (soc, who, back) => SOC_GAMES.map((g) => ({ id: g, name: GS_GAMES[g].name, s: soc8Stand(soc, g, who, back) }));
+const Soc8List = ({ items, on, onPick }) => <ul className="soc8-list">{items.map(({ id, name, s, cover }) => <li key={id}><button type="button" className={'soc8-item' + (id === on ? ' is-here' : '')} aria-current={id === on || undefined} onClick={() => onPick(id)}>{cover && <Soc8Cover gid={id} />}<b>{name}</b><Soc8At s={s} /></button></li>)}</ul>;
+// With nobody else to stand among, a game says your result instead.
+const soc8Own = (soc, gid, back) => { const { mine } = soc.board(gid, 'friends', back); return !mine ? '' : mine.result.ok ? mine.result.mark + ' ' + soc8Unit(gid, mine.result.mark) : soc8Miss(gid); };
+const soc8Games = (soc, who, back) => SOC_GAMES.map((g) => ({ id: g, cover: true, name: GS_GAMES[g].name, s: soc8Stand(soc, g, who, back) }));
 const soc8SetsAt = (soc, gid, back) => soc8Sets(soc).map((w) => ({ id: w, name: spSetName(soc, w), s: soc8Stand(soc, gid, w, back) }));
 // Every game with your place in it on the day the board shows, across the page on desktop.
-const Soc8Strip = ({ who, gid, back, onPick }) => { const soc = useSoc(); return <nav className="soc8-strip" aria-label="Games"><ul>{soc8Games(soc, who, back).map(({ id, name, s }) => <li key={id}><button type="button" className={id === gid ? 'is-here' : ''} aria-current={id === gid || undefined} aria-label={name + ', ' + s.all} onClick={() => onPick(id)}><b>{name}</b><span>{s.place ? (s.joint ? 'Joint ' : '') + s.place : s.word || (soc.friends.length || who !== 'friends' ? s.say : '')}</span></button></li>)}</ul></nav>; };
+const Soc8Strip = ({ who, gid, back, onPick }) => { const soc = useSoc(); return <nav className="soc8-strip" aria-label="Games"><ul>{soc8Games(soc, who, back).map(({ id, name, s }) => <li key={id}><button type="button" className={id === gid ? 'is-here' : ''} aria-current={id === gid || undefined} aria-label={name + ', ' + s.all} onClick={() => onPick(id)}><b>{name}</b><span>{s.place ? (s.joint ? 'Joint ' : '') + s.place : s.word || (soc.friends.length || who !== 'friends' ? s.say : soc8Own(soc, id, back))}</span></button></li>)}</ul></nav>; };
 // A name that opens a list to choose from, where there is a choice.
 const Soc8Pick = ({ as: Tag = 'span', className, text, title, vh, children }) => {
   const [open, set] = React.useState(false); if (!children) return <Tag className={className}>{text}{vh && <span className="gs-vh">{vh}</span>}</Tag>;
@@ -256,14 +261,12 @@ const Soc8Pin = ({ m }) => {
 const SOC8_LAST = { gid: null, who: null };
 const soc8Start = (soc) => { const gid = SOC8_LAST.gid || SOC_GAMES.find((g) => soc8Sets(soc).some((w) => soc.board(g, w, 0).mine)) || 'word'; return { gid, who: soc8Sets(soc).includes(SOC8_LAST.who) ? SOC8_LAST.who : soc8First(soc, gid), back: 0 }; };
 const Soc8Page = ({ gid, who, back }) => {
-  const gs = useGs(); const soc = useSoc(); const wide = useSoc8Wide(1000); const g = GS_GAMES[gid]; const b = soc.board(gid, who, back); const e = b.edition; const { prev, from } = gs.route;
+  const gs = useGs(); const soc = useSoc(); const wide = useSoc8Wide(1000); const mid = useSoc8Wide(700); const g = GS_GAMES[gid]; const b = soc.board(gid, who, back); const e = b.edition; const { prev, from } = gs.route;
   const off = who === 'all' && !soc.everyone; React.useEffect(() => { if (off) gs.go('board', { gid, back, who: soc8First(soc, gid, back), replace: true }); else { SOC8_LAST.gid = gid; SOC8_LAST.who = who; } }, [off, gid, who]);
   // The cover's own movement plays once as the block is cut.
   const [lit, setLit] = React.useState(false); const [same] = React.useState(() => soc8Here(gid)); React.useEffect(() => { if (same) return undefined; setLit(false); const a = setTimeout(() => setLit(true), 400); const z = setTimeout(() => setLit(false), 1500); return () => { clearTimeout(a); clearTimeout(z); }; }, [gid]);
-  // Another game takes the panel from the last one's ground to its own, while its name and shapes come up.
-  const spine = React.useRef(null); React.useLayoutEffect(() => { const x = spine.current; const was = SOC8_STOOD.ground; if (!x) return; SOC8_STOOD.ground = getComputedStyle(x).backgroundColor;
-    if (!was || was === SOC8_STOOD.ground && same || performance.now() - SOC8_STOOD.left > 400 || !x.animate || soc8Still()) return; x.animate([{ backgroundColor: was }, { backgroundColor: SOC8_STOOD.ground }], { duration: 520, easing: SOC8_EASE });
-    if (!same) x.querySelectorAll('.soc8-game, .soc8-art').forEach((y, i) => y.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: 60 + i * 90, easing: SOC8_EASE, fill: 'backwards' })); }, [gid, wide, off]);
+  // Another game brings its name up as its block comes down.
+  const name = React.useRef(null); React.useLayoutEffect(() => { const x = name.current; if (!x || same || !x.animate || soc8Still() || performance.now() - SOC8_STOOD.left > 400) return; x.animate([{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: 60, easing: SOC8_EASE, fill: 'backwards' }); }, [gid, wide, off]);
   if (off) return null;
   const came = prev && from && (prev.name === 'session' ? from : prev.name === 'friends' ? 'Friends' : prev.name === 'group' && spSetName(soc, from)); const fromLib = prev && GS_GAMES[prev.gid || prev.name] && prev.page === 'record' && GS_GAMES[prev.gid || prev.name].name;
   // Another day or set keeps the page where it is; what was pressed stays under the finger. A change of route scrolls to the top on a timer, so this waits its turn.
@@ -271,14 +274,17 @@ const Soc8Page = ({ gid, who, back }) => {
   const stay = (x, el) => { const y = el && el.getBoundingClientRect().top; const at = window.scrollY; to(x); setTimeout(() => { window.scrollTo(0, at); if (el && el.isConnected) window.scrollBy(0, el.getBoundingClientRect().top - y); }, 0); };
   const play = () => { const x = back && edList(gs, gid).find((y) => y.n === e.no); if (x) gs.go(g.route, { page: 'record', list: true, pgeOpen: x.key }); else gs.go(g.route, { page: 'record' }); };
   const game = (x) => to({ gid: x }); const m = soc8Model(soc, gid, who, back); const days = <Soc8Days gid={gid} who={who} back={back} onDay={(n, el) => stay({ back: n }, el)} />;
-  const head = <header className="soc8-head"><div className="soc8-title"><Soc8Pick as="h1" className="soc8-game" text={g.name} vh={b.ranked ? ' leaderboard' : ' results'} title="Leaderboards">{wide ? null : (close) => <div className={'soc8-inpop ' + SOC8_INK[gid]}><Soc8List items={soc8Games(soc, who, back)} on={gid} onPick={(x) => { close(); game(x); }} /></div>}</Soc8Pick>{!wide && <Soc8Art gid={gid} on={lit} />}</div>
-    <div className="soc8-row2"><Soc8SetPick gid={gid} back={back} who={who} onPick={(w) => stay({ who: w })} /><SpStepper gid={gid} back={back} onChange={(n) => stay({ back: n })} /></div></header>;
+  const badge = <Soc8Badge gid={gid} on={lit} />; const step = <SpStepper gid={gid} back={back} onChange={(n) => stay({ back: n })} />;
+  const title = <header className="soc8-title" ref={name}><Soc8Pick as="h1" className="soc8-game" text={g.name} vh={b.ranked ? ' leaderboard' : ' results'} title="Leaderboards">{mid ? null : (close) => <div className={'soc8-inpop ' + SOC8_INK[gid]}><Soc8List items={soc8Games(soc, who, back)} on={gid} onPick={(x) => { close(); game(x); }} /></div>}</Soc8Pick>{!wide && badge}</header>;
+  const pick = <Soc8SetPick gid={gid} back={back} who={who} onPick={(w) => stay({ who: w })} />;
   const board = <><Soc8Cut key={gid} gid={gid} who={who} back={back} onPlay={play} />
     {who === 'all' && <div className="soc8-foot"><SpSeen gid={gid} back={back} /></div>}
     {who !== 'all' && soc.friends.length > 0 && <div className="soc8-foot"><DS.TextLink onClick={() => spOpen.invite(who === 'friends' ? {} : { kind: 'group', id: who })}>{who === 'friends' ? 'Invite a friend' : 'Invite to ' + spSetName(soc, who)}</DS.TextLink></div>}</>;
   return <main className={'soc8-page soc8 ' + SOC8_INK[gid] + (wide ? ' is-spread' : '') + (gid === 'delve' ? ' is-stood' : '')}>
     {(came || fromLib) && <div className="soc8-back"><LbBack label={came || fromLib} onClick={gs.back} /></div>}
-    {wide ? <><Soc8Strip who={who} gid={gid} back={back} onPick={game} /><div className="soc8-spread"><div ref={spine} className="soc8-spine"><div>{head}<Soc8Art gid={gid} on={lit} />{days}</div></div><div className="soc8-teeth">{board}</div></div></> : <>{head}{board}{days}</>}
+    {mid && <Soc8Strip who={who} gid={gid} back={back} onPick={game} />}
+    {wide ? <div className="soc8-spread"><div className="soc8-spine"><div>{title}<div className="soc8-row2">{pick}{step}</div>{badge}{days}</div></div><div className="soc8-teeth">{board}</div></div>
+      : <>{title}<div className="soc8-block"><div className="soc8-row2">{pick}{step}</div>{board}</div>{days}</>}
     <Soc8Pin m={m} />
   </main>;
 };
@@ -295,33 +301,39 @@ const Soc8Card = ({ gid, back = 0, sid }) => {
   const cut = <Soc8Cut gid={gid} who={who} back={back} short sid={sid} onMore={() => open()} />;
   return <section className={'soc8-card soc8 ' + SOC8_INK[gid] + (wide ? ' is-spread' : '')} aria-label={title}>
     {wide ? <div className="soc8-spread"><div className="soc8-spine"><div><h2 className="soc8-cardtitle">{title}</h2>{sets.length > 1 && <Soc8List items={sets} on={who} onPick={choose} />}{foot}</div></div><div className="soc8-teeth">{cut}</div></div>
-      : <><div className="soc8-cardhead"><h2 className="mcp-t-card">{title}</h2><Soc8SetPick gid={gid} back={back} who={who} onPick={choose} /></div>{cut}{foot}</>}
+      : <div className="soc8-block"><div className="soc8-cardhead"><h2 className="mcp-t-card">{title}</h2><Soc8SetPick gid={gid} back={back} who={who} onPick={choose} /></div>{cut}{foot}</div>}
   </section>;
 };
 
 // ---- The way in ----------------------------------------------------------------------------------------
-// Under the title of Discover and of the Library: the top of one leaderboard, first place and you, and the whole of it is the button.
+// One game's leaderboard in brief: who is in front with what, and you. { say } where there is nobody to put in front.
+const soc8Brief = (soc, gid, who) => {
+  const m = soc8Model(soc, gid, who, 0); const { b } = m; const s = m.slabs[0]; const mine = m.slabs.find((y) => y.rows.some((r) => r.me)); const me = mine && mine.rows.find((r) => r.me); const lone = who === 'friends' && !soc.friends.length; const shut = b.hidden || b.locked;
+  const front = b.ranked && s && mine !== s && !shut; const first = front && (s.rows[0] ? s.rows[0].name : s.known && s.known[0] && s.known[0].name); const size = s && (s.count || s.rows.length + s.more);
+  const won = !b.ranked && !shut && b.rows.filter((r) => r.bin === 'won').length; const tied = mine === s && s && s.rows.length + s.more - 1; const other = tied > 0 && s.rows.find((r) => !r.me);
+  const say = shut ? (lone ? 'Nobody you know has played yet' : m.says) : !b.ranked ? (who === 'all' ? null : won + ' of ' + b.total + ' rescued') : !s ? 'Nobody has solved it' : other ? <>with <SpName name={other.name} />{tied > 1 && ' and ' + spN(tied - 1) + ' more'}</> : null;
+  return { b, s, me, mine, front, first, size, say, shut, st: soc8Stand(soc, gid, who) };
+};
+const Soc8Front = ({ x }) => <span className="soc8-n">{x.first ? <SpName name={x.first} /> : spPeople(x.size)}{x.first && x.size > 1 && <small>{' and '}{x.size === 2 && x.s.rows[1] ? <SpName name={x.s.rows[1].name} /> : spN(x.size - 1) + ' more'}</small>}</span>;
+// Under the title of Discover and of the Library: the top of one leaderboard, first place and you, and the whole of it is the button. Only the two places are coloured.
 const Soc8Way = () => {
   const gs = useGs(); const soc = useSoc(); const at = (g) => { const who = soc8First(soc, g); return { gid: g, who, b: soc.board(g, who, 0) }; }; const l = SOC_GAMES.map(at).filter((x) => !x.b.locked);
-  const x = l.find((y) => y.b.ranked && y.b.mine && y.b.mine.result.ok && y.b.total > 1) || l.find((y) => y.b.hidden && y.b.total) || l.find((y) => y.b.ranked && y.b.mine) || l[0]; const { gid, who } = x; const lone = who === 'friends' && !soc.friends.length;
-  return <section className="soc8-way" aria-label="Leaderboards"><Soc8Slip gid={gid} who={who} lit title={GS_GAMES[gid].name + ' leaderboard'} sub={lone ? 'Who else plays?' : spSetName(soc, who)} onClick={() => gs.go('board', { gid, who, back: 0 })} /></section>;
+  const { gid, who } = l.find((y) => y.b.ranked && y.b.mine && y.b.mine.result.ok && y.b.total > 1) || l.find((y) => y.b.hidden && y.b.total) || l.find((y) => y.b.ranked && y.b.mine) || l[0]; const x = soc8Brief(soc, gid, who); const lone = who === 'friends' && !soc.friends.length;
+  const spot = x.mine && x.mine.place;
+  return <section className="soc8-way" aria-label="Leaderboards"><button type="button" className={'soc8-slip soc8 ' + SOC8_INK[gid]} onClick={() => gs.go('board', { gid, who, back: 0 })}>
+    <span className="soc8-sliphead"><Soc8Badge gid={gid} /><b>{GS_GAMES[gid].name + ' leaderboard'}</b><span>{lone ? 'Who else plays?' : spSetName(soc, who)}</span></span>
+    {x.front && <span className="soc8-sliprow">{x.s.place && <span className="soc8-cell"><Soc8Lab s={x.s} /></span>}<Soc8Front x={x} /><Soc8Fig gid={gid} fig={x.s.fig} unit /></span>}
+    {!x.shut && <span className="soc8-sliprow is-you">{spot && <span className="soc8-cell"><Soc8Lab s={x.mine} /></span>}<span className="soc8-n">You{!x.front && x.say && spot && <small>{x.say}</small>}</span>{spot ? null : <span className="soc8-say">{x.me && x.me.sub ? x.me.sub : !x.me || !x.b.ranked ? x.st.say || x.st.word : ''}</span>}{x.me && x.b.ranked && <Soc8Fig gid={gid} fig={x.me.fig} unit />}</span>}
+    {x.shut && <span className="soc8-sliprow is-said">{x.say}</span>}
+    <DS.Icon name="next" size={24} /></button></section>;
 };
-// One game's leaderboard in brief, the whole of it a button: who is in front with what, and you. lit: with your bar lit, where it is the only one on the page.
-const Soc8Slip = ({ gid, who, title, sub, lit, onClick }) => {
-  const soc = useSoc(); const m = soc8Model(soc, gid, who, 0); const { b } = m; const s = m.slabs[0]; const mine = m.slabs.find((y) => y.rows.some((r) => r.me)); const me = mine && mine.rows.find((r) => r.me); const st = soc8Stand(soc, gid, who); const lone = who === 'friends' && !soc.friends.length;
-  const front = b.ranked && s && mine !== s && !b.hidden; const first = front && (s.rows[0] ? s.rows[0].name : s.known && s.known[0] && s.known[0].name); const size = s && (s.count || s.rows.length + s.more);
-  const won = !b.ranked && !b.hidden && b.rows.filter((r) => r.bin === 'won').length; const You = <span className="soc8-n">You</span>;
-  const said = b.hidden || b.locked ? (lone ? 'Nobody you know has played yet' : m.says) : !b.ranked ? (who === 'all' ? null : won + ' of ' + b.total + ' rescued') : !s ? 'Nobody has solved it' : null;
-  return <button type="button" className={'soc8-slip soc8 ' + SOC8_INK[gid] + (lit ? ' is-lit' : '')} onClick={onClick}>
-    <span className="soc8-sliphead"><b>{title}</b>{sub && <span>{sub}</span>}<DS.Icon name="next" size={lit ? 24 : 16} /></span>
-    {said && <span className="soc8-sliprow is-said">{said}</span>}
-    {front && <span className="soc8-sliprow">{s.place ? <Soc8Lab s={s} /> : <span className="soc8-lab" />}<span className="soc8-n">{first ? <SpName name={first} /> : spPeople(size)}{first && size > 1 && <small>{' and '}{size === 2 && s.rows[1] ? <SpName name={s.rows[1].name} /> : spN(size - 1) + ' more'}</small>}</span><Soc8Fig gid={gid} fig={s.fig} unit /></span>}
-    {!b.hidden && !b.locked && <span className={'soc8-sliprow is-you' + (front || said ? '' : ' is-front')}>{mine && mine.place ? <><Soc8Lab s={mine} />{You}</> : <>{You}<span className="soc8-say">{me && me.sub ? me.sub : !me || !b.ranked ? st.say || st.word : ''}</span></>}{me && b.ranked && <Soc8Fig gid={gid} fig={me.fig} unit />}</span>}
-  </button>;
-};
-// A friends' or a group's games.
-const Soc8Today = ({ who }) => { const gs = useGs(); const soc = useSoc();
-  return <section className="soc8-today"><h2 className="mcp-t-card">Leaderboards</h2><ul>{SOC_GAMES.map((g) => <li key={g}><Soc8Slip gid={g} who={who} title={GS_GAMES[g].name} onClick={() => gs.go('board', { gid: g, who, back: 0, from: who })} /></li>)}</ul></section>; };
+// A friends' or a group's games: a line each, the game by its badge, who is in front, and you.
+const Soc8Today = ({ who }) => { const gs = useGs(); const soc = useSoc(); const l = SOC_GAMES.map((g) => ({ g, x: soc8Brief(soc, g, who) })); const heads = l.some(({ x }) => x.front);
+  return <section className="soc8-today" aria-labelledby="soc8-today"><div className="soc8-todayhead"><h2 id="soc8-today" className="mcp-t-card">Leaderboards</h2>{heads && <><span className="soc8-headfront" aria-hidden="true">First place</span><span aria-hidden="true">You</span></>}</div><ul>{l.map(({ g, x }) => { const { mine, me, st, b } = x; return <li key={g}><button type="button" className={'soc8-game1 soc8 ' + SOC8_INK[g]} onClick={() => gs.go('board', { gid: g, who, back: 0, from: who })}>
+    <Soc8Cover gid={g} /><b className="soc8-gamename">{GS_GAMES[g].name}</b>
+    <span className="soc8-gamefront">{x.front ? <><span className="soc8-gamelab">{(x.s.joint ? 'Joint ' : '') + x.s.place} </span><Soc8Front x={x} /> <Soc8Fig gid={g} fig={x.s.fig} unit /></> : <span className="soc8-gamesay">{x.say}</span>}</span>
+    <span className="soc8-gameyou"><span className="gs-vh">You: </span>{mine && mine.place ? <><span className="soc8-gameat">{mine.joint && <small>Joint </small>}<b>{mine.place}</b></span> <Soc8Fig gid={g} fig={me.fig} unit /></> : x.shut ? <span className="soc8-gamesay">{b.locked ? 'With the Pass' : 'Still to play'}</span> : !b.ranked && st.word ? <b>{st.word}</b> : <span className="soc8-gamesay">{me && me.sub ? me.sub : st.say || st.word}</span>}</span>
+    <DS.Icon name="next" size={16} /></button></li>; })}</ul></section>; };
 const Soc8Friends = () => { const soc = useSoc(); return <div className={'soc8-friends' + (soc.everyone ? '' : ' is-known')}><SpFriends today={soc.friends.length ? <Soc8Today who="friends" /> : null} /></div>; };
 
 export const Soc8 = {
