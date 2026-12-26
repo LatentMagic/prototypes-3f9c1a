@@ -407,6 +407,7 @@ const socViews = (gs) => {
   return { me: signed ? { name: myName, visible: SOC.visible } : null, visible: SOC.visible, played: t.played, friends, requestsIn: signed ? SOC.in : [], requestsOut: signed ? SOC.out : [], blocked: signed ? SOC.blocked : [], groups,
     invite: socInvite('group', SOC_QUIZ.id, signed), inviteFor: (kind, id) => socInvite(kind, id, signed), link: signed ? socUrl('friend') : null,
     games: SOC_GAMES, ranked: socRanked, rule: (gid) => SOC_RULE[gid], editions: (gid) => socAll(gid).slice(0, 7).map((_, back) => ({ back, ...socEdition(gid, back) })), playOf: socPlayOf,
+    everyone: pgSetting('everyone') === 'now',
     board, spread, standing, week, card, person, ...(signed ? SOC_ACTIONS : SOC_ACTIONS_OUT) };
 };
 
@@ -416,7 +417,7 @@ export const socStore = (gs) => {
   // A new account knows nobody yet, whatever the setting Friends says.
   const cast = gs.user.fresh ? 'none' : pgSetting('who') || 'settled';
   if (!SOC || SOC.cast !== cast) SOC = socSeed(cast);
-  const key = JSON.stringify([gs.view, gs.user, gs.sub, gs.review, cprStore.get(), pgSetting('played'), pgSetting('all')]);
+  const key = JSON.stringify([gs.view, gs.user, gs.sub, gs.review, cprStore.get(), pgSetting('played'), pgSetting('all'), pgSetting('everyone')]);
   if (SOC_LAST.key !== key || SOC_LAST.seen !== SOC) SOC_LAST = { key, seen: SOC, v: socViews(gs) };
   return SOC_LAST.v;
 };

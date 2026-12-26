@@ -6241,6 +6241,7 @@
       rule: (gid) => SOC_RULE[gid],
       editions: (gid) => socAll(gid).slice(0, 7).map((_, back) => ({ back, ...socEdition(gid, back) })),
       playOf: socPlayOf,
+      everyone: pgSetting("everyone") === "now",
       board,
       spread,
       standing,
@@ -6254,7 +6255,7 @@
   const socStore = (gs) => {
     const cast = gs.user.fresh ? "none" : pgSetting("who") || "settled";
     if (!SOC || SOC.cast !== cast) SOC = socSeed(cast);
-    const key = JSON.stringify([gs.view, gs.user, gs.sub, gs.review, cprStore.get(), pgSetting("played"), pgSetting("all")]);
+    const key = JSON.stringify([gs.view, gs.user, gs.sub, gs.review, cprStore.get(), pgSetting("played"), pgSetting("all"), pgSetting("everyone")]);
     if (SOC_LAST.key !== key || SOC_LAST.seen !== SOC) SOC_LAST = { key, seen: SOC, v: socViews(gs) };
     return SOC_LAST.v;
   };
@@ -10061,9 +10062,12 @@
     screens: { friends: () => /* @__PURE__ */ React$1.createElement(SpFriends, null), group: ({ id }) => /* @__PURE__ */ React$1.createElement(SpGroup, { id, today: /* @__PURE__ */ React$1.createElement(S6Today, { id }) }), board: S6BoardPage, join: SpJoin },
     nav: spNav
   };
+  const Soc7 = { ...Soc1, title: "7. In progress" };
+  const Soc8 = { ...Soc1, title: "8. In progress" };
+  const Soc9 = { ...Soc1, title: "9. In progress" };
   const socOn = () => new URLSearchParams(window.location.search).get("pg") === "friends";
   const socStaged = (gs) => ({ ...gs, view: pgSetting("plan"), user: { ...gs.user, fresh: false } });
-  const socConcept = (v) => ({ 1: Soc1, 2: Soc2, 3: Soc3, 4: Soc4, 5: Soc5, 6: Soc6 })[v] || Soc1;
+  const socConcept = (v) => ({ 1: Soc1, 2: Soc2, 3: Soc3, 4: Soc4, 5: Soc5, 6: Soc6, 7: Soc7, 8: Soc8, 9: Soc9 })[v] || Soc1;
   const SOC_MEMBER_ROUTES = ["friends", "group", "board"];
   const SOC_ROUTES = [...SOC_MEMBER_ROUTES, "join"];
   const SocSlotOn = ({ at, id, s, sid, pos }) => {
@@ -10181,10 +10185,12 @@
   const socOpts = (key, list) => list.map(([value, label]) => ({ value, label, ...key ? { go: socStage(key) } : {} }));
   function initSocial() {
     pgRegister("friends", { title: "Friends and leaderboards", layout: "foot", settings: [
-      { key: "concept", kind: "concept", label: "Concept", options: [["1", Soc1], ["2", Soc2], ["3", Soc3], ["4", Soc4], ["5", Soc5], ["6", Soc6]].map(([value, c]) => ({ value, label: c.title })) },
+      { key: "concept", kind: "concept", label: "Concept", options: [["1", Soc1], ["2", Soc2], ["3", Soc3], ["4", Soc4], ["5", Soc5], ["6", Soc6], ["7", Soc7], ["8", Soc8], ["9", Soc9]].map(([value, c]) => ({ value, label: c.title })) },
       { key: "at", label: "Where to look", options: socOpts("at", [["discover", "Discover"], ["guess", "Guess in your Library"], ["finished", "Finished Guess"], ["board", "Guess leaderboard"], ["salvage", "Salvage in your Library"], ["delve", "Delve in your Library"], ["friends", "Friends"], ["group", "A group"], ["invite", "Invite link"]]) },
       { key: "who", label: "Friends", options: socOpts("who", [["settled", "9 friends, 2 groups"], ["many", "30 friends, 8 groups"], ["none", "None yet"]]) },
       { key: "played", label: "Today", options: socOpts("played", [["yes", "You have finished"], ["no", "You have not played"], ["first", "You are the first of your friends"]]) },
+      // Whether there is a leaderboard of everybody at all. Read as soc.everyone; concepts 1 to 6 always have one.
+      { key: "everyone", label: "Leaderboard for everyone (7 to 9)", options: socOpts(null, [["later", "Not at launch"], ["now", "Included"]]) },
       { key: "all", label: "Everyone", options: socOpts(null, [["many", "1,284 finished Guess"], ["few", "14 finished Guess"], ["one", "Only you"]]) },
       { key: "plan", label: "Plan", options: socOpts("plan", [["pass", "Pass"], ["free", "Free"], ["out", "Signed out"]]) }
     ] });

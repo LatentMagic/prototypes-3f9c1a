@@ -5205,3 +5205,6 @@ button.s6-set.is-on { background: linear-gradient(currentColor, currentColor) 0 
 }
 
 @media (prefers-reduced-motion: reduce) { .s6-fig { transition: none; } }
+/* Concept 7 of friends, groups and leaderboards (social-7.jsx). Prefix every class soc7-. */
+/* Concept 8 of friends, groups and leaderboards (social-8.jsx). Prefix every class soc8-. */
+/* Concept 9 of friends, groups and leaderboards (social-9.jsx). Prefix every class soc9-. */
